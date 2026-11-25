@@ -359,9 +359,11 @@ section{position:relative}
 .cols .about{margin-top:18px;color:#bdbdbd;font-size:14px;max-width:34ch}
 .legal{border-top:1px solid #3a3a3a;padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#a3a3a3}
 .legal a{color:#a3a3a3}
-.ftr-mark{position:relative;height:clamp(220px,34vw,460px);overflow:hidden;margin-top:56px}
-.ftr-mark svg{position:absolute;left:50%;top:24px;width:min(64vw,620px);height:auto;transform:translateX(-50%);overflow:visible}
-.ftr-mark .bl{fill:#2e2e2e}
+/* BEYOND: one giant wordmark, edge to edge; the O is the UBIK compass and keeps following the pointer */
+.ftr-mark{display:flex;align-items:center;justify-content:space-between;margin-top:clamp(56px,7vw,96px);padding-inline:max(16px,var(--gut-l)) max(16px,var(--gut-r));font:800 clamp(72px,23.5vw,420px)/.82 var(--font);letter-spacing:-.04em;color:#f4f1ec;overflow:hidden;user-select:none}
+.ftr-mark .bw{display:inline-block;will-change:transform}
+.ftr-mark svg.bo{flex:none;width:.74em;height:.74em;margin-inline:.03em;overflow:visible}
+.ftr-mark .bl{fill:#f4f1ec}
 .ftr-mark .bl.hot{fill:var(--red)}
 
 /* Modal */
@@ -1083,8 +1085,9 @@ html.logo-wait .hdr .logo{opacity:0}
     </div>
     <div class="legal"><span>© 2026 UBIK Solutions Pvt. Ltd. · Rajkot, Gujarat, India</span><span><a href="#footer">Privacy</a> · <a href="#footer">Terms</a> · <a href="#footer">Cookies</a> · Product information is for healthcare professionals only</span></div>
   </div>
-  <div class="ftr-mark" id="ftrMark" aria-hidden="true">
-    <svg viewBox="94.25 558.167 184.583 185.833"><g id="ftrNeedle">
+  <div class="ftr-mark" id="ftrMark" role="img" aria-label="Beyond">
+    <span class="bw" aria-hidden="true">B</span><span class="bw" aria-hidden="true">E</span><span class="bw" aria-hidden="true">Y</span>
+    <svg class="bo" aria-hidden="true" viewBox="94.25 558.167 184.583 185.833"><g id="ftrNeedle">
       <path class="bl" d="M120.399 640.065L144.922 612.329L137.282 612.329C130.175 612.329 123.413 615.394 118.728 620.739L94.487 648.395L101.915 648.395C108.985 648.395 115.716 645.362 120.399 640.065Z"/>
       <path class="bl" d="M101.919 649.598L94.298 649.598L119.914 680.812C124.601 686.522 131.599 689.832 138.987 689.832L146.583 689.832L120.999 658.628C116.312 652.912 109.31 649.598 101.919 649.598Z"/>
       <path class="bl" d="M175.845 584.305L148.109 608.828L148.109 601.188C148.109 594.081 151.174 587.319 156.519 582.634L184.175 558.393L184.175 565.821C184.175 572.891 181.142 579.622 175.845 584.305Z"/>
@@ -1093,7 +1096,7 @@ html.logo-wait .hdr .logo{opacity:0}
       <path class="bl" d="M185.378 736.407L185.378 744.028L216.592 718.412C222.302 713.725 225.612 706.727 225.612 699.339L225.612 691.743L194.408 717.327C188.692 722.014 185.378 729.016 185.378 736.407Z"/>
       <path class="bl hot" d="M252.747 640.065L228.224 612.329L235.864 612.329C242.971 612.329 249.733 615.394 254.418 620.739L278.659 648.395L271.231 648.395C264.161 648.395 257.43 645.362 252.747 640.065Z"/>
       <path class="bl hot" d="M271.227 649.598L278.848 649.598L253.232 680.812C248.545 686.522 241.547 689.832 234.159 689.832L226.563 689.832L252.147 658.628C256.834 652.912 263.836 649.598 271.227 649.598Z"/>
-    </g></svg>
+    </g></svg><span class="bw" aria-hidden="true">N</span><span class="bw" aria-hidden="true">D</span>
   </div>
 </footer>
 
@@ -1308,13 +1311,14 @@ html.logo-wait .hdr .logo{opacity:0}
     const bl = $$('#ftrNeedle .bl');
     const scatter = [[-260,-40,-70],[-240,80,60],[-60,-220,50],[70,-240,-60],[-80,240,-50],[60,220,70],[260,-60,80],[250,70,-40]];
     gsap.timeline({scrollTrigger: {trigger: box, start: 'top bottom', end: 'bottom bottom', scrub: 1.2}})
+      .fromTo($$('#ftrMark .bw'), {yPercent: 70, opacity: 0}, {yPercent: 0, opacity: 1, ease: 'power3.out', stagger: .08}, 0)
       .fromTo(bl, {x: i => scatter[i][0], y: i => scatter[i][1], rotation: i => scatter[i][2], transformOrigin: '50% 50%'},
-        {x: 0, y: 0, rotation: 0, ease: 'power3.out', stagger: 0.04});
+        {x: 0, y: 0, rotation: 0, ease: 'power3.out', stagger: 0.04}, .1);
     const rot = gsap.quickTo(needle, 'rotation', {duration: 0.9, ease: 'power3.out'});
     gsap.set(needle, {transformOrigin: '50% 50%'});
     let last = 0;
     const toward = e => {
-      const r = box.querySelector('svg').getBoundingClientRect();
+      const r = box.querySelector('svg.bo').getBoundingClientRect();
       const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       let a = Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI;
       while (a - last > 180) a -= 360; while (a - last < -180) a += 360;
