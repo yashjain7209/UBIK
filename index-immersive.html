@@ -587,6 +587,17 @@ html.logo-wait .hdr .logo{opacity:0}
 /* Hero */
 .xh{position:relative;height:260vh;background:var(--white)}
 .xh-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.xh-bg{position:absolute;top:50%;right:max(-8vw,-140px);width:min(62vw,820px);aspect-ratio:1;transform:translateY(-44%);pointer-events:none;will-change:opacity}
+.xh-bg svg{width:100%;height:100%;overflow:visible}
+.xh-bg circle,.xh-bg line{fill:none;stroke:#e6e0d6;stroke-width:1;vector-effect:non-scaling-stroke}
+.xh-bg .soft{stroke:#efeae2}.xh-bg .faint{stroke:#f3efe9}
+.xh-bg .dash{stroke-dasharray:2 9}
+.xh-bg #xhTicks line{stroke:#e2dbcf}
+.xh-bg .dot{fill:var(--red);stroke:none}
+.xh-bg .spin{transform-origin:0 0;animation:xhSpin 140s linear infinite}
+@keyframes xhSpin{to{transform:rotate(360deg)}}
+@media (max-width:860px){.xh-bg{right:-45vw;width:120vw;top:58%}}
+@media (prefers-reduced-motion:reduce){.xh-bg .spin{animation:none}}
 .xh-type{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding-top:96px;will-change:opacity,transform}
 .xh-eb{margin-bottom:28px}
 .xh-h{font-size:clamp(44px,8.2vw,148px);line-height:.98;letter-spacing:-.045em;font-weight:800;color:var(--ink)}
@@ -949,6 +960,15 @@ html.logo-wait .hdr .logo{opacity:0}
 <!-- 02 Hero: the film opens out of the headline as you scroll -->
 <section class="xh" id="xh" aria-label="Introduction">
   <div class="xh-pin" id="xhPin">
+    <div class="xh-bg" id="xhBg" aria-hidden="true">
+      <svg viewBox="-500 -500 1000 1000">
+        <g class="spin"><circle r="470" class="dash"/><g id="xhTicks"></g></g>
+        <circle r="430"/><circle r="360"/><circle r="250" class="soft"/><circle r="140" class="soft"/>
+        <line x1="-500" y1="0" x2="500" y2="0" class="soft"/><line x1="0" y1="-500" x2="0" y2="500" class="soft"/>
+        <line x1="-354" y1="-354" x2="354" y2="354" class="faint"/><line x1="-354" y1="354" x2="354" y2="-354" class="faint"/>
+        <circle cx="0" cy="-430" r="4" class="dot"/>
+      </svg>
+    </div>
     <div class="xh-type wrap" id="xhType">
       <p class="eyebrow xh-eb">Dermatology &amp; Cosmetology Ecosystems</p>
       <h1 class="xh-h"><span class="ln">An Unconventional</span><span class="ln">Pharma <span class="xh-slot" id="xhSlot" aria-hidden="true"></span> Company.</span></h1>
@@ -1504,7 +1524,12 @@ html.logo-wait .hdr .logo{opacity:0}
   const prog = el => { const r = el.getBoundingClientRect(); return cl(-r.top / Math.max(1, r.height - innerHeight)); };
 
   /* Hero: the film opens out of the window in the headline */
-  const xh = $('#xh'), pin = $('#xhPin'), slot = $('#xhSlot'), media = $('#xhMedia'), type = $('#xhType'), over = $('#xhOver'), shade = $('#xhShade'), cue = $('#xhCue');
+  const bg = $('#xhBg'), xh = $('#xh'), pin = $('#xhPin'), slot = $('#xhSlot'), media = $('#xhMedia'), type = $('#xhType'), over = $('#xhOver'), shade = $('#xhShade'), cue = $('#xhCue');
+  const xt = $('#xhTicks');
+  if (xt) for (let a = 0; a < 360; a += 3) { const big = a % 30 === 0, r = a * Math.PI / 180, r1 = 470, r2 = big ? 448 : 460;
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', (r1 * Math.sin(r)).toFixed(1)); l.setAttribute('y1', (-r1 * Math.cos(r)).toFixed(1));
+    l.setAttribute('x2', (r2 * Math.sin(r)).toFixed(1)); l.setAttribute('y2', (-r2 * Math.cos(r)).toFixed(1)); xt.appendChild(l); }
   function hero(){
     if (!xh || reduce) return;
     const p = prog(xh), e = io(cl(p / .62));
@@ -1512,6 +1537,7 @@ html.logo-wait .hdr .logo{opacity:0}
     const t = (r.top - P.top) * (1 - e), l = (r.left - P.left) * (1 - e), b = (P.bottom - r.bottom) * (1 - e), rr = (P.right - r.right) * (1 - e);
     media.style.clipPath = `inset(${t.toFixed(1)}px ${rr.toFixed(1)}px ${b.toFixed(1)}px ${l.toFixed(1)}px)`;
     type.style.opacity = (1 - cl((p - .18) / .3)).toFixed(3);
+    bg.style.opacity = (1 - cl(p / .35)).toFixed(3);
     type.style.transform = `scale(${(1 + .06 * cl(p / .62)).toFixed(4)})`;
     shade.style.opacity = cl((p - .4) / .25).toFixed(3);
     const o = cl((p - .58) / .2);
