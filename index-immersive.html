@@ -1539,7 +1539,7 @@ html.logo-wait .hdr .logo{opacity:0}
     const STEP = 1.4, FLY = 1.35;                       /* a new pair every STEP; each flight lasts FLY */
     const flyEnd = (pairsN - 1) * STEP + FLY;
     const total = flyEnd + .3;                         /* brief hold on the statement, then the section scrolls away */
-    const unit = () => window.innerHeight * .62;         /* scroll distance per timeline unit */
+    const unit = () => window.innerHeight * .4;   /* shorter scroll per step */         /* scroll distance per timeline unit */
     const pre = .9;                                      /* units played while the section rises into view */
 
     const pinST = ScrollTrigger.create({trigger: sec, pin: pin, start: 'top top',
