@@ -762,6 +762,9 @@ html.logo-wait .hdr .logo{opacity:0}
 /* Section 3 heading: sentence case, medium weight, editorial size */
 .xc-title{font-size:clamp(40px,4.9vw,74px);line-height:1;letter-spacing:-.035em;font-weight:600;text-transform:none}
 @media (max-width:760px){.xc-title{font-size:clamp(32px,9vw,40px)}}
+
+/* Section 2 -> 3 hand-off: the cube composition grows towards the viewer as the section arrives */
+.xc-zoom{transform-origin:50% 50%;will-change:transform}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1101,7 +1104,7 @@ html.logo-wait .hdr .logo{opacity:0}
       <div class="xc-prog" aria-hidden="true"><span id="xcNum">01</span><i><b id="xcBar"></b></i><span>04</span></div>
     </div>
     <div class="wrap">
-      <div class="xc-stage" id="xcStage">
+      <div class="xc-zoom" id="xcZoom"><div class="xc-stage" id="xcStage">
         <div class="xc-col"><div class="xc-prism" id="xcText">
           <div class="xc-face xc-t" style="--i:0"><span class="xc-no">01<i>/ 04</i></span><h3>Clinical Dermatology</h3><p>Helping dermatologists care for more skin and hair concerns through specialised pharmaceutical solutions.</p><a class="btn-brk" href="#therapy"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Explore<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a><svg class="xc-mark" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg></div>
           <div class="xc-face xc-t" style="--i:1"><span class="xc-no">02<i>/ 04</i></span><h3>Dermocosmetics</h3><p>Making everyday skincare more thoughtful with solutions for different skin types and needs.</p><a class="btn-brk" href="#brands"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Explore<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a><svg class="xc-mark" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg></div>
@@ -1114,7 +1117,7 @@ html.logo-wait .hdr .logo{opacity:0}
           <div class="xc-face xc-i" style="--i:2"><img src="assets/portrait-loose.webp" alt="Woman with glowing skin resting her chin on her arms" loading="eager" decoding="async" style="object-position:50% 35%"></div>
           <div class="xc-face xc-i" style="--i:3"><img src="assets/idoc-consult.webp" alt="Dermatologist guiding a patient with a tablet" loading="eager" decoding="async" style="object-position:45% 30%"></div>
         </div></div>
-      </div>
+      </div></div>
     </div>
   </div>
 </section>
@@ -1567,6 +1570,11 @@ html.logo-wait .hdr .logo{opacity:0}
     const tl = gsap.timeline({scrollTrigger: {trigger: sec, pin: pin, start: 'top top',
       end: () => '+=' + Math.round(innerHeight * .7 * (n - 1) + innerHeight * .25), scrub: .5, anticipatePin: 1, invalidateOnRefresh: true,
       onUpdate: st => { const k = Math.min(n - 1, Math.round(st.progress * (n - 1) * 1.08)); num.textContent = '0' + (k + 1); bar.style.width = (25 + 75 * k / (n - 1)) + '%'; }}});
+    /* entrance: while the section scrolls up into place, the composition grows from a smaller, slightly tilted
+       state to full size; it lands exactly as the pin starts, so the cube interaction takes over without a break */
+    gsap.fromTo('#xcZoom', {scale: .55, rotationX: 16, y: () => -innerHeight * .1, transformPerspective: 1400},
+      {scale: 1, rotationX: 0, y: 0, ease: 'power1.out', immediateRender: true,
+       scrollTrigger: {trigger: sec, start: 'top 55%', end: 'top top', scrub: .4, invalidateOnRefresh: true}});
     for (let k = 1; k < n; k++) {
       const at = (k - 1) * 1.15;
       /* image leads, text follows a moment later; a slight pull back mid-turn shows the depth of the prism */
