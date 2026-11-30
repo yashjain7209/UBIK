@@ -769,8 +769,26 @@ html.logo-wait .hdr .logo{opacity:0}
 /* Section 3: per-face shading during the turn (set from the scroll position) */
 .xc-face::after{content:"";position:absolute;inset:0;background:#1d1d1d;opacity:var(--sh,0);pointer-events:none}
 .xc-t > :not(.xc-mark){position:relative;z-index:0}
+
+/* Liquid nav: each link sits in a cream pill; the pills melt into one another where they meet */
+.lnav.lnav{position:relative;flex:0 1 auto;margin-left:auto;gap:4px;align-items:center;font-size:15px;font-weight:600}
+.lnav a{position:relative;z-index:2;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;color:var(--ink);transition:color .35s ease}
+.lnav a::after{display:none}
+.lnav-goo{position:absolute;inset:0;z-index:0;filter:url(#lnavGooF);pointer-events:none}
+.lnav-goo i{position:absolute;top:50%;height:44px;margin-top:-22px;border-radius:999px;background:#efe7da}
+.lnav-goo b{position:absolute;top:50%;height:14px;margin-top:-7px;background:#efe7da}
+.lnav-hi{position:absolute;z-index:1;top:50%;height:44px;margin-top:-22px;left:0;width:0;border-radius:999px;background:var(--ink);opacity:0;pointer-events:none;
+  transition:transform .45s cubic-bezier(.65,0,.35,1),width .45s cubic-bezier(.65,0,.35,1),opacity .3s ease}
+.lnav.hov .lnav-hi{opacity:1}
+.lnav a.on{color:var(--white)}
+.lnav a{white-space:nowrap}
+@media (max-width:1320px){.lnav a{padding:0 13px;font-size:14px}.lnav.lnav{gap:2px}.hdr .main .wrap{gap:18px}}
+@media (max-width:1180px){.lnav a{padding:0 10px;font-size:13.5px}}
+.hdr .main .wrap{gap:28px}
+@media (prefers-reduced-motion:reduce){.lnav-hi{transition:opacity .2s ease}}
 </style>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="lnavGooF" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11"/></filter></defs></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="compass" viewBox="94.25 558.167 184.583 185.833">
@@ -1034,7 +1052,8 @@ html.logo-wait .hdr .logo{opacity:0}
   </div></div>
   <div class="main"><div class="wrap">
     <a class="logo" href="#top" aria-label="UBIK Solutions home"><img class="lt" src="assets/logo-white.svg" alt="UBIK Solutions"><img class="dk" src="assets/logo.svg" alt="UBIK Solutions"></a>
-    <nav aria-label="Main">
+    <nav aria-label="Main" class="lnav" id="lnav">
+      <span class="lnav-goo" id="lnavGoo" aria-hidden="true"></span><span class="lnav-hi" id="lnavHi" aria-hidden="true"></span>
       <a href="#who">About</a><a href="#wwd">What We Do</a><a href="#therapy">Therapy Areas</a><a href="#derm">For Dermatologists</a><a href="#science">Science</a><a href="#brands">Our Brands</a>
     </nav>
     <a class="btn-arrow portal" href="#derm"><span class="b">Doctor Portal</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
@@ -1789,6 +1808,37 @@ html.logo-wait .hdr .logo{opacity:0}
   addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(ask);
   run();
+})();
+</script>
+
+<script>
+/* Liquid nav: lay a pill under each link and a thin bridge between neighbours; the goo filter melts them together.
+   A dark highlight glides to whichever link is hovered or focused. */
+(function(){
+  const nav = document.getElementById('lnav'), goo = document.getElementById('lnavGoo'), hi = document.getElementById('lnavHi');
+  if (!nav || !goo || !hi) return;
+  const links = [...nav.querySelectorAll('a')];
+  const lay = () => {
+    const N = nav.getBoundingClientRect(); goo.innerHTML = '';
+    const R = links.map(a => { const r = a.getBoundingClientRect(); return {l: r.left - N.left, w: r.width}; });
+    R.forEach((r, i) => {
+      const p = document.createElement('i'); p.style.left = r.l + 'px'; p.style.width = r.w + 'px'; goo.appendChild(p);
+      if (i < R.length - 1) { const b = document.createElement('b'); b.style.left = (r.l + r.w / 2) + 'px'; b.style.width = (R[i + 1].l + R[i + 1].w / 2 - r.l - r.w / 2) + 'px'; goo.appendChild(b); }
+    });
+  };
+  const show = a => {
+    const N = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
+    hi.style.width = r.width + 'px'; hi.style.transform = `translateX(${r.left - N.left}px)`;
+    links.forEach(x => x.classList.toggle('on', x === a)); nav.classList.add('hov');
+  };
+  const hide = () => { nav.classList.remove('hov'); links.forEach(x => x.classList.remove('on')); };
+  links.forEach(a => { a.addEventListener('mouseenter', () => show(a)); a.addEventListener('focus', () => show(a)); a.addEventListener('blur', hide); });
+  nav.addEventListener('mouseleave', hide);
+  lay(); addEventListener('resize', lay);
+  /* the header settles (glass state, fonts) after load; re-lay whenever the nav changes size */
+  if (window.ResizeObserver) new ResizeObserver(() => lay()).observe(nav);
+  setTimeout(lay, 600); setTimeout(lay, 1600);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay);
 })();
 </script>
 </body></html>
