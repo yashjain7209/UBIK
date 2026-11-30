@@ -586,7 +586,7 @@ html.logo-wait .hdr .logo{opacity:0}
 
 /* ===================== Immersive version ===================== */
 /* Hero */
-.xh{position:relative;height:360vh;background:var(--white);z-index:0}
+.xh{position:relative;height:200vh;height:calc(100vh + 100svh);background:var(--white);z-index:0}
 .xh-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .xh-bg{position:absolute;top:50%;right:max(-8vw,-140px);width:min(62vw,820px);aspect-ratio:1;transform:translateY(-44%);pointer-events:none;will-change:opacity}
 .xh-bg svg{width:100%;height:100%;overflow:visible}
@@ -772,6 +772,11 @@ html.logo-wait .hdr .logo{opacity:0}
 /* Section 3: per-face shading during the turn (set from the scroll position) */
 .xc-face::after{content:"";position:absolute;inset:0;background:#1d1d1d;opacity:var(--sh,0);pointer-events:none}
 .xc-t > :not(.xc-mark){position:relative;z-index:0}
+
+/* Hero: the full-screen film with its text, from the first frame */
+.xh-media{clip-path:none!important}
+.xh-shade{opacity:1}
+.xh-over{opacity:1;transform:none;pointer-events:auto}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1053,19 +1058,6 @@ html.logo-wait .hdr .logo{opacity:0}
 <!-- 02 Hero: the film opens out of the headline as you scroll -->
 <section class="xh" id="xh" aria-label="Introduction">
   <div class="xh-pin" id="xhPin">
-    <div class="xh-bg" id="xhBg" aria-hidden="true">
-      <svg viewBox="-500 -500 1000 1000">
-        <g class="spin"><circle r="470" class="dash"/><g id="xhTicks"></g></g>
-        <circle r="430"/><circle r="360"/><circle r="250" class="soft"/><circle r="140" class="soft"/>
-        <line x1="-500" y1="0" x2="500" y2="0" class="soft"/><line x1="0" y1="-500" x2="0" y2="500" class="soft"/>
-        <line x1="-354" y1="-354" x2="354" y2="354" class="faint"/><line x1="-354" y1="354" x2="354" y2="-354" class="faint"/>
-        <circle cx="0" cy="-430" r="4" class="dot"/>
-      </svg>
-    </div>
-    <div class="xh-type wrap" id="xhType">
-      <p class="eyebrow xh-eb">Dermatology &amp; Cosmetology Ecosystems</p>
-      <h1 class="xh-h"><span class="ln">An Unconventional</span><span class="ln">Pharma <span class="xh-slot" id="xhSlot" aria-hidden="true"></span> Company.</span></h1>
-    </div>
     <div class="xh-media" id="xhMedia" aria-hidden="true">
       <video id="heroVid" autoplay muted loop playsinline poster="assets/hero-poster.jpg"><source src="assets/hero.mp4" type="video/mp4"></video>
       <div class="xh-shade" id="xhShade"></div>
@@ -1077,7 +1069,6 @@ html.logo-wait .hdr .logo{opacity:0}
         <button class="play" type="button" data-film><span class="ring"><svg class="mk" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><svg class="tri" viewBox="0 0 16 18" aria-hidden="true"><path d="M0 0l16 9-16 9z"/></svg></span>Watch the Film</button>
       </div>
     </div>
-    <p class="xh-cue" id="xhCue" aria-hidden="true">Scroll</p>
   </div>
 </section>
 
@@ -1517,9 +1508,9 @@ html.logo-wait .hdr .logo{opacity:0}
   }
 
   /* 02 Hero: text rises in */
-  const heroIn = () => gsap.from('.xh-eb, .xh-h .ln', {y: 60, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: .12, delay: .2});
+  const heroIn = () => gsap.from('.xh-sub, .xh-over .acts', {y: 40, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: .12, delay: .2});
   if (window.__preDone || !document.getElementById('pre')) heroIn();
-  else { gsap.set('.xh-eb, .xh-h .ln', {opacity: 0}); window.__onPreDone = () => { gsap.set('.xh-eb, .xh-h .ln', {opacity: 1}); heroIn(); if (lenis) lenis.start(); ScrollTrigger.refresh(); }; }
+  else { gsap.set('.xh-sub, .xh-over .acts', {opacity: 0}); window.__onPreDone = () => { gsap.set('.xh-sub, .xh-over .acts', {opacity: 1}); heroIn(); if (lenis) lenis.start(); ScrollTrigger.refresh(); }; }
 
   /* 03 Who we are: a 3D fly-through.
      The photographs sit in a perspective space. Each pair starts far away (small, near the centre), then flies
@@ -1733,24 +1724,7 @@ html.logo-wait .hdr .logo{opacity:0}
     const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
     l.setAttribute('x1', (r1 * Math.sin(r)).toFixed(1)); l.setAttribute('y1', (-r1 * Math.cos(r)).toFixed(1));
     l.setAttribute('x2', (r2 * Math.sin(r)).toFixed(1)); l.setAttribute('y2', (-r2 * Math.cos(r)).toFixed(1)); xt.appendChild(l); }
-  function hero(){
-    if (!xh || reduce) return;
-    const R = xh.getBoundingClientRect(), p = cl(-R.top / Math.max(1, R.height - 2 * innerHeight)), e = io(cl(p / .62));
-    const P = pin.getBoundingClientRect(), r = slot.getBoundingClientRect();
-    const t = (r.top - P.top) * (1 - e), l = (r.left - P.left) * (1 - e), b = (P.bottom - r.bottom) * (1 - e), rr = (P.right - r.right) * (1 - e);
-    /* corners follow the CTA buttons' I-shape: top-right and bottom-left rounded, the others square.
-       The radius is half the window's height while it sits in the headline and eases to zero at full screen */
-    const rad = (r.height / 2) * Math.pow(1 - e, 1.5);   /* fully square once the film fills the screen */
-    media.style.clipPath = `inset(${t.toFixed(1)}px ${rr.toFixed(1)}px ${b.toFixed(1)}px ${l.toFixed(1)}px round 0 ${rad.toFixed(1)}px 0 ${rad.toFixed(1)}px)`;
-    type.style.opacity = (1 - cl((p - .18) / .3)).toFixed(3);
-    bg.style.opacity = (1 - cl(p / .35)).toFixed(3);
-    type.style.transform = `scale(${(1 + .06 * cl(p / .62)).toFixed(4)})`;
-    shade.style.opacity = cl((p - .4) / .25).toFixed(3);
-    const o = cl((p - .58) / .2);
-    over.style.opacity = o.toFixed(3); over.style.transform = `translateY(${(30 * (1 - o)).toFixed(1)}px)`;
-    over.classList.toggle('on', o > .6);
-    cue.style.opacity = (1 - cl(p / .1)).toFixed(3);
-  }
+  function hero(){}   /* hero is a static full-screen film now */
 
   /* Manifesto: each line lights up and its photo opens as it reaches the middle of the screen */
   const lines = $$('.xm-lines .xl');
