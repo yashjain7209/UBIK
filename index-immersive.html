@@ -1192,29 +1192,6 @@ html.logo-wait .hdr .logo{opacity:0}
     </h2>
   </div>
 </section>
-<!-- 04c UBIK in numbers: one figure at a time, the compass turning to each -->
-<section class="xn" id="xn" aria-label="UBIK in numbers">
-  <div class="xn-pin">
-    <div class="wrap xn-grid">
-      <div class="xn-left">
-        <p class="eyebrow xn-eb">UBIK in numbers</p>
-        <div class="xn-stage" id="xnStage">
-          <div class="xn-stat" data-to="23"><b class="xn-num">23</b><div class="xn-tx"><span class="xn-lab">Years</span><p>Working alongside dermatologists since 2003, from Rajkot, Gujarat.</p></div></div>
-          <div class="xn-stat" data-to="11"><b class="xn-num">11</b><div class="xn-tx"><span class="xn-lab">Therapy areas</span><p>From acne and pigmentation to hair, psoriasis and ageing skin.</p></div></div>
-          <div class="xn-stat" data-to="4"><b class="xn-num">4</b><div class="xn-tx"><span class="xn-lab">Businesses, one ecosystem</span><p>Clinical dermatology, dermocosmetics, cosmetology and practice solutions.</p></div></div>
-          <div class="xn-stat" data-to="5"><b class="xn-num">5</b><div class="xn-tx"><span class="xn-lab">Practice solutions</span><p>Learning, branding, own-label skincare, software and business workshops for doctors.</p></div></div>
-        </div>
-      </div>
-      <div class="xn-right" aria-hidden="true">
-        <div class="xn-dial">
-          <svg class="xn-ring" viewBox="-100 -100 200 200"><circle r="96"/><circle r="70"/><g id="xnTicks"></g><text y="-80">N</text><text x="83" y="1">E</text><text y="82">S</text><text x="-83" y="1">W</text></svg>
-          <svg class="xn-mark" id="xnMark" viewBox="94.25 558.167 184.583 185.833"><use href="#compass"/></svg>
-        </div>
-        <ol class="xn-steps" id="xnSteps"><li>01</li><li>02</li><li>03</li><li>04</li></ol>
-      </div>
-    </div>
-  </div>
-</section>
 <!-- 03b Arrow reveal: a small UBIK arrow at the foot of the screen is a window onto a film;
      scrolling grows the window until the film fills the screen -->
 <section class="xv" id="xv" aria-label="Into the science of skin">
@@ -1863,21 +1840,24 @@ html.logo-wait .hdr .logo{opacity:0}
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !window.gsap || !window.ScrollTrigger) { sec.classList.add('static'); return; }
 
-  /* --- the arrowhead, in units of its width (apex at 0,0; wing tips at +-0.5, H) --- */
-  const H = .66, NOTCH = .40, AY = .24;            /* AY: the point the window grows around, inside the solid part */
+  /* --- the window is the logo's own north chevron (the same two blades as the UBIK mark), traced from its SVG
+         path and scaled to units of its width; x = 0 is the tip, AY a point just inside the blades below the tip --- */
+  const U = 77.503, OX = 184.78, OY = 558.204;
+  const H = (610.489 - OY) / U, AY = (562 - OY) / U;
   const shape = (() => {
-    const quad = (a, c, b, n, out) => { for (let i = 1; i <= n; i++) { const t = i / n, u = 1 - t;
-      out.push([u*u*a[0] + 2*u*t*c[0] + t*t*b[0], u*u*a[1] + 2*u*t*c[1] + t*t*b[1]]); } };
-    const lin = (a, b, n, out) => { for (let i = 1; i <= n; i++) { const t = i / n; out.push([a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t]); } };
-    /* coarse outline: apex -> right tip -> notch (curved, like the chevron's inner sweep) -> left tip -> apex */
-    const A = [0, 0], R = [.5, H], N = [0, NOTCH], L = [-.5, H];
-    let pts = [A.slice()];
-    lin(A, R, 6, pts); quad(R, [.17, .50], N, 8, pts); quad(N, [-.17, .50], L, 8, pts); lin(L, A, 6, pts); pts.pop();
-    /* soften the corners (Chaikin) so it reads like the brand chevron, not a hard triangle */
-    for (let k = 0; k < 3; k++) { const o = []; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length];
-      o.push([a[0]*.75 + b[0]*.25, a[1]*.75 + b[1]*.25], [a[0]*.25 + b[0]*.75, a[1]*.25 + b[1]*.75]); } pts = o; }
+    const P = (x, y) => [(x - OX) / U, (y - OY) / U];
+    const cub = (a, c1, c2, b, n, out) => { for (let i = 1; i <= n; i++) { const t = i / n, u = 1 - t;
+      out.push([u*u*u*a[0] + 3*u*u*t*c1[0] + 3*u*t*t*c2[0] + t*t*t*b[0], u*u*u*a[1] + 3*u*u*t*c1[1] + 3*u*t*t*c2[1] + t*t*t*b[1]]); } };
+    const pts = [P(148.109, 608.828), P(148.109, 601.188)];
+    cub(P(148.109, 601.188), P(148.109, 594.081), P(151.174, 587.319), P(156.519, 582.634), 10, pts);   /* left blade, outer edge */
+    pts.push(P(184.175, 558.393), P(185.378, 558.204), P(216.592, 583.82));                           /* over the tip */
+    cub(P(216.592, 583.82), P(222.302, 588.507), P(225.612, 595.505), P(225.612, 602.893), 10, pts);  /* right blade, outer edge */
+    pts.push(P(225.612, 610.489), P(194.408, 584.905));                                               /* right tip, inner edge */
+    cub(P(194.408, 584.905), P(188.692, 580.218), P(185.378, 573.216), P(185.378, 565.825), 10, pts);
+    pts.push(P(184.175, 565.821));                                                                    /* under the tip */
+    cub(P(184.175, 565.821), P(184.175, 572.891), P(181.142, 579.622), P(175.845, 584.305), 10, pts); /* left blade, inner edge */
     /* resample evenly so the polygon has a fixed number of points */
-    const M = 140, seg = [], tot = (() => { let t = 0; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i+1)%pts.length];
+    const M = 220, seg = [], tot = (() => { let t = 0; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i+1)%pts.length];
       const d = Math.hypot(b[0]-a[0], b[1]-a[1]); seg.push(d); t += d; } return t; })();
     const out = []; let i = 0, acc = 0;
     for (let k = 0; k < M; k++) { const want = tot * k / M; while (acc + seg[i] < want) { acc += seg[i]; i++; }
