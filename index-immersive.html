@@ -796,6 +796,16 @@ html.logo-wait .hdr .logo{opacity:0}
 
 /* Section 3: panels without an outline */
 .xc-t{border:0}
+
+/* Section 2 -> 3: arrow-window film reveal */
+.xv{--pin:150vh;position:relative;height:calc(100vh + var(--pin));background:var(--xv-bg,#f4ebd7)}
+.xv-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.xv-win{position:absolute;inset:0;background:#1d1d1d;clip-path:polygon(50% 100%,50% 100%,50% 100%);will-change:clip-path}
+.xv-win video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 50%;will-change:transform;backface-visibility:hidden}
+@media (max-width:760px){.xv{--pin:110vh}}
+.xv.static{height:auto}
+.xv.static .xv-stage{position:relative}
+.xv.static .xv-win{clip-path:none}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1111,6 +1121,16 @@ html.logo-wait .hdr .logo{opacity:0}
       <div class="xw-cta"><a class="btn-brk" href="#wwd"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Our Story<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div>
     </div>
     <div class="xw-wash" id="xwWash" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- 03b Arrow reveal: a small UBIK arrow at the foot of the screen is a window onto a film;
+     scrolling grows the window until the film fills the screen -->
+<section class="xv" id="xv" aria-label="Into the science of skin">
+  <div class="xv-stage" id="xvStage">
+    <div class="xv-win" id="xvWin">
+      <video id="xvVid" muted loop playsinline preload="auto" poster="assets/dermsplit.jpg" aria-hidden="true"><source src="assets/film.mp4" type="video/mp4"></video>
+    </div>
   </div>
 </section>
 
@@ -1792,6 +1812,99 @@ html.logo-wait .hdr .logo{opacity:0}
   addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(ask);
   run();
+})();
+</script>
+
+<script>
+/* Section 2 -> 3: the arrow window.
+   The window is a UBIK arrowhead drawn as a clip-path polygon over a playing film. It rises at the foot of the
+   screen as Section 2 leaves, then grows at a steady perceived speed (exponential scale, tied to scroll) and
+   finally relaxes into the full screen. The film never restarts; only the window around it changes. */
+(function(){
+  const sec = document.getElementById('xv'), stage = document.getElementById('xvStage'),
+        win = document.getElementById('xvWin'), vid = document.getElementById('xvVid');
+  if (!sec || !win || !vid) return;
+
+  /* play while near the viewport, pause when far away (never reloaded) */
+  const play = () => { const r = vid.play(); if (r && r.catch) r.catch(() => {}); };
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play() : vid.pause()), {rootMargin: '100% 0px'}).observe(sec);
+  else play();
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap || !window.ScrollTrigger) { sec.classList.add('static'); return; }
+
+  /* --- the arrowhead, in units of its width (apex at 0,0; wing tips at +-0.5, H) --- */
+  const H = .66, NOTCH = .40, AY = .24;            /* AY: the point the window grows around, inside the solid part */
+  const shape = (() => {
+    const quad = (a, c, b, n, out) => { for (let i = 1; i <= n; i++) { const t = i / n, u = 1 - t;
+      out.push([u*u*a[0] + 2*u*t*c[0] + t*t*b[0], u*u*a[1] + 2*u*t*c[1] + t*t*b[1]]); } };
+    const lin = (a, b, n, out) => { for (let i = 1; i <= n; i++) { const t = i / n; out.push([a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t]); } };
+    /* coarse outline: apex -> right tip -> notch (curved, like the chevron's inner sweep) -> left tip -> apex */
+    const A = [0, 0], R = [.5, H], N = [0, NOTCH], L = [-.5, H];
+    let pts = [A.slice()];
+    lin(A, R, 6, pts); quad(R, [.17, .50], N, 8, pts); quad(N, [-.17, .50], L, 8, pts); lin(L, A, 6, pts); pts.pop();
+    /* soften the corners (Chaikin) so it reads like the brand chevron, not a hard triangle */
+    for (let k = 0; k < 3; k++) { const o = []; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length];
+      o.push([a[0]*.75 + b[0]*.25, a[1]*.75 + b[1]*.25], [a[0]*.25 + b[0]*.75, a[1]*.25 + b[1]*.75]); } pts = o; }
+    /* resample evenly so the polygon has a fixed number of points */
+    const M = 140, seg = [], tot = (() => { let t = 0; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i+1)%pts.length];
+      const d = Math.hypot(b[0]-a[0], b[1]-a[1]); seg.push(d); t += d; } return t; })();
+    const out = []; let i = 0, acc = 0;
+    for (let k = 0; k < M; k++) { const want = tot * k / M; while (acc + seg[i] < want) { acc += seg[i]; i++; }
+      const a = pts[i], b = pts[(i+1)%pts.length], t = (want - acc) / seg[i]; out.push([a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t]); }
+    return out;
+  })();
+  /* direction of each point from the growth point, used to relax the window onto the screen edges */
+  const dirs = shape.map(([x, y]) => { const dx = x, dy = y - AY, l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; });
+
+  const cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  const ss = t => t * t * (3 - 2 * t);
+  const sio = t => .5 - .5 * Math.cos(Math.PI * t);
+
+  /* progress through the whole section (entering + held), smoothed like Section 2 */
+  const st = {p: 0};
+  gsap.to(st, {p: 1, ease: 'none', scrollTrigger: {trigger: sec, start: 'top bottom', end: 'bottom bottom', scrub: .8, invalidateOnRefresh: true}});
+
+  let last = '';
+  const render = () => {
+    const vw = stage.offsetWidth, vh = stage.offsetHeight, top = stage.getBoundingClientRect().top;
+    if (top > innerHeight + 10 || top < -vh - 10) return;
+    const enter = innerHeight, pinLen = sec.offsetHeight - vh, d = st.p * (enter + pinLen);
+    const e = cl(d / enter), q = cl((d - enter) / pinLen);
+    const phone = vw <= 760;
+
+    /* size: small arrow on arrival, then exponential growth (steady "moving forward" feel) */
+    const H0 = Math.min(Math.max(96, vh * (phone ? .15 : .17)), 170), W0 = Math.min(H0 / H, vw * (phone ? .5 : .4));
+    const Wmax = Math.max(vw, vh) * 5;
+    const gt = cl(q / .78), g = .4 * gt + .6 * sio(gt);   /* starts growing at once, eases into the frame */
+    const W = W0 * (.45 + .55 * ss(e)) * Math.pow(Wmax / W0, g);
+
+    /* position: wing tips sit just above the foot of the screen, then the growth point drifts to the centre */
+    const gap = vh * (phone ? .07 : .08);
+    const baseY = innerHeight - top - gap - (H - AY) * W;    /* stage coordinates, pinned to the viewport bottom */
+    const cy = baseY + (vh * .44 - baseY) * ss(cl(q / .6)), cx = vw / 2;
+
+    /* last stretch: every point relaxes onto the screen edge along its own direction, so the window becomes the frame */
+    const m = ss(cl((q - .5) / .3));
+    const pad = 2, ext = (dx, dy) => { const tx = dx > 0 ? (vw + pad - cx) / dx : dx < 0 ? (-pad - cx) / dx : 1e9,
+      ty = dy > 0 ? (vh + pad - cy) / dy : dy < 0 ? (-pad - cy) / dy : 1e9; return Math.min(tx, ty); };
+    let poly = '';
+    for (let k = 0; k < shape.length; k++) {
+      const [sx, sy] = shape[k]; let x = cx + sx * W, y = cy + (sy - AY) * W;
+      if (m > 0) { const [dx, dy] = dirs[k], t = ext(dx, dy); x += (cx + dx * t - x) * m; y += (cy + dy * t - y) * m; }
+      poly += (k ? ',' : '') + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px';
+    }
+    if (q >= .8) poly = 'inset(0)';
+    else poly = 'polygon(' + poly + ')';
+    if (poly !== last) { win.style.clipPath = poly; last = poly; }
+
+    /* the film drifts closer as the window opens: from a slight push-in back to its natural frame */
+    vid.style.transform = 'scale(' + (1.16 - .16 * ss(cl(q / .8))).toFixed(4) + ')';
+    win.style.opacity = (Math.min(1, e * 2.5)).toFixed(3);
+  };
+  gsap.ticker.add(render);
+  addEventListener('resize', () => { last = ''; render(); });
+  ScrollTrigger.refresh();
 })();
 </script>
 </body></html>
