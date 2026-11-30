@@ -793,6 +793,12 @@ html.logo-wait .hdr .logo{opacity:0}
 .hdr:not(.solid):not(.open) .top{max-height:0;border-bottom-width:0}
 .hdr:not(.solid):not(.open) .main{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .hdr:not(.solid):not(.open) .main nav a{color:var(--white)}
+
+/* clean preloader: only the four arrows inside one fine ring */
+#pre .bp{display:none}
+#pre .dial text,#pre .dial line{display:none}
+#pre .dial circle:not([r="150"]){display:none}
+#pre .dial circle[r="150"]{stroke:#e4dcd2;stroke-width:1.2}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">

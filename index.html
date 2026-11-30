@@ -582,6 +582,12 @@ html.logo-wait .hdr .logo{opacity:0}
 .hdr.solid .main .wrap{max-width:calc(var(--max) + 30px);padding-left:calc(max(32px,var(--gut-l)) - 17px);padding-right:calc(max(32px,var(--gut-r)) - 17px)}
 @media (max-width:900px){.ta-grid .c-age{grid-column:1/-1}}
 
+
+/* clean preloader: only the four arrows inside one fine ring */
+#pre .bp{display:none}
+#pre .dial text,#pre .dial line{display:none}
+#pre .dial circle:not([r="150"]){display:none}
+#pre .dial circle[r="150"]{stroke:#e4dcd2;stroke-width:1.2}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
