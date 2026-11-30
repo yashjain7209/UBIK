@@ -705,6 +705,37 @@ html.logo-wait .hdr .logo{opacity:0}
   .xw-h{font-size:clamp(22px,6.4vw,30px)}
   .xw-copy::before{width:96vw;height:44vh}
 }
+
+/* ===== Section 3: What we do as two connected 3D prisms ===== */
+.xc{position:relative;background:var(--white)}
+.xc-pin{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3.4vh,40px);padding-top:clamp(84px,10vh,110px);padding-bottom:clamp(16px,3vh,32px);box-sizing:border-box;overflow:hidden}
+.xc-pin > .wrap{width:100%;box-sizing:border-box}
+.xc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;width:100%;box-sizing:border-box}
+.xc-title{font-size:clamp(40px,6vw,96px);line-height:.9;letter-spacing:-.045em;font-weight:800;color:var(--ink);text-transform:uppercase}
+.xc-prog{display:flex;align-items:center;gap:14px;font:700 13px/1 var(--font);letter-spacing:.1em;color:var(--grey-2);font-variant-numeric:tabular-nums;padding-bottom:10px}
+.xc-prog #xcNum{color:var(--ink)}
+.xc-prog i{display:block;width:clamp(60px,9vw,140px);height:2px;background:var(--hair);position:relative;overflow:hidden}
+.xc-prog b{position:absolute;left:0;top:0;bottom:0;width:25%;background:var(--red)}
+.xc-stage{--h:min(62vh,560px);display:grid;grid-template-columns:1fr 1fr;height:var(--h);perspective:2200px;perspective-origin:50% 50%}
+.xc-col{position:relative;height:100%;transform-style:preserve-3d}
+.xc-prism{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--h) / -2)) rotateX(0deg);will-change:transform}
+.xc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateX(calc(var(--i) * -90deg)) translateZ(calc(var(--h) / 2));overflow:hidden}
+.xc-t{background:var(--warm);display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4.5vw,72px);box-sizing:border-box;border:1px solid var(--hair);border-right:0}
+.xc-no{font:800 clamp(14px,1.2vw,17px)/1 var(--font);color:var(--red);letter-spacing:.06em}
+.xc-no i{font-style:normal;color:#a89f90;margin-left:8px;font-weight:600}
+.xc-t h3{margin-top:clamp(18px,2.6vh,28px);font-size:clamp(28px,3.1vw,50px);line-height:1.04;letter-spacing:-.03em;font-weight:700;color:var(--ink);max-width:13ch}
+.xc-t p{margin-top:clamp(14px,2vh,22px);font-size:clamp(15px,1.15vw,18px);line-height:1.6;color:var(--grey-1);max-width:38ch}
+.xc-t .btn-brk{margin-top:clamp(22px,3.4vh,36px);align-self:flex-start}
+.xc-mark{position:absolute;right:clamp(20px,2.5vw,36px);bottom:clamp(20px,2.5vw,36px);width:clamp(28px,2.6vw,40px);height:auto;fill:var(--red);opacity:.9}
+.xc-i img{width:100%;height:100%;object-fit:cover;display:block}
+.xc-i{background:#ece6dc}
+@media (max-width:760px){
+  .xc-stage{--h:min(34vh,300px);grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:calc(var(--h) * 2)}
+  .xc-t{border-right:1px solid var(--hair);border-bottom:0;padding:22px}
+  .xc-t .btn-brk{display:none}
+  .xc-t h3{font-size:24px;margin-top:12px}.xc-t p{font-size:14px;margin-top:10px}
+  .xc-head{align-items:center}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1042,18 +1073,28 @@ html.logo-wait .hdr .logo{opacity:0}
   </div>
 </section>
 
-<!-- 04 What we do -->
-<section class="wwd band" id="wwd">
-  <div class="wrap wx-wrap">
-    <div class="wx-head">
-      <div><p class="eyebrow">What we do</p><h2 class="h2 wx-h" style="margin-top:14px">One Purpose. <em>Every Direction.</em></h2><p class="wx-sub">Four businesses working as one ecosystem, from the prescription to the practice, across dermatology and cosmetology.</p></div>
-      <div class="wx-nav"><button type="button" data-wx="-1" aria-label="Previous"><svg viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Prev</button><button type="button" data-wx="1" aria-label="Next">Next<svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></div>
+<!-- 04 What we do: two connected 3D prisms (text and image) turn together, one face per business -->
+<section class="xc" id="wwd" aria-label="What we do">
+  <div class="xc-pin" id="xcPin">
+    <div class="wrap xc-head">
+      <h2 class="xc-title">What We Do</h2>
+      <div class="xc-prog" aria-hidden="true"><span id="xcNum">01</span><i><b id="xcBar"></b></i><span>04</span></div>
     </div>
-    <div class="wx-track" id="track">
-      <a class="wx-card" href="#therapy"><img src="assets/clinical-dermatology.webp" decoding="async" alt="Close-up of skin cells suspended in clear spheres" loading="lazy" style="object-position:60% 40%"><div class="tx"><h3>Clinical Dermatology</h3><p>Specialised treatments for more skin and hair concerns.</p></div></a>
-      <a class="wx-card" href="#brands"><img src="assets/dermocosmetics.webp" decoding="async" alt="Woman with glowing skin holding a capsule and a glass of water" loading="lazy" style="object-position:30% 0%"><div class="tx"><h3>Dermocosmetics</h3><p>Thoughtful everyday skincare for every skin type and need.</p></div></a>
-      <a class="wx-card" href="#therapy"><img src="assets/cosmetology-card.webp" decoding="async" alt="Woman with glowing skin resting her chin on her arms beside skincare bottles" loading="lazy" style="object-position:50% 30%"><div class="tx"><h3>Cosmetology</h3><p>Specialised products that take professional practice further.</p></div></a>
-      <a class="wx-card" href="#derm"><img src="assets/practice-solutions.webp" decoding="async" alt="Dermatologist examining a patient's shoulder with a dermatoscope" loading="lazy" style="object-position:35% 35%"><div class="tx"><h3>Practice Solutions</h3><p>Knowledge, tools and support to grow beyond the clinic.</p></div></a>
+    <div class="wrap">
+      <div class="xc-stage" id="xcStage">
+        <div class="xc-col"><div class="xc-prism" id="xcText">
+          <div class="xc-face xc-t" style="--i:0"><span class="xc-no">01<i>/ 04</i></span><h3>Clinical Dermatology</h3><p>Helping dermatologists care for more skin and hair concerns through specialised pharmaceutical solutions.</p><a class="btn-brk" href="#therapy"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Explore<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a><svg class="xc-mark" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg></div>
+          <div class="xc-face xc-t" style="--i:1"><span class="xc-no">02<i>/ 04</i></span><h3>Dermocosmetics</h3><p>Making everyday skincare more thoughtful with solutions for different skin types and needs.</p><a class="btn-brk" href="#brands"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Explore<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a><svg class="xc-mark" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg></div>
+          <div class="xc-face xc-t" style="--i:2"><span class="xc-no">03<i>/ 04</i></span><h3>Professional Aesthetics &amp; Cosmetology</h3><p>Supporting skincare professionals with specialised products that help them take their practice further.</p><a class="btn-brk" href="#therapy"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Explore<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a><svg class="xc-mark" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg></div>
+          <div class="xc-face xc-t" style="--i:3"><span class="xc-no">04<i>/ 04</i></span><h3>Practice Solutions</h3><p>Helping dermatologists grow beyond their clinical practice with the knowledge, tools and support they need.</p><a class="btn-brk" href="#derm"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Explore<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a><svg class="xc-mark" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg></div>
+        </div></div>
+        <div class="xc-col"><div class="xc-prism" id="xcImg">
+          <div class="xc-face xc-i" style="--i:0"><img src="assets/cells.webp" alt="Skin cells under the microscope" loading="eager" decoding="async" style="object-position:55% 45%"></div>
+          <div class="xc-face xc-i" style="--i:1"><img src="assets/dermocosmetics.webp" alt="Woman with healthy skin holding a capsule and a glass of water" loading="eager" decoding="async" style="object-position:45% 30%"></div>
+          <div class="xc-face xc-i" style="--i:2"><img src="assets/portrait-loose.webp" alt="Woman with glowing skin resting her chin on her arms" loading="eager" decoding="async" style="object-position:50% 35%"></div>
+          <div class="xc-face xc-i" style="--i:3"><img src="assets/idoc-consult.webp" alt="Dermatologist guiding a patient with a tablet" loading="eager" decoding="async" style="object-position:45% 30%"></div>
+        </div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -1493,6 +1534,27 @@ html.logo-wait .hdr .logo{opacity:0}
     /* hold, then soften and hand over to the next section */
     tl.to('#xwCopy', {opacity: 0, filter: 'blur(12px)', scale: .97, duration: .45, ease: 'power2.inOut'}, flyEnd + .25)
       .to('#xwWash', {opacity: 1, duration: .45, ease: 'power1.inOut'}, flyEnd + .45);
+  })();
+
+  /* 04 What we do (immersive): text prism and image prism turn a quarter each step, the image prism a beat
+     ahead of the text, so the two read as connected faces of one object. One pin, one scrubbed timeline. */
+  (function(){
+    const sec = $('#wwd'), pin = $('#xcPin'), T = $('#xcText'), I = $('#xcImg'); if (!sec || !pin || !T || !I) return;
+    const n = 4, num = $('#xcNum'), bar = $('#xcBar'), stage = $('#xcStage');
+    const half = () => stage.getBoundingClientRect().height / (innerWidth <= 760 ? 4 : 2);
+    gsap.set([T, I], {z: () => -half(), rotationX: 0, transformOrigin: '50% 50%'});
+    const tl = gsap.timeline({scrollTrigger: {trigger: sec, pin: pin, start: 'top top',
+      end: () => '+=' + Math.round(innerHeight * .7 * (n - 1) + innerHeight * .25), scrub: .5, anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: st => { const k = Math.min(n - 1, Math.round(st.progress * (n - 1) * 1.08)); num.textContent = '0' + (k + 1); bar.style.width = (25 + 75 * k / (n - 1)) + '%'; }}});
+    for (let k = 1; k < n; k++) {
+      const at = (k - 1) * 1.15;
+      /* image leads, text follows a moment later; a slight pull back mid-turn shows the depth of the prism */
+      tl.to(I, {rotationX: 90 * k, duration: 1, ease: 'power2.inOut'}, at)
+        .to(T, {rotationX: 90 * k, duration: 1, ease: 'power2.inOut'}, at + .12)
+        .to(stage, {scale: .93, duration: .5, ease: 'power1.out'}, at)
+        .to(stage, {scale: 1, duration: .55, ease: 'power1.in'}, at + .55);
+    }
+    tl.to({}, {duration: .3});
   })();
 
   /* 04 What we do: card 1 fades up, then the other three slide out from behind it, left to right */
