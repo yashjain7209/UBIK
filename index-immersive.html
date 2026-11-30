@@ -838,6 +838,13 @@ html.logo-wait .hdr .logo{opacity:0}
 .xs.pinned .xs-row{overflow:visible;scroll-snap-type:none;cursor:auto;will-change:transform}
 .xs.pinned .xs-media{aspect-ratio:auto;height:min(calc(var(--cw) * .75),calc(100svh - 330px))}
 @media (max-width:760px){.xs.pinned .xs-media{height:min(calc(var(--cw) * .75),calc(100svh - 380px))}}
+/* Section 3: pink UBIK cursor over the cards (mouse only) */
+.ux-cur{position:fixed;left:0;top:0;z-index:90;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;background:var(--red);display:grid;place-items:center;pointer-events:none;
+  transform:scale(0);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s ease;box-shadow:0 18px 40px -16px rgba(237,22,81,.55);will-change:left,top,transform}
+.ux-cur.on{transform:scale(1);opacity:1}
+.ux-cur svg{width:23px;height:34px;fill:#fff;translate:1px 0;overflow:visible}
+@media (hover:hover) and (pointer:fine){.ux-cur-zone .xs-card{cursor:none}}
+@media (hover:none),(pointer:coarse){.ux-cur{display:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1972,6 +1979,27 @@ html.logo-wait .hdr .logo{opacity:0}
     scrollTrigger: {trigger: sec, pin: true, start: 'top top', end: () => '+=' + Math.round(dist()),
       scrub: .8, anticipatePin: 1, invalidateOnRefresh: true}});
   ScrollTrigger.sort(); ScrollTrigger.refresh();
+})();
+</script>
+<div class="ux-cur" id="uxCur" aria-hidden="true"><svg viewBox="226 612 53 78"><path d="M252.747 640.065L228.224 612.329L235.864 612.329C242.971 612.329 249.733 615.394 254.418 620.739L278.659 648.395L271.231 648.395C264.161 648.395 257.43 645.362 252.747 640.065Z"/><path d="M271.227 649.598L278.848 649.598L253.232 680.812C248.545 686.522 241.547 689.832 234.159 689.832L226.563 689.832L252.147 658.628C256.834 652.912 263.836 649.598 271.227 649.598Z"/></svg></div>
+<script>
+/* Pink cursor with the UBIK arrow: grows in over a Section 3 card and glides after the mouse */
+(function(){
+  const cur = document.getElementById('uxCur'), zone = document.getElementById('xsRow');
+  if (!cur || !zone || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  zone.classList.add('ux-cur-zone');
+  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y, raf = 0, lastEv = null;
+  const tick = () => { cx += (x - cx) * .22; cy += (y - cy) * .22; cur.style.left = cx + 'px'; cur.style.top = cy + 'px';
+    raf = (Math.abs(x - cx) > .2 || Math.abs(y - cy) > .2) ? requestAnimationFrame(tick) : 0; };
+  const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  const over = () => { if (!lastEv) return; const el = document.elementFromPoint(lastEv.clientX, lastEv.clientY);
+    cur.classList.toggle('on', !!(el && el.closest('#xsRow .xs-card'))); };
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; lastEv = e;
+    if (!cur.classList.contains('on')) { cx = e.clientX; cy = e.clientY; }
+    x = e.clientX; y = e.clientY; over(); go(); }, {passive: true});
+  /* the cards move under a still mouse while the page scrolls, so re-check on scroll too */
+  addEventListener('scroll', over, {passive: true});
+  document.addEventListener('mouseleave', () => cur.classList.remove('on'));
 })();
 </script>
 </body></html>
