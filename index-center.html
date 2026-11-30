@@ -3,6 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/idoc-consult.webp"><link rel="preload" as="image" href="assets/science.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout: full-bleed bands on a 1280px grid; white-led brand (70/20/10 white, black, neon red), square corners, no shadows or gradients. Single deliberate look. */
@@ -582,6 +583,244 @@ html.logo-wait .hdr .logo{opacity:0}
 .hdr.solid .main .wrap{max-width:calc(var(--max) + 30px);padding-left:calc(max(32px,var(--gut-l)) - 17px);padding-right:calc(max(32px,var(--gut-r)) - 17px)}
 @media (max-width:900px){.ta-grid .c-age{grid-column:1/-1}}
 
+
+/* ===================== Immersive version ===================== */
+/* Hero */
+.xh{position:relative;height:200vh;height:calc(100vh + 100svh);background:var(--white);z-index:0}
+.xh-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.xh-bg{position:absolute;top:50%;right:max(-8vw,-140px);width:min(62vw,820px);aspect-ratio:1;transform:translateY(-44%);pointer-events:none;will-change:opacity}
+.xh-bg svg{width:100%;height:100%;overflow:visible}
+.xh-bg circle,.xh-bg line{fill:none;stroke:#e6e0d6;stroke-width:1;vector-effect:non-scaling-stroke}
+.xh-bg .soft{stroke:#efeae2}.xh-bg .faint{stroke:#f3efe9}
+.xh-bg .dash{stroke-dasharray:2 9}
+.xh-bg #xhTicks line{stroke:#e2dbcf}
+.xh-bg .dot{fill:var(--red);stroke:none}
+.xh-bg .spin{transform-origin:0 0;animation:xhSpin 140s linear infinite}
+@keyframes xhSpin{to{transform:rotate(360deg)}}
+@media (max-width:860px){.xh-bg{right:-45vw;width:120vw;top:58%}}
+@media (prefers-reduced-motion:reduce){.xh-bg .spin{animation:none}}
+.xh-type{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding-top:96px;will-change:opacity,transform}
+.xh-eb{margin-bottom:28px}
+.xh-h{font-size:clamp(44px,8.2vw,148px);line-height:.98;letter-spacing:-.045em;font-weight:800;color:var(--ink)}
+.xh-h .ln{display:block}
+.xh-slot{display:inline-block;width:1.9em;height:.78em;border-radius:0 .39em 0 .39em;vertical-align:-.04em;margin:0 .06em}
+.xh-media{position:absolute;inset:0;z-index:2;clip-path:inset(50% 50% 50% 50%);will-change:clip-path}
+.xh-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xh-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.35) 0%,rgba(14,14,14,0) 30%),linear-gradient(90deg,rgba(14,14,14,.62) 0%,rgba(14,14,14,.3) 48%,rgba(14,14,14,0) 80%);opacity:0}
+.xh-over{position:absolute;left:0;right:0;bottom:clamp(48px,10vh,110px);z-index:3;color:var(--white);opacity:0;transform:translateY(30px);pointer-events:none}
+.xh-over.on{pointer-events:auto}
+.xh-sub{font-size:clamp(22px,2.6vw,40px);line-height:1.15;font-weight:700;letter-spacing:-.02em;max-width:18ch}
+.xh-over .acts{margin-top:32px;display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.xh-cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:3;font:700 11px/1 var(--font);letter-spacing:.24em;text-transform:uppercase;color:var(--grey-2)}
+
+/* Manifesto */
+.xm{background:var(--ink);color:var(--white);padding-block:clamp(96px,14vw,200px)}
+.xm-eb{display:flex;align-items:center;gap:12px;color:#9a9a9a}
+.xm-eb svg{width:18px;height:18px;fill:var(--red)}
+.xm-lines{margin-top:40px;font-size:clamp(34px,6vw,104px);line-height:1.04;letter-spacing:-.04em;font-weight:800}
+.xm-lines .xl{display:block;opacity:.16;transition:opacity .8s ease}
+.xm-lines .xl.on{opacity:1}
+.xm-lines em{font-style:normal;color:var(--red)}
+.xm-lines .pl{display:inline-block;width:0;height:.78em;vertical-align:-.06em;overflow:hidden;margin:0;transition:width 1s cubic-bezier(.65,0,.35,1),margin .9s cubic-bezier(.65,0,.35,1)}
+.xm-lines .xl.on .pl{width:1.75em;margin:0 .12em}
+.xm-lines .pl img{width:1.75em;height:100%;object-fit:cover;display:block}
+
+/* Numbers */
+.xn{position:relative;height:420vh;background:var(--ink);color:var(--white);border-top:1px solid #2c2c2c}
+.xn-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
+.xn-grid{width:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.xn-eb{color:#9a9a9a}
+.xn-stage{position:relative;height:clamp(300px,42vw,520px);margin-top:24px}
+.xn-stat{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(60px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.xn-stat.on{opacity:1;transform:none}
+.xn-stat.past{opacity:0;transform:translateY(-60px)}
+.xn-num{display:block;font-size:clamp(140px,24vw,380px);line-height:.8;letter-spacing:-.06em;font-weight:800;font-variant-numeric:tabular-nums}
+.xn-tx{margin-top:clamp(20px,2.4vw,36px);display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:baseline;max-width:640px}
+.xn-lab{font:700 13px/1.3 var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--red);white-space:nowrap}
+.xn-tx p{color:#bdbdbd;font-size:17px;line-height:1.55}
+.xn-right{display:flex;flex-direction:column;align-items:center;gap:40px}
+.xn-dial{position:relative;width:min(100%,420px);aspect-ratio:1}
+.xn-ring{position:absolute;inset:0;width:100%;height:100%}
+.xn-ring circle{fill:none;stroke:#3a3a3a;stroke-width:.6}
+.xn-ring line{stroke:#4a4a4a;stroke-width:.5}
+.xn-ring text{fill:#7a7a7a;font:700 8px var(--font);text-anchor:middle;dominant-baseline:central}
+.xn-mark{position:absolute;left:24%;top:24%;width:52%;height:52%;fill:var(--red);transition:transform 1s cubic-bezier(.65,0,.35,1)}
+.xn-steps{list-style:none;display:flex;gap:18px;margin:0;padding:0;font:700 12px/1 var(--font);letter-spacing:.14em;color:#5f5f5f;font-variant-numeric:tabular-nums}
+.xn-steps li{padding-top:10px;border-top:2px solid #3a3a3a;width:44px;transition:color .4s ease,border-color .4s ease}
+.xn-steps li.on{color:var(--white);border-color:var(--red)}
+.xn.static{height:auto}.xn.static .xn-pin{position:static;height:auto;padding-block:96px}
+.xn.static .xn-stage{height:auto}.xn.static .xn-stat{position:static;opacity:1;transform:none;margin-bottom:56px}
+
+/* Outro */
+.xo{position:relative;overflow:hidden;background:var(--warm);border-top:1px solid var(--hair);padding-block:clamp(140px,20vw,280px)}
+.xo-float img{position:absolute;object-fit:cover;will-change:transform}
+.xo-float .f1{left:4%;top:8%;width:clamp(110px,13vw,210px);aspect-ratio:4/5}
+.xo-float .f2{right:6%;top:6%;width:clamp(120px,15vw,240px);aspect-ratio:4/5}
+.xo-float .f3{left:12%;bottom:8%;width:clamp(120px,14vw,230px);aspect-ratio:4/3}
+.xo-float .f4{right:14%;bottom:6%;width:clamp(100px,11vw,180px);aspect-ratio:4/5}
+.xo-float .f5{left:38%;top:3%;width:clamp(90px,9vw,150px);aspect-ratio:1}
+.xo-float .f6{right:36%;bottom:4%;width:clamp(90px,9vw,150px);aspect-ratio:1}
+.xo-in{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center}
+.xo-h{margin-top:20px;font-size:clamp(48px,9vw,160px);line-height:.95;letter-spacing:-.05em;font-weight:800;color:var(--ink)}
+.xo-h em{font-style:normal;color:var(--red)}
+.xo-acts{margin-top:40px;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:center}
+
+@media (max-width:860px){
+  .xn-grid{grid-template-columns:1fr}
+  .xn-right{flex-direction:row;justify-content:space-between;gap:20px}
+  .xn-dial{width:120px}
+  .xn-stage{height:clamp(300px,90vw,420px)}
+  .xn-tx{grid-template-columns:1fr;gap:10px}
+  .xo-float .f5,.xo-float .f6{display:none}
+  .xo-float .f1{top:3%}.xo-float .f2{top:2%}
+}
+@media (prefers-reduced-motion:reduce){
+  .xh{height:auto}.xh-pin{position:relative;height:auto;min-height:100svh}
+  .xh-media{clip-path:none!important;position:relative;height:70vh}.xh-type{position:relative;padding-block:140px 40px}
+  .xh-over{position:relative;opacity:1;transform:none;color:var(--ink);padding-block:32px;pointer-events:auto}.xh-shade{display:none}
+  .xm-lines .xl{opacity:1}.xm-lines .pl{width:1.75em;margin:0 .12em}
+}
+
+/* ===== Section 2: cinematic introduction ===== */
+.xw{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;box-shadow:0 -30px 60px -20px rgba(29,29,29,.18);background:radial-gradient(120% 90% at 50% 45%,#fbf6ea 0%,#f5ecd9 55%,#efe3ca 100%)}
+.xw-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
+.xw-stage{position:absolute;inset:0;z-index:1;perspective:1000px;perspective-origin:50% 48%;transform-style:preserve-3d}
+.xw-img{position:absolute;margin:0;left:var(--cx);top:var(--cy);transform:translate(-50%,-50%);overflow:hidden;opacity:0;will-change:transform,opacity,filter;backface-visibility:hidden;box-shadow:0 40px 80px -40px rgba(60,40,10,.45)}
+.xw-img.po{width:min(22vw,46vh);aspect-ratio:3/4}
+.xw-img.la{width:min(30vw,62vh);aspect-ratio:3/2}
+.xw-img img{width:100%;height:100%;object-fit:cover;display:block}
+/* a soft cream halo keeps the statement legible wherever a photo passes behind it */
+.xw-copy{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.xw-copy::before{content:"";position:absolute;left:50%;top:50%;width:min(64vw,900px);height:min(52vh,520px);translate:-50% -50%;background:radial-gradient(closest-side,rgba(250,243,228,.92),rgba(250,243,228,.6) 55%,rgba(250,243,228,0));z-index:-1}
+.xw-copy a{pointer-events:auto}
+.xw-eb{color:#8a7f6c}
+.xw-h{margin-top:18px;max-width:19ch;font-size:clamp(24px,3vw,46px);line-height:1.12;letter-spacing:-.025em;font-weight:700;color:var(--ink)}
+.xw-h .xw-pink,.xw-h .xw-pink .xw-w{color:var(--red)}
+.xw-cta{margin-top:32px}
+.xw-wash{position:absolute;inset:0;z-index:3;background:var(--white);opacity:0;pointer-events:none}
+@media (max-width:760px){
+  .xw-img{left:var(--mx);top:var(--my)}
+  .xw-img.po{width:36vw}
+  .xw-img.la{width:58vw}
+  .xw-h{font-size:clamp(22px,6.4vw,30px)}
+  .xw-copy::before{width:96vw;height:44vh}
+}
+
+/* ===== Section 3: What we do as two connected 3D prisms ===== */
+.xc{position:relative;background:var(--white)}
+.xc-pin{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3.4vh,40px);padding-top:clamp(84px,10vh,110px);padding-bottom:clamp(16px,3vh,32px);box-sizing:border-box;overflow:hidden}
+.xc-pin > .wrap{width:100%;box-sizing:border-box}
+.xc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;width:100%;box-sizing:border-box}
+.xc-title{font-size:clamp(40px,6vw,96px);line-height:.9;letter-spacing:-.045em;font-weight:800;color:var(--ink);text-transform:uppercase}
+.xc-prog{display:flex;align-items:center;gap:14px;font:700 13px/1 var(--font);letter-spacing:.1em;color:var(--grey-2);font-variant-numeric:tabular-nums;padding-bottom:10px}
+.xc-prog #xcNum{color:var(--ink)}
+.xc-prog i{display:block;width:clamp(60px,9vw,140px);height:2px;background:var(--hair);position:relative;overflow:hidden}
+.xc-prog b{position:absolute;left:0;top:0;bottom:0;width:25%;background:var(--red)}
+.xc-stage{--h:min(62vh,560px);display:grid;grid-template-columns:1fr 1fr;height:var(--h);perspective:2200px;perspective-origin:50% 50%}
+.xc-col{position:relative;height:100%;transform-style:preserve-3d}
+.xc-prism{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--h) / -2)) rotateX(0deg);will-change:transform}
+.xc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateX(calc(var(--i) * -90deg)) translateZ(calc(var(--h) / 2));overflow:hidden}
+.xc-t{background:var(--warm);display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4.5vw,72px);box-sizing:border-box;border:1px solid var(--hair);border-right:0}
+.xc-no{font:800 clamp(14px,1.2vw,17px)/1 var(--font);color:var(--red);letter-spacing:.06em}
+.xc-no i{font-style:normal;color:#a89f90;margin-left:8px;font-weight:600}
+.xc-t h3{margin-top:clamp(18px,2.6vh,28px);font-size:clamp(28px,3.1vw,50px);line-height:1.04;letter-spacing:-.03em;font-weight:700;color:var(--ink);max-width:13ch}
+.xc-t p{margin-top:clamp(14px,2vh,22px);font-size:clamp(15px,1.15vw,18px);line-height:1.6;color:var(--grey-1);max-width:38ch}
+.xc-t .btn-brk{margin-top:clamp(22px,3.4vh,36px);align-self:flex-start}
+.xc-mark{position:absolute;right:clamp(20px,2.5vw,36px);bottom:clamp(20px,2.5vw,36px);width:clamp(28px,2.6vw,40px);height:auto;fill:var(--red);opacity:.9}
+.xc-i img{width:100%;height:100%;object-fit:cover;display:block}
+.xc-i{background:#ece6dc}
+@media (max-width:760px){
+  .xc-stage{--h:min(34vh,300px);grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:calc(var(--h) * 2)}
+  .xc-t{border-right:1px solid var(--hair);border-bottom:0;padding:22px}
+  .xc-t .btn-brk{display:none}
+  .xc-t h3{font-size:24px;margin-top:12px}.xc-t p{font-size:14px;margin-top:10px}
+  .xc-head{align-items:center}
+}
+
+/* ===================== UBIK design system (immersive) =====================
+   One scale for every section: label, section heading, display, body. */
+:root{--fs-label:12px;--fs-h2:clamp(32px,3.6vw,56px);--fs-display:clamp(48px,7.2vw,116px);--fs-body:clamp(16px,1.08vw,18px)}
+.eyebrow{font-size:var(--fs-label);letter-spacing:.16em}
+.h2,.dx-h,.ta-h,.glob .h2,.m-intro .h2,.rail-head .h2,.wx-h{font-size:var(--fs-h2);line-height:1.06;letter-spacing:-.03em;font-weight:700}
+.xc-title,.xo-h{font-size:var(--fs-display);line-height:.94;letter-spacing:-.045em;font-weight:800}
+.xm-lines{font-size:clamp(34px,5.6vw,96px)}
+.lead,.dx-lead,.wx-sub,.two p,.m-text,.xn-tx p,.glob .lead{font-size:var(--fs-body);line-height:1.6;max-width:52ch}
+.card.feature h3{font-size:clamp(26px,2.6vw,42px);line-height:1.06;letter-spacing:-.03em}
+.ta-head{margin-bottom:28px}
+
+/* Therapy areas: the names run as a slow marquee that speeds up with your scroll */
+.xmq{overflow:hidden;border-block:1px solid var(--hair);margin:0 0 28px;padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.xmq-in{display:flex;align-items:center;gap:28px;width:max-content;will-change:transform}
+.xmq-in span{font-size:clamp(22px,2.2vw,34px);font-weight:700;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.xmq-in svg{width:18px;height:18px;fill:var(--red);flex:none}
+/* tiles uncover from the bottom edge, one after another */
+.ta-card{clip-path:inset(0 0 0 0)}
+/* layered image reveals and parallax need overflow hidden on their frames */
+.glob .ph,.two .ph{overflow:hidden}
+.glob .ph img,.two .ph img{will-change:transform}
+
+/* Section 3 heading: sentence case, medium weight, editorial size */
+.xc-title{font-size:clamp(40px,4.9vw,74px);line-height:1;letter-spacing:-.035em;font-weight:600;text-transform:none}
+@media (max-width:760px){.xc-title{font-size:clamp(32px,9vw,40px)}}
+
+/* Section 2 -> 3 hand-off: the cube composition grows towards the viewer as the section arrives */
+.xc-zoom{transform-origin:50% 50%;will-change:transform}
+/* nothing from the turning cube may rise above the panels' top edge: the heading always stays clear */
+.xc-zoom{clip-path:inset(0 -100vw -100vh -100vw)}
+.xc-head{position:relative;z-index:2}
+
+/* Section 3: per-face shading during the turn (set from the scroll position) */
+.xc-face::after{content:"";position:absolute;inset:0;background:#1d1d1d;opacity:var(--sh,0);pointer-events:none}
+.xc-t > :not(.xc-mark){position:relative;z-index:0}
+
+/* Hero: the full-screen film with its text, from the first frame */
+.xh-media{clip-path:none!important}
+.xh-shade{opacity:1}
+.xh-over{opacity:1;transform:none;pointer-events:auto}
+
+/* Section 3 spacing: equal room above the heading and below the panels, a clear gap between them */
+.xc-pin{padding-top:calc(80px + clamp(20px,3vh,36px));padding-bottom:clamp(20px,3vh,36px);gap:clamp(28px,4.4vh,48px)}
+@media (min-width:761px){.xc-stage{--h:min(60vh,560px)}}
+@media (max-width:760px){.xc-pin{gap:24px}.xc-t{padding:24px 22px}}
+
+/* Hero copy on the film: label, main heading, supporting line */
+.xh-eb2{color:rgba(255,255,255,.82);margin-bottom:18px}
+.xh-h1{font-size:clamp(40px,6vw,96px);line-height:1;letter-spacing:-.04em;font-weight:700;color:var(--white);max-width:14ch}
+.xh-over .xh-sub{margin-top:clamp(14px,2vh,22px);font-size:clamp(18px,1.7vw,26px);line-height:1.35;font-weight:500;letter-spacing:-.01em;max-width:30ch;color:rgba(255,255,255,.9)}
+@media (max-width:760px){.xh-h1{font-size:clamp(36px,10.5vw,48px)}.xh-over .xh-sub{font-size:17px}}
+
+/* ===================== 3D science story (hero) ===================== */
+.sx{position:relative;z-index:0;height:620vh;background:radial-gradient(120% 90% at 50% 40%,#fffdf9 0%,#f8f2e8 60%,#f1e7d8 100%)}
+.sx-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.sx-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sx-veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 50% 50%,rgba(255,252,246,.0),rgba(255,252,246,0) 60%),linear-gradient(180deg,rgba(255,252,246,.35),rgba(255,252,246,0) 22%,rgba(255,252,246,0) 80%,rgba(241,231,216,.5))}
+.sx-c{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;will-change:opacity,filter}
+.sx-c.on{pointer-events:auto}
+.sx-c0{align-items:center;text-align:center;padding-top:60px}
+.sx-c0::before{content:"";position:absolute;left:50%;top:52%;width:min(80vw,1000px);height:min(56vh,520px);translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,252,246,.9),rgba(255,252,246,.55) 55%,rgba(255,252,246,0));z-index:-1}
+.sx-h1{margin-top:22px;font-size:clamp(40px,6.2vw,100px);line-height:.98;letter-spacing:-.045em;font-weight:700;color:var(--ink)}
+.sx-sub{margin-top:22px;font-size:clamp(17px,1.5vw,22px);line-height:1.45;color:var(--grey-1);max-width:34ch}
+.sx-c0 .acts{margin-top:34px;display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap}
+.sx-l{align-items:flex-start}.sx-r{align-items:flex-end}
+.sx-box{max-width:440px;padding:28px 30px;background:rgba(255,252,246,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(227,221,210,.8)}
+.sx-box .eyebrow b{color:var(--red);margin-right:8px}
+.sx-h2{margin-top:14px;font-size:var(--fs-h2);line-height:1.04;letter-spacing:-.03em;font-weight:700;color:var(--ink)}
+.sx-p{margin-top:14px;font-size:var(--fs-body);line-height:1.6;color:var(--grey-1)}
+.sx-list{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--hair)}
+.sx-list li{padding:10px 0;border-bottom:1px solid var(--hair);font-weight:600;color:var(--ink);font-size:15px;display:flex;align-items:center;gap:10px}
+.sx-list li::before{content:"";width:6px;height:6px;background:var(--red);border-radius:0 3px 0 3px;flex:none}
+.sx-prog{position:absolute;left:50%;bottom:22px;width:120px;height:2px;margin-left:-60px;background:var(--hair)}
+.sx-prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--red)}
+/* fallback when 3D is unavailable or motion is reduced: a calm image and the chapters in sequence */
+.sx.static{height:auto;background:#f8f2e8 url(assets/cells.webp) center/cover}
+.sx.static .sx-pin{position:relative;height:auto;padding:120px 0 80px;background:rgba(255,252,246,.82)}
+.sx.static .sx-gl,.sx.static .sx-prog{display:none}
+.sx.static .sx-c{position:relative;inset:auto;opacity:1;pointer-events:auto;padding-block:48px}
+@media (max-width:760px){
+  .sx-l,.sx-r{align-items:stretch;justify-content:flex-end;padding-bottom:64px}
+  .sx-box{max-width:none;padding:20px}
+  .sx-h1{font-size:clamp(36px,10.5vw,48px)}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -860,62 +1099,117 @@ html.logo-wait .hdr .logo{opacity:0}
 </header>
 
 <main id="top">
-<!-- 02 Hero -->
-<section class="hero center" aria-label="Introduction">
-  <div class="frame" id="heroFrame">
-  <div class="media" id="heroMedia">
-  <img class="poster" src="assets/hero-poster.jpg" alt="">
-  <video id="heroVid" autoplay muted loop playsinline poster="assets/hero-poster.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
+<!-- 02 Hero: the film opens out of the headline as you scroll -->
+<section class="sx" id="xh" aria-label="Introduction">
+  <div class="sx-pin" id="sxPin">
+    <canvas class="sx-gl" id="sxGl" aria-hidden="true"></canvas>
+    <div class="sx-veil" aria-hidden="true"></div>
+    <div class="sx-c sx-c0 wrap" data-ch="0">
+      <p class="eyebrow">Dermatology &amp; Cosmetology Ecosystems</p>
+      <h1 class="sx-h1">An Unconventional<br>Pharma Company</h1>
+      <p class="sx-sub">Delivering value beyond expectations in every direction.</p>
+      <div class="acts">
+        <a class="btn-arrow" href="#who"><span class="b">Know UBIK</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
+        <button class="play" type="button" data-film><span class="ring"><svg class="mk" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><svg class="tri" viewBox="0 0 16 18" aria-hidden="true"><path d="M0 0l16 9-16 9z"/></svg></span>Watch the Film</button>
+      </div>
+    </div>
+    <div class="sx-c sx-c1 sx-l wrap" data-ch="1">
+      <div class="sx-box"><p class="eyebrow"><b>01</b> Discovery</p><h2 class="sx-h2">Science at the core.</h2><p class="sx-p">Every UBIK solution starts with a question dermatologists ask in practice, answered from the molecule up.</p></div>
+    </div>
+    <div class="sx-c sx-c2 sx-r wrap" data-ch="2">
+      <div class="sx-box"><p class="eyebrow"><b>02</b> Transformation</p><h2 class="sx-h2">From molecule to skin.</h2><p class="sx-p">Specialised pharmaceutical science, shaped into care for more skin and hair concerns.</p></div>
+    </div>
+    <div class="sx-c sx-c3 sx-l wrap" data-ch="3">
+      <div class="sx-box"><p class="eyebrow"><b>03</b> Connection</p><h2 class="sx-h2">Care in every direction.</h2><p class="sx-p">Four businesses working as one ecosystem, from the prescription to the practice.</p>
+        <ul class="sx-list"><li>Clinical Dermatology</li><li>Dermocosmetics</li><li>Professional Aesthetics &amp; Cosmetology</li><li>Practice Solutions</li></ul></div>
+    </div>
+    <div class="sx-prog" aria-hidden="true"><i id="sxBar"></i></div>
   </div>
-  <div class="shade"></div>
-  </div>
-  <div class="copy wrap">
-    <div class="m1"><p class="eyebrow hero-eb">Dermatology &amp; Cosmetology Ecosystems</p><h1>An Unconventional <span class="r">Pharma Company.</span></h1></div>
-    <div class="m2"><p class="sub">Delivering value beyond expectations in every direction.</p></div>
-    <div class="m3"><div class="acts">
-      <a class="btn-arrow w" href="#who"><span class="b">Know UBIK</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
-      <button class="play" type="button" data-film><span class="ring"><svg class="mk" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><svg class="tri" viewBox="0 0 16 18" aria-hidden="true"><path d="M0 0l16 9-16 9z"/></svg></span>Watch the Film</button>
-    </div></div>
-  </div>
-  <svg class="cue" viewBox="148 691 78 53" aria-hidden="true"><use href="#ch-d"/></svg>
 </section>
 
 
 
-<!-- 03 Who we are: hairline grid, centred statement, photos in offset cells -->
-<section class="who wg-sec" id="who">
-  <div class="wg">
-    <div class="c ca r1"></div><div class="c cb r1"></div><div class="c cc r1"></div>
-    <div class="c ca r2"></div>
-    <div class="c cb r2 mid">
-      <p class="eyebrow">Who we are</p>
-      <p class="statement" id="statement">We believe healthcare is beyond profession; <span class="red">it is a responsibility towards life.</span></p>
+<!-- 03 Who we are: cinematic introduction; large photographs travel through the frame while the statement comes into focus -->
+<section class="xw" id="who" aria-label="Who we are">
+  <div class="xw-pin" id="xwPin">
+    <div class="xw-stage" aria-hidden="true">
+      <figure class="xw-img po" data-pair="0" style="--cx:13%;--cy:42%;--mx:30%;--my:20%"><img src="assets/idoc-consult.webp" alt="Dermatologist guiding a patient with a tablet" loading="eager" decoding="async"></figure>
+      <figure class="xw-img la" data-pair="0" style="--cx:86%;--cy:64%;--mx:66%;--my:82%"><img src="assets/science.jpg" alt="Scientist pipetting samples in a laboratory" loading="eager" decoding="async"></figure>
+      <figure class="xw-img la" data-pair="1" style="--cx:15%;--cy:66%;--mx:34%;--my:82%"><img src="assets/clinical.jpg" alt="Dermatologist examining a patient's skin" loading="eager" decoding="async"></figure>
+      <figure class="xw-img po" data-pair="1" style="--cx:87%;--cy:40%;--mx:70%;--my:20%"><img src="assets/intro2.jpg" alt="Dermatologist in her clinic" loading="eager" decoding="async"></figure>
+      <figure class="xw-img po" data-pair="2" style="--cx:88%;--cy:46%;--mx:68%;--my:20%"><img src="assets/dermatoscope.webp" alt="Skin examination with a dermatoscope" loading="eager" decoding="async"></figure>
+      <figure class="xw-img la" data-pair="2" style="--cx:14%;--cy:35%;--mx:34%;--my:82%"><img src="assets/careers.jpg" alt="UBIK team planning at a whiteboard" loading="eager" decoding="async"></figure>
     </div>
-    <div class="c cc r2 ph ph-r"><img src="assets/intro2.jpg" alt="Dermatologist in her clinic" loading="lazy"></div>
-    <div class="c ca r3 ph ph-l"><img src="assets/science.jpg" alt="Scientist pipetting samples in a laboratory" loading="lazy" style="object-position:45% 50%"></div>
-    <div class="c cb r3 mid">
-      <div class="more"><a class="btn-brk" href="#wwd"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Our Story<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div>
+    <div class="xw-copy wrap" id="xwCopy">
+      <p class="eyebrow xw-eb">Who we are</p>
+      <h2 class="xw-h" id="xwH">We believe healthcare is beyond profession; <span class="xw-pink">it is a responsibility towards life.</span></h2>
+      <div class="xw-cta"><a class="btn-brk" href="#wwd"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Our Story<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div>
     </div>
-    <div class="c cc r3"></div>
+    <div class="xw-wash" id="xwWash" aria-hidden="true"></div>
   </div>
 </section>
 
-<!-- 04 What we do -->
-<section class="wwd band" id="wwd">
-  <div class="wrap wx-wrap">
-    <div class="wx-head">
-      <div><p class="eyebrow">What we do</p><h2 class="h2 wx-h" style="margin-top:14px">One Purpose. <em>Every Direction.</em></h2><p class="wx-sub">Four businesses working as one ecosystem, from the prescription to the practice, across dermatology and cosmetology.</p></div>
-      <div class="wx-nav"><button type="button" data-wx="-1" aria-label="Previous"><svg viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Prev</button><button type="button" data-wx="1" aria-label="Next">Next<svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></div>
+<!-- 04 What we do: two connected 3D prisms (text and image) turn together, one face per business -->
+<section class="xc" id="wwd" aria-label="What we do">
+  <div class="xc-pin" id="xcPin">
+    <div class="wrap xc-head">
+      <h2 class="xc-title">What We Do</h2>
+      <div class="xc-prog" aria-hidden="true"><span id="xcNum">01</span><i><b id="xcBar"></b></i><span>04</span></div>
     </div>
-    <div class="wx-track" id="track">
-      <a class="wx-card" href="#therapy"><img src="assets/clinical-dermatology.webp" decoding="async" alt="Close-up of skin cells suspended in clear spheres" loading="lazy" style="object-position:60% 40%"><div class="tx"><h3>Clinical Dermatology</h3><p>Specialised treatments for more skin and hair concerns.</p></div></a>
-      <a class="wx-card" href="#brands"><img src="assets/dermocosmetics.webp" decoding="async" alt="Woman with glowing skin holding a capsule and a glass of water" loading="lazy" style="object-position:30% 0%"><div class="tx"><h3>Dermocosmetics</h3><p>Thoughtful everyday skincare for every skin type and need.</p></div></a>
-      <a class="wx-card" href="#therapy"><img src="assets/cosmetology-card.webp" decoding="async" alt="Woman with glowing skin resting her chin on her arms beside skincare bottles" loading="lazy" style="object-position:50% 30%"><div class="tx"><h3>Cosmetology</h3><p>Specialised products that take professional practice further.</p></div></a>
-      <a class="wx-card" href="#derm"><img src="assets/practice-solutions.webp" decoding="async" alt="Dermatologist examining a patient's shoulder with a dermatoscope" loading="lazy" style="object-position:35% 35%"><div class="tx"><h3>Practice Solutions</h3><p>Knowledge, tools and support to grow beyond the clinic.</p></div></a>
+    <div class="wrap">
+      <div class="xc-zoom" id="xcZoom"><div class="xc-stage" id="xcStage">
+        <div class="xc-col"><div class="xc-prism" id="xcText">
+          <div class="xc-face xc-t" style="--i:0"><span class="xc-no">01<i>/ 04</i></span><h3>Clinical Dermatology</h3><p>Helping dermatologists care for more skin and hair concerns through specialised pharmaceutical solutions.</p><a class="btn-brk" href="#therapy"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Explore<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a><svg class="xc-mark" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg></div>
+          <div class="xc-face xc-t" style="--i:1"><span class="xc-no">02<i>/ 04</i></span><h3>Dermocosmetics</h3><p>Making everyday skincare more thoughtful with solutions for different skin types and needs.</p><a class="btn-brk" href="#brands"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Explore<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a><svg class="xc-mark" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg></div>
+          <div class="xc-face xc-t" style="--i:2"><span class="xc-no">03<i>/ 04</i></span><h3>Professional Aesthetics &amp; Cosmetology</h3><p>Supporting skincare professionals with specialised products that help them take their practice further.</p><a class="btn-brk" href="#therapy"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Explore<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a><svg class="xc-mark" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg></div>
+          <div class="xc-face xc-t" style="--i:3"><span class="xc-no">04<i>/ 04</i></span><h3>Practice Solutions</h3><p>Helping dermatologists grow beyond their clinical practice with the knowledge, tools and support they need.</p><a class="btn-brk" href="#derm"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Explore<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a><svg class="xc-mark" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg></div>
+        </div></div>
+        <div class="xc-col"><div class="xc-prism" id="xcImg">
+          <div class="xc-face xc-i" style="--i:0"><img src="assets/cells.webp" alt="Skin cells under the microscope" loading="eager" decoding="async" style="object-position:55% 45%"></div>
+          <div class="xc-face xc-i" style="--i:1"><img src="assets/dermocosmetics.webp" alt="Woman with healthy skin holding a capsule and a glass of water" loading="eager" decoding="async" style="object-position:45% 30%"></div>
+          <div class="xc-face xc-i" style="--i:2"><img src="assets/portrait-loose.webp" alt="Woman with glowing skin resting her chin on her arms" loading="eager" decoding="async" style="object-position:50% 35%"></div>
+          <div class="xc-face xc-i" style="--i:3"><img src="assets/idoc-consult.webp" alt="Dermatologist guiding a patient with a tablet" loading="eager" decoding="async" style="object-position:45% 30%"></div>
+        </div></div>
+      </div></div>
     </div>
   </div>
 </section>
 
+<!-- 04b Manifesto: the compass, said out loud -->
+<section class="xm" id="xm" aria-label="Every direction">
+  <div class="wrap">
+    <p class="eyebrow xm-eb"><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg>Every direction</p>
+    <h2 class="xm-lines">
+      <span class="xl"><em>Guidance</em> <span class="pl" aria-hidden="true"><img src="assets/clinical-dermatology.webp" alt="" loading="lazy" style="object-position:60% 45%"></span> for dermatologists.</span>
+      <span class="xl"><em>Progress</em> <span class="pl" aria-hidden="true"><img src="assets/careers.jpg" alt="" loading="lazy" style="object-position:50% 35%"></span> for our people.</span>
+      <span class="xl"><em>Alignment</em> <span class="pl" aria-hidden="true"><img src="assets/dermocosmetics.webp" alt="" loading="lazy" style="object-position:40% 30%"></span> with customers.</span>
+      <span class="xl"><em>Direction</em> <span class="pl" aria-hidden="true"><img src="assets/practice-solutions.webp" alt="" loading="lazy" style="object-position:35% 40%"></span> for practices.</span>
+    </h2>
+  </div>
+</section>
+<!-- 04c UBIK in numbers: one figure at a time, the compass turning to each -->
+<section class="xn" id="xn" aria-label="UBIK in numbers">
+  <div class="xn-pin">
+    <div class="wrap xn-grid">
+      <div class="xn-left">
+        <p class="eyebrow xn-eb">UBIK in numbers</p>
+        <div class="xn-stage" id="xnStage">
+          <div class="xn-stat" data-to="23"><b class="xn-num">23</b><div class="xn-tx"><span class="xn-lab">Years</span><p>Working alongside dermatologists since 2003, from Rajkot, Gujarat.</p></div></div>
+          <div class="xn-stat" data-to="11"><b class="xn-num">11</b><div class="xn-tx"><span class="xn-lab">Therapy areas</span><p>From acne and pigmentation to hair, psoriasis and ageing skin.</p></div></div>
+          <div class="xn-stat" data-to="4"><b class="xn-num">4</b><div class="xn-tx"><span class="xn-lab">Businesses, one ecosystem</span><p>Clinical dermatology, dermocosmetics, cosmetology and practice solutions.</p></div></div>
+          <div class="xn-stat" data-to="5"><b class="xn-num">5</b><div class="xn-tx"><span class="xn-lab">Practice solutions</span><p>Learning, branding, own-label skincare, software and business workshops for doctors.</p></div></div>
+        </div>
+      </div>
+      <div class="xn-right" aria-hidden="true">
+        <div class="xn-dial">
+          <svg class="xn-ring" viewBox="-100 -100 200 200"><circle r="96"/><circle r="70"/><g id="xnTicks"></g><text y="-80">N</text><text x="83" y="1">E</text><text y="82">S</text><text x="-83" y="1">W</text></svg>
+          <svg class="xn-mark" id="xnMark" viewBox="94.25 558.167 184.583 185.833"><use href="#compass"/></svg>
+        </div>
+        <ol class="xn-steps" id="xnSteps"><li>01</li><li>02</li><li>03</li><li>04</li></ol>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- 05 For dermatologists -->
 <section class="derm band" id="derm">
   <div class="wrap">
@@ -960,6 +1254,7 @@ html.logo-wait .hdr .logo{opacity:0}
       <div><p class="eyebrow">For healthcare professionals</p><h2 class="ta-h">Every Concern. The Right Care.</h2></div>
       <a class="ta-link" href="#therapy">All therapy areas<svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
     </div>
+    <div class="xmq" aria-hidden="true"><div class="xmq-in" id="xmq"><span>Acne</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Pigmentation</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Hair and Scalp</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Psoriasis</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Eczema and Dermatitis</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Fungal Infections</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Ageing Skin</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Rosacea</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Vitiligo</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Urticaria</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Sun Protection</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Acne</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Pigmentation</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Hair and Scalp</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Psoriasis</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Eczema and Dermatitis</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Fungal Infections</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Ageing Skin</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Rosacea</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Vitiligo</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Urticaria</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Sun Protection</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg></div></div>
     <div class="ta-grid">
       <a class="ta-card img c-acne" href="#therapy"><img src="assets/acne.webp" alt="Woman in soft daylight with mild acne on her cheek" loading="lazy" style="object-position:60% 40%"><span class="ov"></span><span class="nm">01</span><span class="tt">Acne</span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
       <a class="ta-card img c-pig" href="#therapy"><img src="assets/clinical.jpg" alt="Dermatologist examining skin with a dermatoscope" loading="lazy"><span class="ov"></span><span class="nm">02</span><span class="tt">Pigmentation</span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
@@ -1063,6 +1358,22 @@ html.logo-wait .hdr .logo{opacity:0}
     </div>
   </div>
 </section>
+<!-- 12 Outro: photos drift around one statement -->
+<section class="xo" id="xo" aria-label="Every direction starts here">
+  <div class="xo-float" aria-hidden="true">
+    <img class="f1" data-s="-.35" src="assets/clinical-dermatology.webp" alt="" loading="lazy">
+    <img class="f2" data-s=".25" src="assets/dermocosmetics.webp" alt="" loading="lazy">
+    <img class="f3" data-s="-.15" src="assets/careers.jpg" alt="" loading="lazy">
+    <img class="f4" data-s=".4" src="assets/cosmetology-card.webp" alt="" loading="lazy">
+    <img class="f5" data-s="-.28" src="assets/science.jpg" alt="" loading="lazy">
+    <img class="f6" data-s=".18" src="assets/practice-solutions.webp" alt="" loading="lazy">
+  </div>
+  <div class="wrap xo-in">
+    <p class="eyebrow">Work with UBIK</p>
+    <h2 class="xo-h">Every direction<br><em>starts here.</em></h2>
+    <div class="xo-acts"><a class="btn-arrow" href="#derm"><span class="b">Join the Doctor Portal</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a><a class="btn-brk" href="#work"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Careers at UBIK<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div>
+  </div>
+</section>
 </main>
 
 <!-- 12 Footer -->
@@ -1124,7 +1435,7 @@ html.logo-wait .hdr .logo{opacity:0}
 
   /* Header: solid after the hero top, mobile menu */
   const hdr = $('#hdr');
-  const setHdr = () => hdr.classList.toggle('solid', window.scrollY > 60);
+  const setHdr = () => hdr.classList.add('solid');
   setHdr(); window.addEventListener('scroll', setHdr, {passive:true});
   const menuBtn = $('#menuBtn'), mob = $('#mob');
   menuBtn.addEventListener('click', () => {
@@ -1252,35 +1563,97 @@ html.logo-wait .hdr .logo{opacity:0}
   }
 
   /* 02 Hero: text rises in */
-  const heroIn = () => { gsap.from('.hero .hero-eb, .hero h1, .hero .sub, .hero .acts', {y: 40, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: .12, delay: .25}); };
+  const heroIn = () => gsap.from('.sx-c0 > *', {y: 30, opacity: 0, filter: 'blur(8px)', duration: 1.3, ease: 'expo.out', stagger: .1, delay: .15});
   if (window.__preDone || !document.getElementById('pre')) heroIn();
-  else { gsap.set('.hero .hero-eb, .hero h1, .hero .sub, .hero .acts', {opacity: 0}); window.__onPreDone = () => { gsap.set('.hero .hero-eb, .hero h1, .hero .sub, .hero .acts', {opacity: 1}); heroIn(); if (lenis) lenis.start(); ScrollTrigger.refresh(); }; }
-  /* Hero scroll: no pin. The page moves immediately; the film drifts slower than the page and the copy eases away,
-     so the next section is always arriving and the screen never goes empty */
-  gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}})
-    .to('#heroMedia', {yPercent: 22, scale: 1.05}, 0)
-    .to('.hero .copy', {y: () => -window.innerHeight * 0.12, opacity: 0.15}, 0)
-    .to('.hero .cue', {opacity: 0, duration: 0.12}, 0);
+  else { gsap.set('.sx-c0 > *', {opacity: 0}); window.__onPreDone = () => { gsap.set('.sx-c0 > *', {opacity: 1}); heroIn(); if (lenis) lenis.start(); ScrollTrigger.refresh(); }; }
 
-  /* 03 Who we are: the statement types itself out once; facts count up once */
-  const st = $('#statement');
-  const stText = st.textContent.replace(/\s+/g, ' ').trim();
-  st.setAttribute('aria-label', stText);
-  st.textContent = '';
-  /* Scroll-driven reveal: the whole statement sits dim; words brighten one after another, with a soft edge */
-  const wds = stText.split(' ').map((w, i, arr) => {
-    const s = document.createElement('span'); s.className = 'wd'; s.setAttribute('aria-hidden', 'true'); s.textContent = w;
-    st.appendChild(s); if (i < arr.length - 1) st.appendChild(document.createTextNode(' ')); return s;
-  });
-  const soft = 4, DIM = 0.2;
-  const paint = v => {
-    const x = v * (wds.length + soft);
-    wds.forEach((w, i) => { const t = Math.min(1, Math.max(0, (x - i) / soft)); w.style.opacity = (DIM + (1 - DIM) * t).toFixed(3); });
-  };
-  const prog = {v: 0}; paint(0);
-  gsap.to(prog, {v: 1, ease: 'none', onUpdate: () => paint(prog.v),
-    scrollTrigger: {trigger: st, start: 'top 85%', end: 'bottom 30%', scrub: 1.2}});
-  $$('.facts b').forEach(b => ScrollTrigger.create({trigger: b, start: 'top 88%', once: true, onEnter: () => countUp(b)}));
+  /* 03 Who we are: a 3D fly-through.
+     The photographs sit in a perspective space. Each pair starts far away (small, near the centre), then flies
+     towards the camera: z climbs, the photo grows ever faster and drifts outward, picks up a touch of motion blur
+     and leaves past the edge of the screen. The first pair is already in flight while the section rises below the
+     hero, so there is never an empty frame. The statement goes from blur to sharp as one block with the first pair.
+     One pin (top to end) and one scrubbed timeline that starts before the pin; both reverse cleanly. */
+  (function(){
+    const sec = $('#who'), pin = $('#xwPin'); if (!sec || !pin) return;
+    const imgs = $$('#who .xw-img');
+    imgs.forEach(f => { const im = f.querySelector('img'); if (im && im.decode) im.decode().catch(() => {}); });
+    const pairsN = 1 + Math.max(...imgs.map(f => +f.dataset.pair));
+    const STEP = 1.4, FLY = 1.35;                       /* a new pair every STEP; each flight lasts FLY */
+    const flyEnd = (pairsN - 1) * STEP + FLY;
+    const total = flyEnd + .3;                         /* brief hold on the statement, then the section scrolls away */
+    const unit = () => window.innerHeight * .4;   /* shorter scroll per step */         /* scroll distance per timeline unit */
+    const pre = .9;                                      /* units played while the section rises into view */
+
+    const pinST = ScrollTrigger.create({trigger: sec, pin: pin, start: 'top top',
+      end: () => '+=' + Math.round(unit() * (total - pre)), anticipatePin: 1, invalidateOnRefresh: true});
+    const tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: sec, start: () => 'top top+=' + Math.round(Math.min(window.innerHeight, unit() * pre)),
+      end: () => pinST.end, scrub: .45, invalidateOnRefresh: true}});
+
+    const side = el => { const r = parseFloat(getComputedStyle(el).left) / innerWidth; return r < .5 ? -1 : 1; };
+    const vside = el => { const t = parseFloat(getComputedStyle(el).top) / innerHeight; return t < .5 ? -1 : 1; };
+
+    imgs.forEach(el => {
+      const k = +el.dataset.pair, second = imgs.filter(f => +f.dataset.pair === k).indexOf(el) === 1;
+      const at = k * STEP + (second ? .1 : 0);
+      gsap.set(el, {xPercent: -50, yPercent: -50, z: -620, x: 0, y: () => vside(el) * innerHeight * .03, opacity: 0, filter: 'blur(0px)', force3D: true});
+      /* far to near: accelerating approach */
+      tl.to(el, {z: 560, x: () => side(el) * innerWidth * .15, y: () => vside(el) * innerHeight * .1, duration: FLY, ease: 'power1.in'}, at)
+        .to(el, {opacity: 1, duration: FLY * .14, ease: 'power1.out'}, at)
+        /* motion blur only in the final rush, then gone past the frame */
+        .to(el, {filter: 'blur(4px)', duration: FLY * .2, ease: 'power1.in'}, at + FLY * .75)
+        .to(el, {opacity: 0, duration: FLY * .16, ease: 'power1.in'}, at + FLY * .84);
+    });
+
+    /* the statement: one block, blur to sharp, in step with the first pair */
+    gsap.set('#xwCopy', {opacity: 0, filter: 'blur(18px)'});
+    tl.to('#xwCopy', {opacity: 1, filter: 'blur(0px)', duration: FLY * .55, ease: 'power2.out'}, FLY * .5);
+
+    /* hold, then soften and hand over to the next section */
+    /* no white wash: the pin releases and the cream section scrolls up, with What We Do rising right behind it */
+    tl.to({}, {duration: .3}, flyEnd);
+  })();
+
+  /* 04 What we do (immersive): text prism and image prism turn a quarter each step, the image prism a beat
+     ahead of the text, so the two read as connected faces of one object. One pin, one scrubbed timeline. */
+  (function(){
+    const sec = $('#wwd'), pin = $('#xcPin'), T = $('#xcText'), I = $('#xcImg'); if (!sec || !pin || !T || !I) return;
+    const n = 4, num = $('#xcNum'), bar = $('#xcBar'), stage = $('#xcStage');
+    const half = () => stage.getBoundingClientRect().height / (innerWidth <= 760 ? 4 : 2);
+    gsap.set([T, I], {z: () => -half(), rotationX: 0, transformOrigin: '50% 50%'});
+    const tl = gsap.timeline({scrollTrigger: {trigger: sec, pin: pin, start: 'top top',
+      end: () => '+=' + Math.round(innerHeight * .7 * (n - 1) + innerHeight * .25), scrub: .9, anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: st => { const k = Math.min(n - 1, Math.round(st.progress * (n - 1) * 1.08)); num.textContent = '0' + (k + 1); bar.style.width = (25 + 75 * k / (n - 1)) + '%'; }}});
+    /* entrance: while the section scrolls up into place, the composition grows from a smaller, slightly tilted
+       state to full size; it lands exactly as the pin starts, so the cube interaction takes over without a break */
+    const zoom = document.getElementById('xcZoom');
+    const zin = gsap.timeline({scrollTrigger: {trigger: sec, start: 'top 55%', end: 'top top', scrub: .9, invalidateOnRefresh: true,
+      onUpdate: st => { if (st.progress >= .8) zoom.style.filter = 'none'; }}});
+    zin.fromTo(zoom, {scale: .55, rotationX: 16, y: () => -innerHeight * .1, transformPerspective: 1400},
+                     {scale: 1, rotationX: 0, y: 0, duration: 1, ease: 'expo.out', immediateRender: true}, 0)
+       /* blur eases out over the first 78%; by the time it is switched off it is already 0 */
+       .fromTo(zoom, {filter: 'blur(12px)'}, {filter: 'blur(0px)', duration: .78, ease: 'sine.inOut', immediateRender: true}, 0);
+    for (let k = 1; k < n; k++) {
+      const at = (k - 1) * 1.15;
+      /* image leads, text follows a moment later; a slight pull back mid-turn shows the depth of the prism */
+      tl.to(I, {rotationX: 90 * k, duration: 1, ease: 'power2.inOut'}, at)
+        .to(T, {rotationX: 90 * k, duration: 1, ease: 'power2.inOut'}, at + .12)
+        .to(stage, {scale: .94, duration: .55, ease: 'sine.inOut'}, at)
+        .to(stage, {scale: 1, duration: .55, ease: 'sine.inOut'}, at + .5);
+    }
+    tl.to({}, {duration: .3});
+    /* each face is lit by how directly it faces the viewer: turning away it dims and softens a touch,
+       turning in it brightens into focus, so outgoing and incoming services overlap with no pop */
+    const faces = [T, I].map(pr => ({pr, f: [...pr.querySelectorAll('.xc-face')]}));
+    const shade = () => faces.forEach(({pr, f}) => {
+      const rot = gsap.getProperty(pr, 'rotationX') || 0;
+      f.forEach((el, i) => {
+        const v = Math.max(0, Math.cos((rot - 90 * i) * Math.PI / 180));
+        el.style.setProperty('--sh', ((1 - v) * .38).toFixed(3));
+        el.style.filter = v > .995 ? 'none' : `blur(${((1 - v) * 3).toFixed(2)}px)`;
+      });
+    });
+    gsap.ticker.add(shade); shade();
+  })();
 
   /* 04 What we do: card 1 fades up, then the other three slide out from behind it, left to right */
   gsap.matchMedia().add('(min-width: 1101px) and (prefers-reduced-motion: no-preference)', () => {
@@ -1301,9 +1674,39 @@ html.logo-wait .hdr .logo{opacity:0}
     return () => cards.forEach(c => { c.style.zIndex = ''; c.style.willChange = ''; });
   });
 
+  /* ===== Section motions (immersive). Each section has its own idea; none moves its text. ===== */
+  /* Therapy areas: marquee drifts by itself and speeds up with scroll velocity, in either direction */
+  (function(){
+    const m = $('#xmq'); if (!m) return;
+    const loop = gsap.to(m, {xPercent: -50, duration: 48, ease: 'none', repeat: -1});
+    let boost = gsap.quickTo(loop, 'timeScale', {duration: .6, ease: 'power2.out'});
+    ScrollTrigger.create({trigger: '#therapy', start: 'top bottom', end: 'bottom top',
+      onUpdate: st => { const v = st.getVelocity() / 300; boost(Math.max(-6, Math.min(6, 1 + v))); setTimeout(() => boost(1), 120); }});
+  })();
+  /* Therapy tiles: uncover from the bottom edge, staggered */
+  gsap.fromTo('.ta-card', {clipPath: 'inset(100% 0% 0% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'power3.inOut', stagger: .07,
+    scrollTrigger: {trigger: '.ta-grid', start: 'top 80%'}});
+  /* Beyond the clinic: the service photo drifts a little slower than the page */
+  $$('#stage img').forEach(im => gsap.fromTo(im, {yPercent: -4}, {yPercent: 4, ease: 'none', scrollTrigger: {trigger: '#stage', start: 'top bottom', end: 'bottom top', scrub: true}}));
+  /* Science: photos settle with depth (parallax inside their frames) */
+  $$('.two .ph img').forEach(im => gsap.fromTo(im, {yPercent: -6, scale: 1.14}, {yPercent: 6, scale: 1.06, ease: 'none', scrollTrigger: {trigger: im.parentElement, start: 'top bottom', end: 'bottom top', scrub: true}}));
+  /* Brands: on desktop the product rail glides sideways as you scroll past */
+  gsap.matchMedia().add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
+    const r = $('#rail-br'); if (!r) return;
+    const st = ScrollTrigger.create({trigger: '#brands', start: 'top 70%', end: 'bottom 30%', scrub: true,
+      onUpdate: s => { r.scrollLeft = (r.scrollWidth - r.clientWidth) * s.progress; }});
+    return () => st.kill();
+  });
+  /* Global: the photo opens from the left edge, then drifts slowly */
+  (function(){
+    const ph = $('.glob .ph'), im = ph && ph.querySelector('img'); if (!ph || !im) return;
+    gsap.fromTo(ph, {clipPath: 'inset(0% 100% 0% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'power3.inOut', scrollTrigger: {trigger: ph, start: 'top 78%'}});
+    gsap.fromTo(im, {scale: 1.18, xPercent: -3}, {scale: 1.05, xPercent: 3, ease: 'none', scrollTrigger: {trigger: ph, start: 'top bottom', end: 'bottom top', scrub: true}});
+  })();
+
   /* 07 Film grows to full width */
   gsap.to('#filmMedia', {clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: {trigger: '.film', start: 'top 85%', end: 'top 5%', scrub: true}});
-  gsap.from('.film .over > *', {y: 30, stagger: .1, duration: 1, ease: 'expo.out', scrollTrigger: {trigger: '.film', start: 'top 55%'}});
+  gsap.from('.film .over > *', {opacity: 0, filter: 'blur(8px)', stagger: .1, duration: 1, ease: 'power2.out', scrollTrigger: {trigger: '.film', start: 'top 55%'}});
 
   /* 12 Footer compass: blades assemble as you reach the end, then the red needle follows the pointer */
   (function(){
@@ -1345,19 +1748,220 @@ html.logo-wait .hdr .logo{opacity:0}
       .fromTo(img, {scale: 1.18}, {scale: 1}, 0)
       .fromTo(lab, {y: 12}, {y: 0}, 0.4);
   });
-  gsap.from('.m-intro .h2', {y: 40, duration: 1.1, ease: 'expo.out', scrollTrigger: {trigger: '.mosaic', start: 'top 85%'}});
-  gsap.from('.m-text > *', {y: 24, duration: .9, ease: 'expo.out', stagger: .08, scrollTrigger: {trigger: '.m-text', start: 'top 90%'}});
+  gsap.from('.m-intro .h2', {opacity: 0, filter: 'blur(8px)', duration: 1, ease: 'power2.out', scrollTrigger: {trigger: '.mosaic', start: 'top 85%'}});
+  gsap.from('.m-text > *', {opacity: 0, duration: .9, ease: 'power2.out', stagger: .08, scrollTrigger: {trigger: '.m-text', start: 'top 90%'}});
 
   /* 08 Photos settle as they enter */
-  $$('.two .ph img').forEach(im => gsap.to(im, {scale: 1, ease: 'none', scrollTrigger: {trigger: im, start: 'top bottom', end: 'center center', scrub: true}}));
 
   /* Gentle rise for section headings (visible at rest) */
-  $$('.band .h2').forEach(h => gsap.from(h, {y: 36, duration: 1.1, ease: 'expo.out', scrollTrigger: {trigger: h, start: 'top 90%'}}));
-  $$('.ta-card, .pack, .card').forEach((el, i) => gsap.from(el, {y: 28, duration: .9, ease: 'expo.out', delay: (i % 4) * .06, scrollTrigger: {trigger: el, start: 'top 94%'}}));
+  $$('.band .h2, .dx-h, .ta-h').forEach(h => gsap.from(h, {opacity: 0, filter: 'blur(8px)', duration: 1, ease: 'power2.out', scrollTrigger: {trigger: h, start: 'top 88%'}}));
+  $$('.pack, .card').forEach((el, i) => gsap.from(el, {y: 28, duration: .9, ease: 'expo.out', delay: (i % 4) * .06, scrollTrigger: {trigger: el, start: 'top 94%'}}));
 
 
   window.addEventListener('load', () => ScrollTrigger.refresh());
 })();
 </script>
 
+
+<script>
+/* Immersive version: scroll stories that run without any animation library */
+(function(){
+  const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cl = x => x < 0 ? 0 : x > 1 ? 1 : x;
+  const io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const prog = el => { const r = el.getBoundingClientRect(); return cl(-r.top / Math.max(1, r.height - innerHeight)); };
+
+  /* Hero: the film opens out of the window in the headline */
+  const bg = $('#xhBg'), xh = $('#xh'), pin = $('#xhPin'), slot = $('#xhSlot'), media = $('#xhMedia'), type = $('#xhType'), over = $('#xhOver'), shade = $('#xhShade'), cue = $('#xhCue');
+  const xt = $('#xhTicks');
+  if (xt) for (let a = 0; a < 360; a += 3) { const big = a % 30 === 0, r = a * Math.PI / 180, r1 = 470, r2 = big ? 448 : 460;
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', (r1 * Math.sin(r)).toFixed(1)); l.setAttribute('y1', (-r1 * Math.cos(r)).toFixed(1));
+    l.setAttribute('x2', (r2 * Math.sin(r)).toFixed(1)); l.setAttribute('y2', (-r2 * Math.cos(r)).toFixed(1)); xt.appendChild(l); }
+  function hero(){}   /* hero is a static full-screen film now */
+
+  /* Manifesto: each line lights up and its photo opens as it reaches the middle of the screen */
+  const lines = $$('.xm-lines .xl');
+  if (reduce) lines.forEach(l => l.classList.add('on'));
+  else { const ob = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), {rootMargin: '-38% 0px -38% 0px'}); lines.forEach(l => ob.observe(l)); }
+
+  /* Numbers: one figure per quarter of the pinned scroll; it counts up and the compass turns to it */
+  const xn = $('#xn'), stats = $$('#xnStage .xn-stat'), steps = $$('#xnSteps li'), mark = $('#xnMark');
+  const ticks = $('#xnTicks');
+  if (ticks) for (let a = 0; a < 360; a += 6) { const big = a % 30 === 0, rr = a * Math.PI / 180, r1 = 70, r2 = big ? 62 : 66;
+    const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    ln.setAttribute('x1', (r1 * Math.sin(rr)).toFixed(2)); ln.setAttribute('y1', (-r1 * Math.cos(rr)).toFixed(2));
+    ln.setAttribute('x2', (r2 * Math.sin(rr)).toFixed(2)); ln.setAttribute('y2', (-r2 * Math.cos(rr)).toFixed(2)); ticks.appendChild(ln); }
+  if (reduce && xn) xn.classList.add('static');
+  let cur = -1;
+  function numbers(){
+    if (!xn || reduce) return;
+    const p = prog(xn), n = stats.length, i = Math.min(n - 1, Math.floor(p * n * .999));
+    stats.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('past', k < i); });
+    steps.forEach((s, k) => s.classList.toggle('on', k === i));
+    /* the first figure counts while the chapter scrolls into view, so it never sits at zero */
+    const enter = cl(1 - xn.getBoundingClientRect().top / innerHeight);
+    const local = i === 0 ? Math.max(cl(enter / .9), cl((p * n) / .3)) : cl((p * n - i) / .35), to = +stats[i].dataset.to;
+    stats[i].querySelector('.xn-num').textContent = Math.round(to * io(local));
+    if (i !== cur) { cur = i; mark.style.transform = `rotate(${i * 90}deg)`; }
+  }
+
+  /* Outro: photos drift at different speeds around the statement */
+  const xo = $('#xo'), floats = $$('.xo-float img');
+  function outro(){
+    if (!xo || reduce) return;
+    const r = xo.getBoundingClientRect(), c = (r.top + r.height / 2 - innerHeight / 2);
+    floats.forEach(f => { f.style.transform = `translateY(${(c * +f.dataset.s).toFixed(1)}px)`; });
+  }
+
+  let ticking = false;
+  const run = () => { ticking = false; hero(); numbers(); outro(); };
+  const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } };
+  addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ask);
+  run();
+})();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* UBIK 3D science story.
+   One object, one language: a pearl-and-pink DNA helix. Scroll drives a single timeline:
+   discovery (helix turning) -> exploration (camera moves in to a base pair) -> transformation (the helix
+   unwinds and its nucleotides settle into layered skin cells) -> connection (the skin layer glows pink and
+   breathes) -> hand-over (Who We Are slides up over it). Text chapters fade in place; nothing moves the text. */
+(function(){
+  const sec = document.getElementById('xh'), cv = document.getElementById('sxGl'); if (!sec || !cv) return;
+  const chapters = [...sec.querySelectorAll('.sx-c')], bar = document.getElementById('sxBar');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let gl = null; try { gl = window.THREE && (cv.getContext('webgl2') || cv.getContext('webgl')); } catch (e) {}
+  if (!gl || reduce) { sec.classList.add('static'); chapters.forEach(c => c.classList.add('on')); return; }
+
+  const T = THREE, mobile = innerWidth < 760;
+  const renderer = new T.WebGLRenderer({canvas: cv, context: gl, antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.75));
+  renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  const scene = new T.Scene(); scene.fog = new T.Fog(0xf8f2e8, 9, 26);
+  const cam = new T.PerspectiveCamera(36, 1, .1, 80);
+
+  scene.add(new T.HemisphereLight(0xfffaf3, 0xe9dccb, .95));
+  const key = new T.DirectionalLight(0xffffff, 1.1); key.position.set(-4, 6, 8); scene.add(key);
+  const pink = new T.PointLight(0xed1651, 1.6, 14, 2); pink.position.set(2.5, -1, 3); scene.add(pink);
+
+  /* ---- helix ---- */
+  const N = mobile ? 22 : 30, R = 1.05, RISE = .36, TW = .58;
+  const world = new T.Group(); scene.add(world);
+  const helix = new T.Group(); world.add(helix);
+  const pA = [], pB = [];
+  for (let i = 0; i < N; i++) {
+    const a = i * TW, y = (i - (N - 1) / 2) * RISE;
+    pA.push(new T.Vector3(R * Math.cos(a), y, R * Math.sin(a)));
+    pB.push(new T.Vector3(R * Math.cos(a + Math.PI), y, R * Math.sin(a + Math.PI)));
+  }
+  const pearl = new T.MeshPhysicalMaterial({color: 0xf6efe6, roughness: .22, metalness: .05, clearcoat: 1, clearcoatRoughness: .15, transparent: true});
+  const blush = new T.MeshPhysicalMaterial({color: 0xf4bccb, roughness: .25, metalness: .05, clearcoat: 1, clearcoatRoughness: .2, transparent: true});
+  const backbone = new T.MeshPhysicalMaterial({color: 0xdccfbe, roughness: .35, metalness: .15, clearcoat: .6, transparent: true});
+  const rungM = new T.MeshPhysicalMaterial({color: 0xed1651, roughness: .3, emissive: 0xed1651, emissiveIntensity: .18, clearcoat: .8, transparent: true});
+  const rungM2 = new T.MeshPhysicalMaterial({color: 0xe9ddd0, roughness: .3, clearcoat: .8, transparent: true});
+  const curve = pts => new T.CatmullRomCurve3(pts.map(p => p.clone()));
+  [pA, pB].forEach(pts => helix.add(new T.Mesh(new T.TubeGeometry(curve(pts), N * 8, .055, 10, false), backbone)));
+  const rungGeo = new T.CylinderGeometry(.045, .045, 1, 10);
+  for (let i = 0; i < N; i++) {
+    const mid = pA[i].clone().add(pB[i]).multiplyScalar(.5);
+    [[pA[i], i % 3 === 0 ? rungM : rungM2], [pB[i], i % 3 === 0 ? rungM2 : rungM]].forEach(([p, m]) => {
+      const c = new T.Mesh(rungGeo, m), d = p.clone().sub(mid);
+      c.scale.y = d.length(); c.position.copy(mid).add(d.clone().multiplyScalar(.5));
+      c.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.clone().normalize()); helix.add(c);
+    });
+  }
+  /* nucleotides: these are the objects that become skin cells */
+  const sphere = new T.SphereGeometry(1, 28, 20);
+  const nodes = [];
+  [pA, pB].forEach((pts, s) => pts.forEach((p, i) => {
+    const m = new T.Mesh(sphere, (s === 0) === (i % 2 === 0) ? pearl : blush);
+    m.userData.h = p.clone(); m.scale.setScalar(.17); world.add(m); nodes.push(m);
+  }));
+  /* skin lattice targets: three gently curved layers (top layer finer), hex-packed */
+  const layers = [{n: Math.ceil(nodes.length * .42), y: .75, r: .24}, {n: Math.ceil(nodes.length * .32), y: 0, r: .29}];
+  layers.push({n: nodes.length - layers[0].n - layers[1].n, y: -.78, r: .34});
+  let k = 0;
+  layers.forEach((L, li) => {
+    const cols = Math.ceil(L.n / 2), w = mobile ? 3.8 : 5.2;
+    for (let j = 0; j < L.n; j++) {
+      const c = j % cols, row = Math.floor(j / cols), x = (c / Math.max(1, cols - 1) - .5) * w + (row ? w / cols / 2 : 0);
+      const z = row ? -.55 : .35, y = L.y + .18 * Math.cos(x * .7) + (row ? -.06 : 0);
+      nodes[k].userData.s = new T.Vector3(x, y, z); nodes[k].userData.r = L.r * (.88 + .24 * ((j * 37) % 7) / 7); nodes[k].userData.layer = li; k++;
+    }
+  });
+
+  /* soft particles: depth haze and a few large out-of-focus specks in front of the lens */
+  const dot = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
+    const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.35, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new T.CanvasTexture(c); })();
+  const mkPts = (n, spread, size, color, op) => {
+    const g = new T.BufferGeometry(), a = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { a[i * 3] = (Math.random() - .5) * spread[0]; a[i * 3 + 1] = (Math.random() - .5) * spread[1]; a[i * 3 + 2] = (Math.random() - .5) * spread[2]; }
+    g.setAttribute('position', new T.BufferAttribute(a, 3));
+    return new T.Points(g, new T.PointsMaterial({size, map: dot, color, transparent: true, opacity: op, depthWrite: false, sizeAttenuation: true}));
+  };
+  const haze = mkPts(mobile ? 220 : 420, [16, 12, 14], .09, 0xd9b8a6, .55); scene.add(haze);
+  const blushPts = mkPts(mobile ? 60 : 120, [12, 9, 8], .16, 0xed1651, .28); scene.add(blushPts);
+  const bokeh = mkPts(mobile ? 8 : 14, [10, 7, 2], 1.4, 0xf3d6dd, .22); bokeh.position.z = 5.5; scene.add(bokeh);
+
+  /* ---- scroll timeline ---- */
+  const cl = x => x < 0 ? 0 : x > 1 ? 1 : x, ss = x => x * x * (3 - 2 * x), seg = (p, a, b) => ss(cl((p - a) / (b - a)));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const V = (x, y, z) => new T.Vector3(x, y, z);
+  /* camera keys: [p, position, look-at] */
+  const K = [
+    [0,   V(0, 0, 11.5), V(0, 0, 0)],
+    [.16, V(0, 0, 11.5), V(0, 0, 0)],
+    [.34, V(1.2, .6, 4.2), V(.2, .6, 0)],     /* close to a base pair */
+    [.5,  V(-.6, .9, 6.2), V(0, .2, 0)],
+    [.68, V(0, 3.4, 10.4), V(0, -.2, 0)],     /* above the skin layers */
+    [.86, V(.5, 2.6, 9.6), V(0, -.2, 0)],
+    [1,   V(.5, 2.9, 10.6), V(0, -.2, 0)]];
+  const camAt = p => { let i = 0; while (i < K.length - 2 && p > K[i + 1][0]) i++;
+    const [p0, a0, l0] = K[i], [p1, a1, l1] = K[i + 1], t = ss(cl((p - p0) / (p1 - p0)));
+    return [a0.clone().lerp(a1, t), l0.clone().lerp(l1, t)]; };
+  /* where the object sits in the frame, so text never sits on it */
+  const shiftAt = p => { const d = mobile ? 0 : 1;
+    return lerp(lerp(lerp(0, 1.15 * d, seg(p, .16, .26)), -1.45 * d, seg(p, .42, .52)), 1.6 * d, seg(p, .64, .72)); };
+  const fit = () => { const w = sec.clientWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  fit(); addEventListener('resize', fit);
+
+  let sp = 0, visible = true, t0 = performance.now();
+  new IntersectionObserver(es => es.forEach(e => visible = e.isIntersecting)).observe(sec);
+  const win = (p, a, b, c, d) => cl(Math.min((p - a) / (b - a), (d - p) / (d - c)));  /* fade in a..b, hold, out c..d */
+  const W = [[-1, -.5, .1, .17], [.18, .23, .38, .43], [.44, .49, .6, .65], [.66, .71, 1.2, 1.3]];
+  function frame(now){
+    requestAnimationFrame(frame);
+    const r = sec.getBoundingClientRect(), H = innerHeight, p = cl(-r.top / Math.max(1, r.height - 2 * H));
+    sp += (p - sp) * .085;                                 /* buttery smoothing of the scroll position */
+    chapters.forEach((c, i) => { const o = win(sp, ...W[i]); c.style.opacity = o.toFixed(3); c.style.filter = o > .98 ? 'none' : `blur(${((1 - o) * 8).toFixed(2)}px)`; c.classList.toggle('on', o > .5); });
+    if (bar) bar.style.width = (sp * 100).toFixed(1) + '%';
+    if (!visible) return;
+    const t = (now - t0) / 1000, m = seg(sp, .42, .66), glow = seg(sp, .64, .76);
+    /* discovery & exploration: the helix turns, slowly on its own and further with scroll */
+    world.rotation.set(lerp(-.35, -.08, m), t * .12 * (1 - m) + sp * 3.2 * (1 - m), lerp(.42, 0, ss(cl(sp / .3))) * (1 - m));
+    world.position.x = shiftAt(sp);
+    helix.children.forEach(o => { o.material.opacity = 1 - seg(sp, .42, .54); o.visible = o.material.opacity > .01; });
+    /* transformation: nucleotides leave the helix and settle into layered skin cells, which then breathe */
+    nodes.forEach((n, i) => {
+      const h = n.userData.h, s = n.userData.s, e = ss(cl((m * 1.35) - (i % 9) * .04));
+      n.position.set(lerp(h.x, s.x, e), lerp(h.y, s.y, e) + glow * .05 * Math.sin(t * 1.4 + i), lerp(h.z, s.z, e));
+      n.scale.setScalar(lerp(.17, n.userData.r, e) * (1 + glow * .03 * Math.sin(t * 1.7 + i * .7)));
+    });
+    /* connection: the upper layer warms to pink */
+    blush.emissive = blush.emissive || new T.Color(); blush.emissive.setHex(0xed1651); blush.emissiveIntensity = glow * .4;
+    pink.intensity = 1.2 + glow * 1.6; pink.position.set(lerp(2.5, 0, glow), lerp(-1, 2.2, glow), 3);
+    haze.rotation.y = t * .01 + sp * .6; blushPts.rotation.y = -t * .015 - sp * .4; bokeh.position.x = -sp * 3;
+    scene.fog.near = lerp(9, 5.5, seg(sp, .2, .34)) + 6 * seg(sp, .42, .6); scene.fog.far = lerp(26, 18, seg(sp, .2, .34)) + 12 * seg(sp, .42, .6);
+    const [pos, look] = camAt(sp); cam.position.copy(pos); cam.lookAt(look);
+    renderer.render(scene, cam);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 </body></html>
