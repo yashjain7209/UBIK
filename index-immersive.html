@@ -920,7 +920,7 @@ html.logo-wait .hdr .logo{opacity:0}
   function seg(t, s, d){ return cl((t - s) / d); }
 
   /* Timeline (seconds) */
-  var SWEEP = [0, 1.1], CHEV = .15, CHEV_D = .8, CHEV_GAP = .07, SPIN = .75, SPIN_D = 2.2, HOLD = .35, LAB = 2.75, OUT_D = 1.1;
+  var SWEEP = [0, .7], CHEV = .08, CHEV_D = .5, CHEV_GAP = .05, SPIN = .35, SPIN_D = 1.1, HOLD = .1, LAB = 2.75, OUT_D = 1.1;
   var spinEnd = SPIN + SPIN_D, extra = 0, outStart = null, t0 = performance.now(), done = false, progress = 0;
 
   function frame(now){
@@ -960,7 +960,7 @@ html.logo-wait .hdr .logo{opacity:0}
 
     /* Blueprint layer draws itself in */
     bpItems.forEach(function(it){
-      var k = eo(seg(t, it.s * .55, it.d * .7));
+      var k = eo(seg(t, it.s * .3, it.d * .45));
       if (it.f) it.el.style.opacity = k.toFixed(3); else it.el.setAttribute('stroke-dashoffset', (1 - k).toFixed(4));
     });
     bpSpin.forEach(function(r){ r.el.setAttribute('transform', 'rotate(' + (t * r.v).toFixed(2) + ' ' + r.cx + ' ' + r.cy + ')'); });
@@ -992,8 +992,8 @@ html.logo-wait .hdr .logo{opacity:0}
   }
 
   /* The flight: the west chevron leaves the compass, travels to the header and lands exactly on the K's arms */
-  var flyDone = false, flyer = chevs[3], CURTAIN = [.35, 1.05];
-  var FLY0 = .1, FLY_D = 1.0, ov = null, ovChev, ovK, startR, logoWrap = null;
+  var flyDone = false, flyer = chevs[3], CURTAIN = [.2, .75];
+  var FLY0 = .05, FLY_D = .75, ov = null, ovChev, ovK, startR, logoWrap = null;
   var PINK = [237, 22, 81];
   var KX = 248.045, KY = 356.043, KW = 41.808, KH = 63.78; /* K arms inside the logo's viewBox */
   function logoImg(){ var im = logoWrap && [].slice.call(logoWrap.querySelectorAll('img')).filter(function(i){ return i.offsetWidth > 0; })[0]; return im; }
