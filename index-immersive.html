@@ -3,6 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/idoc-consult.webp"><link rel="preload" as="image" href="assets/science.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
 /* Layout: full-bleed bands on a 1280px grid; white-led brand (70/20/10 white, black, neon red), square corners, no shadows or gradients. Single deliberate look. */
@@ -683,8 +684,8 @@ html.logo-wait .hdr .logo{opacity:0}
 /* ===== Section 2: cinematic introduction ===== */
 .xw{position:relative;background:radial-gradient(120% 90% at 50% 45%,#fbf6ea 0%,#f5ecd9 55%,#efe3ca 100%)}
 .xw-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
-.xw-stage{position:absolute;inset:0;z-index:1}
-.xw-img{position:absolute;margin:0;left:var(--cx);top:var(--cy);translate:-50% -50%;overflow:hidden;opacity:0;will-change:transform,opacity;box-shadow:0 40px 80px -40px rgba(60,40,10,.45)}
+.xw-stage{position:absolute;inset:0;z-index:1;perspective:1000px;perspective-origin:50% 48%;transform-style:preserve-3d}
+.xw-img{position:absolute;margin:0;left:var(--cx);top:var(--cy);translate:-50% -50%;overflow:hidden;opacity:0;will-change:transform,opacity,filter;backface-visibility:hidden;box-shadow:0 40px 80px -40px rgba(60,40,10,.45)}
 .xw-img.po{width:min(22vw,46vh);aspect-ratio:3/4}
 .xw-img.la{width:min(30vw,62vh);aspect-ratio:3/2}
 .xw-img img{width:100%;height:100%;object-fit:cover;display:block}
@@ -693,16 +694,15 @@ html.logo-wait .hdr .logo{opacity:0}
 .xw-copy::before{content:"";position:absolute;left:50%;top:50%;width:min(64vw,900px);height:min(52vh,520px);translate:-50% -50%;background:radial-gradient(closest-side,rgba(250,243,228,.92),rgba(250,243,228,.6) 55%,rgba(250,243,228,0));z-index:-1}
 .xw-copy a{pointer-events:auto}
 .xw-eb{color:#8a7f6c}
-.xw-h{margin-top:20px;max-width:18ch;font-size:clamp(26px,3.4vw,52px);line-height:1.12;letter-spacing:-.025em;font-weight:700;color:var(--ink)}
+.xw-h{margin-top:18px;max-width:19ch;font-size:clamp(24px,3vw,46px);line-height:1.12;letter-spacing:-.025em;font-weight:700;color:var(--ink)}
 .xw-h .xw-pink,.xw-h .xw-pink .xw-w{color:var(--red)}
-.xw-h .xw-w{display:inline-block}
 .xw-cta{margin-top:32px}
 .xw-wash{position:absolute;inset:0;z-index:3;background:var(--white);opacity:0;pointer-events:none}
 @media (max-width:760px){
   .xw-img{left:var(--mx);top:var(--my)}
   .xw-img.po{width:36vw}
   .xw-img.la{width:58vw}
-  .xw-h{font-size:clamp(24px,7vw,34px)}
+  .xw-h{font-size:clamp(22px,6.4vw,30px)}
   .xw-copy::before{width:96vw;height:44vh}
 }
 </style>
@@ -1022,16 +1022,16 @@ html.logo-wait .hdr .logo{opacity:0}
     <div class="xw-stage" aria-hidden="true">
       <figure class="xw-img po" data-pair="0" style="--cx:13%;--cy:42%;--mx:30%;--my:20%"><img src="assets/idoc-consult.webp" alt="Dermatologist guiding a patient with a tablet" loading="eager" decoding="async"></figure>
       <figure class="xw-img la" data-pair="0" style="--cx:86%;--cy:64%;--mx:66%;--my:82%"><img src="assets/science.jpg" alt="Scientist pipetting samples in a laboratory" loading="eager" decoding="async"></figure>
-      <figure class="xw-img la" data-pair="1" style="--cx:15%;--cy:66%;--mx:34%;--my:82%"><img src="assets/clinical.jpg" alt="Dermatologist examining a patient's skin" loading="lazy" decoding="async"></figure>
-      <figure class="xw-img po" data-pair="1" style="--cx:87%;--cy:40%;--mx:70%;--my:20%"><img src="assets/intro2.jpg" alt="Dermatologist in her clinic" loading="lazy" decoding="async"></figure>
-      <figure class="xw-img po" data-pair="2" style="--cx:88%;--cy:46%;--mx:68%;--my:20%"><img src="assets/dermatoscope.webp" alt="Skin examination with a dermatoscope" loading="lazy" decoding="async"></figure>
-      <figure class="xw-img la" data-pair="2" style="--cx:14%;--cy:35%;--mx:34%;--my:82%"><img src="assets/careers.jpg" alt="UBIK team planning at a whiteboard" loading="lazy" decoding="async"></figure>
-      <figure class="xw-img po" data-pair="3" style="--cx:12%;--cy:52%;--mx:32%;--my:20%"><img src="assets/hair-exam.jpg" alt="Dermatologist examining a patient's scalp" loading="lazy" decoding="async"></figure>
-      <figure class="xw-img la" data-pair="3" style="--cx:85%;--cy:32%;--mx:66%;--my:82%"><img src="assets/dermsplit.jpg" alt="Dermatologist in consultation with a patient" loading="lazy" decoding="async"></figure>
-      <figure class="xw-img la" data-pair="4" style="--cx:16%;--cy:68%;--mx:34%;--my:82%"><img src="assets/cosmetology.jpg" alt="In-clinic skin treatment" loading="lazy" decoding="async"></figure>
-      <figure class="xw-img po" data-pair="4" style="--cx:87%;--cy:38%;--mx:70%;--my:20%"><img src="assets/portrait-sleek.webp" alt="Portrait of a woman with healthy skin" loading="lazy" decoding="async"></figure>
-      <figure class="xw-img po" data-pair="5" style="--cx:13%;--cy:40%;--mx:30%;--my:20%"><img src="assets/portrait-loose.webp" alt="Portrait of a woman resting her chin on her arms" loading="lazy" decoding="async"></figure>
-      <figure class="xw-img la" data-pair="5" style="--cx:86%;--cy:66%;--mx:66%;--my:82%"><img src="assets/skinprofile.jpg" alt="Portrait of a woman in profile" loading="lazy" decoding="async"></figure>
+      <figure class="xw-img la" data-pair="1" style="--cx:15%;--cy:66%;--mx:34%;--my:82%"><img src="assets/clinical.jpg" alt="Dermatologist examining a patient's skin" loading="eager" decoding="async"></figure>
+      <figure class="xw-img po" data-pair="1" style="--cx:87%;--cy:40%;--mx:70%;--my:20%"><img src="assets/intro2.jpg" alt="Dermatologist in her clinic" loading="eager" decoding="async"></figure>
+      <figure class="xw-img po" data-pair="2" style="--cx:88%;--cy:46%;--mx:68%;--my:20%"><img src="assets/dermatoscope.webp" alt="Skin examination with a dermatoscope" loading="eager" decoding="async"></figure>
+      <figure class="xw-img la" data-pair="2" style="--cx:14%;--cy:35%;--mx:34%;--my:82%"><img src="assets/careers.jpg" alt="UBIK team planning at a whiteboard" loading="eager" decoding="async"></figure>
+      <figure class="xw-img po" data-pair="3" style="--cx:12%;--cy:52%;--mx:32%;--my:20%"><img src="assets/hair-exam.jpg" alt="Dermatologist examining a patient's scalp" loading="eager" decoding="async"></figure>
+      <figure class="xw-img la" data-pair="3" style="--cx:85%;--cy:32%;--mx:66%;--my:82%"><img src="assets/dermsplit.jpg" alt="Dermatologist in consultation with a patient" loading="eager" decoding="async"></figure>
+      <figure class="xw-img la" data-pair="4" style="--cx:16%;--cy:68%;--mx:34%;--my:82%"><img src="assets/cosmetology.jpg" alt="In-clinic skin treatment" loading="eager" decoding="async"></figure>
+      <figure class="xw-img po" data-pair="4" style="--cx:87%;--cy:38%;--mx:70%;--my:20%"><img src="assets/portrait-sleek.webp" alt="Portrait of a woman with healthy skin" loading="eager" decoding="async"></figure>
+      <figure class="xw-img po" data-pair="5" style="--cx:13%;--cy:40%;--mx:30%;--my:20%"><img src="assets/portrait-loose.webp" alt="Portrait of a woman resting her chin on her arms" loading="eager" decoding="async"></figure>
+      <figure class="xw-img la" data-pair="5" style="--cx:86%;--cy:66%;--mx:66%;--my:82%"><img src="assets/skinprofile.jpg" alt="Portrait of a woman in profile" loading="eager" decoding="async"></figure>
     </div>
     <div class="xw-copy wrap" id="xwCopy">
       <p class="eyebrow xw-eb">Who we are</p>
@@ -1449,59 +1449,50 @@ html.logo-wait .hdr .logo{opacity:0}
   if (window.__preDone || !document.getElementById('pre')) heroIn();
   else { gsap.set('.xh-eb, .xh-h .ln', {opacity: 0}); window.__onPreDone = () => { gsap.set('.xh-eb, .xh-h .ln', {opacity: 1}); heroIn(); if (lenis) lenis.start(); ScrollTrigger.refresh(); }; }
 
-  /* 03 Who we are: pinned, scrubbed sequence. Six pairs of large photographs travel through the frame:
-     each rises from slightly behind and nearer the centre, comes into full focus, then glides outward and up
-     while zooming towards the viewer and fades away. Meanwhile the statement sharpens word by word, from blur
-     to focus, and is fully legible before the final pair leaves. Then everything softens and the section washes
-     to white, handing over to What we do. The whole timeline is scrubbed, so it reverses when scrolling up. */
+  /* 03 Who we are: a 3D fly-through.
+     The photographs sit in a perspective space. Each pair starts far away (small, near the centre), then flies
+     towards the camera: z climbs, the photo grows ever faster and drifts outward, picks up a touch of motion blur
+     and leaves past the edge of the screen. The first pair is already in flight while the section rises below the
+     hero, so there is never an empty frame. The statement goes from blur to sharp as one block with the first pair.
+     One pin (top to end) and one scrubbed timeline that starts before the pin; both reverse cleanly. */
   (function(){
-    const sec = $('#who'), pin = $('#xwPin'), h = $('#xwH'); if (!sec || !pin || !h) return;
-    /* split the statement into words, keeping the pink second half */
-    const wrapWords = node => {
-      [...node.childNodes].forEach(n => {
-        if (n.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(t => {
-            if (!t) return;
-            if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
-            const w = document.createElement('span'); w.className = 'xw-w'; w.textContent = t; frag.appendChild(w);
-          });
-          n.replaceWith(frag);
-        } else if (n.nodeType === 1) wrapWords(n);
-      });
-    };
-    h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim()); wrapWords(h);
-    const words = $$('#xwH .xw-w'), imgs = $$('#who .xw-img');
+    const sec = $('#who'), pin = $('#xwPin'); if (!sec || !pin) return;
+    const imgs = $$('#who .xw-img');
+    imgs.forEach(f => { const im = f.querySelector('img'); if (im && im.decode) im.decode().catch(() => {}); });
     const pairsN = 1 + Math.max(...imgs.map(f => +f.dataset.pair));
-    const total = pairsN + 1.6;
-    const tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {
-      trigger: sec, pin: pin, start: 'top top', end: () => '+=' + Math.round(window.innerHeight * total * 1.05),
-      scrub: .7, anticipatePin: 1, invalidateOnRefresh: true}});
-    const dir = el => { const cx = parseFloat(getComputedStyle(el).left) / innerWidth; return cx < .5 ? -1 : 1; };
+    const STEP = .82, FLY = 1.35;                       /* a new pair every STEP; each flight lasts FLY */
+    const flyEnd = (pairsN - 1) * STEP + FLY;
+    const total = flyEnd + .9;                         /* + hold the statement, then fade and hand over */
+    const unit = () => window.innerHeight * .62;         /* scroll distance per timeline unit */
+    const pre = .9;                                      /* units played while the section rises into view */
 
-    /* photographs */
+    const pinST = ScrollTrigger.create({trigger: sec, pin: pin, start: 'top top',
+      end: () => '+=' + Math.round(unit() * (total - pre)), anticipatePin: 1, invalidateOnRefresh: true});
+    const tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: sec, start: () => 'top top+=' + Math.round(Math.min(window.innerHeight, unit() * pre)),
+      end: () => pinST.end, scrub: .45, invalidateOnRefresh: true}});
+
+    const side = el => { const r = parseFloat(getComputedStyle(el).left) / innerWidth; return r < .5 ? -1 : 1; };
+    const vside = el => { const t = parseFloat(getComputedStyle(el).top) / innerHeight; return t < .5 ? -1 : 1; };
+
     imgs.forEach(el => {
       const k = +el.dataset.pair, second = imgs.filter(f => +f.dataset.pair === k).indexOf(el) === 1;
-      const at = k + (second ? .12 : 0);
-      tl.fromTo(el,
-        {opacity: 0, scale: .8, x: () => -dir(el) * innerWidth * .025, y: () => innerHeight * .1, filter: 'blur(4px)'},
-        {opacity: 1, scale: 1, x: 0, y: 0, filter: 'blur(0px)', duration: .7, ease: 'power2.out'}, at)
-        .to(el, {scale: 1.28, x: () => dir(el) * innerWidth * .07, y: () => -innerHeight * .1, duration: .55, ease: 'none'}, at + .7)
-        .to(el, {opacity: 0, scale: 1.42, x: () => dir(el) * innerWidth * .11, y: () => -innerHeight * .16, duration: .45, ease: 'power1.in'}, at + 1.25);
+      const at = k * STEP + (second ? .1 : 0);
+      gsap.set(el, {z: -620, x: 0, y: () => vside(el) * innerHeight * .03, opacity: 0, filter: 'blur(0px)', force3D: true});
+      /* far to near: accelerating approach */
+      tl.to(el, {z: 560, x: () => side(el) * innerWidth * .15, y: () => vside(el) * innerHeight * .1, duration: FLY, ease: 'power1.in'}, at)
+        .to(el, {opacity: 1, duration: FLY * .14, ease: 'power1.out'}, at)
+        /* motion blur only in the final rush, then gone past the frame */
+        .to(el, {filter: 'blur(4px)', duration: FLY * .2, ease: 'power1.in'}, at + FLY * .75)
+        .to(el, {opacity: 0, duration: FLY * .16, ease: 'power1.in'}, at + FLY * .84);
     });
 
-    /* statement: hidden and blurred at first, sharpening word by word in step with the photographs */
-    gsap.set('#who .xw-eb, #who .xw-cta', {opacity: 0, filter: 'blur(10px)'});
-    gsap.set(words, {opacity: .04, filter: 'blur(16px)'});
-    tl.to('#who .xw-eb', {opacity: 1, filter: 'blur(0px)', duration: .6}, .2);
-    const span = pairsN - 1.6;
-    words.forEach((w, i) => tl.to(w, {opacity: 1, filter: 'blur(0px)', duration: .9, ease: 'power1.out'}, .35 + span * i / Math.max(1, words.length - 1)));
-    tl.to('#who .xw-cta', {opacity: 1, filter: 'blur(0px)', duration: .5}, pairsN - .6);
+    /* the statement: one block, blur to sharp, in step with the first pair */
+    gsap.set('#xwCopy', {opacity: .04, filter: 'blur(18px)'});
+    tl.to('#xwCopy', {opacity: 1, filter: 'blur(0px)', duration: FLY * .85, ease: 'power2.out'}, .15);
 
-    /* hold, then soften everything and hand over to the next section */
-    const endAt = pairsN + .65;
-    tl.to('#xwCopy', {opacity: 0, filter: 'blur(10px)', scale: .97, duration: .6, ease: 'power2.inOut'}, endAt)
-      .to('#xwWash', {opacity: 1, duration: .55, ease: 'power1.inOut'}, endAt + .3);
+    /* hold, then soften and hand over to the next section */
+    tl.to('#xwCopy', {opacity: 0, filter: 'blur(12px)', scale: .97, duration: .45, ease: 'power2.inOut'}, flyEnd + .25)
+      .to('#xwWash', {opacity: 1, duration: .45, ease: 'power1.inOut'}, flyEnd + .45);
   })();
 
   /* 04 What we do: card 1 fades up, then the other three slide out from behind it, left to right */
