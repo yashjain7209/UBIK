@@ -686,8 +686,8 @@ html.logo-wait .hdr .logo{opacity:0}
 .xw-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
 .xw-stage{position:absolute;inset:0;z-index:1;perspective:1000px;perspective-origin:50% 48%;transform-style:preserve-3d}
 .xw-img{position:absolute;margin:0;left:var(--cx);top:var(--cy);transform:translate(-50%,-50%);overflow:hidden;opacity:0;will-change:transform,opacity,filter;backface-visibility:hidden;box-shadow:0 40px 80px -40px rgba(60,40,10,.45)}
-.xw-img.po{width:min(20vw,40vh);aspect-ratio:3/4}
-.xw-img.la{width:min(27vw,52vh);aspect-ratio:3/2}
+.xw-img.po{width:min(22vw,46vh);aspect-ratio:3/4}
+.xw-img.la{width:min(30vw,62vh);aspect-ratio:3/2}
 .xw-img img{width:100%;height:100%;object-fit:cover;display:block}
 /* a soft cream halo keeps the statement legible wherever a photo passes behind it */
 .xw-copy{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
@@ -1460,7 +1460,7 @@ html.logo-wait .hdr .logo{opacity:0}
     const imgs = $$('#who .xw-img');
     imgs.forEach(f => { const im = f.querySelector('img'); if (im && im.decode) im.decode().catch(() => {}); });
     const pairsN = 1 + Math.max(...imgs.map(f => +f.dataset.pair));
-    const STEP = 1.32, FLY = 1.35;   /* the next pair starts only as the previous pair leaves: two photos at a time */                       /* a new pair every STEP; each flight lasts FLY */
+    const STEP = 1.4, FLY = 1.35;                       /* a new pair every STEP; each flight lasts FLY */
     const flyEnd = (pairsN - 1) * STEP + FLY;
     const total = flyEnd + .9;                         /* + hold the statement, then fade and hand over */
     const unit = () => window.innerHeight * .62;         /* scroll distance per timeline unit */
@@ -1471,46 +1471,24 @@ html.logo-wait .hdr .logo{opacity:0}
     const tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: sec, start: () => 'top top+=' + Math.round(Math.min(window.innerHeight, unit() * pre)),
       end: () => pinST.end, scrub: .45, invalidateOnRefresh: true}});
 
-    /* Each photo's peak size is worked out so the whole photo stays inside the screen (below the header,
-       clear of every edge): nothing is ever cropped by the viewport while it is visible. */
-    const hdrH = () => { const h = document.getElementById('hdr'); return h ? h.getBoundingClientRect().bottom + 12 : 90; };
-    const geo = el => {
-      /* each photo is anchored by its centre (left/top in CSS, then -50%), so read the centre straight from layout */
-      const cs = getComputedStyle(el), P = pin.getBoundingClientRect();
-      const r = {width: el.offsetWidth, height: el.offsetHeight};
-      const cx = parseFloat(cs.left), cy = parseFloat(cs.top), m = 20;
-      const top = hdrH() - Math.max(0, document.getElementById('hdr').getBoundingClientRect().top);
-      const W = P.width, H = P.height;
-      /* largest size that fits the frame at all, then nudge the centre inwards so the whole photo is on screen */
-      /* sized so even the final rush (10% larger) stays inside the frame */
-      const peak = Math.min(1.12, (W - 2 * m) / (r.width * 1.1), (H - top - m) / (r.height * 1.1));
-      const hw = r.width * peak * 1.1 / 2, hh = r.height * peak * 1.1 / 2;
-      const ox = Math.max(m + hw - cx, Math.min(0, W - m - hw - cx));
-      const oy = Math.max(top + hh - cy, Math.min(0, H - m - hh - cy));
-      return {cx, cy, peak, ox, oy};
-    };
-    const G = new Map(); const measure = () => imgs.forEach(el => G.set(el, geo(el)));
-    measure(); ScrollTrigger.addEventListener('refreshInit', measure);
-    const g = el => G.get(el) || geo(el);
+    const side = el => { const r = parseFloat(getComputedStyle(el).left) / innerWidth; return r < .5 ? -1 : 1; };
+    const vside = el => { const t = parseFloat(getComputedStyle(el).top) / innerHeight; return t < .5 ? -1 : 1; };
 
     imgs.forEach(el => {
       const k = +el.dataset.pair, second = imgs.filter(f => +f.dataset.pair === k).indexOf(el) === 1;
       const at = k * STEP + (second ? .1 : 0);
-      /* far away: small, pulled towards the centre of the frame, invisible */
-      gsap.set(el, {transformPerspective: 1000, xPercent: -50, yPercent: -50, scale: () => g(el).peak * .38,
-        x: () => g(el).ox + (innerWidth / 2 - g(el).cx) * .16, y: () => g(el).oy + (innerHeight / 2 - g(el).cy) * .16,
-        opacity: 0, filter: 'blur(0px)', force3D: true});
-      /* approach: accelerating towards the camera, settling at its own place at full (fitted) size */
-      tl.to(el, {scale: () => g(el).peak, x: () => g(el).ox, y: () => g(el).oy, duration: FLY * .78, ease: 'power2.in'}, at)
-        .to(el, {opacity: 1, duration: FLY * .18, ease: 'power1.out'}, at)
-        /* passing the camera: a last rush with motion blur, fading out before any edge is reached */
-        .to(el, {scale: () => g(el).peak * 1.1, x: () => g(el).ox, y: () => g(el).oy,
-                 filter: 'blur(6px)', opacity: 0, duration: FLY * .22, ease: 'power1.in'}, at + FLY * .78);
+      gsap.set(el, {xPercent: -50, yPercent: -50, z: -620, x: 0, y: () => vside(el) * innerHeight * .03, opacity: 0, filter: 'blur(0px)', force3D: true});
+      /* far to near: accelerating approach */
+      tl.to(el, {z: 560, x: () => side(el) * innerWidth * .15, y: () => vside(el) * innerHeight * .1, duration: FLY, ease: 'power1.in'}, at)
+        .to(el, {opacity: 1, duration: FLY * .14, ease: 'power1.out'}, at)
+        /* motion blur only in the final rush, then gone past the frame */
+        .to(el, {filter: 'blur(4px)', duration: FLY * .2, ease: 'power1.in'}, at + FLY * .75)
+        .to(el, {opacity: 0, duration: FLY * .16, ease: 'power1.in'}, at + FLY * .84);
     });
 
-    /* the statement stays hidden while the first two photos fly in, then comes into focus as one block */
+    /* the statement: one block, blur to sharp, in step with the first pair */
     gsap.set('#xwCopy', {opacity: 0, filter: 'blur(18px)'});
-    tl.to('#xwCopy', {opacity: 1, filter: 'blur(0px)', duration: FLY * .5, ease: 'power2.out'}, FLY * .55);
+    tl.to('#xwCopy', {opacity: 1, filter: 'blur(0px)', duration: FLY * .55, ease: 'power2.out'}, FLY * .5);
 
     /* hold, then soften and hand over to the next section */
     tl.to('#xwCopy', {opacity: 0, filter: 'blur(12px)', scale: .97, duration: .45, ease: 'power2.inOut'}, flyEnd + .25)
