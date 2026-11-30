@@ -1547,13 +1547,13 @@ html.logo-wait .hdr .logo{opacity:0}
     const STEP = 1.4, FLY = 1.35;                       /* a new pair every STEP; each flight lasts FLY */
     const flyEnd = (pairsN - 1) * STEP + FLY;
     const total = flyEnd + .3;                         /* brief hold on the statement, then the section scrolls away */
-    const unit = () => window.innerHeight * .52;   /* shorter scroll per step */         /* scroll distance per timeline unit */
+    const unit = () => window.innerHeight * .45;   /* shorter scroll per step */         /* scroll distance per timeline unit */
     const pre = .9;                                      /* units played while the section rises into view */
 
     const pinST = ScrollTrigger.create({trigger: sec, pin: pin, start: 'top top',
       end: () => '+=' + Math.round(unit() * (total - pre)), anticipatePin: 1, invalidateOnRefresh: true});
     const tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: sec, start: () => 'top top+=' + Math.round(Math.min(window.innerHeight, unit() * pre)),
-      end: () => pinST.end, scrub: 1.1, invalidateOnRefresh: true}});
+      end: () => pinST.end, scrub: .8, invalidateOnRefresh: true}});
 
     const side = el => { const r = parseFloat(getComputedStyle(el).left) / innerWidth; return r < .5 ? -1 : 1; };
     const vside = el => { const t = parseFloat(getComputedStyle(el).top) / innerHeight; return t < .5 ? -1 : 1; };
