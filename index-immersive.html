@@ -24,7 +24,11 @@
 .xs.flat .xs-track::-webkit-scrollbar{display:none}
 .xs.flat .xs-card{--w:min(84vw,640px);scroll-snap-align:start}
 @media (max-width:1000px){.xs-h{font-size:clamp(28px,4.4vw,48px)}}
-@media (max-width:760px) and (pointer:coarse){.xs-h{font-size:clamp(34px,9vw,48px)}}
+@media (max-width:760px){.xs-h{font-size:clamp(30px,8.4vw,44px)}
+  .xs:not(.flat) .xs-intro{top:calc(84px + 4vh);transform:none}
+  .xs:not(.flat) .xs-pin{align-items:flex-end;padding-bottom:12vh}
+  .xs:not(.flat) .xs-track{padding-top:0}
+  .xs-card{--w:min(80vw,calc((100vh - 360px) * 1.5))}}
 </style></head><body>
 <title>UBIK Homepage Immersive</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1940,19 +1944,20 @@ html.logo-wait .hdr .logo{opacity:0}
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!window.gsap || !window.ScrollTrigger) { sec.classList.add('flat'); return; }
 
-  gsap.matchMedia().add({wide: 'not all and (max-width: 760px) and (pointer: coarse)', flat: '(max-width: 760px) and (pointer: coarse)'}, ctx => {
+  gsap.matchMedia().add({wide: 'all', flat: 'not all'}, ctx => {
     if (ctx.conditions.flat) { sec.classList.add('flat'); return () => sec.classList.remove('flat'); }
     sec.classList.remove('flat');
     const edgeL = () => { const w = intro.getBoundingClientRect(), cs = getComputedStyle(intro); return w.left + parseFloat(cs.paddingLeft); };
     const edgeR = () => { const w = intro.getBoundingClientRect(), cs = getComputedStyle(intro); return w.right - parseFloat(cs.paddingRight); };
-    const startX = () => Math.max(innerWidth * .6, intro.querySelector('.xs-h').getBoundingClientRect().right + 40);                                   /* first card waits on the right of the statement */
+    const narrow = () => innerWidth <= 760;
+    const startX = () => narrow() ? edgeL() : Math.max(innerWidth * .6, intro.querySelector('.xs-h').getBoundingClientRect().right + 40);                                   /* first card waits on the right of the statement */
     const endX = () => edgeR() - track.scrollWidth;                          /* last card finishes on the right content edge */
     const dist = () => Math.max(1, startX() - endX());
 
     const paint = () => {
       const L = edgeL(), vw = innerWidth, x0 = cards[0].getBoundingClientRect().left;
       /* statement: blurs and dims as the first card slides over it */
-      const k = Math.min(1, Math.max(0, 1 - (x0 - L) / (startX() - L)));
+      const k = narrow() ? 0 : Math.min(1, Math.max(0, 1 - (x0 - L) / (startX() - L)));
       intro.style.filter = k > .01 ? `blur(${(k * 10).toFixed(2)}px)` : 'none';
       intro.style.opacity = (1 - .55 * k).toFixed(3);
       cards.forEach((c, i) => {
