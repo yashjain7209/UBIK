@@ -823,14 +823,21 @@ html.logo-wait .hdr .logo{opacity:0}
 .xs-row::-webkit-scrollbar{display:none}
 .xs-row.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
 .xs-row.drag a{pointer-events:none}
-.xs-card{flex:0 0 calc(clamp(280px,34vw,520px) * 2 + clamp(16px,1.8vw,28px));scroll-snap-align:start;display:block;color:var(--ink);text-decoration:none}
+.xs-card{--cw:calc(clamp(280px,34vw,520px) * 2 + clamp(16px,1.8vw,28px));flex:0 0 var(--cw);scroll-snap-align:start;display:block;color:var(--ink);text-decoration:none}
 .xs-media{position:relative;display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#efe9df}
 .xs-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:scale .9s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none;user-select:none}
 .xs-card:hover .xs-media img,.xs-card:focus-visible .xs-media img{scale:1.04}
 .xs-t{display:block;margin-top:18px;font-size:clamp(18px,1.4vw,22px);font-weight:600;letter-spacing:-.01em;line-height:1.25}
 .xs-cat{display:block;margin-top:6px;font-size:15px;font-weight:500;color:var(--grey-2)}
 .xs-cat i{font-style:normal;margin:0 .45em;color:#bdbdbd}
-@media (max-width:760px){.xs-nav{display:none}.xs-card{flex-basis:86vw}.xs-row{cursor:auto}}
+@media (max-width:760px){.xs-nav{display:none}.xs-card{--cw:86vw}.xs-row{cursor:auto}}
+/* scroll-driven mode: the section holds the screen and the row travels left as the page scrolls */
+.xs.pinned{height:100vh;height:100svh;box-sizing:border-box;padding:104px 0 0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.xs.pinned .xs-head{margin-bottom:clamp(20px,3.5vh,40px)}
+.xs.pinned .xs-nav{display:none}
+.xs.pinned .xs-row{overflow:visible;scroll-snap-type:none;cursor:auto;will-change:transform}
+.xs.pinned .xs-media{aspect-ratio:auto;height:min(calc(var(--cw) * .75),calc(100svh - 330px))}
+@media (max-width:760px){.xs.pinned .xs-media{height:min(calc(var(--cw) * .75),calc(100svh - 380px))}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1949,6 +1956,22 @@ html.logo-wait .hdr .logo{opacity:0}
   row.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
   edge(); state(); addEventListener('resize', () => { edge(); state(); });
   if (window.ScrollTrigger) ScrollTrigger.refresh();
+})();
+</script>
+<script>
+/* Section 3: scrolling the page moves the row of cards to the left. The section holds the screen until the
+   last card reaches the right content edge, then the page carries on. (Without GSAP the row stays a swipe row.) */
+(function(){
+  const sec = document.getElementById('wwd'), row = document.getElementById('xsRow');
+  if (!sec || !row || !window.gsap || !window.ScrollTrigger) return;
+  sec.classList.add('pinned');
+  const cards = [...row.querySelectorAll('.xs-card')];
+  const dist = () => { const last = cards[cards.length - 1], edge = parseFloat(getComputedStyle(row).paddingLeft) || 0;
+    return Math.max(0, last.offsetLeft + last.offsetWidth + edge - row.clientWidth); };
+  gsap.to(row, {x: () => -dist(), ease: 'none',
+    scrollTrigger: {trigger: sec, pin: true, start: 'top top', end: () => '+=' + Math.round(dist()),
+      scrub: .8, anticipatePin: 1, invalidateOnRefresh: true}});
+  ScrollTrigger.sort(); ScrollTrigger.refresh();
 })();
 </script>
 </body></html>
