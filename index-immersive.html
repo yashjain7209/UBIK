@@ -782,6 +782,12 @@ html.logo-wait .hdr .logo{opacity:0}
 .xc-pin{padding-top:calc(80px + clamp(20px,3vh,36px));padding-bottom:clamp(20px,3vh,36px);gap:clamp(28px,4.4vh,48px)}
 @media (min-width:761px){.xc-stage{--h:min(60vh,560px)}}
 @media (max-width:760px){.xc-pin{gap:24px}.xc-t{padding:24px 22px}}
+
+/* Hero copy on the film: label, main heading, supporting line */
+.xh-eb2{color:rgba(255,255,255,.82);margin-bottom:18px}
+.xh-h1{font-size:clamp(40px,6vw,96px);line-height:1;letter-spacing:-.04em;font-weight:700;color:var(--white);max-width:14ch}
+.xh-over .xh-sub{margin-top:clamp(14px,2vh,22px);font-size:clamp(18px,1.7vw,26px);line-height:1.35;font-weight:500;letter-spacing:-.01em;max-width:30ch;color:rgba(255,255,255,.9)}
+@media (max-width:760px){.xh-h1{font-size:clamp(36px,10.5vw,48px)}.xh-over .xh-sub{font-size:17px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1068,6 +1074,8 @@ html.logo-wait .hdr .logo{opacity:0}
       <div class="xh-shade" id="xhShade"></div>
     </div>
     <div class="xh-over wrap" id="xhOver">
+      <p class="eyebrow xh-eb2">Focusing on dermatology and cosmetology ecosystems</p>
+      <h1 class="xh-h1">An Unconventional Pharma Company</h1>
       <p class="xh-sub">Delivering value beyond expectations in every direction.</p>
       <div class="acts">
         <a class="btn-arrow w" href="#who"><span class="b">Know UBIK</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
@@ -1513,9 +1521,9 @@ html.logo-wait .hdr .logo{opacity:0}
   }
 
   /* 02 Hero: text rises in */
-  const heroIn = () => gsap.from('.xh-sub, .xh-over .acts', {y: 40, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: .12, delay: .2});
+  const heroIn = () => gsap.from('.xh-eb2, .xh-h1, .xh-sub, .xh-over .acts', {y: 40, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: .12, delay: .2});
   if (window.__preDone || !document.getElementById('pre')) heroIn();
-  else { gsap.set('.xh-sub, .xh-over .acts', {opacity: 0}); window.__onPreDone = () => { gsap.set('.xh-sub, .xh-over .acts', {opacity: 1}); heroIn(); if (lenis) lenis.start(); ScrollTrigger.refresh(); }; }
+  else { gsap.set('.xh-eb2, .xh-h1, .xh-sub, .xh-over .acts', {opacity: 0}); window.__onPreDone = () => { gsap.set('.xh-eb2, .xh-h1, .xh-sub, .xh-over .acts', {opacity: 1}); heroIn(); if (lenis) lenis.start(); ScrollTrigger.refresh(); }; }
 
   /* 03 Who we are: a 3D fly-through.
      The photographs sit in a perspective space. Each pair starts far away (small, near the centre), then flies
