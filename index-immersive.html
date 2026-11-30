@@ -1572,8 +1572,10 @@ html.logo-wait .hdr .logo{opacity:0}
       onUpdate: st => { const k = Math.min(n - 1, Math.round(st.progress * (n - 1) * 1.08)); num.textContent = '0' + (k + 1); bar.style.width = (25 + 75 * k / (n - 1)) + '%'; }}});
     /* entrance: while the section scrolls up into place, the composition grows from a smaller, slightly tilted
        state to full size; it lands exactly as the pin starts, so the cube interaction takes over without a break */
-    gsap.fromTo('#xcZoom', {scale: .55, rotationX: 16, y: () => -innerHeight * .1, transformPerspective: 1400},
-      {scale: 1, rotationX: 0, y: 0, ease: 'power1.out', immediateRender: true,
+    gsap.fromTo('#xcZoom', {scale: .55, rotationX: 16, y: () => -innerHeight * .1, transformPerspective: 1400, filter: 'blur(12px)'},
+      {scale: 1, rotationX: 0, y: 0, filter: 'blur(0px)', ease: 'power1.out', immediateRender: true,
+       /* the filter is removed entirely at the end so the cube's 3D faces render with full depth */
+       onUpdate() { if (this.progress() >= .999) document.getElementById('xcZoom').style.filter = 'none'; },
        scrollTrigger: {trigger: sec, start: 'top 55%', end: 'top top', scrub: .4, invalidateOnRefresh: true}});
     for (let k = 1; k < n; k++) {
       const at = (k - 1) * 1.15;
