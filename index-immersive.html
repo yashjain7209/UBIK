@@ -1158,13 +1158,13 @@ html.logo-wait .hdr .logo{opacity:0}
       <h2 class="xs-h">Four businesses, <span>one promise:</span> healthier skin <span>in every direction.</span></h2>
     </div>
     <div class="xs-track" id="xsTrack">
-        <a class="xs-card" href="#therapy"><span class="xs-media"><img src="assets/clinical-dermatology.jpg" alt="Pink skin cells under the microscope" loading="eager" decoding="async" style="object-position:50% 45%"><span class="xs-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+        <a class="xs-card" href="#therapy"><span class="xs-media"><img src="assets/clinical-dermatology.jpg" alt="Pink skin cells under the microscope" loading="eager" decoding="async" style="object-position:50% 45%"></span>
           <span class="xs-t">Clinical Dermatology</span><span class="xs-cat">Prescription Care <i>&bull;</i> Specialised Therapies</span></a>
-        <a class="xs-card" href="#brands"><span class="xs-media"><img src="assets/dermocosmetics.jpg" alt="Woman with healthy skin holding a capsule and a glass of water" loading="eager" decoding="async" style="object-position:50% 30%"><span class="xs-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+        <a class="xs-card" href="#brands"><span class="xs-media"><img src="assets/dermocosmetics.jpg" alt="Woman with healthy skin holding a capsule and a glass of water" loading="eager" decoding="async" style="object-position:50% 30%"></span>
           <span class="xs-t">Dermocosmetics</span><span class="xs-cat">Everyday Skincare <i>&bull;</i> Nutraceuticals</span></a>
-        <a class="xs-card" href="#therapy"><span class="xs-media"><img src="assets/cosmetology-card.jpg" alt="Woman with glowing skin resting her chin on her arms beside skincare bottles" loading="eager" decoding="async" style="object-position:50% 40%"><span class="xs-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+        <a class="xs-card" href="#therapy"><span class="xs-media"><img src="assets/cosmetology-card.jpg" alt="Woman with glowing skin resting her chin on her arms beside skincare bottles" loading="eager" decoding="async" style="object-position:50% 40%"></span>
           <span class="xs-t">Professional Aesthetics &amp; Cosmetology</span><span class="xs-cat">Clinic Solutions <i>&bull;</i> Cosmetology</span></a>
-        <a class="xs-card" href="#derm"><span class="xs-media"><img src="assets/idoc-consult.webp" alt="Dermatologist guiding a patient with a tablet" loading="eager" decoding="async" style="object-position:50% 28%"><span class="xs-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span>
+        <a class="xs-card" href="#derm"><span class="xs-media"><img src="assets/idoc-consult.webp" alt="Dermatologist guiding a patient with a tablet" loading="eager" decoding="async" style="object-position:50% 28%"></span>
           <span class="xs-t">Practice Solutions</span><span class="xs-cat">Learning <i>&bull;</i> Branding <i>&bull;</i> Practice Growth</span></a>
     </div>
   </div>
@@ -1957,7 +1957,6 @@ html.logo-wait .hdr .logo{opacity:0}
       cards.forEach((c, i) => {
         const r = c.getBoundingClientRect();
         const out = Math.min(1, Math.max(0, (L - r.left) / r.width));      /* 0 in view -> 1 fully past the left edge */
-        c.style.transform = `scale(${(1 - .07 * out).toFixed(4)})`;
         c.style.opacity = (1 - .45 * out).toFixed(3);
         /* image drifts slightly inside its frame: a gentle sense of depth, not a parallax show */
         const mid = Math.max(-1, Math.min(1, (r.left + r.width / 2 - vw / 2) / vw));
