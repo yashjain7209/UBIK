@@ -1,28 +1,4 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
-/* Section 3: What we do, a simple side-by-side row that scrolls horizontally */
-.xs{position:relative;background:#fff;padding:clamp(80px,11vh,140px) 0}
-.xs .xs-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:clamp(32px,5vh,56px)}
-.xs-head .eyebrow{margin:0 0 18px;color:var(--red)}
-.xs-h{margin:0;max-width:18em;font-size:clamp(30px,3.6vw,56px);font-weight:600;line-height:1.08;letter-spacing:-.025em;color:var(--ink)}
-.xs-h span{color:#a3a3a3}
-.xs-nav{display:flex;gap:10px;flex:none}
-.xs-nav button{width:52px;height:52px;border-radius:50%;border:1px solid #dcdcdc;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .25s ease,border-color .25s ease,color .25s ease,opacity .25s ease}
-.xs-nav button:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:#fff}
-.xs-nav button:disabled{opacity:.35;cursor:default}
-.xs-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.xs-row{display:flex;gap:clamp(16px,1.8vw,28px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;
-  padding:0 var(--edge,32px) 4px;scroll-padding-inline:var(--edge,32px);cursor:grab}
-.xs-row::-webkit-scrollbar{display:none}
-.xs-row.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
-.xs-row.drag a{pointer-events:none}
-.xs-card{flex:0 0 clamp(280px,34vw,520px);scroll-snap-align:start;display:block;color:var(--ink);text-decoration:none}
-.xs-media{position:relative;display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#efe9df}
-.xs-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:scale .9s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none;user-select:none}
-.xs-card:hover .xs-media img,.xs-card:focus-visible .xs-media img{scale:1.04}
-.xs-t{display:block;margin-top:18px;font-size:clamp(18px,1.4vw,22px);font-weight:600;letter-spacing:-.01em;line-height:1.25}
-.xs-cat{display:block;margin-top:6px;font-size:15px;font-weight:500;color:var(--grey-2)}
-.xs-cat i{font-style:normal;margin:0 .45em;color:#bdbdbd}
-@media (max-width:760px){.xs-nav{display:none}.xs-card{flex-basis:80vw}.xs-row{cursor:auto}}
 </style></head><body>
 <title>UBIK Homepage Immersive</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -831,6 +807,30 @@ html.logo-wait .hdr .logo{opacity:0}
 .xv.static{height:auto}
 .xv.static .xv-stage{position:relative}
 .xv.static .xv-win{clip-path:none}
+/* Section 3: What we do, a simple side-by-side row that scrolls horizontally */
+.xs{position:relative;background:#fff;padding:clamp(80px,11vh,140px) 0}
+.xs .xs-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:clamp(32px,5vh,56px)}
+.xs-head .eyebrow{margin:0 0 18px;color:var(--red)}
+.xs-h{margin:0;max-width:18em;font-size:clamp(30px,3.6vw,56px);font-weight:600;line-height:1.08;letter-spacing:-.025em;color:var(--ink)}
+.xs-h span{color:#a3a3a3}
+.xs-nav{display:flex;gap:10px;flex:none}
+.xs-nav button{width:52px;height:52px;border-radius:50%;border:1px solid #dcdcdc;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .25s ease,border-color .25s ease,color .25s ease,opacity .25s ease}
+.xs-nav button:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:#fff}
+.xs-nav button:disabled{opacity:.35;cursor:default}
+.xs-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xs-row{display:flex;gap:clamp(16px,1.8vw,28px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  padding:0 var(--edge,32px) 4px;scroll-padding-inline:var(--edge,32px);cursor:grab}
+.xs-row::-webkit-scrollbar{display:none}
+.xs-row.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.xs-row.drag a{pointer-events:none}
+.xs-card{flex:0 0 clamp(280px,34vw,520px);scroll-snap-align:start;display:block;color:var(--ink);text-decoration:none}
+.xs-media{position:relative;display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#efe9df}
+.xs-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:scale .9s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none;user-select:none}
+.xs-card:hover .xs-media img,.xs-card:focus-visible .xs-media img{scale:1.04}
+.xs-t{display:block;margin-top:18px;font-size:clamp(18px,1.4vw,22px);font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.xs-cat{display:block;margin-top:6px;font-size:15px;font-weight:500;color:var(--grey-2)}
+.xs-cat i{font-style:normal;margin:0 .45em;color:#bdbdbd}
+@media (max-width:760px){.xs-nav{display:none}.xs-card{flex-basis:80vw}.xs-row{cursor:auto}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
