@@ -1618,8 +1618,13 @@ html.logo-wait .hdr .logo{opacity:0}
   (function(){
     const sec = $('#wwd'), pin = $('#xcPin'), T = $('#xcText'), I = $('#xcImg'); if (!sec || !pin || !T || !I) return;
     const n = 4, num = $('#xcNum'), bar = $('#xcBar'), stage = $('#xcStage');
-    const half = () => stage.getBoundingClientRect().height / (innerWidth <= 760 ? 4 : 2);
-    gsap.set([T, I], {z: () => -half(), rotationX: 0, transformOrigin: '50% 50%'});
+    /* the prisms' depth must match the faces' depth (half the panel height). Read it from layout, which is not
+       affected by the entrance zoom, and re-read it whenever the layout changes (resize, orientation, refresh);
+       a stale value makes the front faces render larger or smaller than their slot */
+    const half = () => stage.offsetHeight / (innerWidth <= 760 ? 4 : 2);
+    gsap.set([T, I], {rotationX: 0, transformOrigin: '50% 50%'});
+    const setDepth = () => gsap.set([T, I], {z: -half()});
+    setDepth(); ScrollTrigger.addEventListener('refresh', setDepth); addEventListener('resize', setDepth);
     const tl = gsap.timeline({scrollTrigger: {trigger: sec, pin: pin, start: 'top top',
       end: () => '+=' + Math.round(innerHeight * .7 * (n - 1) + innerHeight * .25), scrub: .9, anticipatePin: 1, invalidateOnRefresh: true,
       onUpdate: st => { const k = Math.min(n - 1, Math.round(st.progress * (n - 1) * 1.08)); num.textContent = '0' + (k + 1); bar.style.width = (25 + 75 * k / (n - 1)) + '%'; }}});
