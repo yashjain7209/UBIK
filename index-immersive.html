@@ -765,6 +765,10 @@ html.logo-wait .hdr .logo{opacity:0}
 
 /* Section 2 -> 3 hand-off: the cube composition grows towards the viewer as the section arrives */
 .xc-zoom{transform-origin:50% 50%;will-change:transform}
+
+/* Section 3: per-face shading during the turn (set from the scroll position) */
+.xc-face::after{content:"";position:absolute;inset:0;background:#1d1d1d;opacity:var(--sh,0);pointer-events:none}
+.xc-t > :not(.xc-mark){position:relative;z-index:0}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1568,24 +1572,38 @@ html.logo-wait .hdr .logo{opacity:0}
     const half = () => stage.getBoundingClientRect().height / (innerWidth <= 760 ? 4 : 2);
     gsap.set([T, I], {z: () => -half(), rotationX: 0, transformOrigin: '50% 50%'});
     const tl = gsap.timeline({scrollTrigger: {trigger: sec, pin: pin, start: 'top top',
-      end: () => '+=' + Math.round(innerHeight * .7 * (n - 1) + innerHeight * .25), scrub: .5, anticipatePin: 1, invalidateOnRefresh: true,
+      end: () => '+=' + Math.round(innerHeight * .7 * (n - 1) + innerHeight * .25), scrub: .9, anticipatePin: 1, invalidateOnRefresh: true,
       onUpdate: st => { const k = Math.min(n - 1, Math.round(st.progress * (n - 1) * 1.08)); num.textContent = '0' + (k + 1); bar.style.width = (25 + 75 * k / (n - 1)) + '%'; }}});
     /* entrance: while the section scrolls up into place, the composition grows from a smaller, slightly tilted
        state to full size; it lands exactly as the pin starts, so the cube interaction takes over without a break */
-    gsap.fromTo('#xcZoom', {scale: .55, rotationX: 16, y: () => -innerHeight * .1, transformPerspective: 1400, filter: 'blur(12px)'},
-      {scale: 1, rotationX: 0, y: 0, filter: 'blur(0px)', ease: 'power1.out', immediateRender: true,
-       /* the filter is removed entirely at the end so the cube's 3D faces render with full depth */
-       onUpdate() { if (this.progress() >= .999) document.getElementById('xcZoom').style.filter = 'none'; },
-       scrollTrigger: {trigger: sec, start: 'top 55%', end: 'top top', scrub: .4, invalidateOnRefresh: true}});
+    const zoom = document.getElementById('xcZoom');
+    const zin = gsap.timeline({scrollTrigger: {trigger: sec, start: 'top 55%', end: 'top top', scrub: .9, invalidateOnRefresh: true,
+      onUpdate: st => { if (st.progress >= .8) zoom.style.filter = 'none'; }}});
+    zin.fromTo(zoom, {scale: .55, rotationX: 16, y: () => -innerHeight * .1, transformPerspective: 1400},
+                     {scale: 1, rotationX: 0, y: 0, duration: 1, ease: 'expo.out', immediateRender: true}, 0)
+       /* blur eases out over the first 78%; by the time it is switched off it is already 0 */
+       .fromTo(zoom, {filter: 'blur(12px)'}, {filter: 'blur(0px)', duration: .78, ease: 'sine.inOut', immediateRender: true}, 0);
     for (let k = 1; k < n; k++) {
       const at = (k - 1) * 1.15;
       /* image leads, text follows a moment later; a slight pull back mid-turn shows the depth of the prism */
       tl.to(I, {rotationX: 90 * k, duration: 1, ease: 'power2.inOut'}, at)
         .to(T, {rotationX: 90 * k, duration: 1, ease: 'power2.inOut'}, at + .12)
-        .to(stage, {scale: .93, duration: .5, ease: 'power1.out'}, at)
-        .to(stage, {scale: 1, duration: .55, ease: 'power1.in'}, at + .55);
+        .to(stage, {scale: .94, duration: .55, ease: 'sine.inOut'}, at)
+        .to(stage, {scale: 1, duration: .55, ease: 'sine.inOut'}, at + .5);
     }
     tl.to({}, {duration: .3});
+    /* each face is lit by how directly it faces the viewer: turning away it dims and softens a touch,
+       turning in it brightens into focus, so outgoing and incoming services overlap with no pop */
+    const faces = [T, I].map(pr => ({pr, f: [...pr.querySelectorAll('.xc-face')]}));
+    const shade = () => faces.forEach(({pr, f}) => {
+      const rot = gsap.getProperty(pr, 'rotationX') || 0;
+      f.forEach((el, i) => {
+        const v = Math.max(0, Math.cos((rot - 90 * i) * Math.PI / 180));
+        el.style.setProperty('--sh', ((1 - v) * .38).toFixed(3));
+        el.style.filter = v > .995 ? 'none' : `blur(${((1 - v) * 3).toFixed(2)}px)`;
+      });
+    });
+    gsap.ticker.add(shade); shade();
   })();
 
   /* 04 What we do: card 1 fades up, then the other three slide out from behind it, left to right */
