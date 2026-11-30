@@ -765,6 +765,9 @@ html.logo-wait .hdr .logo{opacity:0}
 
 /* Section 2 -> 3 hand-off: the cube composition grows towards the viewer as the section arrives */
 .xc-zoom{transform-origin:50% 50%;will-change:transform}
+/* nothing from the turning cube may rise above the panels' top edge: the heading always stays clear */
+.xc-zoom{clip-path:inset(0 -100vw -100vh -100vw)}
+.xc-head{position:relative;z-index:2}
 
 /* Section 3: per-face shading during the turn (set from the scroll position) */
 .xc-face::after{content:"";position:absolute;inset:0;background:#1d1d1d;opacity:var(--sh,0);pointer-events:none}
