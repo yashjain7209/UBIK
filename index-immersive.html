@@ -801,12 +801,12 @@ html.logo-wait .hdr .logo{opacity:0}
 /* Section 2 -> 3: arrow-window film reveal */
 .xv{--pin:150vh;position:relative;height:calc(100vh + var(--pin));background:var(--xv-bg,#f4ebd7)}
 .xv-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.xv-win{position:absolute;inset:0;background:#1d1d1d;clip-path:polygon(50% 100%,50% 100%,50% 100%);will-change:clip-path}
+.xv-win{position:absolute;inset:0;background:#1d1d1d;--chev:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22148.109%20558.204%2077.503%2052.285%22%3E%3Cpath%20d%3D%22M175.845%20584.305L148.109%20608.828L148.109%20601.188C148.109%20594.081%20151.174%20587.319%20156.519%20582.634L184.175%20558.393L184.175%20565.821C184.175%20572.891%20181.142%20579.622%20175.845%20584.305Z%22%2F%3E%3Cpath%20d%3D%22M185.378%20565.825L185.378%20558.204L216.592%20583.82C222.302%20588.507%20225.612%20595.505%20225.612%20602.893L225.612%20610.489L194.408%20584.905C188.692%20580.218%20185.378%20573.216%20185.378%20565.825Z%22%2F%3E%3C%2Fsvg%3E");-webkit-mask-image:var(--chev),linear-gradient(rgba(0,0,0,var(--fill,0)),rgba(0,0,0,var(--fill,0)));mask-image:var(--chev),linear-gradient(rgba(0,0,0,var(--fill,0)),rgba(0,0,0,var(--fill,0)));-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:0 0,100% 100%;mask-size:0 0,100% 100%;-webkit-mask-position:50% 100%,0 0;mask-position:50% 100%,0 0}
 .xv-win video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 50%;will-change:transform;backface-visibility:hidden}
 @media (max-width:760px){.xv{--pin:110vh}}
 .xv.static{height:auto}
 .xv.static .xv-stage{position:relative}
-.xv.static .xv-win{clip-path:none}
+.xv.static .xv-win{-webkit-mask-image:none;mask-image:none}
 /* Section 3: What we do, a simple side-by-side row that scrolls horizontally */
 .xs{position:relative;background:#fff;padding:clamp(80px,11vh,140px) 0}
 .xs .xs-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:clamp(32px,5vh,56px)}
@@ -1824,15 +1824,14 @@ html.logo-wait .hdr .logo{opacity:0}
 
 <script>
 /* Section 2 -> 3: the arrow window.
-   The window is a UBIK arrowhead drawn as a clip-path polygon over a playing film. It rises at the foot of the
-   screen as Section 2 leaves, then grows at a steady perceived speed (exponential scale, tied to scroll) and
-   finally relaxes into the full screen. The film never restarts; only the window around it changes. */
+   The window is the UBIK logo's north chevron used as a mask over a playing film. It keeps its exact shape the
+   whole way: it rises at the foot of the screen, then grows steadily while the film inside zooms in with it.
+   In the last stretch the cream around it dissolves, so the film is left full screen. Nothing reshapes or jumps. */
 (function(){
   const sec = document.getElementById('xv'), stage = document.getElementById('xvStage'),
         win = document.getElementById('xvWin'), vid = document.getElementById('xvVid');
   if (!sec || !win || !vid) return;
 
-  /* play while near the viewport, pause when far away (never reloaded) */
   const play = () => { const r = vid.play(); if (r && r.catch) r.catch(() => {}); };
   if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play() : vid.pause()), {rootMargin: '100% 0px'}).observe(sec);
   else play();
@@ -1840,40 +1839,13 @@ html.logo-wait .hdr .logo{opacity:0}
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !window.gsap || !window.ScrollTrigger) { sec.classList.add('static'); return; }
 
-  /* --- the window is the logo's own north chevron (the same two blades as the UBIK mark), traced from its SVG
-         path and scaled to units of its width; x = 0 is the tip, AY a point just inside the blades below the tip --- */
-  const U = 77.503, OX = 184.78, OY = 558.204;
-  const H = (610.489 - OY) / U, AY = (562 - OY) / U;
-  const shape = (() => {
-    const P = (x, y) => [(x - OX) / U, (y - OY) / U];
-    const cub = (a, c1, c2, b, n, out) => { for (let i = 1; i <= n; i++) { const t = i / n, u = 1 - t;
-      out.push([u*u*u*a[0] + 3*u*u*t*c1[0] + 3*u*t*t*c2[0] + t*t*t*b[0], u*u*u*a[1] + 3*u*u*t*c1[1] + 3*u*t*t*c2[1] + t*t*t*b[1]]); } };
-    const pts = [P(148.109, 608.828), P(148.109, 601.188)];
-    cub(P(148.109, 601.188), P(148.109, 594.081), P(151.174, 587.319), P(156.519, 582.634), 10, pts);   /* left blade, outer edge */
-    pts.push(P(184.175, 558.393), P(185.378, 558.204), P(216.592, 583.82));                           /* over the tip */
-    cub(P(216.592, 583.82), P(222.302, 588.507), P(225.612, 595.505), P(225.612, 602.893), 10, pts);  /* right blade, outer edge */
-    pts.push(P(225.612, 610.489), P(194.408, 584.905));                                               /* right tip, inner edge */
-    cub(P(194.408, 584.905), P(188.692, 580.218), P(185.378, 573.216), P(185.378, 565.825), 10, pts);
-    pts.push(P(184.175, 565.821));                                                                    /* under the tip */
-    cub(P(184.175, 565.821), P(184.175, 572.891), P(181.142, 579.622), P(175.845, 584.305), 10, pts); /* left blade, inner edge */
-    /* resample evenly so the polygon has a fixed number of points */
-    const M = 220, seg = [], tot = (() => { let t = 0; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i+1)%pts.length];
-      const d = Math.hypot(b[0]-a[0], b[1]-a[1]); seg.push(d); t += d; } return t; })();
-    const out = []; let i = 0, acc = 0;
-    for (let k = 0; k < M; k++) { const want = tot * k / M; while (acc + seg[i] < want) { acc += seg[i]; i++; }
-      const a = pts[i], b = pts[(i+1)%pts.length], t = (want - acc) / seg[i]; out.push([a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t]); }
-    return out;
-  })();
-  /* direction of each point from the growth point, used to relax the window onto the screen edges */
-  const dirs = shape.map(([x, y]) => { const dx = x, dy = y - AY, l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; });
-
+  const AR = 52.285 / 77.503;                       /* chevron height / width */
   const cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
   const ss = t => t * t * (3 - 2 * t);
   const sio = t => .5 - .5 * Math.cos(Math.PI * t);
 
-  /* progress through the whole section (entering + held), smoothed like Section 2 */
   const st = {p: 0};
-  gsap.to(st, {p: 1, ease: 'none', scrollTrigger: {trigger: sec, start: 'top bottom', end: 'bottom bottom', scrub: .8, invalidateOnRefresh: true}});
+  gsap.to(st, {p: 1, ease: 'none', scrollTrigger: {trigger: sec, start: 'top bottom', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true}});
 
   let last = '';
   const render = () => {
@@ -1883,34 +1855,31 @@ html.logo-wait .hdr .logo{opacity:0}
     const e = cl(d / enter), q = cl((d - enter) / pinLen);
     const phone = vw <= 760;
 
-    /* size: small arrow on arrival, then exponential growth (steady "moving forward" feel) */
-    const H0 = Math.min(Math.max(96, vh * (phone ? .15 : .17)), 170), W0 = Math.min(H0 / H, vw * (phone ? .5 : .4));
-    const Wmax = Math.max(vw, vh) * 5;
-    const gt = cl(q / .78), g = .4 * gt + .6 * sio(gt);   /* starts growing at once, eases into the frame */
-    const W = W0 * (.45 + .55 * ss(e)) * Math.pow(Wmax / W0, g);
+    /* size: starts small, grows steadily (eased at both ends) to a little wider than the screen */
+    const W0 = Math.min(vw * (phone ? .42 : .2), 300), W1 = Math.max(vw, vh / AR) * 1.6;
+    const g = sio(cl(q / .85));
+    const W = (W0 * (.6 + .4 * ss(e))) * Math.pow(W1 / W0, g), Hh = W * AR;
 
-    /* position: wing tips sit just above the foot of the screen, then the growth point drifts to the centre */
+    /* position: blade tips just above the foot of the screen, gliding to the centre as it grows */
     const gap = vh * (phone ? .07 : .08);
-    const baseY = innerHeight - top - gap - (H - AY) * W;    /* stage coordinates, pinned to the viewport bottom */
-    const cy = baseY + (vh * .44 - baseY) * ss(cl(q / .6)), cx = vw / 2;
+    const y0 = innerHeight - top - gap - Hh;               /* top edge in stage coordinates while arriving */
+    const yc = (vh - Hh) / 2;
+    const y = y0 + (yc - y0) * ss(cl(q / .7)), x = (vw - W) / 2;
 
-    /* last stretch: every point relaxes onto the screen edge along its own direction, so the window becomes the frame */
-    const m = ss(cl((q - .5) / .3));
-    const pad = 2, ext = (dx, dy) => { const tx = dx > 0 ? (vw + pad - cx) / dx : dx < 0 ? (-pad - cx) / dx : 1e9,
-      ty = dy > 0 ? (vh + pad - cy) / dy : dy < 0 ? (-pad - cy) / dy : 1e9; return Math.min(tx, ty); };
-    let poly = '';
-    for (let k = 0; k < shape.length; k++) {
-      const [sx, sy] = shape[k]; let x = cx + sx * W, y = cy + (sy - AY) * W;
-      if (m > 0) { const [dx, dy] = dirs[k], t = ext(dx, dy); x += (cx + dx * t - x) * m; y += (cy + dy * t - y) * m; }
-      poly += (k ? ',' : '') + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px';
+    /* the cream around the arrow dissolves in the last stretch, leaving the film full screen */
+    const fill = ss(cl((q - .55) / .3));
+
+    const v = W.toFixed(1) + 'px ' + Hh.toFixed(1) + 'px,100% 100%|' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px,0 0|' + fill.toFixed(3);
+    if (v !== last) {
+      const [size, pos, f] = v.split('|');
+      win.style.webkitMaskSize = win.style.maskSize = size;
+      win.style.webkitMaskPosition = win.style.maskPosition = pos;
+      win.style.setProperty('--fill', f);
+      last = v;
     }
-    if (q >= .8) poly = 'inset(0)';
-    else poly = 'polygon(' + poly + ')';
-    if (poly !== last) { win.style.clipPath = poly; last = poly; }
-
-    /* the film drifts closer as the window opens: from a slight push-in back to its natural frame */
-    vid.style.transform = 'scale(' + (1.16 - .16 * ss(cl(q / .8))).toFixed(4) + ')';
-    win.style.opacity = (Math.min(1, e * 2.5)).toFixed(3);
+    /* the film zooms in together with the arrow */
+    vid.style.transform = 'scale(' + (1 + .28 * g).toFixed(4) + ')';
+    win.style.opacity = Math.min(1, e * 2.5).toFixed(3);
   };
   gsap.ticker.add(render);
   addEventListener('resize', () => { last = ''; render(); });
