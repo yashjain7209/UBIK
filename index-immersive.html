@@ -586,7 +586,7 @@ html.logo-wait .hdr .logo{opacity:0}
 
 /* ===================== Immersive version ===================== */
 /* Hero */
-.xh{position:relative;height:260vh;background:var(--white)}
+.xh{position:relative;height:360vh;background:var(--white);z-index:0}
 .xh-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .xh-bg{position:absolute;top:50%;right:max(-8vw,-140px);width:min(62vw,820px);aspect-ratio:1;transform:translateY(-44%);pointer-events:none;will-change:opacity}
 .xh-bg svg{width:100%;height:100%;overflow:visible}
@@ -682,7 +682,7 @@ html.logo-wait .hdr .logo{opacity:0}
 }
 
 /* ===== Section 2: cinematic introduction ===== */
-.xw{position:relative;background:radial-gradient(120% 90% at 50% 45%,#fbf6ea 0%,#f5ecd9 55%,#efe3ca 100%)}
+.xw{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;box-shadow:0 -30px 60px -20px rgba(29,29,29,.18);background:radial-gradient(120% 90% at 50% 45%,#fbf6ea 0%,#f5ecd9 55%,#efe3ca 100%)}
 .xw-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
 .xw-stage{position:absolute;inset:0;z-index:1;perspective:1000px;perspective-origin:50% 48%;transform-style:preserve-3d}
 .xw-img{position:absolute;margin:0;left:var(--cx);top:var(--cy);transform:translate(-50%,-50%);overflow:hidden;opacity:0;will-change:transform,opacity,filter;backface-visibility:hidden;box-shadow:0 40px 80px -40px rgba(60,40,10,.45)}
@@ -1735,7 +1735,7 @@ html.logo-wait .hdr .logo{opacity:0}
     l.setAttribute('x2', (r2 * Math.sin(r)).toFixed(1)); l.setAttribute('y2', (-r2 * Math.cos(r)).toFixed(1)); xt.appendChild(l); }
   function hero(){
     if (!xh || reduce) return;
-    const p = prog(xh), e = io(cl(p / .62));
+    const R = xh.getBoundingClientRect(), p = cl(-R.top / Math.max(1, R.height - 2 * innerHeight)), e = io(cl(p / .62));
     const P = pin.getBoundingClientRect(), r = slot.getBoundingClientRect();
     const t = (r.top - P.top) * (1 - e), l = (r.left - P.left) * (1 - e), b = (P.bottom - r.bottom) * (1 - e), rr = (P.right - r.right) * (1 - e);
     /* corners follow the CTA buttons' I-shape: top-right and bottom-left rounded, the others square.
