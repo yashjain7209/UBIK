@@ -736,6 +736,28 @@ html.logo-wait .hdr .logo{opacity:0}
   .xc-t h3{font-size:24px;margin-top:12px}.xc-t p{font-size:14px;margin-top:10px}
   .xc-head{align-items:center}
 }
+
+/* ===================== UBIK design system (immersive) =====================
+   One scale for every section: label, section heading, display, body. */
+:root{--fs-label:12px;--fs-h2:clamp(32px,3.6vw,56px);--fs-display:clamp(48px,7.2vw,116px);--fs-body:clamp(16px,1.08vw,18px)}
+.eyebrow{font-size:var(--fs-label);letter-spacing:.16em}
+.h2,.dx-h,.ta-h,.glob .h2,.m-intro .h2,.rail-head .h2,.wx-h{font-size:var(--fs-h2);line-height:1.06;letter-spacing:-.03em;font-weight:700}
+.xc-title,.xo-h{font-size:var(--fs-display);line-height:.94;letter-spacing:-.045em;font-weight:800}
+.xm-lines{font-size:clamp(34px,5.6vw,96px)}
+.lead,.dx-lead,.wx-sub,.two p,.m-text,.xc-t p,.xn-tx p,.glob .lead{font-size:var(--fs-body);line-height:1.6;max-width:52ch}
+.xc-t h3,.card.feature h3{font-size:clamp(26px,2.6vw,42px);line-height:1.06;letter-spacing:-.03em}
+.ta-head{margin-bottom:28px}
+
+/* Therapy areas: the names run as a slow marquee that speeds up with your scroll */
+.xmq{overflow:hidden;border-block:1px solid var(--hair);margin:0 0 28px;padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.xmq-in{display:flex;align-items:center;gap:28px;width:max-content;will-change:transform}
+.xmq-in span{font-size:clamp(22px,2.2vw,34px);font-weight:700;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.xmq-in svg{width:18px;height:18px;fill:var(--red);flex:none}
+/* tiles uncover from the bottom edge, one after another */
+.ta-card{clip-path:inset(0 0 0 0)}
+/* layered image reveals and parallax need overflow hidden on their frames */
+.glob .ph,.two .ph{overflow:hidden}
+.glob .ph img,.two .ph img{will-change:transform}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1172,6 +1194,7 @@ html.logo-wait .hdr .logo{opacity:0}
       <div><p class="eyebrow">For healthcare professionals</p><h2 class="ta-h">Every Concern. The Right Care.</h2></div>
       <a class="ta-link" href="#therapy">All therapy areas<svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
     </div>
+    <div class="xmq" aria-hidden="true"><div class="xmq-in" id="xmq"><span>Acne</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Pigmentation</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Hair and Scalp</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Psoriasis</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Eczema and Dermatitis</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Fungal Infections</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Ageing Skin</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Rosacea</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Vitiligo</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Urticaria</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Sun Protection</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Acne</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Pigmentation</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Hair and Scalp</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Psoriasis</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Eczema and Dermatitis</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Fungal Infections</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Ageing Skin</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Rosacea</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Vitiligo</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Urticaria</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Sun Protection</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg></div></div>
     <div class="ta-grid">
       <a class="ta-card img c-acne" href="#therapy"><img src="assets/acne.webp" alt="Woman in soft daylight with mild acne on her cheek" loading="lazy" style="object-position:60% 40%"><span class="ov"></span><span class="nm">01</span><span class="tt">Acne</span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
       <a class="ta-card img c-pig" href="#therapy"><img src="assets/clinical.jpg" alt="Dermatologist examining skin with a dermatoscope" loading="lazy"><span class="ov"></span><span class="nm">02</span><span class="tt">Pigmentation</span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
@@ -1497,7 +1520,7 @@ html.logo-wait .hdr .logo{opacity:0}
     const pairsN = 1 + Math.max(...imgs.map(f => +f.dataset.pair));
     const STEP = 1.4, FLY = 1.35;                       /* a new pair every STEP; each flight lasts FLY */
     const flyEnd = (pairsN - 1) * STEP + FLY;
-    const total = flyEnd + .9;                         /* + hold the statement, then fade and hand over */
+    const total = flyEnd + .3;                         /* brief hold on the statement, then the section scrolls away */
     const unit = () => window.innerHeight * .62;         /* scroll distance per timeline unit */
     const pre = .9;                                      /* units played while the section rises into view */
 
@@ -1526,8 +1549,8 @@ html.logo-wait .hdr .logo{opacity:0}
     tl.to('#xwCopy', {opacity: 1, filter: 'blur(0px)', duration: FLY * .55, ease: 'power2.out'}, FLY * .5);
 
     /* hold, then soften and hand over to the next section */
-    tl.to('#xwCopy', {opacity: 0, filter: 'blur(12px)', scale: .97, duration: .45, ease: 'power2.inOut'}, flyEnd + .25)
-      .to('#xwWash', {opacity: 1, duration: .45, ease: 'power1.inOut'}, flyEnd + .45);
+    /* no white wash: the pin releases and the cream section scrolls up, with What We Do rising right behind it */
+    tl.to({}, {duration: .3}, flyEnd);
   })();
 
   /* 04 What we do (immersive): text prism and image prism turn a quarter each step, the image prism a beat
@@ -1570,9 +1593,39 @@ html.logo-wait .hdr .logo{opacity:0}
     return () => cards.forEach(c => { c.style.zIndex = ''; c.style.willChange = ''; });
   });
 
+  /* ===== Section motions (immersive). Each section has its own idea; none moves its text. ===== */
+  /* Therapy areas: marquee drifts by itself and speeds up with scroll velocity, in either direction */
+  (function(){
+    const m = $('#xmq'); if (!m) return;
+    const loop = gsap.to(m, {xPercent: -50, duration: 48, ease: 'none', repeat: -1});
+    let boost = gsap.quickTo(loop, 'timeScale', {duration: .6, ease: 'power2.out'});
+    ScrollTrigger.create({trigger: '#therapy', start: 'top bottom', end: 'bottom top',
+      onUpdate: st => { const v = st.getVelocity() / 300; boost(Math.max(-6, Math.min(6, 1 + v))); setTimeout(() => boost(1), 120); }});
+  })();
+  /* Therapy tiles: uncover from the bottom edge, staggered */
+  gsap.fromTo('.ta-card', {clipPath: 'inset(100% 0% 0% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'power3.inOut', stagger: .07,
+    scrollTrigger: {trigger: '.ta-grid', start: 'top 80%'}});
+  /* Beyond the clinic: the service photo drifts a little slower than the page */
+  $$('#stage img').forEach(im => gsap.fromTo(im, {yPercent: -4}, {yPercent: 4, ease: 'none', scrollTrigger: {trigger: '#stage', start: 'top bottom', end: 'bottom top', scrub: true}}));
+  /* Science: photos settle with depth (parallax inside their frames) */
+  $$('.two .ph img').forEach(im => gsap.fromTo(im, {yPercent: -6, scale: 1.14}, {yPercent: 6, scale: 1.06, ease: 'none', scrollTrigger: {trigger: im.parentElement, start: 'top bottom', end: 'bottom top', scrub: true}}));
+  /* Brands: on desktop the product rail glides sideways as you scroll past */
+  gsap.matchMedia().add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
+    const r = $('#rail-br'); if (!r) return;
+    const st = ScrollTrigger.create({trigger: '#brands', start: 'top 70%', end: 'bottom 30%', scrub: true,
+      onUpdate: s => { r.scrollLeft = (r.scrollWidth - r.clientWidth) * s.progress; }});
+    return () => st.kill();
+  });
+  /* Global: the photo opens from the left edge, then drifts slowly */
+  (function(){
+    const ph = $('.glob .ph'), im = ph && ph.querySelector('img'); if (!ph || !im) return;
+    gsap.fromTo(ph, {clipPath: 'inset(0% 100% 0% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'power3.inOut', scrollTrigger: {trigger: ph, start: 'top 78%'}});
+    gsap.fromTo(im, {scale: 1.18, xPercent: -3}, {scale: 1.05, xPercent: 3, ease: 'none', scrollTrigger: {trigger: ph, start: 'top bottom', end: 'bottom top', scrub: true}});
+  })();
+
   /* 07 Film grows to full width */
   gsap.to('#filmMedia', {clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: {trigger: '.film', start: 'top 85%', end: 'top 5%', scrub: true}});
-  gsap.from('.film .over > *', {y: 30, stagger: .1, duration: 1, ease: 'expo.out', scrollTrigger: {trigger: '.film', start: 'top 55%'}});
+  gsap.from('.film .over > *', {opacity: 0, filter: 'blur(8px)', stagger: .1, duration: 1, ease: 'power2.out', scrollTrigger: {trigger: '.film', start: 'top 55%'}});
 
   /* 12 Footer compass: blades assemble as you reach the end, then the red needle follows the pointer */
   (function(){
@@ -1614,15 +1667,14 @@ html.logo-wait .hdr .logo{opacity:0}
       .fromTo(img, {scale: 1.18}, {scale: 1}, 0)
       .fromTo(lab, {y: 12}, {y: 0}, 0.4);
   });
-  gsap.from('.m-intro .h2', {y: 40, duration: 1.1, ease: 'expo.out', scrollTrigger: {trigger: '.mosaic', start: 'top 85%'}});
-  gsap.from('.m-text > *', {y: 24, duration: .9, ease: 'expo.out', stagger: .08, scrollTrigger: {trigger: '.m-text', start: 'top 90%'}});
+  gsap.from('.m-intro .h2', {opacity: 0, filter: 'blur(8px)', duration: 1, ease: 'power2.out', scrollTrigger: {trigger: '.mosaic', start: 'top 85%'}});
+  gsap.from('.m-text > *', {opacity: 0, duration: .9, ease: 'power2.out', stagger: .08, scrollTrigger: {trigger: '.m-text', start: 'top 90%'}});
 
   /* 08 Photos settle as they enter */
-  $$('.two .ph img').forEach(im => gsap.to(im, {scale: 1, ease: 'none', scrollTrigger: {trigger: im, start: 'top bottom', end: 'center center', scrub: true}}));
 
   /* Gentle rise for section headings (visible at rest) */
-  $$('.band .h2').forEach(h => gsap.from(h, {y: 36, duration: 1.1, ease: 'expo.out', scrollTrigger: {trigger: h, start: 'top 90%'}}));
-  $$('.ta-card, .pack, .card').forEach((el, i) => gsap.from(el, {y: 28, duration: .9, ease: 'expo.out', delay: (i % 4) * .06, scrollTrigger: {trigger: el, start: 'top 94%'}}));
+  $$('.band .h2, .dx-h, .ta-h').forEach(h => gsap.from(h, {opacity: 0, filter: 'blur(8px)', duration: 1, ease: 'power2.out', scrollTrigger: {trigger: h, start: 'top 88%'}}));
+  $$('.pack, .card').forEach((el, i) => gsap.from(el, {y: 28, duration: .9, ease: 'expo.out', delay: (i % 4) * .06, scrollTrigger: {trigger: el, start: 'top 94%'}}));
 
 
   window.addEventListener('load', () => ScrollTrigger.refresh());
@@ -1652,8 +1704,8 @@ html.logo-wait .hdr .logo{opacity:0}
     const P = pin.getBoundingClientRect(), r = slot.getBoundingClientRect();
     const t = (r.top - P.top) * (1 - e), l = (r.left - P.left) * (1 - e), b = (P.bottom - r.bottom) * (1 - e), rr = (P.right - r.right) * (1 - e);
     /* corners follow the CTA buttons' I-shape: top-right and bottom-left rounded, the others square.
-       The radius is half the window's height while it sits in the headline, easing to a soft 28px at full screen */
-    const rad = (r.height / 2) * (1 - e) + 28 * e;
+       The radius is half the window's height while it sits in the headline and eases to zero at full screen */
+    const rad = (r.height / 2) * Math.pow(1 - e, 1.5);   /* fully square once the film fills the screen */
     media.style.clipPath = `inset(${t.toFixed(1)}px ${rr.toFixed(1)}px ${b.toFixed(1)}px ${l.toFixed(1)}px round 0 ${rad.toFixed(1)}px 0 ${rad.toFixed(1)}px)`;
     type.style.opacity = (1 - cl((p - .18) / .3)).toFixed(3);
     bg.style.opacity = (1 - cl(p / .35)).toFixed(3);
