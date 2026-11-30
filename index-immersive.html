@@ -679,6 +679,39 @@ html.logo-wait .hdr .logo{opacity:0}
   .xh-over{position:relative;opacity:1;transform:none;color:var(--ink);padding-block:32px;pointer-events:auto}.xh-shade{display:none}
   .xm-lines .xl{opacity:1}.xm-lines .pl{width:1.75em;margin:0 .12em}
 }
+
+/* ===== Section 2: cinematic introduction ===== */
+.xw{position:relative;background:radial-gradient(120% 90% at 50% 45%,#fbf6ea 0%,#f5ecd9 55%,#efe3ca 100%)}
+.xw-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
+.xw-copy{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.xw-copy a{pointer-events:auto}
+.xw-eb{color:#8a7f6c}
+.xw-h{margin-top:22px;max-width:20ch;font-size:clamp(32px,4.4vw,68px);line-height:1.08;letter-spacing:-.03em;font-weight:700;color:var(--ink)}
+.xw-h span{color:var(--red)}
+.xw-cta{margin-top:36px}
+.xw-stage{position:absolute;inset:0;z-index:1}
+.xw-img{position:absolute;margin:0;overflow:hidden;opacity:0;will-change:transform,opacity,filter;box-shadow:0 30px 60px -30px rgba(60,40,10,.35)}
+.xw-img img{width:100%;height:100%;object-fit:cover;display:block}
+/* positions and sizes vary so the sequence reads as an editorial collage, never a slideshow */
+.p-tl{left:3%;  top:11%;  width:clamp(150px,16vw,270px); aspect-ratio:4/5}
+.p-br {right:6%; bottom:9%; width:clamp(195px,24.7vw,403px); aspect-ratio:4/3}
+.p-tr{right:6%; top:9%;  width:clamp(140px,15vw,250px); aspect-ratio:3/4}
+.p-bl {left:9%;  bottom:8%; width:clamp(182px,20.8vw,351px); aspect-ratio:1}
+.p-ml{left:2%;  top:40%;  width:clamp(150px,17vw,290px); aspect-ratio:4/3}
+.p-mr{right:3%; top:31%;  width:clamp(120px,13vw,220px); aspect-ratio:4/5}
+.p-tl2{left:14%; top:7%;   width:clamp(143px,14.3vw,247px); aspect-ratio:2/3}
+.p-br2{right:12%;bottom:6%; width:clamp(208px,26vw,429px); aspect-ratio:16/10}
+.p-tr2{right:4%;top:9%;   width:clamp(130px,14vw,240px); aspect-ratio:4/5}
+.p-bl2{left:6%;  bottom:12%;width:clamp(195px,22.1vw,364px); aspect-ratio:4/3}
+.p-t  {left:43%; top:4%;   width:clamp(130px,13vw,221px); aspect-ratio:1}
+.p-b{left:42%; bottom:2%; width:clamp(110px,10vw,180px); aspect-ratio:4/5}
+.xw-wash{position:absolute;inset:0;z-index:3;background:var(--white);opacity:0;pointer-events:none}
+@media (max-width:760px){
+  .xw-h{font-size:clamp(28px,8vw,40px)}
+  .xw-img{width:38vw!important}
+  .p-ml,.p-mr{top:auto}.p-ml{bottom:4%}.p-mr{top:6%}
+  .p-t{left:30%}.p-b{left:34%}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -990,21 +1023,29 @@ html.logo-wait .hdr .logo{opacity:0}
 
 
 
-<!-- 03 Who we are: hairline grid, centred statement, photos in offset cells -->
-<section class="who wg-sec" id="who">
-  <div class="wg">
-    <div class="c ca r1"></div><div class="c cb r1"></div><div class="c cc r1"></div>
-    <div class="c ca r2"></div>
-    <div class="c cb r2 mid">
-      <p class="eyebrow">Who we are</p>
-      <p class="statement" id="statement">We believe healthcare is beyond profession; <span class="red">it is a responsibility towards life.</span></p>
+<!-- 03 Who we are: cinematic introduction; pairs of photos bloom around a fixed central statement as you scroll -->
+<section class="xw" id="who" aria-label="Who we are">
+  <div class="xw-pin" id="xwPin">
+    <div class="xw-stage" aria-hidden="true">
+      <figure class="xw-img p-tl" data-pair="0"><img src="assets/idoc-consult.webp" alt="Dermatologist guiding a patient with a tablet" loading="lazy" decoding="async"></figure>
+      <figure class="xw-img p-br" data-pair="0"><img src="assets/science.jpg" alt="Scientist pipetting samples in a laboratory" loading="lazy" decoding="async"></figure>
+      <figure class="xw-img p-tr" data-pair="1"><img src="assets/intro2.jpg" alt="Dermatologist in her clinic" loading="lazy" decoding="async"></figure>
+      <figure class="xw-img p-bl" data-pair="1"><img src="assets/cells.webp" alt="Skin cells, close up" loading="lazy" decoding="async"></figure>
+      <figure class="xw-img p-ml" data-pair="2"><img src="assets/careers.jpg" alt="UBIK team planning at a whiteboard" loading="lazy" decoding="async"></figure>
+      <figure class="xw-img p-mr" data-pair="2"><img src="assets/portrait-sleek.webp" alt="Portrait of a woman with glowing skin" loading="lazy" decoding="async"></figure>
+      <figure class="xw-img p-tl2" data-pair="3"><img src="assets/dermatoscope.webp" alt="Dermatologist examining skin with a dermatoscope" loading="lazy" decoding="async"></figure>
+      <figure class="xw-img p-br2" data-pair="3"><img src="assets/investors.jpg" alt="Dermatologists at a workshop" loading="lazy" decoding="async"></figure>
+      <figure class="xw-img p-tr2" data-pair="4"><img src="assets/portrait-loose.webp" alt="Portrait of a woman resting her chin on her arms" loading="lazy" decoding="async"></figure>
+      <figure class="xw-img p-bl2" data-pair="4"><img src="assets/dermsplit.jpg" alt="Dermatologist in consultation with a patient" loading="lazy" decoding="async"></figure>
+      <figure class="xw-img p-t" data-pair="5"><img src="assets/quality.jpg" alt="Vials on a quality-check bench" loading="lazy" decoding="async"></figure>
+      <figure class="xw-img p-b" data-pair="5"><img src="assets/dermocosmetics.webp" alt="Woman holding a capsule and a glass of water" loading="lazy" decoding="async"></figure>
     </div>
-    <div class="c cc r2 ph ph-r"><img src="assets/intro2.jpg" alt="Dermatologist in her clinic" loading="lazy"></div>
-    <div class="c ca r3 ph ph-l"><img src="assets/science.jpg" alt="Scientist pipetting samples in a laboratory" loading="lazy" style="object-position:45% 50%"></div>
-    <div class="c cb r3 mid">
-      <div class="more"><a class="btn-brk" href="#wwd"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Our Story<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div>
+    <div class="xw-copy wrap" id="xwCopy">
+      <p class="eyebrow xw-eb">Who we are</p>
+      <h2 class="xw-h">We believe healthcare is beyond profession; <span>it is a responsibility towards life.</span></h2>
+      <div class="xw-cta"><a class="btn-brk" href="#wwd"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Our Story<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div>
     </div>
-    <div class="c cc r3"></div>
+    <div class="xw-wash" id="xwWash" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -1415,25 +1456,59 @@ html.logo-wait .hdr .logo{opacity:0}
   if (window.__preDone || !document.getElementById('pre')) heroIn();
   else { gsap.set('.xh-eb, .xh-h .ln', {opacity: 0}); window.__onPreDone = () => { gsap.set('.xh-eb, .xh-h .ln', {opacity: 1}); heroIn(); if (lenis) lenis.start(); ScrollTrigger.refresh(); }; }
 
-  /* 03 Who we are: the statement types itself out once; facts count up once */
-  const st = $('#statement');
-  const stText = st.textContent.replace(/\s+/g, ' ').trim();
-  st.setAttribute('aria-label', stText);
-  st.textContent = '';
-  /* Scroll-driven reveal: the whole statement sits dim; words brighten one after another, with a soft edge */
-  const wds = stText.split(' ').map((w, i, arr) => {
-    const s = document.createElement('span'); s.className = 'wd'; s.setAttribute('aria-hidden', 'true'); s.textContent = w;
-    st.appendChild(s); if (i < arr.length - 1) st.appendChild(document.createTextNode(' ')); return s;
-  });
-  const soft = 4, DIM = 0.2;
-  const paint = v => {
-    const x = v * (wds.length + soft);
-    wds.forEach((w, i) => { const t = Math.min(1, Math.max(0, (x - i) / soft)); w.style.opacity = (DIM + (1 - DIM) * t).toFixed(3); });
-  };
-  const prog = {v: 0}; paint(0);
-  gsap.to(prog, {v: 1, ease: 'none', onUpdate: () => paint(prog.v),
-    scrollTrigger: {trigger: st, start: 'top 85%', end: 'bottom 30%', scrub: 1.2}});
-  $$('.facts b').forEach(b => ScrollTrigger.create({trigger: b, start: 'top 88%', once: true, onEnter: () => countUp(b)}));
+  /* 03 Who we are: pinned, scrubbed montage. Six pairs of photos each blur into focus, then zoom past
+     the edges of the screen while the statement holds the centre; at the end the statement fades and the
+     section washes to white, handing over to What we do. Fully reversible when scrolling up. */
+  (function(){
+    const sec = $('#who'), pin = $('#xwPin'); if (!sec || !pin) return;
+    const imgs = $$('#who .xw-img');
+    /* keep every photo clear of the statement: if a photo's resting box would touch the text block,
+       slide it up or down (whichever is nearer) until there is a clear gap */
+    const clearText = () => {
+      const rg = document.createRange(); rg.selectNodeContents($('#who .xw-h'));
+      const h = rg.getBoundingClientRect(), e = $('#who .xw-eb').getBoundingClientRect(), c = $('#who .xw-cta').getBoundingClientRect(), P = pin.getBoundingClientRect();
+      const gap = 32, T = {l: Math.min(h.left, c.left) - gap, r: Math.max(h.right, c.right) + gap, t: e.top - gap, b: c.bottom + gap};
+      const midX = P.left + P.width / 2;
+      imgs.forEach(f => {
+        f.style.translate = '0px 0px';
+        const tr = f.style.transform; f.style.transform = 'none';
+        const r = f.getBoundingClientRect(); f.style.transform = tr;
+        if (r.right < T.l || r.left > T.r || r.bottom < T.t || r.top > T.b) return;
+        /* option 1: move up or down, staying inside the screen below the header */
+        let dy = (r.bottom - T.t) < (T.b - r.top) ? -(r.bottom - T.t) : (T.b - r.top);
+        const minT = P.top + 84, maxB = P.bottom - 8;
+        const vOk = r.top + dy >= minT && r.bottom + dy <= maxB;
+        /* option 2: move sideways towards the nearer edge; up to 35% of the photo may leave the screen */
+        const left = (r.left + r.right) / 2 < midX;
+        const dx = left ? (T.l - r.right) : (T.r - r.left);
+        const hOk = left ? (r.left + dx >= P.left - r.width * .35) : (r.right + dx <= P.right + r.width * .35);
+        if (vOk && (!hOk || Math.abs(dy) <= Math.abs(dx))) f.style.translate = `0px ${Math.round(dy)}px`;
+        else f.style.translate = `${Math.round(dx)}px 0px`;
+      });
+    };
+    clearText(); ScrollTrigger.addEventListener('refreshInit', clearText);
+    const pairsN = 1 + Math.max(...imgs.map(f => +f.dataset.pair));
+    const tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {
+      trigger: sec, pin: pin, start: 'top top', end: () => '+=' + Math.round(window.innerHeight * (pairsN * .9 + 1.2)),
+      scrub: .6, anticipatePin: 1, invalidateOnRefresh: true}});
+    const outward = el => {
+      /* direction from the centre of the screen to the photo, so photos always grow and leave away from the text */
+      const r = el.getBoundingClientRect(), cx = innerWidth / 2, cy = innerHeight / 2;
+      const dx = (r.left + r.width / 2) - cx, dy = (r.top + r.height / 2) - cy, d = Math.hypot(dx, dy) || 1;
+      return {x: dx / d, y: dy / d};
+    };
+    imgs.forEach(el => {
+      const k = +el.dataset.pair, at = k * .9 + (el.classList.contains('p-br') || el.classList.contains('p-bl') || el.classList.contains('p-mr') || el.classList.contains('p-br2') || el.classList.contains('p-bl2') || el.classList.contains('p-b') ? .08 : 0);
+      tl.fromTo(el, {opacity: 0, scale: .55, filter: 'blur(14px)', x: 0, y: 0},
+                    {opacity: 1, scale: 1, filter: 'blur(0px)', duration: .55, ease: 'power2.out'}, at)
+        .to(el, {scale: 2.1, opacity: 0, filter: 'blur(6px)',
+                 x: () => outward(el).x * innerWidth * .32, y: () => outward(el).y * innerHeight * .32,
+                 duration: .85, ease: 'power2.in'}, at + .55);
+    });
+    const endAt = pairsN * .9 + .4;
+    tl.to('#xwCopy', {opacity: 0, scale: .96, filter: 'blur(6px)', duration: .5, ease: 'power2.inOut'}, endAt)
+      .to('#xwWash', {opacity: 1, duration: .5, ease: 'power1.inOut'}, endAt + .25);
+  })();
 
   /* 04 What we do: card 1 fades up, then the other three slide out from behind it, left to right */
   gsap.matchMedia().add('(min-width: 1101px) and (prefers-reduced-motion: no-preference)', () => {
