@@ -603,7 +603,7 @@ html.logo-wait .hdr .logo{opacity:0}
 .xh-eb{margin-bottom:28px}
 .xh-h{font-size:clamp(44px,8.2vw,148px);line-height:.98;letter-spacing:-.045em;font-weight:800;color:var(--ink)}
 .xh-h .ln{display:block}
-.xh-slot{display:inline-block;width:1.9em;height:.78em;vertical-align:-.04em;margin:0 .06em}
+.xh-slot{display:inline-block;width:1.9em;height:.78em;border-radius:0 .39em 0 .39em;vertical-align:-.04em;margin:0 .06em}
 .xh-media{position:absolute;inset:0;z-index:2;clip-path:inset(50% 50% 50% 50%);will-change:clip-path}
 .xh-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .xh-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.35) 0%,rgba(14,14,14,0) 30%),linear-gradient(90deg,rgba(14,14,14,.62) 0%,rgba(14,14,14,.3) 48%,rgba(14,14,14,0) 80%);opacity:0}
@@ -1651,7 +1651,10 @@ html.logo-wait .hdr .logo{opacity:0}
     const p = prog(xh), e = io(cl(p / .62));
     const P = pin.getBoundingClientRect(), r = slot.getBoundingClientRect();
     const t = (r.top - P.top) * (1 - e), l = (r.left - P.left) * (1 - e), b = (P.bottom - r.bottom) * (1 - e), rr = (P.right - r.right) * (1 - e);
-    media.style.clipPath = `inset(${t.toFixed(1)}px ${rr.toFixed(1)}px ${b.toFixed(1)}px ${l.toFixed(1)}px)`;
+    /* corners follow the CTA buttons' I-shape: top-right and bottom-left rounded, the others square.
+       The radius is half the window's height while it sits in the headline, easing to a soft 28px at full screen */
+    const rad = (r.height / 2) * (1 - e) + 28 * e;
+    media.style.clipPath = `inset(${t.toFixed(1)}px ${rr.toFixed(1)}px ${b.toFixed(1)}px ${l.toFixed(1)}px round 0 ${rad.toFixed(1)}px 0 ${rad.toFixed(1)}px)`;
     type.style.opacity = (1 - cl((p - .18) / .3)).toFixed(3);
     bg.style.opacity = (1 - cl(p / .35)).toFixed(3);
     type.style.transform = `scale(${(1 + .06 * cl(p / .62)).toFixed(4)})`;
