@@ -2017,7 +2017,7 @@ html.logo-wait .hdr .logo{opacity:0}
   /* logo phase, played before everything else: 1) the mark grows at the centre of the screen, 2) it travels and
      settles into the left column (its right-hand chevron lands exactly where the large arrow lives), 3) the heading
      rises in line by line. The card part that follows is unchanged, just later on the same scroll. */
-  const LOGO = () => innerHeight * 1.35;
+  const LOGO = () => innerHeight * 1.2;
   const wrapL = document.getElementById('xbLogoWrap'), lg = document.getElementById('xbLogo'),
         others = [...pin.querySelectorAll('.xb-lg-o')], colL = pin.querySelector('.xb-l'), eb = s1.querySelector('.eyebrow'), h2 = s1.querySelector('.xb-h');
   /* wrap the heading's words so its lines can be revealed one by one (colours and weights untouched) */
@@ -2036,14 +2036,14 @@ html.logo-wait .hdr .logo{opacity:0}
   const VB = {x: 94.25, y: 558.167, w: 184.583, h: 185.833}, C = {x: 186.54, y: 651.08}, E = {x: 252.7, y: 651.08};
   const mix = (a, b, t) => a + (b - a) * t;
   const paintLogo = dRaw => {
-    const H = innerHeight, d = dRaw - H * .2, P = pin.getBoundingClientRect(), K = colL.getBoundingClientRect(), phone = innerWidth <= 760;
+    const H = innerHeight, d = dRaw - H * .1, P = pin.getBoundingClientRect(), K = colL.getBoundingClientRect(), phone = innerWidth <= 760;
     /* three continuous steps, each picking up exactly where the last one stopped (no gaps, nothing leaves the screen):
        u1 grows the whole mark at the centre; u2 carries the whole mark into the left column, where it sits complete;
        u3 lets the right-hand chevron grow into the large arrow while the other three fade, the pink softening to white */
     const u1 = ss(cl(d / (H * .3))), u2 = ss(cl((d - H * .3) / (H * .35))), u3 = ss(cl((d - H * .65) / (H * .4)));
     const kx = K.left - P.left + K.width / 2, ky = K.top - P.top + K.height / 2 + (phone ? 18 : 30);
     /* sizes in px per logo unit */
-    const s0 = (H * (phone ? .16 : .14)) / VB.h, sBig = (H * (phone ? .34 : .42)) / VB.h;
+    const s0 = (H * (phone ? .24 : .24)) / VB.h, sBig = (H * (phone ? .34 : .42)) / VB.h;
     const sMid = Math.min(K.width * .78, K.height * .62) / VB.w;
     const W = phone ? Math.min(innerWidth * .96, H * .56) : Math.min(K.width * 1.2, H * .76), sEnd = W / 77.503;
     const px = K.left - P.left + K.width * .46, py = ky;
@@ -2059,7 +2059,7 @@ html.logo-wait .hdr .logo{opacity:0}
     wrapL.style.visibility = d > 0 ? 'visible' : 'hidden';
     others.forEach(o => o.style.opacity = (1 - u3).toFixed(3));
     /* white covers Section 2 completely first; only then does the logo appear, so the two never overlap */
-    pin.style.backgroundColor = `rgba(255,255,255,${ss(cl(dRaw / (H * .2))).toFixed(3)})`;
+    pin.style.backgroundColor = `rgba(255,255,255,${ss(cl(dRaw / (H * .1))).toFixed(3)})`;
     /* the column's soft pink comes in as the mark arrives; the mark's pink softens to the arrow's white as it grows */
     const c = u2, w3 = u3;
     colL.style.backgroundColor = c > 0 ? `rgb(${Math.round(mix(255, 248, c))},${Math.round(mix(255, 238, c))},${Math.round(mix(255, 240, c))})` : 'transparent';
@@ -2068,7 +2068,7 @@ html.logo-wait .hdr .logo{opacity:0}
     const ins = [K.top - P.top, P.right - K.right, P.bottom - K.bottom, K.left - P.left].map(v => Math.max(0, v) * u2);
     wrapL.style.clipPath = `inset(${ins.map(v => v.toFixed(1) + 'px').join(' ')})`;
     /* heading: one line after another, a short rise and a fade, starting as the mark settles in the column */
-    const h0 = H * .6, gap = H * .07, dur = H * .2;
+    const h0 = H * .5, gap = H * .06, dur = H * .2;
     lines.forEach((ln, i) => { const t = ss(cl((d - h0 - i * gap) / dur));
       ln.forEach(w => { w.style.opacity = t.toFixed(3); w.style.transform = `translateY(${((1 - t) * 26).toFixed(1)}px)`; }); });
   };
@@ -2086,8 +2086,8 @@ html.logo-wait .hdr .logo{opacity:0}
     const d = d0 - LOGO(), t = cl((d - hold()) / trans()), e = ss(t);
     /* the three other chevrons step back as the cards arrive, leaving the single arrow */
 
-    gsap.set(s1, {y: -innerHeight * .3 * e, opacity: cl(1 - t * 1.8)});
-    gsap.set(track, {opacity: cl(t * 1.8 - .5), y: innerHeight * .22 * (1 - e), x: -cl((d - hold() - trans()) / Math.max(1, dist())) * dist()});
+    gsap.set(s1, {y: -innerHeight * .3 * e, opacity: cl(1 - t * 2.5)});
+    gsap.set(track, {opacity: cl(t * 2 - .6), y: innerHeight * .22 * (1 - e), x: -cl((d - hold() - trans()) / Math.max(1, dist())) * dist()});
     if (media) gsap.set(media, {filter: `blur(${(22 * (1 - e)).toFixed(2)}px)`, scale: 1.06 - .06 * e});
     const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 1;
     const k = Math.min(cards.length - 1, Math.max(0, Math.round(Math.max(0, d - hold() - trans()) / step)));
