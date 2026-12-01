@@ -911,6 +911,10 @@ html.logo-wait .hdr .logo{opacity:0}
 .xg-ln > i{display:block;font-style:normal;will-change:transform}
 
 @media (max-width:760px){.xg-box{left:0;top:20%;width:100%;height:40%;padding:0 22px}.xg-h{font-size:clamp(26px,7.4vw,34px)}}
+/* Sticky header: no drop shadow; a clean frosted bar with a fine hairline edge */
+.hdr.solid .main{box-shadow:none!important;border:1px solid rgba(29,29,29,.08)!important;background:rgba(255,255,255,.8)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5)}
+.hdr.solid.open .main{background:var(--ink)!important;border-color:transparent!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">

@@ -886,6 +886,10 @@ html.logo-wait .hdr .logo{opacity:0}
   .xb-track{top:45%;--pad:20px;--gap:16px}
   .xb-cm{width:min(100%,calc((66svh - 120px) * 1.5))}
 }
+/* Sticky header: no drop shadow; a clean frosted bar with a fine hairline edge */
+.hdr.solid .main{box-shadow:none!important;border:1px solid rgba(29,29,29,.08)!important;background:rgba(255,255,255,.8)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5)}
+.hdr.solid.open .main{background:var(--ink)!important;border-color:transparent!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
