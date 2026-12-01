@@ -870,7 +870,7 @@ html.logo-wait .hdr .logo{opacity:0}
 .xb-h{margin:0;max-width:13em;font-size:clamp(34px,4.2vw,66px);font-weight:600;line-height:1.07;letter-spacing:-.025em;color:var(--ink)}
 .xb-h span:not(.xb-w){color:var(--red)}
 .xb-h .xb-w{display:inline-block;color:inherit;will-change:transform,opacity}
-.xb-track{--pad:clamp(32px,5vw,90px);--gap:28px;position:absolute;left:0;top:calc(50% + 40px);translate:0 -50%;display:flex;gap:0;padding-left:var(--pad);opacity:0;will-change:transform,opacity}
+.xb-track{--pad:clamp(32px,5vw,90px);--gap:20px;position:absolute;left:0;top:calc(50% + 40px);translate:0 -50%;display:flex;gap:0;padding-left:var(--pad);opacity:0;will-change:transform,opacity}
 .xb-card{flex:0 0 var(--slot,75vw);width:var(--slot,75vw);box-sizing:border-box;padding:0 var(--gap) 0 0;display:block;color:var(--ink);text-decoration:none}
 .xb-cm{position:relative;display:block;width:min(100%,calc((100svh - 260px) * 1.5));aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:#efe9df}
 .xb-cm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .9s cubic-bezier(.2,.7,.2,1)}
@@ -2075,7 +2075,10 @@ html.logo-wait .hdr .logo{opacity:0}
   /* one card per screen: each card's slot is exactly as wide as the right-hand area */
   /* each slot = the visible content width plus a small gap, so one card fills the view and the next waits just off-screen */
   const pv = n => parseFloat(getComputedStyle(track).getPropertyValue(n)) || 0;
-  const fit = () => track.style.setProperty('--slot', (R.clientWidth - 2 * pv('padding-left') + pv('--gap')) + 'px');
+  const fit = () => { const cm = cards[0] && cards[0].querySelector('.xb-cm');
+    /* slot = the image's real width + the gap, so the space between images stays small on every screen size */
+    track.style.setProperty('--slot', (R.clientWidth - 2 * pv('padding-left') + pv('--gap')) + 'px');
+    if (cm) track.style.setProperty('--slot', (cm.getBoundingClientRect().width + pv('--gap')) + 'px'); };
   fit(); ScrollTrigger.addEventListener('refreshInit', fit); addEventListener('resize', fit);
   const dist = () => { const last = cards[cards.length - 1]; return Math.max(0, last.offsetLeft + last.offsetWidth - pv('--gap') + pv('padding-left') - R.clientWidth); };
   const total = () => LOGO() + hold() + trans() + dist();
@@ -2087,7 +2090,8 @@ html.logo-wait .hdr .logo{opacity:0}
     /* the three other chevrons step back as the cards arrive, leaving the single arrow */
 
     gsap.set(s1, {y: -innerHeight * .3 * e, opacity: cl(1 - t * 1.8)});
-    gsap.set(track, {opacity: cl(t * 1.8 - .5), y: innerHeight * .22 * (1 - e), x: -cl((d - hold() - trans()) / Math.max(1, dist())) * dist()});
+    /* the cards settle into their centred line early in the hand-over and stay there; they never wait low on screen */
+    gsap.set(track, {opacity: cl(t * 1.8 - .5), y: innerHeight * .12 * (1 - ss(cl(t / .6))), x: -cl((d - hold() - trans()) / Math.max(1, dist())) * dist()});
     if (media) gsap.set(media, {filter: `blur(${(22 * (1 - e)).toFixed(2)}px)`, scale: 1.06 - .06 * e});
     const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 1;
     const k = Math.min(cards.length - 1, Math.max(0, Math.round(Math.max(0, d - hold() - trans()) / step)));
