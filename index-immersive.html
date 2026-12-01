@@ -850,6 +850,41 @@ html.logo-wait .hdr .logo{opacity:0}
 .ux-cur svg{width:23px;height:34px;fill:#fff;translate:1px 0;overflow:visible}
 @media (hover:hover) and (pointer:fine){.ux-cur-zone .xs-card{cursor:none}}
 @media (hover:none),(pointer:coarse){.ux-cur{display:none}}
+/* 03c Four businesses: split screen, photo left, words right */
+.xb{position:relative;background:#fff}
+.xb-pin{position:relative;height:100vh;height:100svh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.xb-l{position:relative;background:#f8eef0;overflow:hidden}
+.xb-arc{position:absolute;left:-60%;top:50%;width:150%;aspect-ratio:1;translate:0 -50%;border-radius:50%;background:#fff}
+.xb-media{position:absolute;left:50%;top:calc(50% + 40px);width:min(64%,440px);aspect-ratio:4/5;translate:-50% -50%;border-radius:18px;overflow:hidden;
+  box-shadow:0 40px 80px -40px rgba(60,20,30,.35);will-change:filter,transform}
+.xb-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.xb-media img[data-i="0"]{opacity:1}
+.xb-r{position:relative;display:flex;align-items:center;padding:96px max(32px,var(--gut-r,32px)) 40px clamp(32px,6vw,110px)}
+.xb-s1,.xb-s2{position:absolute;left:clamp(32px,6vw,110px);right:max(32px,var(--gut-r,32px));top:calc(50% + 40px);translate:0 -50%;will-change:transform,opacity}
+.xb-s1 .eyebrow{margin:0 0 20px;color:var(--red)}
+.xb-h{margin:0;max-width:12em;font-size:clamp(34px,3.9vw,62px);font-weight:600;line-height:1.07;letter-spacing:-.025em;color:var(--ink)}
+.xb-h span{color:#a3a3a3}
+.xb-s2{opacity:0}
+.xb-lead{margin:0 0 clamp(24px,4vh,40px);max-width:30em;font-size:clamp(17px,1.35vw,21px);line-height:1.5;color:var(--grey-2)}
+.xb-list{list-style:none;margin:0;padding:0;border-top:1px solid #ececec}
+.xb-list li{display:flex;gap:18px;align-items:baseline;padding:clamp(12px,2vh,20px) 0;border-bottom:1px solid #ececec;opacity:.32;transition:opacity .45s ease}
+.xb-list li.on{opacity:1}
+.xb-list i{font-style:normal;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--red);min-width:22px}
+.xb-list b{display:block;font-size:clamp(19px,1.6vw,26px);font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.xb-list em{display:block;margin-top:4px;font-style:normal;font-size:15px;color:var(--grey-2)}
+@media (max-width:760px){
+  .xb-pin{grid-template-columns:1fr;grid-template-rows:42% 58%}
+  .xb-media{width:auto;height:72%;top:calc(50% + 34px)}
+  .xb-r{padding:20px 20px 28px}
+  .xb-s1,.xb-s2{left:20px;right:20px;top:50%}
+  .xb-h{font-size:clamp(28px,8vw,40px)}
+  .xb-lead{font-size:15px;margin-bottom:16px}
+  .xb-list li{padding:9px 0}.xb-list em{display:none}
+}
+/* Section 3 now follows this section, so its own heading steps aside (kept for screen readers) */
+.xs.pinned .xs-head{height:0;margin:0;overflow:hidden}
+.xs.pinned .xs-head > div:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.xs.pinned .xs-media{height:min(calc(var(--cw) * .75),calc(100svh - 250px))}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1168,6 +1203,37 @@ html.logo-wait .hdr .logo{opacity:0}
 </section>
 
 <!-- 04 What we do: a horizontal showcase; the page scrolls down, the four businesses slide in from the right -->
+<!-- 03c Four businesses: image on the left, words on the right. The promise first, over a soft-focus photo;
+     as you scroll it rises away, the photo sharpens and the four businesses are named one by one -->
+<section class="xb" id="xb" aria-label="Four businesses">
+  <div class="xb-pin" id="xbPin">
+    <div class="xb-l" aria-hidden="true">
+      <div class="xb-arc"></div>
+      <div class="xb-media" id="xbMedia">
+        <img src="assets/biz-clinical.jpg" alt="" loading="eager" decoding="async" style="object-position:50% 50%" data-i="0">
+        <img src="assets/biz-dermocosmetics.jpg" alt="" loading="eager" decoding="async" style="object-position:45% 40%" data-i="1">
+        <img src="assets/biz-cosmetology.jpg" alt="" loading="eager" decoding="async" style="object-position:50% 45%" data-i="2">
+        <img src="assets/biz-practice.jpg" alt="" loading="eager" decoding="async" style="object-position:42% 40%" data-i="3">
+      </div>
+    </div>
+    <div class="xb-r">
+      <div class="xb-s1" id="xbS1">
+        <p class="eyebrow">What We Do</p>
+        <h2 class="xb-h">Four businesses, <span>one promise:</span> healthier skin <span>in every direction.</span></h2>
+      </div>
+      <div class="xb-s2" id="xbS2">
+        <p class="xb-lead">Skin rarely has a single answer. So we built four businesses around it, each with its own expertise, all working towards the same goal.</p>
+        <ol class="xb-list" id="xbList">
+          <li><i>01</i><span><b>Clinical Dermatology</b><em>Specialised prescription care for skin and hair concerns.</em></span></li>
+          <li><i>02</i><span><b>Dermocosmetics</b><em>Thoughtful everyday skincare and nutraceuticals.</em></span></li>
+          <li><i>03</i><span><b>Professional Aesthetics &amp; Cosmetology</b><em>Clinic-grade solutions for skincare professionals.</em></span></li>
+          <li><i>04</i><span><b>Practice Solutions</b><em>Learning, branding and tools that help practices grow.</em></span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="xs" id="wwd" aria-label="What we do">
   <div class="wrap xs-head" id="xsHead">
     <div>
@@ -1177,10 +1243,10 @@ html.logo-wait .hdr .logo{opacity:0}
     <div class="xs-nav"><button type="button" id="xsPrev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" id="xsNext" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
   </div>
   <div class="xs-row" id="xsRow">
-    <a class="xs-card" href="#therapy"><span class="xs-media"><img src="assets/clinical-dermatology.jpg" alt="Pink skin cells under the microscope" loading="eager" decoding="async" style="object-position:50% 45%"></span><span class="xs-t">Clinical Dermatology</span><span class="xs-cat">Prescription Care <i>&bull;</i> Specialised Therapies</span></a>
-    <a class="xs-card" href="#brands"><span class="xs-media"><img src="assets/dermocosmetics.jpg" alt="Woman with healthy skin holding a capsule and a glass of water" loading="eager" decoding="async" style="object-position:50% 30%"></span><span class="xs-t">Dermocosmetics</span><span class="xs-cat">Everyday Skincare <i>&bull;</i> Nutraceuticals</span></a>
-    <a class="xs-card" href="#therapy"><span class="xs-media"><img src="assets/cosmetology-card.jpg" alt="Woman with glowing skin resting her chin on her arms beside skincare bottles" loading="eager" decoding="async" style="object-position:50% 40%"></span><span class="xs-t">Professional Aesthetics &amp; Cosmetology</span><span class="xs-cat">Clinic Solutions <i>&bull;</i> Cosmetology</span></a>
-    <a class="xs-card" href="#derm"><span class="xs-media"><img src="assets/idoc-consult.webp" alt="Dermatologist guiding a patient with a tablet" loading="eager" decoding="async" style="object-position:50% 28%"></span><span class="xs-t">Practice Solutions</span><span class="xs-cat">Learning <i>&bull;</i> Branding <i>&bull;</i> Practice Growth</span></a>
+    <a class="xs-card" href="#therapy"><span class="xs-media"><img src="assets/biz-clinical.jpg" alt="Pink skin cells under the microscope" loading="eager" decoding="async" style="object-position:50% 45%"></span><span class="xs-t">Clinical Dermatology</span><span class="xs-cat">Prescription Care <i>&bull;</i> Specialised Therapies</span></a>
+    <a class="xs-card" href="#brands"><span class="xs-media"><img src="assets/biz-dermocosmetics.jpg" alt="Woman with healthy skin holding a capsule and a glass of water" loading="eager" decoding="async" style="object-position:50% 30%"></span><span class="xs-t">Dermocosmetics</span><span class="xs-cat">Everyday Skincare <i>&bull;</i> Nutraceuticals</span></a>
+    <a class="xs-card" href="#therapy"><span class="xs-media"><img src="assets/biz-cosmetology.jpg" alt="Woman with glowing skin resting her chin on her arms beside skincare bottles" loading="eager" decoding="async" style="object-position:50% 40%"></span><span class="xs-t">Professional Aesthetics &amp; Cosmetology</span><span class="xs-cat">Clinic Solutions <i>&bull;</i> Cosmetology</span></a>
+    <a class="xs-card" href="#derm"><span class="xs-media"><img src="assets/biz-practice.jpg" alt="Dermatologist guiding a patient with a tablet" loading="eager" decoding="async" style="object-position:50% 35%"></span><span class="xs-t">Practice Solutions</span><span class="xs-cat">Learning <i>&bull;</i> Branding <i>&bull;</i> Practice Growth</span></a>
   </div>
 </section>
 
@@ -1954,6 +2020,38 @@ html.logo-wait .hdr .logo{opacity:0}
   /* the cards move under a still mouse while the page scrolls, so re-check on scroll too */
   addEventListener('scroll', over, {passive: true});
   document.addEventListener('mouseleave', () => cur.classList.remove('on'));
+})();
+</script>
+<script>
+/* 03c Four businesses: one pin, one scrubbed timeline.
+   1. the promise sits on the right while the photo on the left is soft
+   2. scrolling on, the promise rises away, the photo comes into focus and the list rises into place
+   3. each business lights up in turn and the photo changes to match; then the cards slide in (Section 3) */
+(function(){
+  const sec = document.getElementById('xb'); if (!sec || !window.gsap || !window.ScrollTrigger) return;
+  const s1 = document.getElementById('xbS1'), s2 = document.getElementById('xbS2'), media = document.getElementById('xbMedia');
+  const pics = [...media.querySelectorAll('img')], items = [...sec.querySelectorAll('.xb-list li')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { gsap.set(s1, {opacity: 0}); gsap.set(s2, {opacity: 1}); items.forEach(li => li.classList.add('on')); return; }
+
+  gsap.set(media, {filter: 'blur(22px)', scale: 1.06});
+  const tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: sec, pin: '#xbPin', start: 'top top',
+    end: () => '+=' + Math.round(innerHeight * 2.2), scrub: .8, anticipatePin: 1, invalidateOnRefresh: true,
+    onUpdate: st => {
+      const k = st.progress < .5 ? -1 : Math.min(items.length - 1, Math.floor((st.progress - .5) / .5 * items.length));
+      items.forEach((li, i) => li.classList.toggle('on', i === k || (k < 0)));
+    }}});
+  tl.to({}, {duration: .18})                                                               /* 1. hold the promise */
+    .to(s1, {y: () => -innerHeight * .3, opacity: 0, duration: .18, ease: 'power1.in'}, .18) /* 2. it rises away */
+    .fromTo(s2, {y: () => innerHeight * .3, opacity: 0}, {y: 0, opacity: 1, duration: .24, ease: 'power2.out'}, .34)
+    .to(media, {filter: 'blur(0px)', scale: 1, duration: .32, ease: 'power1.out'}, .18);
+  /* 3. photo follows the highlighted business */
+  for (let i = 1; i < pics.length; i++) tl.to(pics[i], {opacity: 1, duration: .06}, .5 + (i / pics.length) * .5 - .03);
+  tl.to({}, {duration: .02}, 1);
+  /* pins must be measured top to bottom so each one accounts for the space added by the pins above it */
+  ScrollTrigger.sort((a, b) => { const ea = a.trigger || a.pin, eb = b.trigger || b.pin;
+    if (!ea || !eb || ea === eb) return 0; return ea.compareDocumentPosition(eb) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
+  ScrollTrigger.refresh();
 })();
 </script>
 </body></html>
