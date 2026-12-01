@@ -851,8 +851,8 @@ html.logo-wait .hdr .logo{opacity:0}
 
 @media (hover:none),(pointer:coarse){.ux-cur{display:none}}
 /* 03c What we do: narrow photo column left, wide sliding cards right */
-.xb{position:relative;background:#fff}
-.xb-pin{position:relative;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(220px,25%) 1fr;overflow:hidden}
+.xb{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;background:transparent}
+.xb-pin{position:relative;height:100vh;height:100svh;background:#fff;display:grid;grid-template-columns:minmax(220px,25%) 1fr;overflow:hidden}
 .xb-l{position:relative;background:#f8eef0;overflow:hidden}
 .xb-logo-wrap{position:absolute;inset:0;z-index:3;pointer-events:none}
 .xb-logo{position:absolute;left:0;top:0;width:0;height:auto;overflow:visible;fill:var(--red);opacity:0;will-change:transform}
@@ -868,7 +868,7 @@ html.logo-wait .hdr .logo{opacity:0}
 .xb-s1{position:absolute;left:clamp(32px,5vw,90px);right:max(32px,var(--gut-r,32px));top:calc(50% + 40px);translate:0 -50%;will-change:transform,opacity}
 .xb-s1 .eyebrow{margin:0 0 20px;color:var(--red)}
 .xb-h{margin:0;max-width:13em;font-size:clamp(34px,4.2vw,66px);font-weight:600;line-height:1.07;letter-spacing:-.025em;color:var(--ink)}
-.xb-h span:not(.xb-w){color:#a3a3a3}
+.xb-h span:not(.xb-w){color:#f4a6ba}
 .xb-h .xb-w{display:inline-block;color:inherit;will-change:transform,opacity}
 .xb-track{--pad:clamp(32px,5vw,90px);--gap:28px;position:absolute;left:0;top:calc(50% + 40px);translate:0 -50%;display:flex;gap:0;padding-left:var(--pad);opacity:0;will-change:transform,opacity}
 .xb-card{flex:0 0 var(--slot,75vw);width:var(--slot,75vw);box-sizing:border-box;padding:0 var(--gap) 0 0;display:block;color:var(--ink);text-decoration:none}
@@ -2049,12 +2049,14 @@ html.logo-wait .hdr .logo{opacity:0}
     const ax = mix(C.x, E.x, u2), ay = mix(C.y, E.y, u2), tx = mix(cx, px, u2), ty = mix(cy, py, u2);
     lg.style.width = (VB.w * sc).toFixed(2) + 'px';
     lg.style.transform = `translate(${(tx - (ax - VB.x) * sc).toFixed(2)}px,${(ty - (ay - VB.y) * sc).toFixed(2)}px)`;
-    lg.style.opacity = cl(d / (H * .12)).toFixed(3);
+    lg.style.opacity = cl(d / (H * .06)).toFixed(3);
+    /* the white of this section fades in over Section 2 as it leaves, so there is no empty screen in between */
+    pin.style.backgroundColor = `rgba(255,255,255,${ss(cl(d / (H * .3))).toFixed(3)})`;
     /* the brand pink settles into the soft white of the column as it lands */
     const c = ss(cl((u2 - .55) / .45));
     lg.style.fill = `rgba(${Math.round(mix(237, 255, c))},${Math.round(mix(22, 255, c))},${Math.round(mix(81, 255, c))},${mix(1, .6, c).toFixed(3)})`;
     /* no pink panel while the logo is on show: the column stays white and its soft pink comes in only as the logo lands */
-    colL.style.backgroundColor = `rgb(${Math.round(mix(255, 248, c))},${Math.round(mix(255, 238, c))},${Math.round(mix(255, 240, c))})`;
+    colL.style.backgroundColor = c > 0 ? `rgb(${Math.round(mix(255, 248, c))},${Math.round(mix(255, 238, c))},${Math.round(mix(255, 240, c))})` : 'transparent';
     /* the column frames it once it arrives */
     const ins = [K.top - P.top, P.right - K.right, P.bottom - K.bottom, K.left - P.left].map(v => Math.max(0, v) * u2);
     wrapL.style.clipPath = `inset(${ins.map(v => v.toFixed(1) + 'px').join(' ')})`;
