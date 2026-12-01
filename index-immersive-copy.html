@@ -2184,15 +2184,19 @@ html.logo-wait .hdr .logo{opacity:0}
   const paint = () => {
     const g = innerWidth <= 760 ? M : D, cw = sec.clientWidth / g.cols, rh = sec.clientHeight / g.rows;
     /* hold, change, hold, change, hold */
-    const f = pr.p * 2, n = Math.min(1, Math.floor(f)), t = ss(cl(((f - n) - .25) / .5));
+    /* each change uses most of its stretch of scroll and eases in and out gently (sine), so the blocks glide between shapes;
+       the picture follows the text panel a moment later, so the two read as one soft, connected movement */
+    const f = pr.p * 2, n = Math.min(1, Math.floor(f)), u = f - n;
+    const ease = (x) => .5 - .5 * Math.cos(Math.PI * cl(x));
     [T, P].forEach((el, k) => {
+      const t = ease((u - .1 - k * .06) / .74);
       const a = g.L[n][k], b = g.L[Math.min(2, n + 1)][k], r = a.map((v, i) => mix(v, b[i], t));
       el.style.transform = `translate(${(r[0] * cw).toFixed(1)}px,${(r[1] * rh).toFixed(1)}px)`;
       el.style.width = (r[2] * cw).toFixed(1) + 'px'; el.style.height = (r[3] * rh).toFixed(1) + 'px';
     });
   };
   gsap.to(pr, {p: 1, ease: 'none', onUpdate: paint, scrollTrigger: {trigger: sec, pin: true, start: 'top top',
-    end: () => '+=' + Math.round(innerHeight * 1.6), scrub: .9, anticipatePin: 1, invalidateOnRefresh: true}});
+    end: () => '+=' + Math.round(innerHeight * 1.8), scrub: 1.3, anticipatePin: 1, invalidateOnRefresh: true}});
   paint(); addEventListener('resize', paint);
   ScrollTrigger.sort((a, b) => { const ea = a.trigger || a.pin, eb = b.trigger || b.pin;
     if (!ea || !eb || ea === eb) return 0; return ea.compareDocumentPosition(eb) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
