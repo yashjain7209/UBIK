@@ -896,7 +896,7 @@ html.logo-wait .hdr .logo{opacity:0}
 /* 02b panels: a white text panel and an image panel that snap to the grid and reshape as you scroll */
 .xg-p{position:absolute;left:0;top:0;width:0;height:0;will-change:transform,width,height}
 .xg-txt{background:#fff;z-index:2}
-.xg-pic{background:#d8d2c6 url("assets/s2-profile.webp") no-repeat}
+.xg-pic{background:#d9c3b0 url("assets/atlanta.jpg") no-repeat}
 /* Who we are now follows the new section instead of sliding over the hero */
 .xw{margin-top:0!important}
 </style>
@@ -2202,8 +2202,9 @@ html.logo-wait .hdr .logo{opacity:0}
     const vis = A[2].map((v, i) => mix(v, B[2][i], t)), vw = vis[2] * cw, vh = vis[3] * rh;
     const ow = outer[2] * cw, oh = outer[3] * rh;
     /* big enough to frame the visible part and to fill the whole block, so no empty corner ever shows mid-change */
-    const k = Math.max(vw / 1672 * 1.15, vh / 941 * 1.15, ow / 1672, oh / 941), iw = 1672 * k, ih = 941 * k;
-    const fx = .58, fy = .34;                     /* the face, as a share of the photo */
+    const IW = 736, IH = 1104;                    /* Atlanta */
+    const k = Math.max(vw / IW * 1.15, vh / IH * 1.15, ow / IW, oh / IH), iw = IW * k, ih = IH * k;
+    const fx = .62, fy = .62;                     /* the rings' centre, as a share of the image */
     const bx = Math.min(0, Math.max(ow - iw, (vis[0] - outer[0]) * cw + vw / 2 - fx * iw));
     const by = Math.min(0, Math.max(oh - ih, (vis[1] - outer[1]) * rh + vh * .45 - fy * ih));
     P.style.backgroundSize = `${iw.toFixed(1)}px ${ih.toFixed(1)}px`;
