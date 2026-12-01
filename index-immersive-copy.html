@@ -899,10 +899,14 @@ html.logo-wait .hdr .logo{opacity:0}
 .xg-h{margin:0;max-width:18em;font-size:clamp(30px,3.5vw,54px);font-weight:700;line-height:1.08;letter-spacing:-.03em;color:var(--ink)}
 .xg-h span{color:var(--red)}
 /* photographs: each one fills whole grid cells exactly, framed on its subject */
-.xg-lanes{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
-.xg-ph{position:absolute;top:0;margin:0;overflow:hidden;will-change:transform;box-shadow:0 30px 60px -34px rgba(60,20,30,.35)}
-.xg-ph img{position:absolute;left:0;top:-9%;width:100%;height:118%;object-fit:cover;display:block;will-change:transform}
-@media (max-width:760px){.xg-lanes{top:58%}}
+.xg-stage{position:absolute;inset:0;z-index:2;overflow:hidden;perspective:1000px;perspective-origin:50% 50%;isolation:isolate;pointer-events:none}
+#who .xg-box{z-index:5;isolation:isolate}
+#who .xg-box::before{content:"";position:absolute;left:50%;top:50%;width:min(70vw,980px);height:min(56vh,520px);translate:-50% -50%;z-index:-1;background:radial-gradient(closest-side,rgba(255,250,251,.95),rgba(255,250,251,.7) 55%,rgba(255,250,251,0))}
+.xg-ph{position:absolute;left:50%;top:50%;margin:0;overflow:hidden;opacity:0;will-change:transform,opacity,filter;box-shadow:0 40px 80px -40px rgba(60,20,30,.4)}
+.xg-ph.po{width:min(19vw,40vh);aspect-ratio:3/4}
+.xg-ph.la{width:min(25vw,52vh);aspect-ratio:3/2}
+.xg-ph img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:760px){.xg-ph.po{width:40vw}.xg-ph.la{width:54vw}}
 .xg-ln{display:block;overflow:hidden;padding-bottom:.06em}
 .xg-ln > i{display:block;font-style:normal;will-change:transform}
 
@@ -1209,19 +1213,16 @@ html.logo-wait .hdr .logo{opacity:0}
 <section class="xg" id="who" aria-label="Who we are">
   <div class="xg-img" aria-hidden="true"></div>
   <div class="xg-grid" aria-hidden="true"></div>
-  <div class="xg-lanes" id="xgLanes">
-    <figure class="xg-ph" data-lane="LA" data-ar="1.3"><img src="assets/idoc-consult.webp" alt="Dermatologist guiding a patient with a tablet" loading="eager" decoding="async" style="object-position:40% 22%"></figure>
-    <figure class="xg-ph" data-lane="LA" data-ar="0.62"><img src="assets/science.jpg" alt="Scientist pipetting samples in a laboratory" loading="eager" decoding="async" style="object-position:58% 30%"></figure>
-    <figure class="xg-ph" data-lane="LA" data-ar="1.3"><img src="assets/hair-exam.jpg" alt="Trichologist examining hair" loading="eager" decoding="async" style="object-position:45% 25%"></figure>
-    <figure class="xg-ph" data-lane="LA" data-ar="0.7"><img src="assets/clinical.jpg" alt="Dermatologist examining a patient's skin" loading="eager" decoding="async" style="object-position:62% 30%"></figure>
-    <figure class="xg-ph" data-lane="LB" data-ar="1.3"><img src="assets/dermatoscope.webp" alt="Skin examination with a dermatoscope" loading="eager" decoding="async" style="object-position:42% 40%"></figure>
-    <figure class="xg-ph" data-lane="LB" data-ar="1.2"><img src="assets/cells.webp" alt="Skin cells under the microscope" loading="eager" decoding="async" style="object-position:55% 45%"></figure>
-    <figure class="xg-ph" data-lane="RA" data-ar="1.3"><img src="assets/intro2.jpg" alt="Dermatologist in her clinic" loading="eager" decoding="async" style="object-position:50% 18%"></figure>
-    <figure class="xg-ph" data-lane="RA" data-ar="0.62"><img src="assets/cosmetology.jpg" alt="Gentle in-clinic skin treatment" loading="eager" decoding="async" style="object-position:52% 35%"></figure>
-    <figure class="xg-ph" data-lane="RA" data-ar="1.3"><img src="assets/portrait-loose.webp" alt="Woman with glowing skin" loading="eager" decoding="async" style="object-position:50% 30%"></figure>
-    <figure class="xg-ph" data-lane="RA" data-ar="0.7"><img src="assets/skinprofile.jpg" alt="Woman looking over her shoulder" loading="eager" decoding="async" style="object-position:72% 35%"></figure>
-    <figure class="xg-ph" data-lane="RB" data-ar="1.25"><img src="assets/portrait-sleek.webp" alt="Woman with healthy skin resting her face on her arms" loading="eager" decoding="async" style="object-position:42% 30%"></figure>
-    <figure class="xg-ph" data-lane="RB" data-ar="1.2"><img src="assets/dermocosmetics.webp" alt="Woman with healthy skin holding a capsule" loading="eager" decoding="async" style="object-position:45% 30%"></figure>
+  <div class="xg-stage" id="xgStage" aria-hidden="false">
+    <figure class="xg-ph po" data-dx="-0.36" data-dy="-0.26"><img src="assets/idoc-consult.webp" alt="Dermatologist guiding a patient with a tablet" loading="eager" decoding="async" style="object-position:40% 22%"></figure>
+    <figure class="xg-ph po" data-dx="0.36" data-dy="-0.22"><img src="assets/intro2.jpg" alt="Dermatologist in her clinic" loading="eager" decoding="async" style="object-position:50% 18%"></figure>
+    <figure class="xg-ph la" data-dx="0.34" data-dy="0.3"><img src="assets/science.jpg" alt="Scientist pipetting samples in a laboratory" loading="eager" decoding="async" style="object-position:58% 30%"></figure>
+    <figure class="xg-ph la" data-dx="-0.34" data-dy="0.3"><img src="assets/clinical.jpg" alt="Dermatologist examining a patient's skin" loading="eager" decoding="async" style="object-position:58% 30%"></figure>
+    <figure class="xg-ph po" data-dx="-0.4" data-dy="0"><img src="assets/portrait-sleek.webp" alt="Woman with healthy skin resting her face on her arms" loading="eager" decoding="async" style="object-position:42% 30%"></figure>
+    <figure class="xg-ph po" data-dx="0.4" data-dy="0.02"><img src="assets/dermatoscope.webp" alt="Skin examination with a dermatoscope" loading="eager" decoding="async" style="object-position:42% 40%"></figure>
+    <figure class="xg-ph po" data-dx="-0.28" data-dy="-0.34"><img src="assets/hair-exam.jpg" alt="Trichologist examining hair" loading="eager" decoding="async" style="object-position:45% 25%"></figure>
+    <figure class="xg-ph la" data-dx="0.3" data-dy="-0.32"><img src="assets/cosmetology.jpg" alt="Gentle in-clinic skin treatment" loading="eager" decoding="async" style="object-position:52% 35%"></figure>
+    <figure class="xg-ph po" data-dx="0.1" data-dy="0.4"><img src="assets/portrait-loose.webp" alt="Woman with glowing skin" loading="eager" decoding="async" style="object-position:50% 30%"></figure>
   </div>
   <div class="xg-box" id="xgBox">
     <h2 class="xg-h">We believe healthcare is beyond profession; <span>it is a responsibility towards life.</span></h2>
@@ -2176,45 +2177,25 @@ html.logo-wait .hdr .logo{opacity:0}
 })();
 </script>
 <script>
-/* 02 Who we are. The statement stays still at the centre. Photographs run edge to edge down both sides of the screen in
-   two depths: a wide outer lane flush with the screen edge, and a narrower inner lane that overlaps it and moves faster.
-   Everything rises with the scroll at its own speed (parallax), and each picture also drifts inside its frame. */
+/* 02 Who we are. The statement stays still at the centre. Photographs come out of the background: each one starts far
+   away behind the statement (small, soft and faded), then travels towards you and out to its own corner of the
+   screen (top, left, right, bottom), sharpening as it comes, and fades away as it passes. Three are in flight at once. */
 (function(){
-  const sec = document.getElementById('who'), wrap = document.getElementById('xgLanes');
-  if (!sec || !wrap || !window.gsap || !window.ScrollTrigger) return;
-  const figs = [...wrap.querySelectorAll('.xg-ph')];
-  const LANES = {LA: ['l', 0, 22, 1.0, 2], LB: ['l', 16, 10, 1.65, 3], RA: ['r', 0, 22, 1.0, 2], RB: ['r', 16, 10, 1.65, 3]};
-  const START = {LA: -.07, LB: .5, RA: -.12, RB: .78};      /* where each lane's first picture starts, in screen heights */
-  let layout = [];
-  const place = () => {
-    const vw = innerWidth / 100, H = wrap.clientHeight, ph = innerWidth <= 760, gap = ph ? 10 : 18;
-    const st = ph ? {LA: .02, LB: .35, RA: -.15, RB: .55} : START;
-    const y = {LA: st.LA * H, LB: st.LB * H, RA: st.RA * H, RB: st.RB * H};
-    layout = figs.map(el => {
-      const ln = el.dataset.lane, [side, x, w, sp, z] = LANES[ln], ar = +el.dataset.ar;
-      const W = (ph ? (ln.endsWith('A') ? 47 : 30) : w) * vw, X = (ph ? (ln.endsWith('A') ? 0 : 36) : x) * vw, Hh = W * ar;
-      Object.assign(el.style, {width: W + 'px', height: Hh + 'px', zIndex: z,
-        left: side === 'l' ? X + 'px' : 'auto', right: side === 'r' ? X + 'px' : 'auto'});
-      const y0 = y[ln]; y[ln] += Hh + (ln.endsWith('B') ? H * .42 : gap);
-      return {el, img: el.querySelector('img'), y0, sp};
-    });
-  };
-  const pr = {p: 0};
-  const paint = () => {
-    const H = wrap.clientHeight, T = H * (innerWidth <= 760 ? .9 : .45);                /* how far the outer lane travels over the whole run */
-    layout.forEach(({el, img, y0, sp}) => {
-      const y = y0 - pr.p * T * sp;
-      el.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
-      /* the picture drifts the other way inside its frame */
-      const r = (y + el.offsetHeight / 2) / H;                 /* 1 at the bottom of the screen, 0 at the top */
-      img.style.transform = `translate3d(0,${((r - .5) * 12).toFixed(2)}%,0)`;
-    });
-  };
-  place(); paint(); addEventListener('resize', () => { place(); paint(); });
+  const sec = document.getElementById('who'), stage = document.getElementById('xgStage');
+  if (!sec || !stage || !window.gsap || !window.ScrollTrigger) return;
+  const figs = [...stage.querySelectorAll('.xg-ph')];
+  figs.forEach(f => { const im = f.querySelector('img'); if (im.decode) im.decode().catch(() => {}); });
+  const STEP = .42, FLY = 1.3;
+  const tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: sec, start: 'top 60%',
+    end: () => '+=' + Math.round(innerHeight * 2.1), scrub: 1, invalidateOnRefresh: true}});
   ScrollTrigger.create({trigger: sec, pin: true, start: 'top top', end: () => '+=' + Math.round(innerHeight * 1.5), anticipatePin: 1});
-  /* parallax runs from the moment the section starts to slide in until it leaves */
-  gsap.to(pr, {p: 1, ease: 'none', onUpdate: paint, scrollTrigger: {trigger: sec, start: 'top bottom',
-    end: () => '+=' + Math.round(innerHeight * 2.5), scrub: .8, invalidateOnRefresh: true, onRefresh: () => { place(); paint(); }}});
+  figs.forEach((el, i) => {
+    const dx = +el.dataset.dx, dy = +el.dataset.dy, at = i * STEP, ph = innerWidth <= 760;
+    gsap.set(el, {xPercent: -50, yPercent: -50, x: () => dx * innerWidth * .12, y: () => dy * innerHeight * .12, z: -900, opacity: 0, filter: 'blur(10px)', force3D: true});
+    tl.to(el, {x: () => dx * innerWidth * (ph ? .55 : 1.05), y: () => dy * innerHeight * (ph ? 1.2 : 1.05), z: 380, duration: FLY, ease: 'power1.in'}, at)
+      .to(el, {opacity: 1, filter: 'blur(0px)', duration: FLY * .38, ease: 'power2.out'}, at)
+      .to(el, {opacity: 0, filter: 'blur(5px)', duration: FLY * .25, ease: 'power1.in'}, at + FLY * .75);
+  });
   ScrollTrigger.sort((a, b) => { const ea = a.trigger || a.pin, eb = b.trigger || b.pin;
     if (!ea || !eb || ea === eb) return 0; return ea.compareDocumentPosition(eb) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
   ScrollTrigger.refresh();
