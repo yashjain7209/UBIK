@@ -698,6 +698,11 @@ html.logo-wait .hdr .logo{opacity:0}
 .xw-h{margin-top:18px;max-width:19ch;font-size:clamp(24px,3vw,46px);line-height:1.12;letter-spacing:-.025em;font-weight:700;color:var(--ink)}
 .xw-h .xw-pink,.xw-h .xw-pink .xw-w{color:var(--red)}
 .xw-cta{margin-top:32px}
+.xw-caret{display:inline-block;width:.07em;height:.9em;margin-left:.08em;vertical-align:-.08em;background:var(--red);animation:xwBlink 1s steps(1) infinite}
+.xw-h.typed .xw-caret{animation:none;opacity:0;transition:opacity .4s ease}
+@keyframes xwBlink{50%{opacity:0}}
+#who .xw-stage{z-index:1;isolation:isolate}
+#who .xw-copy{z-index:5}
 .xw-wash{position:absolute;inset:0;z-index:3;background:var(--white);opacity:0;pointer-events:none}
 @media (max-width:760px){
   .xw-img{left:var(--mx);top:var(--my)}
@@ -1155,7 +1160,6 @@ html.logo-wait .hdr .logo{opacity:0}
       <figure class="xw-img la" data-pair="2" style="--cx:14%;--cy:35%;--mx:34%;--my:82%"><img src="assets/careers.jpg" alt="UBIK team planning at a whiteboard" loading="eager" decoding="async"></figure>
     </div>
     <div class="xw-copy wrap" id="xwCopy">
-      <p class="eyebrow xw-eb">Who we are</p>
       <h2 class="xw-h" id="xwH">We believe healthcare is beyond profession; <span class="xw-pink">it is a responsibility towards life.</span></h2>
       <div class="xw-cta"><a class="btn-brk" href="#wwd"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Our Story<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div>
     </div>
@@ -1591,15 +1595,38 @@ html.logo-wait .hdr .logo{opacity:0}
       gsap.set(el, {xPercent: -50, yPercent: -50, z: -620, x: 0, y: () => vside(el) * innerHeight * .03, opacity: 0, filter: 'blur(0px)', force3D: true});
       /* far to near: accelerating approach */
       tl.to(el, {z: 560, x: () => side(el) * innerWidth * .15, y: () => vside(el) * innerHeight * .1, duration: FLY, ease: 'power1.in'}, at)
-        .to(el, {opacity: 1, duration: FLY * .14, ease: 'power1.out'}, at)
+        /* opacity follows size: faint while small, fully clear mid-way, faint again as it grows large */
+        .to(el, {opacity: .3, duration: FLY * .1, ease: 'none'}, at)
+        .to(el, {opacity: 1, duration: FLY * .35, ease: 'sine.inOut'}, at + FLY * .1)
+        .to(el, {opacity: .25, duration: FLY * .3, ease: 'sine.inOut'}, at + FLY * .5)
         /* motion blur only in the final rush, then gone past the frame */
         .to(el, {filter: 'blur(4px)', duration: FLY * .2, ease: 'power1.in'}, at + FLY * .75)
-        .to(el, {opacity: 0, duration: FLY * .16, ease: 'power1.in'}, at + FLY * .84);
+        .to(el, {opacity: 0, duration: FLY * .2, ease: 'power1.in'}, at + FLY * .8);
     });
 
-    /* the statement: one block, blur to sharp, in step with the first pair */
-    gsap.set('#xwCopy', {opacity: 0, filter: 'blur(18px)'});
-    tl.to('#xwCopy', {opacity: 1, filter: 'blur(0px)', duration: FLY * .55, ease: 'power2.out'}, FLY * .5);
+    /* the statement is centred and on screen from the moment the section arrives: its words type in one at a
+       time (a word every ~90 ms, no sliding), then the button fades up. Scrolling back above resets it. */
+    const h = $('#xwH'), cta = $('#who .xw-cta');
+    if (h && !h.dataset.split) {
+      h.dataset.split = '1';
+      const wrap = node => { [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) { const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(t => { if (!t) return;
+            if (/^\s+$/.test(t)) frag.appendChild(document.createTextNode(t));
+            else { const w = document.createElement('span'); w.className = 'xw-w'; w.textContent = t; frag.appendChild(w); } });
+          n.replaceWith(frag); }
+        else if (n.nodeType === 1) wrap(n); }); };
+      wrap(h);
+      const caret = document.createElement('span'); caret.className = 'xw-caret'; caret.setAttribute('aria-hidden', 'true'); h.appendChild(caret);
+    }
+    const words = $$('#xwH .xw-w');
+    gsap.set(words, {opacity: 0}); if (cta) gsap.set(cta, {opacity: 0});
+    const type = gsap.timeline({paused: true});
+    words.forEach((w, i) => type.set(w, {opacity: 1}, .12 + i * .09));
+    type.add(() => h && h.classList.add('typed'), .12 + words.length * .09 + .5);
+    if (cta) type.to(cta, {opacity: 1, duration: .6, ease: 'power2.out'}, .12 + words.length * .09 + .1);
+    ScrollTrigger.create({trigger: sec, start: 'top 70%', invalidateOnRefresh: true,
+      onEnter: () => type.play(), onLeaveBack: () => { type.pause(0); h && h.classList.remove('typed'); }});
 
     /* hold, then soften and hand over to the next section */
     /* no white wash: the pin releases and the cream section scrolls up, with What We Do rising right behind it */
