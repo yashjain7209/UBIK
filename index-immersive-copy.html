@@ -891,14 +891,19 @@ html.logo-wait .hdr .logo{opacity:0}
 .xg-img{position:absolute;inset:-40px;background:url("assets/s2-profile.webp") center 30%/cover no-repeat;filter:blur(12px);transform:scale(1.04)}
 .xg-grid{position:absolute;inset:0;
   background-image:linear-gradient(to right,rgba(255,255,255,.4) 2px,transparent 2px),linear-gradient(to bottom,rgba(255,255,255,.4) 2px,transparent 2px);
-  background-size:12.5% 25%;background-position:-1px -1px}
-@media (max-width:760px){.xg-grid{background-size:25% 16.6667%}}
-/* 02b panels: a white text panel and an image panel that snap to the grid and reshape as you scroll */
+  background-size:16.6667% 25%;background-position:-1px -1px}
+@media (max-width:760px){.xg-grid{background-size:50% 20%}}
 .xg-p{position:absolute;left:0;top:0;width:0;height:0;will-change:transform,width,height}
-.xg-txt{background:#fff;z-index:2}
-.xg-pic{background:#d9c3b0 url("assets/atlanta.jpg") no-repeat}
-/* Who we are now follows the new section instead of sliding over the hero */
-.xw{margin-top:0!important}
+.xg-txt{background:#fff;z-index:2;overflow:hidden}
+.xg-pic{background:#e6ddd0;overflow:hidden}
+.xg-ph{position:absolute;inset:0;background-repeat:no-repeat;opacity:0;will-change:opacity}
+.xg-ph:first-child{opacity:1}
+/* the statement keeps one fixed size and position inside the panel, so nothing reflows while the panel reshapes */
+.xg-h{position:absolute;left:clamp(22px,2.2vw,34px);top:clamp(22px,2.2vw,34px);width:min(440px,calc(100vw - 84px));margin:0;
+  font-size:clamp(25px,2.7vw,40px);font-weight:600;line-height:1.16;letter-spacing:-.02em;color:var(--ink)}
+.xg-h > span:not(.xg-w){color:var(--red)}
+.xg-h .xg-l{display:block;will-change:transform,opacity}
+.xg-cta{position:absolute;left:clamp(22px,2.2vw,34px);bottom:clamp(22px,2.2vw,34px)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1197,30 +1202,19 @@ html.logo-wait .hdr .logo{opacity:0}
 
 
 
-<!-- 02b New section: the photo, softly blurred, under a fine white grid. It slides up over the hero film -->
-<section class="xg" id="xg" aria-label="Skin, studied">
+<!-- 02 Who we are: the statement and our photographs in one block that reshapes along a soft grid as you scroll -->
+<section class="xg" id="who" aria-label="Who we are">
   <div class="xg-img" aria-hidden="true"></div>
   <div class="xg-grid" aria-hidden="true"></div>
-  <div class="xg-p xg-txt" id="xgTxt"></div>
-  <div class="xg-p xg-pic" id="xgPic"></div>
-</section>
-
-<!-- 03 Who we are: cinematic introduction; large photographs travel through the frame while the statement comes into focus -->
-<section class="xw" id="who" aria-label="Who we are">
-  <div class="xw-pin" id="xwPin">
-    <div class="xw-stage" aria-hidden="true">
-      <figure class="xw-img po" data-pair="0" style="--cx:13%;--cy:42%;--mx:30%;--my:20%"><img src="assets/idoc-consult.webp" alt="Dermatologist guiding a patient with a tablet" loading="eager" decoding="async"></figure>
-      <figure class="xw-img la" data-pair="0" style="--cx:86%;--cy:64%;--mx:66%;--my:82%"><img src="assets/science.jpg" alt="Scientist pipetting samples in a laboratory" loading="eager" decoding="async"></figure>
-      <figure class="xw-img la" data-pair="1" style="--cx:15%;--cy:66%;--mx:34%;--my:82%"><img src="assets/clinical.jpg" alt="Dermatologist examining a patient's skin" loading="eager" decoding="async"></figure>
-      <figure class="xw-img po" data-pair="1" style="--cx:87%;--cy:40%;--mx:70%;--my:20%"><img src="assets/intro2.jpg" alt="Dermatologist in her clinic" loading="eager" decoding="async"></figure>
-      <figure class="xw-img po" data-pair="2" style="--cx:88%;--cy:46%;--mx:68%;--my:20%"><img src="assets/dermatoscope.webp" alt="Skin examination with a dermatoscope" loading="eager" decoding="async"></figure>
-      <figure class="xw-img la" data-pair="2" style="--cx:14%;--cy:35%;--mx:34%;--my:82%"><img src="assets/careers.jpg" alt="UBIK team planning at a whiteboard" loading="eager" decoding="async"></figure>
-    </div>
-    <div class="xw-copy wrap" id="xwCopy">
-      <h2 class="xw-h" id="xwH">We believe healthcare is beyond profession; <span class="xw-pink">it is a responsibility towards life.</span></h2>
-      <div class="xw-cta"><a class="btn-brk" href="#wwd"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Our Story<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div>
-    </div>
-    <div class="xw-wash" id="xwWash" aria-hidden="true"></div>
+  <div class="xg-p xg-txt" id="xgTxt">
+    <h2 class="xg-h" id="xgH">We believe healthcare is beyond profession; <span>it is a responsibility towards life.</span></h2>
+    <a class="btn-brk xg-cta" href="#wwd"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Our Story<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
+  </div>
+  <div class="xg-p xg-pic" id="xgPic">
+    <span class="xg-ph" data-fx="0.45" data-fy="0.3" style="background-image:url('assets/idoc-consult.webp')" role="img" aria-label="Dermatologist guiding a patient with a tablet"></span>
+    <span class="xg-ph" data-fx="0.5" data-fy="0.45" style="background-image:url('assets/science.jpg')" role="img" aria-label="Scientist pipetting samples in a laboratory"></span>
+    <span class="xg-ph" data-fx="0.5" data-fy="0.4" style="background-image:url('assets/clinical.jpg')" role="img" aria-label="Dermatologist examining a patient's skin"></span>
+    <span class="xg-ph" data-fx="0.5" data-fy="0.5" style="background-image:url('assets/dermatoscope.webp')" role="img" aria-label="Skin examination with a dermatoscope"></span>
   </div>
 </section>
 
@@ -2166,52 +2160,75 @@ html.logo-wait .hdr .logo{opacity:0}
 })();
 </script>
 <script>
-/* 02b: the two panels move between three arrangements on the grid (tall, square, wide), driven by scroll.
-   Positions are in grid units, so every edge lands on a grid line. */
+/* 02 Who we are. One block (white statement panel + photo panel) sits on the grid and reshapes four times as you
+   scroll; each new shape brings the next photograph. Every edge lands on a grid line. The photo panel fills the whole
+   block and the white panel sits on it, fixed to the block's top and right edges, so the outline stays one clean
+   rectangle while it changes. The statement never reflows: it keeps one size and position inside the panel. */
 (function(){
-  const sec = document.getElementById('xg'), T = document.getElementById('xgTxt'), P = document.getElementById('xgPic');
-  if (!sec || !T || !P || !window.gsap || !window.ScrollTrigger) return;
-  /* even grid; every panel edge sits exactly on a grid line (whole cells only).
-     Each layout is [outer block, text panel]. The picture always fills the whole block and sits under the white panel,
-     which is anchored to the block's top-left corner. Because both move together, the pair always reads as one clean
-     block: no gaps, no overlaps and no drifting edges while it changes shape. */
-  const D = {cols: 8, rows: 4, L: [
-      [[3, 1, 2, 3], [3, 1, 2, 2], [3, 3, 2, 1]],  /* tall: white panel (2 rows) above the picture (1 row); 3rd = picture's visible area */
-      [[2, 1, 4, 3], [2, 1, 4, 2], [2, 3, 4, 1]],  /* larger: white panel (2 rows) above the picture (1 row) */
-      [[1, 1, 6, 2], [4, 1, 3, 2], [1, 1, 3, 2]]]};/* wide: picture left, white panel right */
-  const M = {cols: 4, rows: 6, L: [
-      [[1, 1, 2, 3], [1, 1, 2, 2], [1, 3, 2, 1]],
-      [[0, 1, 4, 3], [0, 1, 4, 2], [0, 3, 4, 1]],
-      [[0, 2, 4, 2], [2, 2, 2, 2], [0, 2, 2, 2]]]};
+  const sec = document.getElementById('who'), T = document.getElementById('xgTxt'), P = document.getElementById('xgPic');
+  if (!sec || !T || !P || !sec.classList.contains('xg') || !window.gsap || !window.ScrollTrigger) return;
+  const phs = [...P.querySelectorAll('.xg-ph')], h = document.getElementById('xgH'), cta = T.querySelector('.xg-cta');
+  /* layouts: [outer block, white panel, photo's visible area] in grid cells */
+  const D = {cols: 6, rows: 4, L: [
+      [[2, 1, 2, 3], [2, 1, 2, 2], [2, 3, 2, 1]],   /* tall: statement over a photo strip */
+      [[1, 1, 4, 2], [3, 1, 2, 2], [1, 1, 2, 2]],   /* wide: photo left, statement right */
+      [[1, 1, 4, 3], [1, 1, 4, 2], [1, 3, 4, 1]],   /* broad: statement across, photo band below */
+      [[2, 1, 3, 3], [3, 1, 2, 3], [2, 1, 1, 3]]]}; /* column: slim photo left, statement right */
+  const M = {cols: 2, rows: 5, L: [
+      [[0, 1, 2, 3], [0, 1, 2, 2], [0, 3, 2, 1]],
+      [[0, 1, 2, 4], [0, 1, 2, 2], [0, 3, 2, 2]],
+      [[0, 1, 2, 3], [0, 1, 2, 2], [0, 3, 2, 1]],
+      [[0, 1, 2, 4], [0, 1, 2, 2], [0, 3, 2, 2]]]};
+  const N = D.L.length;
   const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, mix = (a, b, t) => a + (b - a) * t;
   const ease = x => .5 - .5 * Math.cos(Math.PI * cl(x));
-  const pr = {p: 0};
+  /* photo sizes, for framing */
+  const dims = phs.map(() => [3, 2]);
+  phs.forEach((el, i) => { const u = el.style.backgroundImage.slice(5, -2), im = new Image();
+    im.onload = () => { dims[i] = [im.naturalWidth, im.naturalHeight]; paint(); }; im.src = u; });
+  /* statement lines, revealed once at the start */
+  let lines = [];
+  if (h && !h.dataset.split) { h.dataset.split = '1';
+    const words = []; const walk = n => [...n.childNodes].forEach(c => {
+      if (c.nodeType === 3) { const f = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) f.appendChild(document.createTextNode(w));
+          else { const sp = document.createElement('span'); sp.className = 'xg-w'; sp.style.display = 'inline-block'; sp.textContent = w; f.appendChild(sp); words.push(sp); } });
+        c.replaceWith(f); } else if (c.nodeType === 1) walk(c); });
+    walk(h);
+    const m = new Map(); words.forEach(w => { const y = Math.round(w.offsetTop); if (!m.has(y)) m.set(y, []); m.get(y).push(w); });
+    lines = [...m.keys()].sort((a, b) => a - b).map(k => m.get(k)); }
   const put = (el, r, cw, rh) => {
-    el.style.transform = `translate(${Math.round(r[0] * cw)}px,${Math.round(r[1] * rh)}px)`;
-    el.style.width = Math.round((r[0] + r[2]) * cw) - Math.round(r[0] * cw) + 'px';
-    el.style.height = Math.round((r[1] + r[3]) * rh) - Math.round(r[1] * rh) + 'px';
+    const x0 = Math.round(r[0] * cw), y0 = Math.round(r[1] * rh);
+    el.style.transform = `translate(${x0}px,${y0}px)`;
+    el.style.width = Math.round((r[0] + r[2]) * cw) - x0 + 'px'; el.style.height = Math.round((r[1] + r[3]) * rh) - y0 + 'px';
   };
+  const pr = {p: 0};
   const paint = () => {
     const g = innerWidth <= 760 ? M : D, cw = sec.clientWidth / g.cols, rh = sec.clientHeight / g.rows;
-    /* hold, change, hold, change, hold: each change eases in and out over most of its stretch */
-    const f = pr.p * 2, n = Math.min(1, Math.floor(f)), t = ease((f - n - .12) / .76);
-    const A = g.L[n], B = g.L[Math.min(2, n + 1)];
-    const outer = A[0].map((v, i) => mix(v, B[0][i], t)), text = A[1].map((v, i) => mix(v, B[1][i], t));
+    /* 0..INTRO: the statement rises in; then N-1 changes, each easing over most of its stretch */
+    const INTRO = .12, q = cl((pr.p - INTRO) / (1 - INTRO)) * (N - 1), n = Math.min(N - 2, Math.floor(q)), t = ease((q - n - .1) / .8);
+    const A = g.L[n], B = g.L[n + 1], R = k => A[k].map((v, i) => mix(v, B[k][i], t));
+    const outer = R(0), text = R(1), vis = R(2);
     put(P, outer, cw, rh); put(T, text, cw, rh);
-    /* frame the photo on the part of the picture you can actually see, so the face always stays in view */
-    const vis = A[2].map((v, i) => mix(v, B[2][i], t)), vw = vis[2] * cw, vh = vis[3] * rh;
-    const ow = outer[2] * cw, oh = outer[3] * rh;
-    /* big enough to frame the visible part and to fill the whole block, so no empty corner ever shows mid-change */
-    const IW = 736, IH = 1104;                    /* Atlanta */
-    const k = Math.max(vw / IW * 1.15, vh / IH * 1.15, ow / IW, oh / IH), iw = IW * k, ih = IH * k;
-    const fx = .62, fy = .62;                     /* the rings' centre, as a share of the image */
-    const bx = Math.min(0, Math.max(ow - iw, (vis[0] - outer[0]) * cw + vw / 2 - fx * iw));
-    const by = Math.min(0, Math.max(oh - ih, (vis[1] - outer[1]) * rh + vh * .45 - fy * ih));
-    P.style.backgroundSize = `${iw.toFixed(1)}px ${ih.toFixed(1)}px`;
-    P.style.backgroundPosition = `${bx.toFixed(1)}px ${by.toFixed(1)}px`;
+    /* photos: cross-fade to the next one during each change; each is framed on the visible part of the panel */
+    const ow = outer[2] * cw, oh = outer[3] * rh, vw = vis[2] * cw, vh = vis[3] * rh;
+    phs.forEach((el, i) => {
+      const o = i === n ? 1 - t : i === n + 1 ? t : 0;
+      el.style.opacity = o.toFixed(3); if (o <= 0) return;
+      const [IW, IH] = dims[i], k = Math.max(vw / IW * 1.1, vh / IH * 1.1, ow / IW, oh / IH), iw = IW * k, ih = IH * k;
+      const fx = +el.dataset.fx, fy = +el.dataset.fy;
+      const bx = Math.min(0, Math.max(ow - iw, (vis[0] - outer[0]) * cw + vw / 2 - fx * iw));
+      const by = Math.min(0, Math.max(oh - ih, (vis[1] - outer[1]) * rh + vh / 2 - fy * ih));
+      el.style.backgroundSize = `${iw.toFixed(1)}px ${ih.toFixed(1)}px`; el.style.backgroundPosition = `${bx.toFixed(1)}px ${by.toFixed(1)}px`;
+    });
+    /* statement: lines rise in one after another, then the button */
+    const r0 = cl(pr.p / INTRO);
+    lines.forEach((ln, i) => { const u = ease((r0 - i * .14) / .5);
+      ln.forEach(w => { w.style.opacity = u.toFixed(3); w.style.transform = `translateY(${((1 - u) * 18).toFixed(1)}px)`; }); });
+    if (cta) cta.style.opacity = ease((r0 - .55) / .45).toFixed(3);
   };
   gsap.to(pr, {p: 1, ease: 'none', onUpdate: paint, scrollTrigger: {trigger: sec, pin: true, start: 'top top',
-    end: () => '+=' + Math.round(innerHeight * 1.8), scrub: 1.3, anticipatePin: 1, invalidateOnRefresh: true}});
+    end: () => '+=' + Math.round(innerHeight * 2.6), scrub: 1.1, anticipatePin: 1, invalidateOnRefresh: true}});
   paint(); addEventListener('resize', paint);
   ScrollTrigger.sort((a, b) => { const ea = a.trigger || a.pin, eb = b.trigger || b.pin;
     if (!ea || !eb || ea === eb) return 0; return ea.compareDocumentPosition(eb) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
