@@ -911,18 +911,20 @@ html.logo-wait .hdr .logo{opacity:0}
 .xg-ln > i{display:block;font-style:normal;will-change:transform}
 
 @media (max-width:760px){.xg-box{left:0;top:20%;width:100%;height:40%;padding:0 22px}.xg-h{font-size:clamp(26px,7.4vw,34px)}}
-/* Sticky header: liquid glass. No fill colour, no outline, no drop shadow: the page shows through, softly blurred and
-   brightened, with a faint sheen and light catching along the top edge. Corners are gently rounded. */
-.hdr.solid .main{border:0!important;border-radius:10px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12)!important;
-  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04))!important;
-  -webkit-backdrop-filter:blur(16px) saturate(1.8) brightness(1.06);backdrop-filter:blur(16px) saturate(1.8) brightness(1.06)}
+/* Sticky header = the main header: full width, same height and spacing, transparent, and no resize animation when it
+   becomes sticky (only the text colour changes, to stay readable over light or dark areas) */
+.hdr{transition:color .3s ease,transform .35s ease!important}
+.hdr .main{transition:none!important}
+.hdr .main .wrap{transition:none!important}
+.hdr.solid:not(.open){padding:0!important}
+.hdr.solid:not(.open) .main{background:transparent!important;border-color:transparent!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.hdr.solid:not(.open) .main .wrap{height:84px!important;max-width:calc(var(--max) + 64px)!important;padding-left:max(32px,var(--gut-l))!important;padding-right:max(32px,var(--gut-r))!important}
 .hdr.solid.open .main{background:var(--ink)!important;border-radius:0!important;box-shadow:none!important}
 /* over dark parts of the page the glass header switches to light text and the white logo, so it always reads */
 .hdr.solid.on-dark:not(.open) .main nav a{color:#fff}
 .hdr.solid.on-dark:not(.open) .logo .lt{display:block}
 .hdr.solid.on-dark:not(.open) .logo .dk{display:none}
 .hdr.solid.on-dark:not(.open) .menu-btn span{background:#fff}
-.hdr.solid.on-dark:not(.open) .main{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03))!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
