@@ -1214,7 +1214,6 @@ html.logo-wait .hdr .logo{opacity:0}
     <div class="xb-logo-wrap" id="xbLogoWrap" aria-hidden="true"><svg class="xb-logo" id="xbLogo" viewBox="94.25 558.167 184.583 185.833"><g class="xb-lg-o"><path d="M175.845 584.305L148.109 608.828L148.109 601.188C148.109 594.081 151.174 587.319 156.519 582.634L184.175 558.393L184.175 565.821C184.175 572.891 181.142 579.622 175.845 584.305Z"/><path d="M185.378 565.825L185.378 558.204L216.592 583.82C222.302 588.507 225.612 595.505 225.612 602.893L225.612 610.489L194.408 584.905C188.692 580.218 185.378 573.216 185.378 565.825Z"/></g><g class="xb-lg-o"><path d="M175.845 717.927L148.109 693.404L148.109 701.044C148.109 708.151 151.174 714.913 156.519 719.598L184.175 743.839L184.175 736.411C184.175 729.341 181.142 722.609 175.845 717.927Z"/><path d="M185.378 736.407L185.378 744.028L216.592 718.412C222.302 713.725 225.612 706.727 225.612 699.339L225.612 691.743L194.408 717.327C188.692 722.014 185.378 729.016 185.378 736.407Z"/></g><g class="xb-lg-o"><path d="M120.399 640.065L144.922 612.329L137.282 612.329C130.175 612.329 123.413 615.394 118.728 620.739L94.487 648.395L101.915 648.395C108.985 648.395 115.716 645.362 120.399 640.065Z"/><path d="M101.919 649.598L94.298 649.598L119.914 680.812C124.601 686.522 131.599 689.832 138.987 689.832L146.583 689.832L120.999 658.628C116.312 652.912 109.31 649.598 101.919 649.598Z"/></g><g id="xbArrow"><path d="M252.747 640.065L228.224 612.329L235.864 612.329C242.971 612.329 249.733 615.394 254.418 620.739L278.659 648.395L271.231 648.395C264.161 648.395 257.43 645.362 252.747 640.065Z"/><path d="M271.227 649.598L278.848 649.598L253.232 680.812C248.545 686.522 241.547 689.832 234.159 689.832L226.563 689.832L252.147 658.628C256.834 652.912 263.836 649.598 271.227 649.598Z"/></g></svg></div>
     <div class="xb-r" id="xbR">
       <div class="xb-s1" id="xbS1">
-        <p class="eyebrow">What We Do</p>
         <h2 class="xb-h">Four businesses, <span>one promise:</span> healthier skin <span>in every direction.</span></h2>
       </div>
       <div class="xb-track" id="xbTrack">
@@ -2038,32 +2037,38 @@ html.logo-wait .hdr .logo{opacity:0}
   const mix = (a, b, t) => a + (b - a) * t;
   const paintLogo = dRaw => {
     const H = innerHeight, d = dRaw - H * .2, P = pin.getBoundingClientRect(), K = colL.getBoundingClientRect(), phone = innerWidth <= 760;
-    const u1 = cl(d / (H * .35)), u2 = ss(cl((d - H * .35) / (H * .45)));
-    /* where it lands: the right-hand chevron, 1px per unit times s, centred where the large arrow sits */
+    /* three continuous steps, each picking up exactly where the last one stopped (no gaps, nothing leaves the screen):
+       u1 grows the whole mark at the centre; u2 carries the whole mark into the left column, where it sits complete;
+       u3 lets the right-hand chevron grow into the large arrow while the other three fade, the pink softening to white */
+    const u1 = ss(cl(d / (H * .3))), u2 = ss(cl((d - H * .3) / (H * .35))), u3 = ss(cl((d - H * .65) / (H * .4)));
+    const kx = K.left - P.left + K.width / 2, ky = K.top - P.top + K.height / 2 + (phone ? 18 : 30);
+    /* sizes in px per logo unit */
+    const s0 = (H * (phone ? .16 : .14)) / VB.h, sBig = (H * (phone ? .34 : .42)) / VB.h;
+    const sMid = Math.min(K.width * .78, K.height * .62) / VB.w;
     const W = phone ? Math.min(innerWidth * .96, H * .56) : Math.min(K.width * 1.2, H * .76), sEnd = W / 77.503;
-    const px = K.left - P.left + K.width * .46, py = K.top - P.top + K.height / 2 + 30;
-    /* start: whole mark centred on screen, growing from small to large */
-    const s0 = (H * (phone ? .16 : .14)) / VB.h, s1_ = (H * (phone ? .34 : .42)) / VB.h, sBig = mix(s0, s1_, ss(u1));
-    const cx = P.width / 2, cy = P.height / 2 + 20;
-    const sc = mix(sBig, sEnd, u2);
-    const ax = mix(C.x, E.x, u2), ay = mix(C.y, E.y, u2), tx = mix(cx, px, u2), ty = mix(cy, py, u2);
+    const px = K.left - P.left + K.width * .46, py = ky;
+    /* step 1: centre of screen, small to large */
+    let sc = mix(s0, sBig, u1), ax = C.x, ay = C.y, tx = P.width / 2, ty = P.height / 2 + 20;
+    /* step 2: the whole mark glides into the column and settles at a size that fits it */
+    sc = mix(sc, sMid, u2); tx = mix(tx, kx, u2); ty = mix(ty, ky, u2);
+    /* step 3: the right-hand chevron becomes the large arrow (it grows around its own centre) */
+    sc = mix(sc, sEnd, u3); ax = mix(ax, E.x, u3); ay = mix(ay, E.y, u3); tx = mix(tx, px, u3); ty = mix(ty, py, u3);
     lg.style.width = (VB.w * sc).toFixed(2) + 'px';
     lg.style.transform = `translate(${(tx - (ax - VB.x) * sc).toFixed(2)}px,${(ty - (ay - VB.y) * sc).toFixed(2)}px)`;
     lg.style.opacity = cl(d / (H * .06)).toFixed(3);
     wrapL.style.visibility = d > 0 ? 'visible' : 'hidden';
-    /* the white of this section fades in over Section 2 as it leaves, so there is no empty screen in between */
+    others.forEach(o => o.style.opacity = (1 - u3).toFixed(3));
     /* white covers Section 2 completely first; only then does the logo appear, so the two never overlap */
     pin.style.backgroundColor = `rgba(255,255,255,${ss(cl(dRaw / (H * .2))).toFixed(3)})`;
-    /* the brand pink settles into the soft white of the column as it lands */
-    const c = ss(cl((u2 - .55) / .45));
-    lg.style.fill = `rgba(${Math.round(mix(237, 255, c))},${Math.round(mix(22, 255, c))},${Math.round(mix(81, 255, c))},${mix(1, .6, c).toFixed(3)})`;
-    /* no pink panel while the logo is on show: the column stays white and its soft pink comes in only as the logo lands */
+    /* the column's soft pink comes in as the mark arrives; the mark's pink softens to the arrow's white as it grows */
+    const c = u2, w3 = u3;
     colL.style.backgroundColor = c > 0 ? `rgb(${Math.round(mix(255, 248, c))},${Math.round(mix(255, 238, c))},${Math.round(mix(255, 240, c))})` : 'transparent';
-    /* the column frames it once it arrives */
+    lg.style.fill = `rgba(${Math.round(mix(237, 255, w3))},${Math.round(mix(22, 255, w3))},${Math.round(mix(81, 255, w3))},${mix(1, .6, w3).toFixed(3)})`;
+    /* the column frames the mark as it arrives */
     const ins = [K.top - P.top, P.right - K.right, P.bottom - K.bottom, K.left - P.left].map(v => Math.max(0, v) * u2);
     wrapL.style.clipPath = `inset(${ins.map(v => v.toFixed(1) + 'px').join(' ')})`;
-    /* heading: one line after another, a short rise and a fade */
-    const h0 = H * .72, gap = H * .07, dur = H * .2;
+    /* heading: one line after another, a short rise and a fade, starting as the mark settles in the column */
+    const h0 = H * .6, gap = H * .07, dur = H * .2;
     lines.forEach((ln, i) => { const t = ss(cl((d - h0 - i * gap) / dur));
       ln.forEach(w => { w.style.opacity = t.toFixed(3); w.style.transform = `translateY(${((1 - t) * 26).toFixed(1)}px)`; }); });
   };
@@ -2080,7 +2085,7 @@ html.logo-wait .hdr .logo{opacity:0}
     const d0 = pr.p * total(); paintLogo(d0);
     const d = d0 - LOGO(), t = cl((d - hold()) / trans()), e = ss(t);
     /* the three other chevrons step back as the cards arrive, leaving the single arrow */
-    others.forEach(o => o.style.opacity = (1 - ss(cl((d - hold()) / (trans() * .6)))).toFixed(3));
+
     gsap.set(s1, {y: -innerHeight * .3 * e, opacity: cl(1 - t * 1.8)});
     gsap.set(track, {opacity: cl(t * 1.8 - .5), y: innerHeight * .22 * (1 - e), x: -cl((d - hold() - trans()) / Math.max(1, dist())) * dist()});
     if (media) gsap.set(media, {filter: `blur(${(22 * (1 - e)).toFixed(2)}px)`, scale: 1.06 - .06 * e});
