@@ -848,16 +848,16 @@ html.logo-wait .hdr .logo{opacity:0}
   transform:scale(0);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s ease;box-shadow:0 18px 40px -16px rgba(237,22,81,.55);will-change:left,top,transform}
 .ux-cur.on{transform:scale(1);opacity:1}
 .ux-cur svg{width:23px;height:34px;fill:#fff;translate:1px 0;overflow:visible}
-@media (hover:hover) and (pointer:fine){.ux-cur-zone .xb-card{cursor:none}}
+
 @media (hover:none),(pointer:coarse){.ux-cur{display:none}}
 /* 03c What we do: narrow photo column left, wide sliding cards right */
 .xb{position:relative;background:#fff}
-.xb-pin{position:relative;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(260px,30%) 1fr;overflow:hidden}
+.xb-pin{position:relative;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(220px,25%) 1fr;overflow:hidden}
 .xb-l{position:relative;background:#f8eef0;overflow:hidden}
-.xb-big{position:absolute;left:46%;top:calc(50% + 30px);width:min(150%,95vh);height:auto;translate:-50% -50%;overflow:visible;fill:#fff;opacity:.6;filter:drop-shadow(0 30px 60px rgba(160,60,90,.12))}
+.xb-big{position:absolute;left:46%;top:calc(50% + 30px);width:min(120%,76vh);height:auto;translate:-50% -50%;overflow:visible;fill:#fff;opacity:.6;filter:drop-shadow(0 30px 60px rgba(160,60,90,.12))}
 .xb-count{position:absolute;left:0;right:0;bottom:clamp(28px,6vh,64px);margin:0;text-align:center;font-size:14px;font-weight:600;letter-spacing:.12em;color:#b98a97}
 .xb-count b{color:var(--red);font-weight:700}
-@media (max-width:760px){.xb-big{width:min(120vw,70vh)}.xb-count{bottom:12px}}
+@media (max-width:760px){.xb-big{width:min(96vw,56vh)}.xb-count{bottom:12px}}
 .xb-media{position:absolute;left:50%;top:calc(50% + 40px);width:min(70%,320px);aspect-ratio:3/4;translate:-50% -50%;border-radius:16px;overflow:hidden;
   box-shadow:0 40px 80px -40px rgba(60,20,30,.35);will-change:filter,transform}
 .xb-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
@@ -867,9 +867,9 @@ html.logo-wait .hdr .logo{opacity:0}
 .xb-s1 .eyebrow{margin:0 0 20px;color:var(--red)}
 .xb-h{margin:0;max-width:13em;font-size:clamp(34px,4.2vw,66px);font-weight:600;line-height:1.07;letter-spacing:-.025em;color:var(--ink)}
 .xb-h span{color:#a3a3a3}
-.xb-track{position:absolute;left:0;top:calc(50% + 40px);translate:0 -50%;display:flex;gap:clamp(18px,2vw,32px);padding-left:clamp(32px,5vw,90px);opacity:0;will-change:transform,opacity}
-.xb-card{--cw:min(calc(70vw * .78),calc((100svh - 260px) * 1.5));flex:0 0 var(--cw);width:var(--cw);display:block;color:var(--ink);text-decoration:none}
-.xb-cm{position:relative;display:block;aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:#efe9df}
+.xb-track{position:absolute;left:0;top:calc(50% + 40px);translate:0 -50%;display:flex;gap:0;padding-left:0;opacity:0;will-change:transform,opacity}
+.xb-card{flex:0 0 var(--slot,75vw);width:var(--slot,75vw);box-sizing:border-box;padding:0 clamp(32px,5vw,90px);display:block;color:var(--ink);text-decoration:none}
+.xb-cm{position:relative;display:block;width:min(100%,calc((100svh - 260px) * 1.5));aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:#efe9df}
 .xb-cm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .9s cubic-bezier(.2,.7,.2,1)}
 .xb-card:hover .xb-cm img{scale:1.04}
 .xb-ct{margin:18px 0 0;font-size:clamp(20px,1.7vw,28px);font-weight:600;letter-spacing:-.01em;line-height:1.2}
@@ -880,8 +880,9 @@ html.logo-wait .hdr .logo{opacity:0}
   .xb-media{width:auto;height:70%;top:calc(50% + 36px)}
   .xb-s1{left:20px;right:20px;top:45%}
   .xb-h{font-size:clamp(28px,8vw,40px)}
-  .xb-track{top:45%;padding-left:20px;gap:14px}
-  .xb-card{--cw:min(82vw,calc((66svh - 120px) * 1.5))}
+  .xb-track{top:45%}
+  .xb-card{padding:0 20px}
+  .xb-cm{width:min(100%,calc((66svh - 120px) * 1.5))}
 }
 </style>
 
@@ -1207,7 +1208,7 @@ html.logo-wait .hdr .logo{opacity:0}
 <section class="xb" id="wwd" aria-label="What we do">
   <div class="xb-pin" id="xbPin">
     <div class="xb-l" aria-hidden="true">
-      <svg class="xb-big" viewBox="148.109 558.204 77.503 52.285" aria-hidden="true"><g id="xbArrow"><path d="M175.845 584.305L148.109 608.828L148.109 601.188C148.109 594.081 151.174 587.319 156.519 582.634L184.175 558.393L184.175 565.821C184.175 572.891 181.142 579.622 175.845 584.305Z"/><path d="M185.378 565.825L185.378 558.204L216.592 583.82C222.302 588.507 225.612 595.505 225.612 602.893L225.612 610.489L194.408 584.905C188.692 580.218 185.378 573.216 185.378 565.825Z"/></g></svg>
+      <svg class="xb-big" viewBox="148.109 558.204 77.503 52.285" aria-hidden="true"><g id="xbArrow" transform="rotate(90 186.86 584.35)"><path d="M175.845 584.305L148.109 608.828L148.109 601.188C148.109 594.081 151.174 587.319 156.519 582.634L184.175 558.393L184.175 565.821C184.175 572.891 181.142 579.622 175.845 584.305Z"/><path d="M185.378 565.825L185.378 558.204L216.592 583.82C222.302 588.507 225.612 595.505 225.612 602.893L225.612 610.489L194.408 584.905C188.692 580.218 185.378 573.216 185.378 565.825Z"/></g></svg>
     </div>
     <div class="xb-r" id="xbR">
       <div class="xb-s1" id="xbS1">
@@ -1979,7 +1980,6 @@ html.logo-wait .hdr .logo{opacity:0}
   ScrollTrigger.sort(); ScrollTrigger.refresh();
 })();
 </script>
-<div class="ux-cur" id="uxCur" aria-hidden="true"><svg viewBox="226 612 53 78"><path d="M252.747 640.065L228.224 612.329L235.864 612.329C242.971 612.329 249.733 615.394 254.418 620.739L278.659 648.395L271.231 648.395C264.161 648.395 257.43 645.362 252.747 640.065Z"/><path d="M271.227 649.598L278.848 649.598L253.232 680.812C248.545 686.522 241.547 689.832 234.159 689.832L226.563 689.832L252.147 658.628C256.834 652.912 263.836 649.598 271.227 649.598Z"/></svg></div>
 <script>
 /* Pink cursor with the UBIK arrow: grows in over a Section 3 card and glides after the mouse */
 (function(){
@@ -2013,8 +2013,10 @@ html.logo-wait .hdr .logo{opacity:0}
   const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, ss = t => t * t * (3 - 2 * t);
   const arrow = document.getElementById('xbArrow'), count = document.getElementById('xbCount') && document.getElementById('xbCount').querySelector('b');
   const hold = () => innerHeight * .25, trans = () => innerHeight * .5;
-  const dist = () => { const last = cards[cards.length - 1], padR = Math.max(32, innerWidth * .03);
-    return Math.max(0, last.offsetLeft + last.offsetWidth + padR - R.clientWidth); };
+  /* one card per screen: each card's slot is exactly as wide as the right-hand area */
+  const fit = () => track.style.setProperty('--slot', R.clientWidth + 'px');
+  fit(); ScrollTrigger.addEventListener('refreshInit', fit); addEventListener('resize', fit);
+  const dist = () => { const last = cards[cards.length - 1]; return Math.max(0, last.offsetLeft + last.offsetWidth - R.clientWidth); };
   const total = () => hold() + trans() + dist();
   const pr = {p: 0};
   let act = 0;
@@ -2029,7 +2031,7 @@ html.logo-wait .hdr .logo{opacity:0}
     /* the logo arrow turns a quarter for each card: up, right, down, left; eased between stops so it settles on each */
     if (arrow) { const f = Math.max(0, d - hold() - trans()) / step, n = Math.min(cards.length - 1, Math.floor(f)), r = f - n;
       const turn = Math.min(cards.length - 1, n + ss(cl((r - .2) / .6)));
-      arrow.setAttribute('transform', `rotate(${(turn * 90).toFixed(2)} 186.86 584.35)`);
+      arrow.setAttribute('transform', `rotate(${(90 + turn * 90).toFixed(2)} 186.86 584.35)`);
       if (count) count.firstChild.textContent = '0' + (k + 1); }
   };
   gsap.to(pr, {p: 1, ease: 'none', onUpdate: paint, scrollTrigger: {trigger: sec, pin: pin, start: 'top top',
