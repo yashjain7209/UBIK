@@ -853,7 +853,7 @@ html.logo-wait .hdr .logo{opacity:0}
 /* 03c What we do: narrow photo column left, wide sliding cards right */
 .xb{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;background:transparent}
 .xb-pin{position:relative;height:100vh;height:100svh;background:#fff;display:grid;grid-template-columns:minmax(220px,25%) 1fr;overflow:hidden}
-.xb-l{position:relative;background:#f8eef0;overflow:hidden}
+.xb-l{position:relative;z-index:2;background:rgba(252,236,241,.42);-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);border-right:1px solid rgba(255,255,255,.7);box-shadow:inset -1px 0 0 rgba(237,22,81,.06),12px 0 40px -20px rgba(160,60,90,.18);overflow:hidden}
 .xb-logo-wrap{position:absolute;inset:0;z-index:3;pointer-events:none}
 .xb-logo{position:absolute;left:0;top:0;width:0;height:auto;overflow:visible;fill:var(--red);opacity:0;will-change:transform}
 .xb-unused{position:absolute;left:46%;top:calc(50% + 30px);width:min(120%,76vh);height:auto;translate:-50% -50%;overflow:visible;fill:#fff;opacity:.6;filter:drop-shadow(0 30px 60px rgba(160,60,90,.12))}
@@ -864,7 +864,7 @@ html.logo-wait .hdr .logo{opacity:0}
   box-shadow:0 40px 80px -40px rgba(60,20,30,.35);will-change:filter,transform}
 .xb-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
 .xb-media img.on{opacity:1}
-.xb-r{position:relative;overflow:hidden}
+.xb-r{position:relative;z-index:1;overflow:visible}
 .xb-s1{position:absolute;left:clamp(32px,5vw,90px);top:calc(50% + 20px);width:max-content;max-width:calc(100% - 2 * clamp(32px,5vw,90px));translate:0 -50%;text-align:left;will-change:transform,opacity}
 .xb-s1 .eyebrow{margin:0 0 20px;color:var(--red)}
 .xb-h{margin:0;max-width:13em;font-size:clamp(34px,4.2vw,66px);font-weight:600;line-height:1.07;letter-spacing:-.025em;color:var(--ink)}
@@ -2089,7 +2089,9 @@ html.logo-wait .hdr .logo{opacity:0}
     pin.style.backgroundColor = `rgba(255,255,255,${ss(cl(dRaw / (H * .1))).toFixed(3)})`;
     /* the column's soft pink comes in as the mark arrives; the mark's pink softens to the arrow's white as it grows */
     const c = u2, w3 = u3;
-    colL.style.backgroundColor = c > 0 ? `rgb(${Math.round(mix(255, 248, c))},${Math.round(mix(255, 238, c))},${Math.round(mix(255, 240, c))})` : 'transparent';
+    /* frosted pink glass fades in as the mark lands; the cards slide away underneath it */
+    colL.style.backgroundColor = `rgba(252,236,241,${(.42 * c).toFixed(3)})`;
+    colL.style.backdropFilter = colL.style.webkitBackdropFilter = c > .01 ? `blur(${(26 * c).toFixed(1)}px) saturate(150%)` : 'none';
     lg.style.fill = `rgba(${Math.round(mix(237, 255, w3))},${Math.round(mix(22, 255, w3))},${Math.round(mix(81, 255, w3))},${mix(1, .6, w3).toFixed(3)})`;
     /* the column frames the mark as it arrives */
     const ins = [K.top - P.top, P.right - K.right, P.bottom - K.bottom, K.left - P.left].map(v => Math.max(0, v) * u2);
