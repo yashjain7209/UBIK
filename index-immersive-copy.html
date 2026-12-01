@@ -852,8 +852,8 @@ html.logo-wait .hdr .logo{opacity:0}
 @media (hover:none),(pointer:coarse){.ux-cur{display:none}}
 /* 03c What we do: narrow photo column left, wide sliding cards right */
 .xb{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;background:transparent}
-.xb-pin{position:relative;height:100vh;height:100svh;background:#fff;display:grid;grid-template-columns:minmax(220px,25%) 1fr;overflow:hidden}
-.xb-l{position:relative;z-index:2;background:rgba(252,236,241,.42);-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);border-right:1px solid rgba(255,255,255,.7);box-shadow:inset -1px 0 0 rgba(237,22,81,.06),12px 0 40px -20px rgba(160,60,90,.18);overflow:hidden}
+.xb-pin{position:relative;height:100vh;height:100svh;background:#fdf3f5;display:grid;grid-template-columns:minmax(220px,25%) 1fr;overflow:hidden}
+.xb-l{position:relative;z-index:2;background:transparent;overflow:hidden}
 .xb-logo-wrap{position:absolute;inset:0;z-index:3;pointer-events:none}
 .xb-logo{position:absolute;left:0;top:0;width:0;height:auto;overflow:visible;fill:var(--red);opacity:0;will-change:transform}
 .xb-unused{position:absolute;left:46%;top:calc(50% + 30px);width:min(120%,76vh);height:auto;translate:-50% -50%;overflow:visible;fill:#fff;opacity:.6;filter:drop-shadow(0 30px 60px rgba(160,60,90,.12))}
@@ -864,7 +864,7 @@ html.logo-wait .hdr .logo{opacity:0}
   box-shadow:0 40px 80px -40px rgba(60,20,30,.35);will-change:filter,transform}
 .xb-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
 .xb-media img.on{opacity:1}
-.xb-r{position:relative;z-index:1;overflow:visible}
+.xb-r{position:relative;z-index:1;overflow:hidden}
 .xb-s1{position:absolute;left:clamp(32px,5vw,90px);top:calc(50% + 20px);width:max-content;max-width:calc(100% - 2 * clamp(32px,5vw,90px));translate:0 -50%;text-align:left;will-change:transform,opacity}
 .xb-s1 .eyebrow{margin:0 0 20px;color:var(--red)}
 .xb-h{margin:0;max-width:13em;font-size:clamp(34px,4.2vw,66px);font-weight:600;line-height:1.07;letter-spacing:-.025em;color:var(--ink)}
@@ -899,14 +899,13 @@ html.logo-wait .hdr .logo{opacity:0}
 .xg-h{margin:0;max-width:18em;font-size:clamp(30px,3.5vw,54px);font-weight:700;line-height:1.08;letter-spacing:-.03em;color:var(--ink)}
 .xg-h span{color:var(--red)}
 /* photographs: each one fills whole grid cells exactly, framed on its subject */
-.xg-ph{position:absolute;z-index:2;margin:0;overflow:hidden;clip-path:inset(100% 0 0 0);will-change:clip-path,transform}
-.xg-ph img{will-change:transform;transform-origin:50% 60%}
-.xg-ph[data-m="none"]{}
-@media (max-width:760px){.xg-ph[data-m="none"]{display:none}}
+.xg-lanes{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.xg-ph{position:absolute;top:0;margin:0;overflow:hidden;will-change:transform;box-shadow:0 30px 60px -34px rgba(60,20,30,.35)}
+.xg-ph img{position:absolute;left:0;top:-9%;width:100%;height:118%;object-fit:cover;display:block;will-change:transform}
+@media (max-width:760px){.xg-lanes{top:58%}}
 .xg-ln{display:block;overflow:hidden;padding-bottom:.06em}
 .xg-ln > i{display:block;font-style:normal;will-change:transform}
 
-.xg-ph img{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:760px){.xg-box{left:0;top:20%;width:100%;height:40%;padding:0 22px}.xg-h{font-size:clamp(26px,7.4vw,34px)}}
 </style>
 
@@ -1210,15 +1209,20 @@ html.logo-wait .hdr .logo{opacity:0}
 <section class="xg" id="who" aria-label="Who we are">
   <div class="xg-img" aria-hidden="true"></div>
   <div class="xg-grid" aria-hidden="true"></div>
-  <figure class="xg-ph" data-g="0" data-j="0" data-d="0,1,1,2" data-m="0,3,1,2"><img src="assets/idoc-consult.webp" alt="Dermatologist guiding a patient with a tablet" loading="eager" decoding="sync" fetchpriority="high" style="object-position:40% 22%"></figure>
-  <figure class="xg-ph" data-g="0" data-j="1" data-d="5,1,1,2" data-m="1,3,1,2"><img src="assets/intro2.jpg" alt="Dermatologist in her clinic" loading="eager" decoding="sync" fetchpriority="high" style="object-position:50% 18%"></figure>
-  <figure class="xg-ph" data-g="0" data-j="2" data-d="4,3,1,1" data-m="none"><img src="assets/science.jpg" alt="Scientist pipetting samples in a laboratory" loading="eager" decoding="sync" fetchpriority="high" style="object-position:58% 28%"></figure>
-  <figure class="xg-ph" data-g="1" data-j="0" data-d="0,1,1,2" data-m="0,3,1,2"><img src="assets/dermatoscope.webp" alt="Skin examination with a dermatoscope" loading="eager" decoding="sync" fetchpriority="high" style="object-position:42% 40%"></figure>
-  <figure class="xg-ph" data-g="1" data-j="1" data-d="5,1,1,2" data-m="1,3,1,2"><img src="assets/portrait-sleek.webp" alt="Woman with healthy skin resting her face on her arms" loading="eager" decoding="sync" fetchpriority="high" style="object-position:42% 30%"></figure>
-  <figure class="xg-ph" data-g="1" data-j="2" data-d="1,3,1,1" data-m="none"><img src="assets/clinical.jpg" alt="Dermatologist examining a patient's skin" loading="eager" decoding="sync" fetchpriority="high" style="object-position:58% 30%"></figure>
-  <figure class="xg-ph" data-g="2" data-j="0" data-d="0,1,1,2" data-m="0,3,1,2"><img src="assets/hair-exam.jpg" alt="Trichologist examining hair" loading="eager" decoding="sync" fetchpriority="high" style="object-position:45% 25%"></figure>
-  <figure class="xg-ph" data-g="2" data-j="1" data-d="5,1,1,2" data-m="1,3,1,2"><img src="assets/portrait-loose.webp" alt="Woman with glowing skin" loading="eager" decoding="sync" fetchpriority="high" style="object-position:50% 30%"></figure>
-  <figure class="xg-ph" data-g="2" data-j="2" data-d="4,3,1,1" data-m="none"><img src="assets/cosmetology.jpg" alt="Gentle in-clinic skin treatment" loading="eager" decoding="sync" fetchpriority="high" style="object-position:52% 35%"></figure>
+  <div class="xg-lanes" id="xgLanes">
+    <figure class="xg-ph" data-lane="LA" data-ar="1.3"><img src="assets/idoc-consult.webp" alt="Dermatologist guiding a patient with a tablet" loading="eager" decoding="async" style="object-position:40% 22%"></figure>
+    <figure class="xg-ph" data-lane="LA" data-ar="0.62"><img src="assets/science.jpg" alt="Scientist pipetting samples in a laboratory" loading="eager" decoding="async" style="object-position:58% 30%"></figure>
+    <figure class="xg-ph" data-lane="LA" data-ar="1.3"><img src="assets/hair-exam.jpg" alt="Trichologist examining hair" loading="eager" decoding="async" style="object-position:45% 25%"></figure>
+    <figure class="xg-ph" data-lane="LA" data-ar="0.7"><img src="assets/clinical.jpg" alt="Dermatologist examining a patient's skin" loading="eager" decoding="async" style="object-position:62% 30%"></figure>
+    <figure class="xg-ph" data-lane="LB" data-ar="1.3"><img src="assets/dermatoscope.webp" alt="Skin examination with a dermatoscope" loading="eager" decoding="async" style="object-position:42% 40%"></figure>
+    <figure class="xg-ph" data-lane="LB" data-ar="1.2"><img src="assets/cells.webp" alt="Skin cells under the microscope" loading="eager" decoding="async" style="object-position:55% 45%"></figure>
+    <figure class="xg-ph" data-lane="RA" data-ar="1.3"><img src="assets/intro2.jpg" alt="Dermatologist in her clinic" loading="eager" decoding="async" style="object-position:50% 18%"></figure>
+    <figure class="xg-ph" data-lane="RA" data-ar="0.62"><img src="assets/cosmetology.jpg" alt="Gentle in-clinic skin treatment" loading="eager" decoding="async" style="object-position:52% 35%"></figure>
+    <figure class="xg-ph" data-lane="RA" data-ar="1.3"><img src="assets/portrait-loose.webp" alt="Woman with glowing skin" loading="eager" decoding="async" style="object-position:50% 30%"></figure>
+    <figure class="xg-ph" data-lane="RA" data-ar="0.7"><img src="assets/skinprofile.jpg" alt="Woman looking over her shoulder" loading="eager" decoding="async" style="object-position:72% 35%"></figure>
+    <figure class="xg-ph" data-lane="RB" data-ar="1.25"><img src="assets/portrait-sleek.webp" alt="Woman with healthy skin resting her face on her arms" loading="eager" decoding="async" style="object-position:42% 30%"></figure>
+    <figure class="xg-ph" data-lane="RB" data-ar="1.2"><img src="assets/dermocosmetics.webp" alt="Woman with healthy skin holding a capsule" loading="eager" decoding="async" style="object-position:45% 30%"></figure>
+  </div>
   <div class="xg-box" id="xgBox">
     <h2 class="xg-h">We believe healthcare is beyond profession; <span>it is a responsibility towards life.</span></h2>
     <a class="btn-brk xg-cta" href="#wwd"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Our Story<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
@@ -2086,12 +2090,10 @@ html.logo-wait .hdr .logo{opacity:0}
     wrapL.style.visibility = d > 0 ? 'visible' : 'hidden';
     others.forEach(o => o.style.opacity = (1 - u3).toFixed(3));
     /* white covers Section 2 completely first; only then does the logo appear, so the two never overlap */
-    pin.style.backgroundColor = `rgba(255,255,255,${ss(cl(dRaw / (H * .1))).toFixed(3)})`;
+    pin.style.backgroundColor = `rgba(253,243,245,${ss(cl(dRaw / (H * .1))).toFixed(3)})`;
     /* the column's soft pink comes in as the mark arrives; the mark's pink softens to the arrow's white as it grows */
     const c = u2, w3 = u3;
-    /* frosted pink glass fades in as the mark lands; the cards slide away underneath it */
-    colL.style.backgroundColor = `rgba(252,236,241,${(.42 * c).toFixed(3)})`;
-    colL.style.backdropFilter = colL.style.webkitBackdropFilter = c > .01 ? `blur(${(26 * c).toFixed(1)}px) saturate(150%)` : 'none';
+    colL.style.backgroundColor = 'transparent';
     lg.style.fill = `rgba(${Math.round(mix(237, 255, w3))},${Math.round(mix(22, 255, w3))},${Math.round(mix(81, 255, w3))},${mix(1, .6, w3).toFixed(3)})`;
     /* the column frames the mark as it arrives */
     const ins = [K.top - P.top, P.right - K.right, P.bottom - K.bottom, K.left - P.left].map(v => Math.max(0, v) * u2);
@@ -2169,39 +2171,45 @@ html.logo-wait .hdr .logo{opacity:0}
 })();
 </script>
 <script>
-/* 02 Who we are. The statement stays still and fully visible. As you scroll, three sets of photographs open in the
-   grid around it: each wipes up out of its cell (with a small gutter, so frames never touch) while the picture inside
-   settles from a slow zoom; then it wipes away as the next set arrives. The last set stays. */
+/* 02 Who we are. The statement stays still at the centre. Photographs run edge to edge down both sides of the screen in
+   two depths: a wide outer lane flush with the screen edge, and a narrower inner lane that overlaps it and moves faster.
+   Everything rises with the scroll at its own speed (parallax), and each picture also drifts inside its frame. */
 (function(){
-  const sec = document.getElementById('who');
-  if (!sec || !sec.classList.contains('xg') || !window.gsap || !window.ScrollTrigger) return;
-  const figs = [...sec.querySelectorAll('.xg-ph')], G = 1 + Math.max(...figs.map(f => +f.dataset.g));
-  figs.forEach(f => { const im = f.querySelector('img'); if (im.decode) im.decode().catch(() => {}); });
+  const sec = document.getElementById('who'), wrap = document.getElementById('xgLanes');
+  if (!sec || !wrap || !window.gsap || !window.ScrollTrigger) return;
+  const figs = [...wrap.querySelectorAll('.xg-ph')];
+  const LANES = {LA: ['l', 0, 22, 1.0, 2], LB: ['l', 16, 10, 1.65, 3], RA: ['r', 0, 22, 1.0, 2], RB: ['r', 16, 10, 1.65, 3]};
+  const START = {LA: -.07, LB: .5, RA: -.12, RB: .78};      /* where each lane's first picture starts, in screen heights */
+  let layout = [];
   const place = () => {
-    const ph = innerWidth <= 760, cols = ph ? 2 : 6, rows = ph ? 5 : 4, cw = sec.clientWidth / cols, rh = sec.clientHeight / rows;
-    const gap = ph ? 8 : 14;                     /* gutter inside the grid cell, so photos never sit edge to edge */
-    figs.forEach(el => { const v = ph ? el.dataset.m : el.dataset.d; if (v === 'none') return;
-      const [x, y, w, hh] = v.split(',').map(Number);
-      Object.assign(el.style, {left: x * cw + gap + 'px', top: y * rh + gap + 'px', width: w * cw - 2 * gap + 'px', height: hh * rh - 2 * gap + 'px'}); });
+    const vw = innerWidth / 100, H = wrap.clientHeight, ph = innerWidth <= 760, gap = ph ? 10 : 18;
+    const st = ph ? {LA: .02, LB: .35, RA: -.15, RB: .55} : START;
+    const y = {LA: st.LA * H, LB: st.LB * H, RA: st.RA * H, RB: st.RB * H};
+    layout = figs.map(el => {
+      const ln = el.dataset.lane, [side, x, w, sp, z] = LANES[ln], ar = +el.dataset.ar;
+      const W = (ph ? (ln.endsWith('A') ? 47 : 30) : w) * vw, X = (ph ? (ln.endsWith('A') ? 0 : 36) : x) * vw, Hh = W * ar;
+      Object.assign(el.style, {width: W + 'px', height: Hh + 'px', zIndex: z,
+        left: side === 'l' ? X + 'px' : 'auto', right: side === 'r' ? X + 'px' : 'auto'});
+      const y0 = y[ln]; y[ln] += Hh + (ln.endsWith('B') ? H * .42 : gap);
+      return {el, img: el.querySelector('img'), y0, sp};
+    });
   };
-  place(); addEventListener('resize', place);
-  const tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: sec, pin: true, start: 'top top',
-    end: () => '+=' + Math.round(innerHeight * 1.5), scrub: .9, anticipatePin: 1, invalidateOnRefresh: true, onRefresh: place}});
-  const SET = 1;
-  figs.forEach(el => {
-    const g = +el.dataset.g, j = +el.dataset.j, img = el.querySelector('img'), at = g * SET + j * .1;
-    if (g === 0) {                                /* the first set is already open when the section lands */
-      gsap.set(el, {clipPath: 'inset(0% 0% 0% 0%)'});
-      gsap.fromTo(img, {scale: 1.25}, {scale: 1.04, ease: 'none', scrollTrigger: {trigger: sec, start: 'top 90%', end: 'top top', scrub: .9}});
-      gsap.fromTo(el, {clipPath: 'inset(100% 0% 0% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out', scrollTrigger: {trigger: sec, start: 'top 80%', end: 'top 15%', scrub: .9}});
-    } else {
-      tl.fromTo(el, {clipPath: 'inset(100% 0% 0% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: .5, ease: 'power3.out'}, at - .5)
-        .fromTo(img, {scale: 1.3}, {scale: 1.04, duration: .8, ease: 'power2.out'}, at - .5);
-    }
-    if (g < G - 1) tl.to(el, {clipPath: 'inset(0% 0% 100% 0%)', duration: .45, ease: 'power3.in'}, at + SET - .55)
-                     .to(img, {scale: 1.12, duration: .45, ease: 'power2.in'}, at + SET - .55);
-  });
-  tl.to({}, {duration: .35});
+  const pr = {p: 0};
+  const paint = () => {
+    const H = wrap.clientHeight, T = H * (innerWidth <= 760 ? .9 : .45);                /* how far the outer lane travels over the whole run */
+    layout.forEach(({el, img, y0, sp}) => {
+      const y = y0 - pr.p * T * sp;
+      el.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
+      /* the picture drifts the other way inside its frame */
+      const r = (y + el.offsetHeight / 2) / H;                 /* 1 at the bottom of the screen, 0 at the top */
+      img.style.transform = `translate3d(0,${((r - .5) * 12).toFixed(2)}%,0)`;
+    });
+  };
+  place(); paint(); addEventListener('resize', () => { place(); paint(); });
+  ScrollTrigger.create({trigger: sec, pin: true, start: 'top top', end: () => '+=' + Math.round(innerHeight * 1.5), anticipatePin: 1});
+  /* parallax runs from the moment the section starts to slide in until it leaves */
+  gsap.to(pr, {p: 1, ease: 'none', onUpdate: paint, scrollTrigger: {trigger: sec, start: 'top bottom',
+    end: () => '+=' + Math.round(innerHeight * 2.5), scrub: .8, invalidateOnRefresh: true, onRefresh: () => { place(); paint(); }}});
   ScrollTrigger.sort((a, b) => { const ea = a.trigger || a.pin, eb = b.trigger || b.pin;
     if (!ea || !eb || ea === eb) return 0; return ea.compareDocumentPosition(eb) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
   ScrollTrigger.refresh();
