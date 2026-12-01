@@ -1205,12 +1205,6 @@ html.logo-wait .hdr .logo{opacity:0}
   <div class="xb-pin" id="xbPin">
     <div class="xb-l" aria-hidden="true">
       <div class="xb-arc"></div>
-      <div class="xb-media" id="xbMedia">
-        <img src="assets/biz-clinical.jpg" alt="" loading="eager" decoding="async" style="object-position:50% 50%" data-i="0" class="on">
-        <img src="assets/biz-dermocosmetics.jpg" alt="" loading="eager" decoding="async" style="object-position:45% 40%" data-i="1">
-        <img src="assets/biz-cosmetology.jpg" alt="" loading="eager" decoding="async" style="object-position:50% 45%" data-i="2">
-        <img src="assets/biz-practice.jpg" alt="" loading="eager" decoding="async" style="object-position:42% 40%" data-i="3">
-      </div>
     </div>
     <div class="xb-r" id="xbR">
       <div class="xb-s1" id="xbS1">
@@ -2012,7 +2006,7 @@ html.logo-wait .hdr .logo{opacity:0}
   const sec = document.getElementById('wwd'), pin = document.getElementById('xbPin');
   if (!sec || !pin || !sec.classList.contains('xb') || !window.gsap || !window.ScrollTrigger) return;
   const s1 = document.getElementById('xbS1'), track = document.getElementById('xbTrack'), R = document.getElementById('xbR'),
-        media = document.getElementById('xbMedia'), pics = [...media.querySelectorAll('img')], cards = [...track.querySelectorAll('.xb-card')];
+        media = document.getElementById('xbMedia'), pics = media ? [...media.querySelectorAll('img')] : [], cards = [...track.querySelectorAll('.xb-card')];
   const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, ss = t => t * t * (3 - 2 * t);
   const hold = () => innerHeight * .25, trans = () => innerHeight * .5;
   const dist = () => { const last = cards[cards.length - 1], padR = Math.max(32, innerWidth * .03);
@@ -2024,7 +2018,7 @@ html.logo-wait .hdr .logo{opacity:0}
     const d = pr.p * total(), t = cl((d - hold()) / trans()), e = ss(t);
     gsap.set(s1, {y: -innerHeight * .3 * e, opacity: cl(1 - t * 1.8)});
     gsap.set(track, {opacity: cl(t * 1.8 - .5), y: innerHeight * .22 * (1 - e), x: -cl((d - hold() - trans()) / Math.max(1, dist())) * dist()});
-    gsap.set(media, {filter: `blur(${(22 * (1 - e)).toFixed(2)}px)`, scale: 1.06 - .06 * e});
+    if (media) gsap.set(media, {filter: `blur(${(22 * (1 - e)).toFixed(2)}px)`, scale: 1.06 - .06 * e});
     const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 1;
     const k = Math.min(cards.length - 1, Math.max(0, Math.round(Math.max(0, d - hold() - trans()) / step)));
     if (k !== act) { pics[act] && pics[act].classList.remove('on'); pics[k] && pics[k].classList.add('on'); act = k; }
