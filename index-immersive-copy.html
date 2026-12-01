@@ -1,0 +1,2147 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+</style></head><body>
+<title>UBIK Homepage Immersive Copy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/idoc-consult.webp"><link rel="preload" as="image" href="assets/science.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: full-bleed bands on a 1280px grid; white-led brand (70/20/10 white, black, neon red), square corners, no shadows or gradients. Single deliberate look. */
+:root{
+  --white:#ffffff; --ink:#1d1d1d; --red:#ed1651;
+  --grey-1:#3f3f3f; --grey-2:#727272; --line:#d9d9d9; --wash:#f6f6f6; --blush:#fef0f4;
+  --font:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius:0px; --radius-s:0px;
+  --max:1280px; --gut-l:max(16px, env(safe-area-inset-left,0px)); --gut-r:max(16px, env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink)}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-0.02em;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:calc(var(--max) + 64px);margin:0 auto;padding-left:max(32px,var(--gut-l));padding-right:max(32px,var(--gut-r))}
+@media (max-width:700px){.wrap{padding-left:var(--gut-l);padding-right:var(--gut-r)}}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--grey-2)}
+.on-dark .eyebrow{color:#a3a3a3}
+.h2{font-size:clamp(34px,4.4vw,60px);line-height:1.06}
+.h2 em{font-style:normal;color:var(--red)}
+.lead{font-size:18px;line-height:1.65;color:var(--grey-1);max-width:58ch}
+.on-dark{background:var(--ink);color:var(--white)}
+.on-dark .lead{color:#c9c9c9}
+section{position:relative}
+.band{padding-block:clamp(64px,7vw,112px)}
+
+/* Buttons cut from the compass */
+/* Buttons shaped like the I of the UBIK logo, laid on its side: two opposite corners rounded, two sharp */
+.btn-arrow,.btn-brk{--h:56px;--ease:cubic-bezier(.65,0,.35,1);display:inline-flex;align-items:center;justify-content:center;gap:12px;height:var(--h);padding:0 34px;border-radius:0 calc(var(--h) * .5) 0 calc(var(--h) * .5);text-decoration:none;font-family:inherit;cursor:pointer;white-space:nowrap;transition:background-color .3s ease,color .3s ease}
+.btn-arrow svg,.btn-brk svg{height:11px;width:auto;flex:none;fill:currentColor}
+.btn-arrow{font-weight:700;font-size:15px;color:var(--white);background:var(--red);border:0}
+.btn-arrow .b{display:contents}
+.btn-arrow:hover{background:#d4114a}
+.btn-arrow.k{background:var(--ink)} .btn-arrow.k:hover{background:#000}
+.btn-arrow.w{color:var(--ink);background:var(--white)} .btn-arrow.w:hover{background:#f1f1f1}
+.btn-brk{--h:48px;padding:0 28px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:inherit;background-color:transparent;background-image:linear-gradient(var(--red),var(--red));background-repeat:no-repeat;background-position:0 100%;background-size:100% 0%;border:1.5px solid var(--red);transition:background-size .55s cubic-bezier(.65,0,.35,1),color .2s ease .22s}
+.btn-brk svg.l{display:none}
+.two article .btn-brk{align-self:flex-start;justify-self:start;width:auto}
+.btn-brk svg.r{fill:var(--red);transition:fill .2s ease .22s}
+/* hover: pink fills the button from the bottom up */
+.btn-brk:hover,.btn-brk:focus-visible{background-size:100% 100%;color:var(--white)} .btn-brk:hover svg.r,.btn-brk:focus-visible svg.r{fill:var(--white)}
+.link{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:inherit}
+.link svg{height:14px;width:auto;transition:transform .3s ease}.link svg{fill:var(--red)}
+.link:hover svg{transform:translateX(5px)}
+.play{display:inline-flex;align-items:center;gap:16px;background:none;border:0;color:inherit;cursor:pointer;font:700 13px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;padding:0}
+.play .ring{position:relative;width:60px;height:60px;flex:none;transition:transform .5s ease}
+.play:hover .ring{transform:rotate(90deg)}
+.play .ring svg.mk{width:60px;height:60px}
+.play .ring svg.mk{fill:var(--red)}
+.play .tri{position:absolute;left:50%;top:50%;transform:translate(-38%,-50%);width:13px;height:15px}
+.play .tri path{fill:currentColor}
+
+/* Header */
+.hdr{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;color:var(--white);padding:0;transition:padding .45s cubic-bezier(.2,.7,.2,1),color .35s ease,transform .35s ease}
+.hdr .top{background:var(--white);color:#3f3f3f;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600}
+.hdr .top .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:16px}
+.hdr .top nav{display:flex;gap:24px}
+.hdr .top a{text-decoration:none;color:#3f3f3f;transition:color .25s ease}.hdr .top a:hover{color:var(--red)}
+.hdr .main{border:1px solid transparent;transition:background-color .4s ease,border-color .4s ease,box-shadow .4s ease,border-radius .45s ease}
+.hdr .main .wrap{display:flex;align-items:center;gap:40px;height:84px;transition:height .45s cubic-bezier(.2,.7,.2,1)}
+.hdr .logo{display:block;width:100px;flex:none}
+.hdr .logo img{width:100px;height:auto}
+.hdr .logo .dk{display:none}
+.hdr .main nav{display:flex;justify-content:flex-end;gap:30px;flex:1;font-size:15px;font-weight:600}
+.hdr .main nav a{text-decoration:none;position:relative}
+.hdr .main nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.hdr .main nav a:hover::after{transform:scaleX(1)}
+.hdr .portal{--h:44px;padding:0 24px;font-size:14px}
+.hdr .top{max-height:40px;overflow:hidden}
+/* Sticky state: a floating frosted-glass bar, inset from the top and sides; the utility row tucks away */
+.hdr.solid{color:var(--ink);padding:12px 16px 0}
+.hdr.solid .top{max-height:0;border-bottom-width:0}
+.hdr.solid .main{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-color:rgba(255,255,255,.7);border-radius:18px;box-shadow:0 10px 30px rgba(20,20,20,.08),0 1px 0 rgba(255,255,255,.6) inset}
+.hdr.solid .main .wrap{height:66px;padding-left:24px;padding-right:12px;max-width:none}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.hdr.solid .main{background:rgba(255,255,255,.94)}}
+/* Over the hero the top bar is transparent, divided from the main header by a hairline */
+.hdr .top{transition:background .35s ease,color .35s ease,border-color .35s ease,max-height .45s cubic-bezier(.2,.7,.2,1)}
+.hdr:not(.solid):not(.open) .top{background:transparent;color:rgba(255,255,255,.88);border-bottom:1px solid rgba(255,255,255,.18)}
+.hdr:not(.solid):not(.open) .top a{color:rgba(255,255,255,.88)}
+.hdr:not(.solid):not(.open) .top a:hover{color:var(--white)}
+.hdr:not(.solid):not(.open) .portal{background:var(--white);color:var(--ink)}
+.hdr:not(.solid):not(.open) .portal:hover{background:#f1f1f1}
+.hdr.solid .logo .lt{display:none}.hdr.solid .logo .dk{display:block}
+.menu-btn{display:none;margin-left:auto;background:none;border:0;color:inherit;width:44px;height:44px;cursor:pointer;padding:0}
+.menu-btn span{display:block;width:24px;height:2px;background:currentColor;margin:5px auto;transition:transform .3s ease,opacity .3s ease}
+.hdr.open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hdr.open .menu-btn span:nth-child(2){opacity:0}
+.hdr.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mob{display:none}
+@media (max-width:1080px){
+  .hdr .main nav,.hdr .portal,.hdr .top nav.aud{display:none}
+  .menu-btn{display:block}
+  .hdr .logo,.hdr .logo img{width:82px}
+  .hdr.open{background:var(--ink);color:var(--white)}
+  .hdr.solid.open{padding:0}
+  .hdr.solid.open .main{background:var(--ink);border-color:transparent;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .hdr.solid .main .wrap{padding-left:16px;padding-right:8px}
+  .hdr.solid.open .main .wrap{padding-left:max(32px,var(--gut-l));padding-right:max(32px,var(--gut-r))}
+  .hdr.open .logo .lt{display:block}.hdr.open .logo .dk{display:none}
+  .mob{display:block;background:var(--ink);color:var(--white);max-height:calc(100dvh - 122px);overflow:auto}
+  .mob[hidden]{display:none!important}
+  .mob .wrap{padding-block:16px 32px;display:flex;flex-direction:column;gap:0}
+  .mob a{display:block;padding:14px 0;border-bottom:1px solid #333;text-decoration:none;font-size:20px;font-weight:700}
+  .mob .small a{font-size:15px;font-weight:600;color:#c9c9c9}
+}
+
+/* Hero */
+.hero{height:100svh;min-height:640px;color:var(--white);background:var(--white);overflow:hidden;display:flex;align-items:center}
+.hero .frame{position:absolute;inset:0;background:var(--ink);overflow:hidden;will-change:clip-path}
+.hero .frame .media{position:absolute;inset:0;will-change:filter,transform}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .m1,.hero .m2,.hero .m3{will-change:transform}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.38) 0%,rgba(14,14,14,0) 26%),linear-gradient(90deg,rgba(14,14,14,.66) 0%,rgba(14,14,14,.42) 42%,rgba(14,14,14,.1) 78%,rgba(14,14,14,.04) 100%)}
+@media (max-width:700px){.hero .shade{background:linear-gradient(180deg,rgba(14,14,14,.4) 0%,rgba(14,14,14,.5) 40%,rgba(14,14,14,.62) 100%)}}
+.hero .mark{position:absolute;right:-12vw;top:50%;width:min(86vw,1100px);height:auto;transform:translateY(-50%);pointer-events:none;opacity:.9}
+.hero .mark path{fill:rgba(255,255,255,.16)}
+.hero .mark path.hot{fill:rgba(237,22,81,.85)}
+.hero .copy{position:relative;z-index:2;padding-block:168px 24px;width:100%}
+.hero.center .copy{text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero.center h1{margin-inline:auto;max-width:16ch}
+.hero.center .sub{margin-inline:auto}
+.hero.center .acts{justify-content:center}
+.hero.center .shade{background:linear-gradient(180deg,rgba(14,14,14,.42) 0%,rgba(14,14,14,.4) 45%,rgba(14,14,14,.55) 100%)}
+.hero h1{font-size:clamp(40px,min(6.4vw,10.5svh),104px);line-height:1.02;letter-spacing:-0.035em;max-width:14ch}
+.hero h1 .r{color:var(--white);display:block}
+.hero .sub{margin-top:24px;font-size:clamp(18px,1.8vw,25px);line-height:1.4;max-width:38ch;color:#e6e6e6}
+.hero .hero-eb{margin-bottom:22px;color:#e6e6e6}
+.hero .acts{margin-top:36px;display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.hero .cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;width:26px;animation:cue 2.4s ease-in-out infinite}
+.hero .cue{fill:var(--white)}
+@keyframes cue{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+/* 03 Who we are */
+.who{overflow:hidden}
+.who .bgmark{position:absolute;left:-14vw;top:50%;width:min(70vw,860px);transform:translateY(-50%);pointer-events:none}
+.who .bgmark{fill:none;stroke:#3a3a3a;stroke-width:.35}
+.who .grid{position:relative;display:grid;grid-template-columns:1fr 1.4fr;gap:64px;align-items:start}
+.who .statement{font-size:clamp(30px,3.8vw,54px);line-height:1.14;font-weight:700;letter-spacing:-0.02em}
+.who .statement .red{color:var(--white)}
+.who .statement .w{color:var(--white)}
+.who .statement .w.lit{color:var(--white)}
+.who .statement .w.red.lit{color:var(--white)}
+.who .statement .ch.off{visibility:hidden}
+.who .statement .caret{display:inline-block;width:3px;height:.9em;margin:0 1px;background:var(--red);vertical-align:-.08em;animation:blink 1s steps(1) infinite}
+.who .statement .caret.done{display:none}
+@keyframes blink{50%{opacity:0}}
+.facts{margin-top:72px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid #3a3a3a;padding-top:32px}
+.facts b{display:block;font-size:clamp(44px,5vw,72px);line-height:1;font-weight:700;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.facts span{display:block;margin-top:12px;color:#bdbdbd;font-size:15px}
+.who .more{margin-top:48px}
+/* Who we are: hairline grid in the manner of an architectural plan */
+.wg-sec{--wg-bg:#f8f5ef;--wg-line:#e3ddd2;background:var(--wg-bg);color:var(--ink)}
+.wg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.05fr) minmax(0,1fr);grid-template-rows:clamp(72px,10vw,150px) minmax(clamp(380px,36vw,520px),auto) minmax(clamp(320px,28vw,420px),auto);border-top:1px solid var(--wg-line)}
+.wg .c{border-bottom:1px solid var(--wg-line);min-width:0}
+/* full grid on desktop: outer verticals on the content edges, and every horizontal line runs to the screen edges */
+@media (min-width:861px){
+  .wg{position:relative;border-left:1px solid var(--wg-line);border-right:1px solid var(--wg-line)}
+  .wg::before{content:"";position:absolute;top:-1px;left:-100vw;right:-100vw;height:1px;background:var(--wg-line);pointer-events:none}
+  .wg .c{position:relative}
+  .wg .ca::after,.wg .cc::after{content:"";position:absolute;bottom:-1px;width:100vw;height:1px;background:var(--wg-line);pointer-events:none}
+  .wg .ca::after{right:calc(100% + 1px)}
+  .wg .cc::after{left:calc(100% + 1px)}
+  .wg .ph{overflow:visible}
+  .wg .ph img{z-index:0}
+}
+.wg .ca,.wg .cb{border-right:1px solid var(--wg-line)}
+.wg .mid{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(40px,5vw,72px) clamp(24px,4vw,64px)}
+.wg .mid .eyebrow{color:#8a8378}
+.wg .statement{margin-top:22px;max-width:19ch;font-size:clamp(30px,3.4vw,52px);line-height:1.12;font-weight:600;letter-spacing:-.025em;color:var(--ink)}
+.wg .statement .red{color:inherit}
+.wg .ph{position:relative;overflow:hidden}
+.wg .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wg .ph-r{margin-right:0}
+.wg .ph-l{margin-left:0}
+.wg .facts{margin-top:0;width:100%;max-width:560px;border-top:0;padding-top:0;text-align:center}
+.wg .facts span{color:#7d776d}
+.wg .more{margin-top:0}
+@media (max-width:860px){
+  .wg{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .wg .r1,.wg .ca.r2,.wg .cc.r3{display:none}
+  .wg .cb.r2{grid-column:1/-1;grid-row:1;border-right:0}
+  .wg .ph-r{grid-column:2;grid-row:2;margin:0;aspect-ratio:3/4;border-right:0}
+  .wg .ph-l{grid-column:1;grid-row:2;margin:0;aspect-ratio:3/4;border-right:1px solid var(--wg-line)}
+  .wg .cb.r3{grid-column:1/-1;grid-row:3;border-right:0}
+  .wg .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .wg .facts b{font-size:clamp(30px,9vw,44px)}
+  .wg .facts span{font-size:13px}
+}
+
+/* 04 What we do (pinned) */
+/* 04 What we do: heading left, prev/next right, four tall photo cards with an I-shaped tag and text over the image */
+/* Section 3 shares section 2's outer edges: 16px from the screen sides, like the grid photos */
+.wx-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.wx-h{font-size:clamp(30px,3vw,46px)}
+.wx-sub{margin-top:14px;max-width:52ch;color:var(--grey-1);font-size:16px;line-height:1.55}
+.wx-nav{display:flex;gap:22px}
+.wx-nav button{background:none;border:0;padding:6px 0;cursor:pointer;font:700 12px/1 var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.wx-nav button svg{height:10px;width:auto;fill:currentColor}
+.wx-nav button:disabled{color:#b9b9b9;cursor:default}
+.wx-track{display:flex;gap:0;margin-top:40px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.wx-track::-webkit-scrollbar{display:none}
+.wx-card{position:relative;flex:0 0 25%;aspect-ratio:3/4.2;min-height:400px;border-radius:0;overflow:hidden;scroll-snap-align:start;text-decoration:none;color:var(--white);background:var(--ink)}
+.wx-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+/* Soft text area on every card: the photo blurs gently toward the bottom, then a smooth dark gradient settles over it */
+.wx-card::before{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;z-index:1;pointer-events:none;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);mask-image:linear-gradient(180deg,transparent 0%,#000 55%)}
+.wx-card::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(14,14,14,0) 40%,rgba(14,14,14,.28) 60%,rgba(14,14,14,.62) 82%,rgba(14,14,14,.74) 100%);pointer-events:none}
+.wx-card:hover img{transform:scale(1.04)}
+.wx-card .tx{position:absolute;left:20px;right:20px;bottom:20px;z-index:2}
+.wx-card h3{font-size:clamp(20px,1.6vw,24px);line-height:1.15;font-weight:700;display:flex;flex-direction:column;justify-content:flex-end} /* titles sit on their description; a two-line title rises */
+.wx-card p{margin-top:8px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.82)}
+@media (max-width:1100px){.wx-card{flex-basis:calc(100% / 2.3)}}
+@media (max-width:700px){.wx-card{flex-basis:80%;min-height:380px}.wx-nav{display:none}}
+
+/* 05 For dermatologists */
+.derm{background:var(--wash)}
+.derm .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:start}
+.svc{margin-top:48px;border-top:1px solid var(--line);list-style:none;padding:0}
+.svc li{border-bottom:1px solid var(--line)}
+.svc button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:44px 1fr 24px;align-items:center;gap:12px;padding:22px 0;cursor:pointer}
+.svc .n{font-size:13px;font-weight:700;color:var(--grey-2);font-variant-numeric:tabular-nums}
+.svc .t{font-size:clamp(20px,2vw,28px);font-weight:700;color:#a6a6a6;transition:color .3s ease}
+.svc .t small{display:block;font-size:15px;font-weight:500;color:var(--grey-2);margin-top:4px;max-height:0;overflow:hidden;transition:max-height .4s ease}
+.svc svg{width:16px;height:24px;transition:transform .3s ease}
+.svc svg{fill:#c4c4c4;transition:fill .3s ease}
+.svc li.on .t{color:var(--ink)}
+.svc li.on .t small{max-height:60px}
+.svc li.on svg{transform:translateX(4px)}.svc li.on svg{fill:var(--red)}
+.derm .acts{margin-top:40px;display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.stage{position:sticky;top:150px;aspect-ratio:4/5;overflow:hidden;background:#e9e9e9;max-width:100%}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.stage img.on{opacity:1}
+.stage .cap{position:absolute;left:0;bottom:0;background:var(--white);padding:14px 20px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.guide{margin-top:88px;background:var(--ink);color:var(--white);display:grid;grid-template-columns:120px 1fr auto;gap:32px;align-items:center;padding:24px}
+.guide .cover{aspect-ratio:3/4;background:var(--red);display:grid;place-items:center}
+.guide .cover svg{width:56%}.guide .cover svg{fill:var(--white)}
+.guide h3{font-size:clamp(22px,2.4vw,30px);margin-top:8px}
+.guide p.s{color:#c9c9c9;margin-top:6px;font-size:15px}
+
+/* 06 Therapy areas */
+.ta .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.tiles{margin-top:48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);text-decoration:none;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;padding:22px;background:var(--white);max-width:100%}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);opacity:0;transition:opacity .45s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.tile::after{content:"";position:absolute;inset:0;background:rgba(14,14,14,.45);opacity:0;transition:opacity .45s ease}
+.tile h3{position:relative;z-index:1;font-size:21px;line-height:1.2;transition:color .3s ease}
+.tile svg{position:relative;z-index:1;width:14px;height:21px;align-self:flex-end}
+.tile svg{fill:var(--red);transition:fill .3s ease}
+.tile:hover img,.tile:focus-visible img{opacity:1;transform:scale(1)}
+.tile:hover::after,.tile:focus-visible::after{opacity:1}
+.tile:hover h3,.tile:focus-visible h3{color:var(--white)}
+.tile:hover svg,.tile:focus-visible svg{fill:var(--white)}
+.tile.all{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.tile.all svg{fill:var(--white)}
+
+/* 07 Film */
+.film{padding-block:40px 0}
+.film .media{position:relative;height:min(88vh,820px);overflow:hidden;clip-path:inset(6% 10% 6% 10% round var(--radius));background:var(--ink)}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .shade{position:absolute;inset:0;background:rgba(14,14,14,.42)}
+.film .over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;color:var(--white);text-align:center;padding-inline:24px}
+.film .over h2{font-size:clamp(34px,5vw,72px);line-height:1.04;max-width:16ch}
+.film .over h2 em{font-style:normal;color:var(--red)}
+.film details{color:#e6e6e6;font-size:14px;max-width:52ch}
+.film summary{cursor:pointer;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;list-style:none}
+.film summary::-webkit-details-marker{display:none}
+.film details p{margin-top:12px;text-align:left;background:rgba(14,14,14,.6);padding:14px 16px}
+
+/* 08 Science and quality */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:56px}
+.two article{display:flex;flex-direction:column;gap:18px}
+.two .lab{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.two .ph{aspect-ratio:4/3;overflow:hidden;max-width:100%}
+.two .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.two p{color:var(--grey-1);max-width:50ch}
+
+/* 09 Insights + 10 Brands carousels */
+.rail-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border:1.5px solid var(--ink);background:var(--white);display:grid;place-items:center;cursor:pointer;transition:background .25s ease}
+.arrows button svg{width:12px;height:18px}.arrows button svg{fill:var(--ink)}
+.arrows button:hover{background:var(--ink)}.arrows button:hover svg{fill:var(--white)}
+.arrows button:disabled{opacity:.3;cursor:default;background:var(--white)}.arrows button:disabled svg{fill:var(--ink)}
+.tabs{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px}
+.tabs button{all:unset;cursor:pointer;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--grey-2);padding-bottom:6px;border-bottom:2px solid transparent}
+.tabs button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rail{margin-top:40px;display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(84vw,380px);scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit}
+.card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--wash);max-width:100%}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.05)}
+.card .k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--grey-2)}
+.card h3{font-size:22px;line-height:1.25}
+.card.feature{flex-basis:min(92vw,780px);display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--ink);color:var(--white)}
+.card.feature .ph{aspect-ratio:auto;height:100%;min-height:360px}
+.card.feature .tx{padding:32px;display:flex;flex-direction:column;gap:16px;justify-content:space-between}
+.card.feature .k{color:#a3a3a3}
+.card.feature h3{font-size:clamp(24px,2.4vw,32px)}
+.card.feature p{color:#c9c9c9}
+.progress{margin-top:28px;height:3px;background:var(--line);position:relative}
+.progress i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);width:20%}
+.note-s{margin-top:14px;font-size:13px;color:var(--grey-2)}
+.brands{background:var(--wash)}
+.pack{flex:0 0 min(60vw,230px);scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit}
+.pack .ph{aspect-ratio:4/5;background:var(--white);display:grid;place-items:center;padding:24px;max-width:100%}
+.pack .ph img{max-height:100%;width:auto;object-fit:contain;mix-blend-mode:multiply;transition:transform .5s ease}
+.pack:hover .ph img{transform:translateY(-6px)}
+.pack h3{font-size:17px}
+.pack span{font-size:14px;color:var(--grey-2)}
+
+/* 11 Global + work */
+.glob .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:64px;align-items:center}
+.glob .ph{aspect-ratio:16/10;overflow:hidden;max-width:100%}
+.glob .ph img{width:100%;height:100%;object-fit:cover}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.work a{display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit}
+.work .lab{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.work .ph{aspect-ratio:4/3;overflow:hidden;max-width:100%}
+.work .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.work a:hover .ph img{transform:scale(1.05)}
+.work p{color:var(--grey-1)}
+.fraud{font-size:13px;color:var(--grey-2);border-left:3px solid var(--red);padding-left:12px}
+
+/* 12 Footer */
+.ftr{background:var(--ink);color:var(--white);overflow:hidden;padding-bottom:max(32px,env(safe-area-inset-bottom,0px))}
+.ftr .echo{position:absolute;width:min(60vw,720px);top:-42%;pointer-events:none}
+.ftr .echo{fill:#2a2a2a}
+.ftr .e1{left:-12vw}.ftr .e2{right:-12vw}
+.ftr .inner{position:relative;padding-top:clamp(80px,9vw,120px)}
+.news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;padding-bottom:56px;border-bottom:1px solid #3a3a3a}
+.news h2{font-size:clamp(34px,4vw,56px)}
+.news form{display:flex;flex-direction:column;gap:14px}
+.news .row{display:flex}
+.news input[type=email]{flex:1;min-width:0;height:56px;border:1.5px solid var(--white);background:transparent;color:var(--white);padding:0 18px;font:500 16px var(--font);border-radius:0}
+.news input::placeholder{color:#9a9a9a}
+.news button{height:56px;padding:0 26px;border:0;background:var(--white);color:var(--ink);font:700 13px var(--font);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.news label{display:flex;gap:10px;align-items:center;font-size:14px;color:#c9c9c9}
+.news input[type=checkbox]{width:18px;height:18px;accent-color:var(--red)}
+.news .msg{font-size:14px;color:var(--white);min-height:22px}
+.cols{display:grid;grid-template-columns:1.3fr repeat(4,minmax(0,1fr));gap:32px;padding-block:56px}
+.cols h4{margin:0 0 16px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#a3a3a3}
+.cols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.cols a{text-decoration:none;color:#e6e6e6}.cols a:hover{color:var(--white);text-decoration:underline}
+.cols .safety a{font-weight:700;color:var(--white)}
+.cols .logo img{width:150px}
+.cols .about{margin-top:18px;color:#bdbdbd;font-size:14px;max-width:34ch}
+.legal{border-top:1px solid #3a3a3a;padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#a3a3a3}
+.legal a{color:#a3a3a3}
+/* BEYOND: one giant wordmark, edge to edge; the O is the UBIK compass and keeps following the pointer */
+.ftr-mark{display:flex;align-items:center;justify-content:space-between;margin-top:clamp(56px,7vw,96px);padding-inline:max(16px,var(--gut-l)) max(16px,var(--gut-r));font:800 clamp(72px,23.5vw,420px)/.82 var(--font);letter-spacing:-.04em;color:#f4f1ec;overflow:hidden;user-select:none}
+.ftr-mark .bw{display:inline-block;will-change:transform}
+.ftr-mark svg.bo{flex:none;width:.74em;height:.74em;margin-inline:.03em;overflow:visible}
+.ftr-mark .bl{fill:var(--red)}
+.ftr-mark .bl.hot{fill:var(--red)}
+
+/* Modal */
+dialog.vid{border:0;padding:0;background:#000;max-width:min(1100px,94vw);width:100%}
+dialog.vid::backdrop{background:rgba(0,0,0,.82)}
+dialog.vid video{width:100%;height:auto}
+dialog.vid .x{position:absolute;right:10px;top:10px;z-index:2;width:44px;height:44px;border:0;background:var(--white);font:700 20px var(--font);cursor:pointer}
+
+/* 05 For Dermatologists, editorial redesign (scoped to this section only) */
+.derm{background:#F7F7F5}
+.derm .wrap{max-width:calc(1240px + 64px)}
+.dx{display:grid;grid-template-columns:minmax(0,48fr) minmax(0,52fr);column-gap:clamp(40px,6vw,96px);grid-template-areas:"intro stage" "nav stage" "acts stage";align-items:start}
+.dx-intro{grid-area:intro}
+.dx-h{margin-top:16px;font-size:clamp(34px,3.5vw,52px);line-height:1.08;letter-spacing:-.025em;font-weight:700;color:var(--ink);max-width:15ch}
+.dx-h em{font-style:normal;color:var(--red)}
+.dx-lead{margin-top:20px;font-size:17px;line-height:1.65;color:var(--grey-1);max-width:44ch}
+.derm .dx-stage{grid-area:stage;position:sticky;top:150px;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#e8e8e4}
+.derm .dx-stage img{transform:scale(1.04);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.derm .dx-stage img.on{transform:scale(1)}
+.derm .dx-stage .cap{left:16px;bottom:16px;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:12px;padding:10px 14px;font-size:12px;letter-spacing:.12em;color:var(--ink)}
+.dx-nav{grid-area:nav;list-style:none;margin:44px 0 0;padding:0;border-top:1px solid rgba(29,29,29,.12)}
+.dx-nav li{position:relative;border-bottom:1px solid rgba(29,29,29,.12)}
+.dx-nav li::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--red);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.dx-nav li.on::before{width:100%}
+.dx-nav button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) 24px;align-items:start;gap:8px;padding:22px 0;cursor:pointer}
+.dx-nav button:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.dx-nav .n{padding-top:7px;font-size:12px;font-weight:600;letter-spacing:.06em;color:#9b9b98;font-variant-numeric:tabular-nums;transition:color .3s ease}
+.dx-nav .t{font-size:clamp(20px,1.8vw,24px);line-height:1.25;font-weight:700;color:#3f3f3f;transition:color .35s ease}
+.dx-nav .t small{display:block;max-height:0;opacity:0;overflow:hidden;margin-top:0;font-size:15px;line-height:1.55;font-weight:500;color:var(--grey-1);transition:max-height .5s cubic-bezier(.2,.7,.2,1),opacity .4s ease,margin-top .4s ease}
+.dx-nav .ar{width:13px;height:20px;margin-top:5px;fill:currentColor;color:#9b9b98;transition:transform .35s cubic-bezier(.2,.7,.2,1),color .3s ease}
+.dx-nav button:hover .t{color:var(--ink)}
+.dx-nav button:hover .ar{transform:translateX(5px);color:var(--ink)}
+.dx-nav li.on .n,.dx-nav li.on .t,.dx-nav li.on .ar{color:var(--red)}
+.dx-nav li.on .t small{max-height:80px;opacity:1;margin-top:8px}
+.dx-nav li.on .ar{transform:translateX(5px)}
+.dx-acts{grid-area:acts;margin-top:40px}
+@media (max-width:1000px){
+  .dx{grid-template-columns:1fr;grid-template-areas:"intro" "stage" "nav" "acts"}
+  .derm .dx-stage{position:relative;top:0;aspect-ratio:4/3;margin-top:32px}
+  .dx-nav{margin-top:28px}
+  .dx-nav button{padding:18px 0;grid-template-columns:32px minmax(0,1fr) 24px}
+}
+
+/* 06 Therapy Areas, editorial asymmetric grid (scoped to this section) */
+.ta{background:#FBFAF8}
+.ta .wrap{max-width:calc(1240px + 64px)}
+.ta-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.ta-h{margin-top:16px;font-size:clamp(36px,4.2vw,60px);line-height:1.04;letter-spacing:-.03em;font-weight:700;color:var(--ink)}
+.ta-link{display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding-bottom:6px;border-bottom:1px solid rgba(29,29,29,.18);transition:border-color .35s ease}
+.ta-link svg{width:9px;height:13px;fill:var(--red);color:var(--red);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.ta-link:hover{border-color:var(--red)}.ta-link:hover svg{transform:translateX(6px)}
+.ta-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(170px,17vw,230px);gap:16px}
+.ta-card{position:relative;overflow:hidden;border-radius:18px;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 24px;isolation:isolate;max-width:100%}
+.ta-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.88) contrast(1.02);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.ta-card .ov{position:absolute;inset:0;z-index:-1;background:rgba(18,18,18,.26);transition:background .6s cubic-bezier(.2,.7,.2,1)}
+.ta-card .nm{position:absolute;left:24px;top:20px;font-size:12px;font-weight:600;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.ta-card .tt{font-size:clamp(20px,1.8vw,26px);line-height:1.15;font-weight:700;letter-spacing:-.01em;padding-right:44px;text-wrap:balance}
+.ta-card .ar{position:absolute;right:24px;bottom:24px;width:11px;height:16px;fill:currentColor;transition:transform .45s cubic-bezier(.2,.7,.2,1),color .35s ease}
+.ta-card.img{color:var(--white)}
+.ta-card.img .nm{color:rgba(255,255,255,.82)}
+.ta-card.plain{background:#EFEDE8;color:var(--ink)}
+.ta-card.plain .nm{color:#8d8b86}
+.ta-card.plain .ar{color:var(--ink)}
+.ta-card.all{background:var(--ink);color:var(--white)}
+.ta-card.all .nm{color:#9a9a9a;letter-spacing:.12em;text-transform:uppercase}
+.ta-card.all .ar{color:var(--red)}
+.ta-card:hover img,.ta-card:focus-visible img{transform:scale(1.03)}
+.ta-card:hover .ov,.ta-card:focus-visible .ov{background:rgba(18,18,18,.4)}
+.ta-card:hover .ar,.ta-card:focus-visible .ar{transform:translateX(5px)}
+.ta-card.plain:hover .ar,.ta-card.plain:focus-visible .ar{color:var(--red)}
+.ta-card.plain:hover{background:#E8E5DF}
+.ta-card:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.c-acne{grid-column:1/7;grid-row:1/3}
+.c-pig{grid-column:7/10;grid-row:1}
+.c-hair{grid-column:10/13;grid-row:1}
+.c-pso{grid-column:7/13;grid-row:2}
+.c-ecz{grid-column:1/4;grid-row:3}
+.c-fun{grid-column:4/7;grid-row:3}
+.c-age{grid-column:7/10;grid-row:3}
+.c-all{grid-column:10/13;grid-row:3}
+@media (max-width:900px){
+  .ta-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px;gap:12px}
+  .ta-grid .ta-card{grid-column:auto;grid-row:auto}
+  .ta-grid .c-acne{grid-column:1/-1;grid-row:span 2}
+  .ta-grid .c-pso{grid-column:1/-1}
+  .ta-grid .c-all{grid-column:1/-1;grid-row:auto}
+  .ta-card{padding:18px 18px}
+  .ta-card .nm{left:18px;top:16px}
+  .ta-card .ar{right:18px;bottom:22px}
+}
+
+/* 11b Work with UBIK: offset mosaic of labelled photo tiles */
+.mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:start}
+.m-intro{grid-column:1/5;grid-row:1;align-self:start;padding-right:24px}
+.mt{position:relative;display:block;overflow:hidden;border-radius:var(--radius);text-decoration:none;max-width:100%}
+.mt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.mt:hover img,.mt:focus-visible img{transform:scale(1.05)}
+.mt .lab{position:absolute;left:18px;top:18px;color:var(--white);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(29,29,29,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:9px 14px;border-radius:var(--radius-s);line-height:1}
+.mt img{will-change:transform}
+.t-careers{grid-column:5/10;grid-row:1;aspect-ratio:1/1}
+.t-investors{grid-column:10/13;grid-row:1;align-self:end;aspect-ratio:3/4}
+.t-partners{grid-column:1/5;grid-row:2;aspect-ratio:1/1}
+.t-place{grid-column:5/9;grid-row:2;aspect-ratio:4/5}
+.m-text{grid-column:10/13;grid-row:2;display:flex;flex-direction:column;gap:18px;padding-top:48px;color:var(--grey-1);font-size:16px;line-height:1.65}
+.m-text .btn-arrow{margin-top:14px;align-self:flex-start}
+@media (max-width:1000px){
+  .mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .m-intro{grid-column:1/-1;grid-row:auto;padding:0 0 12px}
+  .t-careers{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}
+  .t-investors,.t-partners,.t-place{grid-column:auto;grid-row:auto;align-self:start;aspect-ratio:4/5}
+  .t-place{grid-column:1/-1;aspect-ratio:16/10}
+  .m-text{grid-column:1/-1;grid-row:auto;padding-top:16px}
+}
+
+/* Curved corners: one radius for every card and media box (buttons and CTAs unchanged) */
+.biz .ph,.stage,.guide,.tile,.two .ph,.card .ph,.card.feature,.pack .ph,.glob .ph,.work .ph{border-radius:var(--radius);overflow:hidden}
+.card.feature .ph{border-radius:0}
+.guide .cover,.biz .dir{border-radius:var(--radius-s)}
+.stage .cap{border-top-right-radius:var(--radius-s)}
+
+
+/* Responsive */
+@media (max-width:1000px){
+  .who .grid,.derm .grid,.glob .grid,.news{grid-template-columns:1fr}
+  .stage{position:relative;top:0;aspect-ratio:16/11}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols .brand{grid-column:1/-1}
+  .work{grid-template-columns:1fr}
+  .card.feature{grid-template-columns:1fr}
+  .card.feature .ph{min-height:240px;aspect-ratio:4/3}
+}
+@media (max-width:640px){
+  .two{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr 1fr;gap:10px}
+  .tile{padding:14px}.tile h3{font-size:16px}
+  .facts{grid-template-columns:1fr;gap:28px}
+  .guide{grid-template-columns:1fr}.guide .cover{width:110px}
+  .hero .copy{padding-block:140px 24px}
+  .hero .sub{margin-top:20px;font-size:18px}
+  .hero .acts{margin-top:32px;gap:20px}
+  .film .media{height:70vh}
+  .news .row{flex-direction:column;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .film .media{clip-path:none}
+  .two .ph img{transform:none}
+}
+
+/* Preloader: dial draws in, four brand chevrons converge, the mark turns to north, then the curtain lifts */
+html.is-loading,html.is-loading body{overflow:hidden}
+html.logo-wait .hdr .logo{opacity:0}
+#pre{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;align-items:center;justify-content:center;clip-path:inset(0 0 0 0)}
+#pre .dialwrap{position:relative;width:min(78vmin,560px);aspect-ratio:1}
+#pre svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#pre .dial line{stroke:#c9c9c9;stroke-width:.7}
+#pre .dial line.lg{stroke:#b3b3b3;stroke-width:1}
+#pre .dial circle{fill:none;stroke:#d2d2d2;stroke-width:1}
+#pre .dial text{fill:#bdbdbd;font-family:Manrope,system-ui,sans-serif;font-size:14px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+#pre .dial text.c{font-size:40px;font-weight:800;fill:#b0b0b0}
+#pre .dial text.ic{font-size:26px;font-weight:800;fill:#c2c2c2}
+#pre .dial,#pre .mark,#pre .chev{opacity:0}
+#pre .mark path{fill:#ed1651}
+#pre .labs text{font-family:Manrope,system-ui,sans-serif;dominant-baseline:central;stroke:#fff;stroke-width:9px;stroke-linejoin:round;paint-order:stroke fill}
+#pre .labs .k{fill:#1d1d1d;font-weight:600;font-size:23px}
+#pre .labs .m{fill:#b3b3b3;font-weight:500;font-size:21px}
+#pre .bp *{fill:none;stroke:#dedede;stroke-width:1}
+#pre .bp .soft{stroke:#ececec}
+#pre .bp .dash{stroke-dasharray:2 7}
+#pre .bp .dot{fill:#ed1651;stroke:none}
+#pre .bp text{fill:#b4b4b4;stroke:none;font:500 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em}
+
+/* ===== Consistency pass: every section below follows the system set by the hero, Who we are and What we do ===== */
+:root{--warm:#f8f5ef;--hair:#e3ddd2}
+/* one outer edge on desktop: 16px from the screen, same as the section 2 photos and section 3 cards */
+/* every section shares the logo's edge: the standard page margin */
+.derm .wrap,.ta .wrap{max-width:calc(var(--max) + 64px)}
+/* one heading scale and one intro style */
+.h2,.dx-h,.ta-h,.glob .h2{font-size:clamp(30px,3vw,46px);line-height:1.08;letter-spacing:-.025em;font-weight:700}
+.dx-h,.ta-h{margin-top:14px;max-width:none}
+.dx-lead,.glob .lead{margin-top:14px;font-size:16px;line-height:1.55;max-width:52ch}
+/* backgrounds: warm off-white and white alternate, warm sections open with the grid hairline */
+.derm,.brands{background:var(--warm);border-top:1px solid var(--hair)}
+.ta,#science,#insights,#work{background:var(--white)}
+.derm .dx-stage{border-radius:0;background:#ece7df}
+.derm .dx-stage .cap{border-radius:0}
+.dx-nav,.dx-nav li{border-color:var(--hair)}
+.guide{border-radius:0}
+/* therapy areas: flush tiles on a hairline grid, text on the same soft gradient as the section 3 cards */
+.ta-grid{gap:1px;background:var(--hair);border:1px solid var(--hair)}
+.ta-card{border-radius:0}
+.ta-card.img .ov{background:linear-gradient(180deg,rgba(14,14,14,0) 35%,rgba(14,14,14,.3) 62%,rgba(14,14,14,.7) 100%)}
+.ta-card.img:hover .ov,.ta-card.img:focus-visible .ov{background:linear-gradient(180deg,rgba(14,14,14,.08) 20%,rgba(14,14,14,.4) 62%,rgba(14,14,14,.78) 100%)}
+.ta-card.plain{background:var(--warm)}
+.ta-card.plain:hover{background:#f1ece3}
+/* film and science */
+.film .media{clip-path:inset(6% 10% 6% 10%)}
+.two{gap:16px}
+/* rails: square media, tighter rhythm, text controls */
+.rail{gap:16px}
+.arrows{gap:22px}
+.arrows button{width:auto;height:auto;border:0;background:none;padding:6px 0;display:inline-flex;align-items:center;gap:8px;font:700 12px/1 var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.arrows button svg{width:auto;height:10px;fill:currentColor}
+.arrows button:hover{background:none;color:var(--red)}.arrows button:hover svg{fill:currentColor}
+.arrows button:disabled{opacity:1;color:#b9b9b9;background:none}.arrows button:disabled svg{fill:currentColor}
+.progress{height:2px;background:var(--hair)}
+.progress i{background:var(--red)}
+.pack .ph{background:var(--white);border:1px solid var(--hair)}
+/* work with UBIK: tiles carry their label on a soft gradient, like the cards above */
+.mt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,0) 50%,rgba(14,14,14,.62) 100%);pointer-events:none}
+.mt .lab{top:auto;bottom:18px;left:20px;z-index:1;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;border-radius:0;font-size:clamp(18px,1.5vw,22px);letter-spacing:-.01em;text-transform:none}
+.mosaic{gap:16px}
+@media (min-width:861px){.wg{width:min(var(--max),calc(100% - 2 * max(32px,var(--gut-l))));margin-inline:auto}}
+/* the floating glass header keeps its logo on the same line as the page content */
+.hdr.solid .main .wrap{max-width:calc(var(--max) + 30px);padding-left:calc(max(32px,var(--gut-l)) - 17px);padding-right:calc(max(32px,var(--gut-r)) - 17px)}
+@media (max-width:900px){.ta-grid .c-age{grid-column:1/-1}}
+
+
+/* ===================== Immersive version ===================== */
+/* Hero */
+.xh{position:relative;height:200vh;height:calc(100vh + 100svh);background:var(--white);z-index:0}
+.xh-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.xh-bg{position:absolute;top:50%;right:max(-8vw,-140px);width:min(62vw,820px);aspect-ratio:1;transform:translateY(-44%);pointer-events:none;will-change:opacity}
+.xh-bg svg{width:100%;height:100%;overflow:visible}
+.xh-bg circle,.xh-bg line{fill:none;stroke:#e6e0d6;stroke-width:1;vector-effect:non-scaling-stroke}
+.xh-bg .soft{stroke:#efeae2}.xh-bg .faint{stroke:#f3efe9}
+.xh-bg .dash{stroke-dasharray:2 9}
+.xh-bg #xhTicks line{stroke:#e2dbcf}
+.xh-bg .dot{fill:var(--red);stroke:none}
+.xh-bg .spin{transform-origin:0 0;animation:xhSpin 140s linear infinite}
+@keyframes xhSpin{to{transform:rotate(360deg)}}
+@media (max-width:860px){.xh-bg{right:-45vw;width:120vw;top:58%}}
+@media (prefers-reduced-motion:reduce){.xh-bg .spin{animation:none}}
+.xh-type{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding-top:96px;will-change:opacity,transform}
+.xh-eb{margin-bottom:28px}
+.xh-h{font-size:clamp(44px,8.2vw,148px);line-height:.98;letter-spacing:-.045em;font-weight:800;color:var(--ink)}
+.xh-h .ln{display:block}
+.xh-slot{display:inline-block;width:1.9em;height:.78em;border-radius:0 .39em 0 .39em;vertical-align:-.04em;margin:0 .06em}
+.xh-media{position:absolute;inset:0;z-index:2;clip-path:inset(50% 50% 50% 50%);will-change:clip-path}
+.xh-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xh-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.35) 0%,rgba(14,14,14,0) 30%),linear-gradient(90deg,rgba(14,14,14,.62) 0%,rgba(14,14,14,.3) 48%,rgba(14,14,14,0) 80%);opacity:0}
+.xh-over{position:absolute;left:0;right:0;bottom:clamp(48px,10vh,110px);z-index:3;color:var(--white);opacity:0;transform:translateY(30px);pointer-events:none}
+.xh-over.on{pointer-events:auto}
+.xh-sub{font-size:clamp(22px,2.6vw,40px);line-height:1.15;font-weight:700;letter-spacing:-.02em;max-width:18ch}
+.xh-over .acts{margin-top:32px;display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.xh-cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:3;font:700 11px/1 var(--font);letter-spacing:.24em;text-transform:uppercase;color:var(--grey-2)}
+
+/* Manifesto */
+.xm{background:var(--ink);color:var(--white);padding-block:clamp(96px,14vw,200px)}
+.xm-eb{display:flex;align-items:center;gap:12px;color:#9a9a9a}
+.xm-eb svg{width:18px;height:18px;fill:var(--red)}
+.xm-lines{margin-top:40px;font-size:clamp(34px,6vw,104px);line-height:1.04;letter-spacing:-.04em;font-weight:800}
+.xm-lines .xl{display:block;opacity:.16;transition:opacity .8s ease}
+.xm-lines .xl.on{opacity:1}
+.xm-lines em{font-style:normal;color:var(--red)}
+.xm-lines .pl{display:inline-block;width:0;height:.78em;vertical-align:-.06em;overflow:hidden;margin:0;transition:width 1s cubic-bezier(.65,0,.35,1),margin .9s cubic-bezier(.65,0,.35,1)}
+.xm-lines .xl.on .pl{width:1.75em;margin:0 .12em}
+.xm-lines .pl img{width:1.75em;height:100%;object-fit:cover;display:block}
+
+/* Numbers */
+.xn{position:relative;height:420vh;background:var(--ink);color:var(--white);border-top:1px solid #2c2c2c}
+.xn-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
+.xn-grid{width:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.xn-eb{color:#9a9a9a}
+.xn-stage{position:relative;height:clamp(300px,42vw,520px);margin-top:24px}
+.xn-stat{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(60px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.xn-stat.on{opacity:1;transform:none}
+.xn-stat.past{opacity:0;transform:translateY(-60px)}
+.xn-num{display:block;font-size:clamp(140px,24vw,380px);line-height:.8;letter-spacing:-.06em;font-weight:800;font-variant-numeric:tabular-nums}
+.xn-tx{margin-top:clamp(20px,2.4vw,36px);display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:baseline;max-width:640px}
+.xn-lab{font:700 13px/1.3 var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--red);white-space:nowrap}
+.xn-tx p{color:#bdbdbd;font-size:17px;line-height:1.55}
+.xn-right{display:flex;flex-direction:column;align-items:center;gap:40px}
+.xn-dial{position:relative;width:min(100%,420px);aspect-ratio:1}
+.xn-ring{position:absolute;inset:0;width:100%;height:100%}
+.xn-ring circle{fill:none;stroke:#3a3a3a;stroke-width:.6}
+.xn-ring line{stroke:#4a4a4a;stroke-width:.5}
+.xn-ring text{fill:#7a7a7a;font:700 8px var(--font);text-anchor:middle;dominant-baseline:central}
+.xn-mark{position:absolute;left:24%;top:24%;width:52%;height:52%;fill:var(--red);transition:transform 1s cubic-bezier(.65,0,.35,1)}
+.xn-steps{list-style:none;display:flex;gap:18px;margin:0;padding:0;font:700 12px/1 var(--font);letter-spacing:.14em;color:#5f5f5f;font-variant-numeric:tabular-nums}
+.xn-steps li{padding-top:10px;border-top:2px solid #3a3a3a;width:44px;transition:color .4s ease,border-color .4s ease}
+.xn-steps li.on{color:var(--white);border-color:var(--red)}
+.xn.static{height:auto}.xn.static .xn-pin{position:static;height:auto;padding-block:96px}
+.xn.static .xn-stage{height:auto}.xn.static .xn-stat{position:static;opacity:1;transform:none;margin-bottom:56px}
+
+/* Outro */
+.xo{position:relative;overflow:hidden;background:var(--warm);border-top:1px solid var(--hair);padding-block:clamp(140px,20vw,280px)}
+.xo-float img{position:absolute;object-fit:cover;will-change:transform}
+.xo-float .f1{left:4%;top:8%;width:clamp(110px,13vw,210px);aspect-ratio:4/5}
+.xo-float .f2{right:6%;top:6%;width:clamp(120px,15vw,240px);aspect-ratio:4/5}
+.xo-float .f3{left:12%;bottom:8%;width:clamp(120px,14vw,230px);aspect-ratio:4/3}
+.xo-float .f4{right:14%;bottom:6%;width:clamp(100px,11vw,180px);aspect-ratio:4/5}
+.xo-float .f5{left:38%;top:3%;width:clamp(90px,9vw,150px);aspect-ratio:1}
+.xo-float .f6{right:36%;bottom:4%;width:clamp(90px,9vw,150px);aspect-ratio:1}
+.xo-in{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center}
+.xo-h{margin-top:20px;font-size:clamp(48px,9vw,160px);line-height:.95;letter-spacing:-.05em;font-weight:800;color:var(--ink)}
+.xo-h em{font-style:normal;color:var(--red)}
+.xo-acts{margin-top:40px;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:center}
+
+@media (max-width:860px){
+  .xn-grid{grid-template-columns:1fr}
+  .xn-right{flex-direction:row;justify-content:space-between;gap:20px}
+  .xn-dial{width:120px}
+  .xn-stage{height:clamp(300px,90vw,420px)}
+  .xn-tx{grid-template-columns:1fr;gap:10px}
+  .xo-float .f5,.xo-float .f6{display:none}
+  .xo-float .f1{top:3%}.xo-float .f2{top:2%}
+}
+@media (prefers-reduced-motion:reduce){
+  .xh{height:auto}.xh-pin{position:relative;height:auto;min-height:100svh}
+  .xh-media{clip-path:none!important;position:relative;height:70vh}.xh-type{position:relative;padding-block:140px 40px}
+  .xh-over{position:relative;opacity:1;transform:none;color:var(--ink);padding-block:32px;pointer-events:auto}.xh-shade{display:none}
+  .xm-lines .xl{opacity:1}.xm-lines .pl{width:1.75em;margin:0 .12em}
+}
+
+/* ===== Section 2: cinematic introduction ===== */
+.xw{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;box-shadow:0 -30px 60px -20px rgba(29,29,29,.18);background:#fff}
+.xw-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
+.xw-stage{position:absolute;inset:0;z-index:1;perspective:1000px;perspective-origin:50% 48%;transform-style:preserve-3d}
+.xw-img{position:absolute;margin:0;left:var(--cx);top:var(--cy);transform:translate(-50%,-50%);overflow:hidden;opacity:0;will-change:transform,opacity,filter;backface-visibility:hidden;box-shadow:0 40px 80px -40px rgba(60,40,10,.45)}
+.xw-img.po{width:min(22vw,46vh);aspect-ratio:3/4}
+.xw-img.la{width:min(30vw,62vh);aspect-ratio:3/2}
+.xw-img img{width:100%;height:100%;object-fit:cover;display:block}
+/* a soft cream halo keeps the statement legible wherever a photo passes behind it */
+.xw-copy{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.xw-copy::before{content:"";position:absolute;left:50%;top:50%;width:min(64vw,900px);height:min(52vh,520px);translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,255,255,.92),rgba(255,255,255,.6) 55%,rgba(255,255,255,0));z-index:-1}
+.xw-copy a{pointer-events:auto}
+.xw-eb{color:#8a7f6c}
+.xw-h{margin-top:18px;max-width:19ch;font-size:clamp(28px,3.6vw,56px);line-height:1.12;letter-spacing:-.025em;font-weight:700;color:var(--ink)}
+.xw-h .xw-pink,.xw-h .xw-pink .xw-w{color:var(--red)}
+.xw-cta{margin-top:32px}
+.xw-caret{display:inline-block;width:.07em;height:.9em;margin-left:.08em;vertical-align:-.08em;background:var(--red);animation:xwBlink 1s steps(1) infinite}
+.xw-h.typed .xw-caret{animation:none;opacity:0;transition:opacity .4s ease}
+@keyframes xwBlink{50%{opacity:0}}
+#who .xw-stage{z-index:1;isolation:isolate}
+#who .xw-copy{z-index:5}
+.xw-wash{position:absolute;inset:0;z-index:3;background:var(--white);opacity:0;pointer-events:none}
+@media (max-width:760px){
+  .xw-img{left:var(--mx);top:var(--my)}
+  .xw-img.po{width:36vw}
+  .xw-img.la{width:58vw}
+  .xw-h{font-size:clamp(25px,7vw,34px)}
+  .xw-copy::before{width:96vw;height:44vh}
+}
+
+/* ===== Section 3: What we do as two connected 3D prisms ===== */
+.xc{position:relative;background:var(--white)}
+.xc-pin{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3.4vh,40px);padding-top:clamp(84px,10vh,110px);padding-bottom:clamp(16px,3vh,32px);box-sizing:border-box;overflow:hidden}
+.xc-pin > .wrap{width:100%;box-sizing:border-box}
+.xc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;width:100%;box-sizing:border-box}
+.xc-title{font-size:clamp(40px,6vw,96px);line-height:.9;letter-spacing:-.045em;font-weight:800;color:var(--ink);text-transform:uppercase}
+.xc-prog{display:flex;align-items:center;gap:14px;font:700 13px/1 var(--font);letter-spacing:.1em;color:var(--grey-2);font-variant-numeric:tabular-nums;padding-bottom:10px}
+.xc-prog #xcNum{color:var(--ink)}
+.xc-prog i{display:block;width:clamp(60px,9vw,140px);height:2px;background:var(--hair);position:relative;overflow:hidden}
+.xc-prog b{position:absolute;left:0;top:0;bottom:0;width:25%;background:var(--red)}
+.xc-stage{--h:min(62vh,560px);display:grid;grid-template-columns:1fr 1fr;height:var(--h);perspective:2200px;perspective-origin:50% 50%}
+.xc-col{position:relative;height:100%;transform-style:preserve-3d}
+.xc-prism{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--h) / -2)) rotateX(0deg);will-change:transform}
+.xc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateX(calc(var(--i) * -90deg)) translateZ(calc(var(--h) / 2));overflow:hidden}
+.xc-t{background:var(--warm);display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4.5vw,72px);box-sizing:border-box;border:1px solid var(--hair);border-right:0}
+.xc-no{font:800 clamp(14px,1.2vw,17px)/1 var(--font);color:var(--red);letter-spacing:.06em}
+.xc-no i{font-style:normal;color:#a89f90;margin-left:8px;font-weight:600}
+.xc-t h3{margin-top:clamp(18px,2.6vh,28px);font-size:clamp(28px,3.1vw,50px);line-height:1.04;letter-spacing:-.03em;font-weight:700;color:var(--ink);max-width:13ch}
+.xc-t p{margin-top:clamp(14px,2vh,22px);font-size:clamp(15px,1.15vw,18px);line-height:1.6;color:var(--grey-1);max-width:38ch}
+.xc-t .btn-brk{margin-top:clamp(22px,3.4vh,36px);align-self:flex-start}
+.xc-mark{position:absolute;right:clamp(20px,2.5vw,36px);bottom:clamp(20px,2.5vw,36px);width:clamp(28px,2.6vw,40px);height:auto;fill:var(--red);opacity:.9}
+.xc-i img{width:100%;height:100%;object-fit:cover;display:block}
+.xc-i{background:#ece6dc}
+@media (max-width:760px){
+  .xc-stage{--h:min(34vh,300px);grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:calc(var(--h) * 2)}
+  .xc-t{border-right:1px solid var(--hair);border-bottom:0;padding:22px}
+  .xc-t .btn-brk{display:none}
+  .xc-t h3{font-size:24px;margin-top:12px}.xc-t p{font-size:14px;margin-top:10px}
+  .xc-head{align-items:center}
+}
+
+/* ===================== UBIK design system (immersive) =====================
+   One scale for every section: label, section heading, display, body. */
+:root{--fs-label:12px;--fs-h2:clamp(32px,3.6vw,56px);--fs-display:clamp(48px,7.2vw,116px);--fs-body:clamp(16px,1.08vw,18px)}
+.eyebrow{font-size:var(--fs-label);letter-spacing:.16em}
+.h2,.dx-h,.ta-h,.glob .h2,.m-intro .h2,.rail-head .h2,.wx-h{font-size:var(--fs-h2);line-height:1.06;letter-spacing:-.03em;font-weight:700}
+.xc-title,.xo-h{font-size:var(--fs-display);line-height:.94;letter-spacing:-.045em;font-weight:800}
+.xm-lines{font-size:clamp(34px,5.6vw,96px)}
+.lead,.dx-lead,.wx-sub,.two p,.m-text,.xn-tx p,.glob .lead{font-size:var(--fs-body);line-height:1.6;max-width:52ch}
+.card.feature h3{font-size:clamp(26px,2.6vw,42px);line-height:1.06;letter-spacing:-.03em}
+.ta-head{margin-bottom:28px}
+
+/* Therapy areas: the names run as a slow marquee that speeds up with your scroll */
+.xmq{overflow:hidden;border-block:1px solid var(--hair);margin:0 0 28px;padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.xmq-in{display:flex;align-items:center;gap:28px;width:max-content;will-change:transform}
+.xmq-in span{font-size:clamp(22px,2.2vw,34px);font-weight:700;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.xmq-in svg{width:18px;height:18px;fill:var(--red);flex:none}
+/* tiles uncover from the bottom edge, one after another */
+.ta-card{clip-path:inset(0 0 0 0)}
+/* layered image reveals and parallax need overflow hidden on their frames */
+.glob .ph,.two .ph{overflow:hidden}
+.glob .ph img,.two .ph img{will-change:transform}
+
+/* Section 3 heading: sentence case, medium weight, editorial size */
+.xc-title{font-size:clamp(40px,4.9vw,74px);line-height:1;letter-spacing:-.035em;font-weight:600;text-transform:none}
+@media (max-width:760px){.xc-title{font-size:clamp(32px,9vw,40px)}}
+
+/* Section 2 -> 3 hand-off: the cube composition grows towards the viewer as the section arrives */
+.xc-zoom{transform-origin:50% 50%;will-change:transform}
+/* nothing from the turning cube may rise above the panels' top edge: the heading always stays clear */
+.xc-zoom{clip-path:inset(0 -100vw -100vh -100vw)}
+.xc-head{position:relative;z-index:2}
+
+/* Section 3: per-face shading during the turn (set from the scroll position) */
+.xc-face::after{content:"";position:absolute;inset:0;background:#1d1d1d;opacity:var(--sh,0);pointer-events:none}
+.xc-t > :not(.xc-mark){position:relative;z-index:0}
+
+/* Hero: the full-screen film with its text, from the first frame */
+.xh-media{clip-path:none!important}
+.xh-shade{opacity:1}
+.xh-over{opacity:1;transform:none;pointer-events:auto}
+
+/* Section 3 spacing: equal room above the heading and below the panels, a clear gap between them */
+.xc-pin{padding-top:calc(80px + clamp(20px,3vh,36px));padding-bottom:clamp(20px,3vh,36px);gap:clamp(28px,4.4vh,48px)}
+@media (min-width:761px){.xc-stage{--h:min(60vh,560px)}}
+@media (max-width:760px){.xc-pin{gap:24px}.xc-t{padding:24px 22px}}
+
+/* Hero copy on the film: label, main heading, supporting line */
+.xh-eb2{color:rgba(255,255,255,.82);margin-bottom:18px}
+.xh-h1{font-size:clamp(40px,6vw,96px);line-height:1;letter-spacing:-.04em;font-weight:700;color:var(--white);max-width:14ch}
+.xh-over .xh-sub{margin-top:clamp(14px,2vh,22px);font-size:clamp(18px,1.7vw,26px);line-height:1.35;font-weight:500;letter-spacing:-.01em;max-width:30ch;color:rgba(255,255,255,.9)}
+@media (max-width:760px){.xh-h1{font-size:clamp(36px,10.5vw,48px)}.xh-over .xh-sub{font-size:17px}}
+
+/* header over the hero film: no bar, no outline, no utility row; white logo and links */
+.hdr:not(.solid):not(.open) .top{max-height:0;border-bottom-width:0}
+.hdr:not(.solid):not(.open) .main{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hdr:not(.solid):not(.open) .main nav a{color:var(--white)}
+
+/* Section 3: panels without an outline */
+.xc-t{border:0}
+
+/* Section 2 -> 3: arrow-window film reveal */
+.xv{--pin:150vh;position:relative;height:calc(100vh + var(--pin));background:var(--xv-bg,#f4ebd7)}
+.xv-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.xv-win{position:absolute;inset:0;background:#1d1d1d;--chev:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22148.109%20558.204%2077.503%2052.285%22%3E%3Cpath%20d%3D%22M175.845%20584.305L148.109%20608.828L148.109%20601.188C148.109%20594.081%20151.174%20587.319%20156.519%20582.634L184.175%20558.393L184.175%20565.821C184.175%20572.891%20181.142%20579.622%20175.845%20584.305Z%22%2F%3E%3Cpath%20d%3D%22M185.378%20565.825L185.378%20558.204L216.592%20583.82C222.302%20588.507%20225.612%20595.505%20225.612%20602.893L225.612%20610.489L194.408%20584.905C188.692%20580.218%20185.378%20573.216%20185.378%20565.825Z%22%2F%3E%3C%2Fsvg%3E");-webkit-mask-image:var(--chev),linear-gradient(rgba(0,0,0,var(--fill,0)),rgba(0,0,0,var(--fill,0)));mask-image:var(--chev),linear-gradient(rgba(0,0,0,var(--fill,0)),rgba(0,0,0,var(--fill,0)));-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:0 0,100% 100%;mask-size:0 0,100% 100%;-webkit-mask-position:50% 100%,0 0;mask-position:50% 100%,0 0}
+.xv-win video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 50%;will-change:transform;backface-visibility:hidden}
+@media (max-width:760px){.xv{--pin:110vh}}
+.xv.static{height:auto}
+.xv.static .xv-stage{position:relative}
+.xv.static .xv-win{-webkit-mask-image:none;mask-image:none}
+/* Section 3: What we do, a simple side-by-side row that scrolls horizontally */
+.xs{position:relative;background:#fff;padding:clamp(80px,11vh,140px) 0}
+.xs .xs-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:clamp(32px,5vh,56px)}
+.xs-head .eyebrow{margin:0 0 18px;color:var(--red)}
+.xs-h{margin:0;max-width:18em;font-size:clamp(30px,3.6vw,56px);font-weight:600;line-height:1.08;letter-spacing:-.025em;color:var(--ink)}
+.xs-h span{color:#a3a3a3}
+.xs-nav{display:flex;gap:10px;flex:none}
+.xs-nav button{width:52px;height:52px;border-radius:50%;border:1px solid #dcdcdc;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .25s ease,border-color .25s ease,color .25s ease,opacity .25s ease}
+.xs-nav button:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:#fff}
+.xs-nav button:disabled{opacity:.35;cursor:default}
+.xs-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xs-row{display:flex;gap:clamp(16px,1.8vw,28px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  padding:0 var(--edge,32px) 4px;scroll-padding-inline:var(--edge,32px);cursor:grab}
+.xs-row::-webkit-scrollbar{display:none}
+.xs-row.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.xs-row.drag a{pointer-events:none}
+.xs-card{--cw:calc(clamp(280px,34vw,520px) * 2 + clamp(16px,1.8vw,28px));flex:0 0 var(--cw);scroll-snap-align:start;display:block;color:var(--ink);text-decoration:none}
+.xs-media{position:relative;display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#efe9df}
+.xs-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:scale .9s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none;user-select:none}
+.xs-card:hover .xs-media img,.xs-card:focus-visible .xs-media img{scale:1.04}
+.xs-t{display:block;margin-top:18px;font-size:clamp(18px,1.4vw,22px);font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.xs-cat{display:block;margin-top:6px;font-size:15px;font-weight:500;color:var(--grey-2)}
+.xs-cat i{font-style:normal;margin:0 .45em;color:#bdbdbd}
+@media (max-width:760px){.xs-nav{display:none}.xs-card{--cw:86vw}.xs-row{cursor:auto}}
+/* scroll-driven mode: the section holds the screen and the row travels left as the page scrolls */
+.xs.pinned{height:100vh;height:100svh;box-sizing:border-box;padding:104px 0 0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.xs.pinned .xs-head{margin-bottom:clamp(20px,3.5vh,40px)}
+.xs.pinned .xs-nav{display:none}
+.xs.pinned .xs-row{overflow:visible;scroll-snap-type:none;cursor:auto;will-change:transform}
+.xs.pinned .xs-media{aspect-ratio:auto;height:min(calc(var(--cw) * .75),calc(100svh - 330px))}
+@media (max-width:760px){.xs.pinned .xs-media{height:min(calc(var(--cw) * .75),calc(100svh - 380px))}}
+/* Section 3: pink UBIK cursor over the cards (mouse only) */
+.ux-cur{position:fixed;left:0;top:0;z-index:90;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;background:var(--red);display:grid;place-items:center;pointer-events:none;
+  transform:scale(0);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s ease;box-shadow:0 18px 40px -16px rgba(237,22,81,.55);will-change:left,top,transform}
+.ux-cur.on{transform:scale(1);opacity:1}
+.ux-cur svg{width:23px;height:34px;fill:#fff;translate:1px 0;overflow:visible}
+
+@media (hover:none),(pointer:coarse){.ux-cur{display:none}}
+/* 03c What we do: narrow photo column left, wide sliding cards right */
+.xb{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;background:transparent}
+.xb-pin{position:relative;height:100vh;height:100svh;background:#fff;display:grid;grid-template-columns:minmax(220px,25%) 1fr;overflow:hidden}
+.xb-l{position:relative;background:#f8eef0;overflow:hidden}
+.xb-logo-wrap{position:absolute;inset:0;z-index:3;pointer-events:none}
+.xb-logo{position:absolute;left:0;top:0;width:0;height:auto;overflow:visible;fill:var(--red);opacity:0;will-change:transform}
+.xb-unused{position:absolute;left:46%;top:calc(50% + 30px);width:min(120%,76vh);height:auto;translate:-50% -50%;overflow:visible;fill:#fff;opacity:.6;filter:drop-shadow(0 30px 60px rgba(160,60,90,.12))}
+.xb-count{position:absolute;left:0;right:0;bottom:clamp(28px,6vh,64px);margin:0;text-align:center;font-size:14px;font-weight:600;letter-spacing:.12em;color:#b98a97}
+.xb-count b{color:var(--red);font-weight:700}
+@media (max-width:760px){.xb-unused{width:0}.xb-count{bottom:12px}}
+.xb-media{position:absolute;left:50%;top:calc(50% + 40px);width:min(70%,320px);aspect-ratio:3/4;translate:-50% -50%;border-radius:16px;overflow:hidden;
+  box-shadow:0 40px 80px -40px rgba(60,20,30,.35);will-change:filter,transform}
+.xb-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.xb-media img.on{opacity:1}
+.xb-r{position:relative;overflow:hidden}
+.xb-s1{position:absolute;left:clamp(32px,5vw,90px);top:calc(50% + 20px);width:max-content;max-width:calc(100% - 2 * clamp(32px,5vw,90px));translate:0 -50%;text-align:left;will-change:transform,opacity}
+.xb-s1 .eyebrow{margin:0 0 20px;color:var(--red)}
+.xb-h{margin:0;max-width:13em;font-size:clamp(34px,4.2vw,66px);font-weight:600;line-height:1.07;letter-spacing:-.025em;color:var(--ink)}
+.xb-h span:not(.xb-w){color:var(--red)}
+.xb-h .xb-w{display:inline-block;color:inherit;will-change:transform,opacity}
+.xb-track{--pad:clamp(32px,5vw,90px);--gap:20px;position:absolute;left:0;top:calc(50% + 40px);translate:0 -50%;display:flex;gap:0;padding-left:var(--pad);opacity:0;will-change:transform,opacity}
+.xb-card{flex:0 0 var(--slot,75vw);width:var(--slot,75vw);box-sizing:border-box;padding:0 var(--gap) 0 0;display:block;color:var(--ink);text-decoration:none}
+.xb-cm{position:relative;display:block;width:min(100%,calc((100svh - 260px) * 1.5));aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:#efe9df}
+.xb-cm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .9s cubic-bezier(.2,.7,.2,1)}
+.xb-card:hover .xb-cm img{scale:1.04}
+.xb-ct{margin:18px 0 0;font-size:clamp(20px,1.7vw,28px);font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.xb-cc{display:block;margin-top:6px;font-size:15px;font-weight:500;color:var(--grey-2)}
+.xb-cc i{font-style:normal;margin:0 .45em;color:#bdbdbd}
+@media (max-width:760px){
+  .xb-pin{grid-template-columns:1fr;grid-template-rows:34% 66%}
+  .xb-media{width:auto;height:70%;top:calc(50% + 36px)}
+  .xb-s1{left:20px;top:42%;max-width:calc(100% - 40px)}
+  .xb-h{font-size:clamp(28px,8vw,40px)}
+  .xb-track{top:45%;--pad:20px;--gap:16px}
+  .xb-cm{width:min(100%,calc((66svh - 120px) * 1.5))}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="compass" viewBox="94.25 558.167 184.583 185.833">
+      <path d="M120.399 640.065L144.922 612.329L137.282 612.329C130.175 612.329 123.413 615.394 118.728 620.739L94.487 648.395L101.915 648.395C108.985 648.395 115.716 645.362 120.399 640.065Z"/>
+      <path d="M101.919 649.598L94.298 649.598L119.914 680.812C124.601 686.522 131.599 689.832 138.987 689.832L146.583 689.832L120.999 658.628C116.312 652.912 109.31 649.598 101.919 649.598Z"/>
+      <path d="M175.845 584.305L148.109 608.828L148.109 601.188C148.109 594.081 151.174 587.319 156.519 582.634L184.175 558.393L184.175 565.821C184.175 572.891 181.142 579.622 175.845 584.305Z"/>
+      <path d="M185.378 565.825L185.378 558.204L216.592 583.82C222.302 588.507 225.612 595.505 225.612 602.893L225.612 610.489L194.408 584.905C188.692 580.218 185.378 573.216 185.378 565.825Z"/>
+      <path d="M175.845 717.927L148.109 693.404L148.109 701.044C148.109 708.151 151.174 714.913 156.519 719.598L184.175 743.839L184.175 736.411C184.175 729.341 181.142 722.609 175.845 717.927Z"/>
+      <path d="M185.378 736.407L185.378 744.028L216.592 718.412C222.302 713.725 225.612 706.727 225.612 699.339L225.612 691.743L194.408 717.327C188.692 722.014 185.378 729.016 185.378 736.407Z"/>
+      <path d="M252.747 640.065L228.224 612.329L235.864 612.329C242.971 612.329 249.733 615.394 254.418 620.739L278.659 648.395L271.231 648.395C264.161 648.395 257.43 645.362 252.747 640.065Z"/>
+      <path d="M271.227 649.598L278.848 649.598L253.232 680.812C248.545 686.522 241.547 689.832 234.159 689.832L226.563 689.832L252.147 658.628C256.834 652.912 263.836 649.598 271.227 649.598Z"/>
+    </symbol>
+    <symbol id="ch-r" viewBox="226 612 53 78"><path d="M252.747 640.065L228.224 612.329L235.864 612.329C242.971 612.329 249.733 615.394 254.418 620.739L278.659 648.395L271.231 648.395C264.161 648.395 257.43 645.362 252.747 640.065Z"/><path d="M271.227 649.598L278.848 649.598L253.232 680.812C248.545 686.522 241.547 689.832 234.159 689.832L226.563 689.832L252.147 658.628C256.834 652.912 263.836 649.598 271.227 649.598Z"/></symbol>
+    <symbol id="ch-l" viewBox="94 612 53 78"><path d="M120.399 640.065L144.922 612.329L137.282 612.329C130.175 612.329 123.413 615.394 118.728 620.739L94.487 648.395L101.915 648.395C108.985 648.395 115.716 645.362 120.399 640.065Z"/><path d="M101.919 649.598L94.298 649.598L119.914 680.812C124.601 686.522 131.599 689.832 138.987 689.832L146.583 689.832L120.999 658.628C116.312 652.912 109.31 649.598 101.919 649.598Z"/></symbol>
+    <symbol id="ch-u" viewBox="148 558 78 53"><path d="M175.845 584.305L148.109 608.828L148.109 601.188C148.109 594.081 151.174 587.319 156.519 582.634L184.175 558.393L184.175 565.821C184.175 572.891 181.142 579.622 175.845 584.305Z"/><path d="M185.378 565.825L185.378 558.204L216.592 583.82C222.302 588.507 225.612 595.505 225.612 602.893L225.612 610.489L194.408 584.905C188.692 580.218 185.378 573.216 185.378 565.825Z"/></symbol>
+    <symbol id="ch-d" viewBox="148 691 78 53"><path d="M175.845 717.927L148.109 693.404L148.109 701.044C148.109 708.151 151.174 714.913 156.519 719.598L184.175 743.839L184.175 736.411C184.175 729.341 181.142 722.609 175.845 717.927Z"/><path d="M185.378 736.407L185.378 744.028L216.592 718.412C222.302 713.725 225.612 706.727 225.612 699.339L225.612 691.743L194.408 717.327C188.692 722.014 185.378 729.016 185.378 736.407Z"/></symbol>
+    <symbol id="cap" viewBox="226 612 53 78"><polygon points="226,612.3 228.2,612.3 252.7,640.1 271.2,648.4 271.2,649.6 252.1,658.6 226.5,689.8 226,689.8"/><path d="M252.747 640.065L228.224 612.329L235.864 612.329C242.971 612.329 249.733 615.394 254.418 620.739L278.659 648.395L271.231 648.395C264.161 648.395 257.43 645.362 252.747 640.065Z"/><path d="M271.227 649.598L278.848 649.598L253.232 680.812C248.545 686.522 241.547 689.832 234.159 689.832L226.563 689.832L252.147 658.628C256.834 652.912 263.836 649.598 271.227 649.598Z"/></symbol>
+  </defs>
+</svg>
+
+<div id="pre" role="status" aria-label="Loading UBIK Solutions">
+  <svg class="bp" id="preBp" aria-hidden="true"></svg>
+  <div class="dialwrap">
+    <svg viewBox="-300 -300 600 600" aria-hidden="true">
+      <defs><mask id="preSweep" maskUnits="userSpaceOnUse" x="-300" y="-300" width="600" height="600"><circle id="preSweepArc" r="150" fill="none" stroke="#fff" stroke-width="300" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" transform="rotate(-90)"/></mask></defs>
+      <g class="dial" id="preDial"><g id="preDialInner" mask="url(#preSweep)"></g></g>
+      <g class="mark" id="preMark"><g transform="scale(1.32) translate(-186.54 -651.08)">
+        <g class="chev" data-dx="0" data-dy="-1"><path d="M175.845 584.305L148.109 608.828L148.109 601.188C148.109 594.081 151.174 587.319 156.519 582.634L184.175 558.393L184.175 565.821C184.175 572.891 181.142 579.622 175.845 584.305Z"/><path d="M185.378 565.825L185.378 558.204L216.592 583.82C222.302 588.507 225.612 595.505 225.612 602.893L225.612 610.489L194.408 584.905C188.692 580.218 185.378 573.216 185.378 565.825Z"/></g>
+        <g class="chev" data-dx="1" data-dy="0"><path d="M252.747 640.065L228.224 612.329L235.864 612.329C242.971 612.329 249.733 615.394 254.418 620.739L278.659 648.395L271.231 648.395C264.161 648.395 257.43 645.362 252.747 640.065Z"/><path d="M271.227 649.598L278.848 649.598L253.232 680.812C248.545 686.522 241.547 689.832 234.159 689.832L226.563 689.832L252.147 658.628C256.834 652.912 263.836 649.598 271.227 649.598Z"/></g>
+        <g class="chev" data-dx="0" data-dy="1"><path d="M175.845 717.927L148.109 693.404L148.109 701.044C148.109 708.151 151.174 714.913 156.519 719.598L184.175 743.839L184.175 736.411C184.175 729.341 181.142 722.609 175.845 717.927Z"/><path d="M185.378 736.407L185.378 744.028L216.592 718.412C222.302 713.725 225.612 706.727 225.612 699.339L225.612 691.743L194.408 717.327C188.692 722.014 185.378 729.016 185.378 736.407Z"/></g>
+        <g class="chev" data-dx="-1" data-dy="0"><path d="M120.399 640.065L144.922 612.329L137.282 612.329C130.175 612.329 123.413 615.394 118.728 620.739L94.487 648.395L101.915 648.395C108.985 648.395 115.716 645.362 120.399 640.065Z"/><path d="M101.919 649.598L94.298 649.598L119.914 680.812C124.601 686.522 131.599 689.832 138.987 689.832L146.583 689.832L120.999 658.628C116.312 652.912 109.31 649.598 101.919 649.598Z"/></g>
+      </g></g>
+      <g class="labs" id="preLabs"></g>
+    </svg>
+  </div>
+</div>
+<script>
+(function(){
+  var root = document.documentElement; root.classList.add('is-loading'); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('logo-wait');
+  var NS = 'http://www.w3.org/2000/svg', inner = document.getElementById('preDialInner');
+  function el(t, a, p){ var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); (p||inner).appendChild(e); return e; }
+
+  /* Build the dial: bezel, degree ticks, bearings, intercardinals */
+  el('circle', {r:284}); el('circle', {r:262});
+  for (var a = 0; a < 360; a += 2) {
+    var lg = a % 10 === 0, r1 = 262, r2 = lg ? 276 : 270, rad = (a - 90) * Math.PI / 180;
+    el('line', {x1:(r1*Math.cos(rad)).toFixed(1), y1:(r1*Math.sin(rad)).toFixed(1), x2:(r2*Math.cos(rad)).toFixed(1), y2:(r2*Math.sin(rad)).toFixed(1), 'class': lg ? 'lg' : ''});
+  }
+  var card = {0:'N', 90:'E', 180:'S', 270:'W'};
+  for (var b = 0; b < 360; b += 10) {
+    if (b === 90 || b === 270) continue; /* E and W are named by the Team / Practices labels */
+    var t = card[b] !== undefined ? card[b] : String(b % 90);
+    var tx = el('text', {y:-232, transform:'rotate(' + b + ')', 'class': card[b] !== undefined ? 'c' : ''}); tx.textContent = t;
+  }
+  el('circle', {r:206});
+  [['NE',45],['SE',135],['SW',225],['NW',315]].forEach(function(d){ var x = el('text', {y:-176, transform:'rotate(' + d[1] + ')', 'class':'ic'}); x.textContent = d[0]; });
+  el('circle', {r:150});
+
+  var pre = document.getElementById('pre'), dial = document.getElementById('preDial'), arc = document.getElementById('preSweepArc');
+  var mark = document.getElementById('preMark'), chevs = [].slice.call(pre.querySelectorAll('.chev'));
+  /* Blueprint layer: concentric rings, guide lines, off-centre circle sets and coordinates, drawn in like a plan */
+  var bp = document.getElementById('preBp'), bpItems = [], bpSpin = [];
+  (function(){
+    var W = window.innerWidth, H = window.innerHeight, cx = W / 2, cy = H / 2;
+    var R = document.querySelector('#pre .dialwrap').offsetWidth / 2 * (284 / 300);
+    bp.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    function mk(t, a, cls){ var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (cls) e.setAttribute('class', cls); bp.appendChild(e); return e; }
+    function draw(e, s, d){ e.setAttribute('pathLength', 1); e.setAttribute('stroke-dasharray', '1 1'); e.setAttribute('stroke-dashoffset', 1); bpItems.push({el: e, s: s, d: d}); return e; }
+    function fade(e, s, d){ e.style.opacity = 0; bpItems.push({el: e, s: s, d: d, f: 1}); return e; }
+    function ring(x, y, r, s, d, cls){ return draw(mk('circle', {cx: x, cy: y, r: r.toFixed(1), transform: 'rotate(-90 ' + x + ' ' + y + ')'}, cls), s, d); }
+    function arc(x, y, r, a0, a1, s, d, cls){
+      var p0 = [x + r * Math.cos(a0), y + r * Math.sin(a0)], p1 = [x + r * Math.cos(a1), y + r * Math.sin(a1)];
+      return draw(mk('path', {d: 'M' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + 'A' + r + ' ' + r + ' 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 1 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1)}, cls), s, d);
+    }
+    function line(x1, y1, x2, y2, s, d, cls){ return draw(mk('line', {x1: x1, y1: y1, x2: x2, y2: y2}, cls), s, d); }
+    function label(x, y, txt, s, anchor){ var e = mk('text', {x: x, y: y, 'text-anchor': anchor || 'start'}); e.textContent = txt; return fade(e, s, .6); }
+    function ticks(x, y, r, n, len, s, d){
+      var g = mk('g', {}, 'soft');
+      for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2, l = i % 5 === 0 ? len * 1.8 : len;
+        var e = document.createElementNS(NS, 'line'); e.setAttribute('x1', (x + r * Math.cos(a)).toFixed(1)); e.setAttribute('y1', (y + r * Math.sin(a)).toFixed(1)); e.setAttribute('x2', (x + (r + l) * Math.cos(a)).toFixed(1)); e.setAttribute('y2', (y + (r + l) * Math.sin(a)).toFixed(1)); g.appendChild(e); }
+      return fade(g, s, d);
+    }
+
+    /* Guides through the centre, drawn outward */
+    line(cx, cy, 0, cy, 0, 1.3, 'soft'); line(cx, cy, W, cy, 0, 1.3, 'soft');
+    line(cx, cy, cx, 0, .08, 1.2, 'soft'); line(cx, cy, cx, H, .08, 1.2, 'soft');
+
+    /* Concentric rings around the dial */
+    ring(cx, cy, R * 1.14, .2, 1.4);
+    var dsh = fade(mk('circle', {cx: cx, cy: cy, r: (R * 1.24).toFixed(1)}, 'dash'), .5, 1); bpSpin.push({el: dsh, v: 4, cx: cx, cy: cy});
+    ring(cx, cy, R * 1.5, .35, 1.6, 'soft');
+    ticks(cx, cy, R * 1.5, 120, 5, .9, 1.1);
+    ring(cx, cy, R * 2.05, .5, 1.8, 'soft');
+    arc(cx, cy, R * 1.78, -2.6, -1.25, .7, 1.2);
+    arc(cx, cy, R * 1.78, .55, 1.6, .8, 1.2);
+    fade(mk('circle', {cx: cx, cy: (cy - R * 1.14).toFixed(1), r: 2.5}, 'dot'), 1.2, .5);
+
+  })();
+
+  /* Direction labels: who each arrow points to, and what it means */
+  var labsG = document.getElementById('preLabs'), labs = [];
+  (function(){
+    return; /* labels removed: the opening shows only the compass and the four arrows */
+    var narrow = window.innerWidth < 600;
+    function tx(g, x, y, cls, anchor, txt){ var e = document.createElementNS(NS, 'text'); e.setAttribute('x', x); e.setAttribute('y', y); e.setAttribute('class', cls); e.setAttribute('text-anchor', anchor); e.textContent = txt; g.appendChild(e); }
+    [['Dermatologists','Guidance',0,-1],['Team','Progress',1,0],['Customers','Alignment',0,1],['Practices','Direction',-1,0]].forEach(function(d){
+      var g = document.createElementNS(NS, 'g'); g.style.opacity = 0; labsG.appendChild(g);
+      if (d[3] === -1) { tx(g, 0, -146, 'k', 'middle', d[0]); tx(g, 0, -180, 'm', 'middle', d[1]); }
+      else if (d[3] === 1) { tx(g, 0, 146, 'k', 'middle', d[0]); tx(g, 0, 180, 'm', 'middle', d[1]); }
+      else if (narrow) { var x = d[2] * 140, a = d[2] > 0 ? 'start' : 'end'; tx(g, x, -2, 'k', a, d[0]); tx(g, x, 30, 'm', a, d[1]); }
+      else if (d[2] > 0) { tx(g, 140, 0, 'k', 'start', d[0]); tx(g, 212, 0, 'm', 'start', d[1]); }
+      else { tx(g, -140, 0, 'k', 'end', d[0]); tx(g, -258, 0, 'm', 'end', d[1]); }
+      labs.push({g: g, dx: d[2], dy: d[3]});
+    });
+  })();
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Ready once the page itself is parsed; heavy media (the hero film) keeps loading behind the curtain */
+  var loaded = document.readyState !== 'loading';
+  document.addEventListener('DOMContentLoaded', function(){ loaded = true; });
+  setTimeout(function(){ loaded = true; }, 5000);
+
+  /* Easing */
+  function eo(x){ return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); }               /* expo out */
+  function q(x){ return x < .5 ? 8*x*x*x*x : 1 - Math.pow(-2*x + 2, 4) / 2; }   /* quart in-out */
+  function io(x){ return x < .5 ? 16*Math.pow(x,5) : 1 - Math.pow(-2*x + 2, 5) / 2; } /* quint in-out */
+  function cl(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function seg(t, s, d){ return cl((t - s) / d); }
+
+  /* Timeline (seconds) */
+  var SWEEP = [0, .7], CHEV = .08, CHEV_D = .5, CHEV_GAP = .05, SPIN = .35, SPIN_D = 1.1, HOLD = .1, LAB = 2.75, OUT_D = 1.1;
+  var spinEnd = SPIN + SPIN_D, extra = 0, outStart = null, t0 = performance.now(), done = false, progress = 0;
+
+  function frame(now){
+    var t = (now - t0) / 1000;
+
+    /* 1. Dial: fades up and sweeps in clockwise from north while turning gently into place */
+    var s = eo(seg(t, SWEEP[0], SWEEP[1]));
+    arc.setAttribute('stroke-dashoffset', (1 - s).toFixed(4));
+    /* Once the mark settles on north the dial steps back and the four directions are named */
+    var dim = 1; /* the dial stays a faint backdrop from the start */
+    dial.style.opacity = (Math.min(1, seg(t, SWEEP[0], .5)) * (1 - .35 * dim)).toFixed(3);
+    bp.style.opacity = (1 - .2 * dim).toFixed(3);
+    labs.forEach(function(l, i){
+      var k = eo(seg(t, LAB + i * .08, .7));
+      l.g.style.opacity = k.toFixed(3);
+      l.g.setAttribute('transform', 'translate(' + (l.dx * -14 * (1 - k)).toFixed(2) + ' ' + (l.dy * -14 * (1 - k)).toFixed(2) + ')');
+    });
+    var dialRot = -24 * (1 - s);
+
+    /* 2. Chevrons: N, E, S, W converge one after another */
+    chevs.forEach(function(c, i){
+      var p = eo(seg(t, CHEV + i * CHEV_GAP, CHEV_D));
+      var d = 46 * (1 - p);
+      if (outStart === null) c.style.opacity = Math.min(1, seg(t, CHEV + i * CHEV_GAP, .45));
+      c.setAttribute('transform', 'translate(' + (c.dataset.dx * d).toFixed(2) + ' ' + (c.dataset.dy * d).toFixed(2) + ')');
+    });
+    mark.style.opacity = 1;
+
+    /* 3. The mark turns a full revolution to find north; keeps turning while the page is still loading */
+    /* exactly one turn: if the page is still parsing, the mark simply rests on north until it is ready */
+    var turns = 0, sp;
+    if (t < SPIN) sp = 0;
+    else if (t < SPIN + SPIN_D) sp = (function(x){ return -(Math.cos(Math.PI * x) - 1) / 2; })(seg(t, SPIN, SPIN_D)) /* sine in-out: slow, even turn */;
+    else { var k = Math.floor((t - SPIN - SPIN_D) / (SPIN_D * 1.15)); sp = 1 + Math.min(k, extra - 1) + (k < extra ? q(seg(t - SPIN - SPIN_D - k * SPIN_D * 1.15, 0, SPIN_D * 1.15)) : 1); if (extra === 0) sp = 1; }
+    var markRot = 360 * sp;
+    var markScale = 1;
+
+    /* Blueprint layer draws itself in */
+    bpItems.forEach(function(it){
+      var k = eo(seg(t, it.s * .3, it.d * .45));
+      if (it.f) it.el.style.opacity = k.toFixed(3); else it.el.setAttribute('stroke-dashoffset', (1 - k).toFixed(4));
+    });
+    bpSpin.forEach(function(r){ r.el.setAttribute('transform', 'rotate(' + (t * r.v).toFixed(2) + ' ' + r.cx + ' ' + r.cy + ')'); });
+
+    /* 4. Exit: dial dissolves, three chevrons fade, the west chevron flies up and becomes the K of the logo */
+    if (outStart === null && loaded && t >= spinEnd + HOLD) {
+      outStart = t; window.__preDone = true; root.classList.remove('is-loading');
+      if (typeof window.__onPreDone === 'function') setTimeout(window.__onPreDone, 350);
+    }
+    if (outStart !== null) {
+      var u = t - outStart;
+      if (pre.isConnected) {
+        dial.style.opacity = (.65 * (1 - eo(cl(u / .6)))).toFixed(3);
+        dialRot += 14 * eo(cl(u / 1.1));
+        chevs.forEach(function(c, i){ if (c !== flyer) c.style.opacity = (1 - q(cl((u - i * .06) / .55))).toFixed(3); });
+        pre.style.clipPath = 'inset(0 0 ' + (100 * q(cl((u - CURTAIN[0]) / CURTAIN[1]))).toFixed(2) + '% 0)';
+        bp.style.opacity = (.8 * (1 - eo(cl(u / .7)))).toFixed(3);
+        labsG.style.opacity = (1 - eo(cl(u / .5))).toFixed(3);
+      }
+      if (!flyDone && fly(u)) flyDone = true;
+      if (pre.isConnected && u >= CURTAIN[0] + CURTAIN[1]) pre.remove();
+      if (flyDone && !pre.isConnected) return; /* stop only once both the curtain and the logo hand-off are finished */
+    }
+    if (pre.isConnected) {
+      dial.setAttribute('transform', 'rotate(' + dialRot.toFixed(3) + ')');
+      mark.setAttribute('transform', 'rotate(' + markRot.toFixed(3) + ') scale(' + markScale.toFixed(4) + ')');
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* The flight: the west chevron leaves the compass, travels to the header and lands exactly on the K's arms */
+  var flyDone = false, flyer = chevs[3], CURTAIN = [.2, .75];
+  var FLY0 = .05, FLY_D = .75, ov = null, ovChev, ovK, startR, logoWrap = null;
+  var PINK = [237, 22, 81];
+  var KX = 248.045, KY = 356.043, KW = 41.808, KH = 63.78; /* K arms inside the logo's viewBox */
+  function logoImg(){ var im = logoWrap && [].slice.call(logoWrap.querySelectorAll('img')).filter(function(i){ return i.offsetWidth > 0; })[0]; return im; }
+  function targetRect(){
+    var im = logoImg(); if (!im) return null; var r = im.getBoundingClientRect(), k = r.width / 185.917;
+    return {x: r.left + (KX - 105.833) * k, y: r.top + (KY - 356) * k, w: KW * k, h: KH * k, dark: im.classList.contains('dk')};
+  }
+  function lerp(a, b, x){ return a + (b - a) * x; }
+  function fly(u){
+    if (!logoWrap) logoWrap = document.querySelector('.hdr .logo');
+    if (!logoWrap) return u >= CURTAIN[0] + CURTAIN[1] + .1;
+    if (!ov) {
+      if (u < FLY0) return false;
+      startR = flyer.getBoundingClientRect();
+      ov = document.createElement('div');
+      ov.setAttribute('aria-hidden', 'true');
+      ov.style.cssText = 'position:fixed;left:0;top:0;z-index:10000;pointer-events:none;will-change:transform,width,height';
+      ov.innerHTML = '<svg viewBox="' + KX + ' ' + KY + ' ' + KW + ' ' + KH + '" preserveAspectRatio="none" style="display:block;width:100%;height:100%;overflow:visible">'
+        + '<g class="c" fill="#ed1651" transform="translate(' + KX + ' ' + KY + ') scale(' + (KW / 52.285).toFixed(5) + ' ' + (KH / 77.503).toFixed(5) + ') translate(-94.298 -612.329)">' + flyer.innerHTML + '</g>'
+        + '<g class="k" fill="#ed1651" opacity="0"><path d="M254.139 387.651L248.045 387.651L268.528 412.61C272.276 417.176 277.872 419.823 283.779 419.823L289.853 419.823L269.395 394.871C265.648 390.301 260.049 387.651 254.139 387.651Z"/><path d="M254.139 386.889L248.045 386.889L268.528 362.958C272.276 358.58 277.872 356.043 283.779 356.043L289.853 356.043L269.395 379.966C265.648 384.348 260.049 386.889 254.139 386.889Z"/></g></svg>';
+      document.body.appendChild(ov);
+      ovChev = ov.querySelector('.c'); ovK = ov.querySelector('.k');
+      flyer.style.opacity = 0;
+    }
+    var tr = targetRect(); if (!tr) { ov.remove(); return true; }
+    var p = cl((u - FLY0) / FLY_D), px = io(p), py = io(cl(p * 1.1)), ps = q(p);
+    var x = lerp(startR.left, tr.x, px), y = lerp(startR.top, tr.y, py);
+    var w = lerp(startR.width, tr.w, ps), h = lerp(startR.height, tr.h, ps);
+    var rot = -14 * Math.sin(Math.PI * p);
+    ov.style.width = w.toFixed(2) + 'px'; ov.style.height = h.toFixed(2) + 'px';
+    ov.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) rotate(' + rot.toFixed(2) + 'deg)';
+    /* chevron blades resolve into the K's arms in the last stretch of the flight */
+    var m = q(cl((p - .5) / .42));
+    ovChev.setAttribute('opacity', (1 - m).toFixed(3)); ovK.setAttribute('opacity', m.toFixed(3));
+    /* after landing: pink settles into the logo colour, and the rest of the wordmark fades up around it */
+    var land = u - FLY0 - FLY_D;
+    var c = q(cl((land + .12) / .32)), to = tr.dark ? [35, 31, 32] : [255, 255, 255];
+    ovK.setAttribute('fill', 'rgb(' + PINK.map(function(v, i){ return Math.round(lerp(v, to[i], c)); }).join(',') + ')');
+    logoWrap.style.opacity = q(cl((land + .3) / .4)).toFixed(3); /* wordmark starts just before the K lands */
+    if (land >= .25) { ov.remove(); root.classList.remove('logo-wait'); logoWrap.style.opacity = ''; return true; }
+    return false;
+  }
+
+  if (reduce) {
+    arc.setAttribute('stroke-dashoffset', 0); dial.style.opacity = 1; mark.style.opacity = 1;
+    chevs.forEach(function(c){ c.style.opacity = 1; });
+    setTimeout(function(){ window.__preDone = true; root.classList.remove('is-loading'); if (typeof window.__onPreDone === 'function') window.__onPreDone(); pre.remove(); }, 600);
+  } else requestAnimationFrame(frame);
+})();
+</script>
+<header class="hdr" id="hdr">
+  <div class="top"><div class="wrap">
+    <a href="#global" style="display:inline-flex;align-items:center;gap:8px"><svg viewBox="94.25 558.167 184.583 185.833" width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#compass"/></svg>UBIK Global</a>
+    <nav class="aud" aria-label="Audiences">
+      <a href="#derm">Healthcare Professionals</a><a href="#therapy">Patients and Public</a><a href="#work">Partners and Investors</a><a href="#work">Careers</a>
+    </nav>
+  </div></div>
+  <div class="main"><div class="wrap">
+    <a class="logo" href="#top" aria-label="UBIK Solutions home"><img class="lt" src="assets/logo-white.svg" alt="UBIK Solutions"><img class="dk" src="assets/logo.svg" alt="UBIK Solutions"></a>
+    <nav aria-label="Main">
+      <a href="#who">About</a><a href="#wwd">What We Do</a><a href="#therapy">Therapy Areas</a><a href="#derm">For Dermatologists</a><a href="#science">Science</a><a href="#brands">Our Brands</a>
+    </nav>
+    <a class="btn-arrow portal" href="#derm"><span class="b">Doctor Portal</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
+  </div></div>
+  <div class="mob" id="mob" hidden><div class="wrap">
+    <a href="#who">About</a><a href="#wwd">What We Do</a><a href="#therapy">Therapy Areas</a><a href="#derm">For Dermatologists</a><a href="#science">Science</a><a href="#brands">Our Brands</a><a href="#derm">Doctor Portal</a>
+    <div class="small"><a href="#derm">Healthcare Professionals</a><a href="#therapy">Patients and Public</a><a href="#work">Partners and Investors</a><a href="#work">Careers</a></div>
+  </div></div>
+</header>
+
+<main id="top">
+<!-- 02 Hero: the film opens out of the headline as you scroll -->
+<section class="xh" id="xh" aria-label="Introduction">
+  <div class="xh-pin" id="xhPin">
+    <div class="xh-media" id="xhMedia" aria-hidden="true">
+      <video id="heroVid" autoplay muted loop playsinline poster="assets/hero-poster.jpg"><source src="assets/hero.mp4" type="video/mp4"></video>
+      <div class="xh-shade" id="xhShade"></div>
+    </div>
+    <div class="xh-over wrap" id="xhOver">
+      <h1 class="xh-h1">An Unconventional Pharma Company</h1>
+      <p class="xh-sub">Delivering value beyond expectations in every direction.</p>
+      <div class="acts">
+        <a class="btn-arrow w" href="#who"><span class="b">Know UBIK</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
+        <button class="play" type="button" data-film><span class="ring"><svg class="mk" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><svg class="tri" viewBox="0 0 16 18" aria-hidden="true"><path d="M0 0l16 9-16 9z"/></svg></span>Watch the Film</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- 03 Who we are: cinematic introduction; large photographs travel through the frame while the statement comes into focus -->
+<section class="xw" id="who" aria-label="Who we are">
+  <div class="xw-pin" id="xwPin">
+    <div class="xw-stage" aria-hidden="true">
+      <figure class="xw-img po" data-pair="0" style="--cx:13%;--cy:42%;--mx:30%;--my:20%"><img src="assets/idoc-consult.webp" alt="Dermatologist guiding a patient with a tablet" loading="eager" decoding="async"></figure>
+      <figure class="xw-img la" data-pair="0" style="--cx:86%;--cy:64%;--mx:66%;--my:82%"><img src="assets/science.jpg" alt="Scientist pipetting samples in a laboratory" loading="eager" decoding="async"></figure>
+      <figure class="xw-img la" data-pair="1" style="--cx:15%;--cy:66%;--mx:34%;--my:82%"><img src="assets/clinical.jpg" alt="Dermatologist examining a patient's skin" loading="eager" decoding="async"></figure>
+      <figure class="xw-img po" data-pair="1" style="--cx:87%;--cy:40%;--mx:70%;--my:20%"><img src="assets/intro2.jpg" alt="Dermatologist in her clinic" loading="eager" decoding="async"></figure>
+      <figure class="xw-img po" data-pair="2" style="--cx:88%;--cy:46%;--mx:68%;--my:20%"><img src="assets/dermatoscope.webp" alt="Skin examination with a dermatoscope" loading="eager" decoding="async"></figure>
+      <figure class="xw-img la" data-pair="2" style="--cx:14%;--cy:35%;--mx:34%;--my:82%"><img src="assets/careers.jpg" alt="UBIK team planning at a whiteboard" loading="eager" decoding="async"></figure>
+    </div>
+    <div class="xw-copy wrap" id="xwCopy">
+      <h2 class="xw-h" id="xwH">We believe healthcare is beyond profession; <span class="xw-pink">it is a responsibility towards life.</span></h2>
+      <div class="xw-cta"><a class="btn-brk" href="#wwd"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Our Story<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div>
+    </div>
+    <div class="xw-wash" id="xwWash" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- 04 What we do: a horizontal showcase; the page scrolls down, the four businesses slide in from the right -->
+<!-- 03c What we do: a narrow photo column on the left, the four businesses on the right. The promise first, over a
+     soft-focus photo; as you scroll it rises away, the photo sharpens and the four business cards slide in from the
+     right, each with its heading; the photo on the left follows the card in view -->
+<section class="xb" id="wwd" aria-label="What we do">
+  <div class="xb-pin" id="xbPin">
+    <div class="xb-l" aria-hidden="true">
+    </div>
+    <div class="xb-logo-wrap" id="xbLogoWrap" aria-hidden="true"><svg class="xb-logo" id="xbLogo" viewBox="94.25 558.167 184.583 185.833"><g class="xb-lg-o"><path d="M175.845 584.305L148.109 608.828L148.109 601.188C148.109 594.081 151.174 587.319 156.519 582.634L184.175 558.393L184.175 565.821C184.175 572.891 181.142 579.622 175.845 584.305Z"/><path d="M185.378 565.825L185.378 558.204L216.592 583.82C222.302 588.507 225.612 595.505 225.612 602.893L225.612 610.489L194.408 584.905C188.692 580.218 185.378 573.216 185.378 565.825Z"/></g><g class="xb-lg-o"><path d="M175.845 717.927L148.109 693.404L148.109 701.044C148.109 708.151 151.174 714.913 156.519 719.598L184.175 743.839L184.175 736.411C184.175 729.341 181.142 722.609 175.845 717.927Z"/><path d="M185.378 736.407L185.378 744.028L216.592 718.412C222.302 713.725 225.612 706.727 225.612 699.339L225.612 691.743L194.408 717.327C188.692 722.014 185.378 729.016 185.378 736.407Z"/></g><g class="xb-lg-o"><path d="M120.399 640.065L144.922 612.329L137.282 612.329C130.175 612.329 123.413 615.394 118.728 620.739L94.487 648.395L101.915 648.395C108.985 648.395 115.716 645.362 120.399 640.065Z"/><path d="M101.919 649.598L94.298 649.598L119.914 680.812C124.601 686.522 131.599 689.832 138.987 689.832L146.583 689.832L120.999 658.628C116.312 652.912 109.31 649.598 101.919 649.598Z"/></g><g id="xbArrow"><path d="M252.747 640.065L228.224 612.329L235.864 612.329C242.971 612.329 249.733 615.394 254.418 620.739L278.659 648.395L271.231 648.395C264.161 648.395 257.43 645.362 252.747 640.065Z"/><path d="M271.227 649.598L278.848 649.598L253.232 680.812C248.545 686.522 241.547 689.832 234.159 689.832L226.563 689.832L252.147 658.628C256.834 652.912 263.836 649.598 271.227 649.598Z"/></g></svg></div>
+    <div class="xb-r" id="xbR">
+      <div class="xb-s1" id="xbS1">
+        <h2 class="xb-h">Four businesses, <span>one promise:</span> healthier skin <span>in every direction.</span></h2>
+      </div>
+      <div class="xb-track" id="xbTrack">
+        <a class="xb-card" href="#therapy"><span class="xb-cm"><img src="assets/biz-clinical.jpg" alt="Pink skin cells under the microscope" loading="eager" decoding="async" style="object-position:50% 45%"></span>
+          <h3 class="xb-ct">Clinical Dermatology</h3><span class="xb-cc">Prescription Care <i>&bull;</i> Specialised Therapies</span></a>
+        <a class="xb-card" href="#brands"><span class="xb-cm"><img src="assets/biz-dermocosmetics.jpg" alt="Woman with healthy skin holding a capsule and a glass of water" loading="eager" decoding="async" style="object-position:50% 30%"></span>
+          <h3 class="xb-ct">Dermocosmetics</h3><span class="xb-cc">Everyday Skincare <i>&bull;</i> Nutraceuticals</span></a>
+        <a class="xb-card" href="#therapy"><span class="xb-cm"><img src="assets/biz-cosmetology.jpg" alt="Woman with glowing skin resting her chin on her arms beside skincare bottles" loading="eager" decoding="async" style="object-position:50% 40%"></span>
+          <h3 class="xb-ct">Professional Aesthetics &amp; Cosmetology</h3><span class="xb-cc">Clinic Solutions <i>&bull;</i> Cosmetology</span></a>
+        <a class="xb-card" href="#derm"><span class="xb-cm"><img src="assets/biz-practice.jpg" alt="Dermatologist guiding a patient with a tablet" loading="eager" decoding="async" style="object-position:50% 35%"></span>
+          <h3 class="xb-ct">Practice Solutions</h3><span class="xb-cc">Learning <i>&bull;</i> Branding <i>&bull;</i> Practice Growth</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04b Manifesto: the compass, said out loud -->
+<section class="xm" id="xm" aria-label="Every direction">
+  <div class="wrap">
+    <p class="eyebrow xm-eb"><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg>Every direction</p>
+    <h2 class="xm-lines">
+      <span class="xl"><em>Guidance</em> <span class="pl" aria-hidden="true"><img src="assets/clinical-dermatology.webp" alt="" loading="lazy" style="object-position:60% 45%"></span> for dermatologists.</span>
+      <span class="xl"><em>Progress</em> <span class="pl" aria-hidden="true"><img src="assets/careers.jpg" alt="" loading="lazy" style="object-position:50% 35%"></span> for our people.</span>
+      <span class="xl"><em>Alignment</em> <span class="pl" aria-hidden="true"><img src="assets/dermocosmetics.webp" alt="" loading="lazy" style="object-position:40% 30%"></span> with customers.</span>
+      <span class="xl"><em>Direction</em> <span class="pl" aria-hidden="true"><img src="assets/practice-solutions.webp" alt="" loading="lazy" style="object-position:35% 40%"></span> for practices.</span>
+    </h2>
+  </div>
+</section>
+<!-- 03b Arrow reveal: a small UBIK arrow at the foot of the screen is a window onto a film;
+     scrolling grows the window until the film fills the screen -->
+<section class="xv" id="xv" aria-label="Into the science of skin">
+  <div class="xv-stage" id="xvStage">
+    <div class="xv-win" id="xvWin">
+      <video id="xvVid" muted loop playsinline preload="auto" poster="assets/dermsplit.jpg" aria-hidden="true"><source src="assets/film.mp4" type="video/mp4"></video>
+    </div>
+  </div>
+</section>
+
+<!-- 05 For dermatologists -->
+<section class="derm band" id="derm">
+  <div class="wrap">
+    <div class="dx">
+      <div class="dx-intro">
+        <p class="eyebrow">Beyond the prescription</p>
+        <h2 class="dx-h">Beyond the Clinic. <em>Beside Every Doctor.</em></h2>
+        <p class="dx-lead">A dermatologist's responsibility doesn't end with treating patients. Our practice solutions bring the knowledge, tools and support to help doctors grow with confidence and focus on what matters most: their patients.</p>
+      </div>
+      <div class="stage dx-stage" id="stage">
+        <img class="on" src="assets/dermsplit.jpg" alt="Dermatologist in consultation with a patient" style="object-position:62% 40%">
+        <img src="assets/careers.jpg" alt="Team planning clinic marketing at a whiteboard">
+        <img src="assets/cream.jpg" alt="Texture of a skin care formulation">
+        <img src="assets/clinical.jpg" alt="Dermatologist examining a patient's skin">
+        <img src="assets/investors.jpg" alt="Dermatologists at a business workshop">
+        <span class="cap" id="stageCap">iDoc Academy</span>
+      </div>
+      <ul class="dx-nav" id="svc">
+        <li class="on"><button type="button" data-i="0" aria-pressed="true"><span class="n">01</span><span class="t">iDoc Academy<small>Continuing education that keeps dermatologists ahead of an evolving field.</small></span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></li>
+        <li><button type="button" data-i="1" aria-pressed="false"><span class="n">02</span><span class="t">iDoc Solutions<small>Branding, marketing and communication for a practice patients trust.</small></span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></li>
+        <li><button type="button" data-i="2" aria-pressed="false"><span class="n">03</span><span class="t">BrandYou<small>Private-label skincare, developed under your practice's own name.</small></span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></li>
+        <li><button type="button" data-i="3" aria-pressed="false"><span class="n">04</span><span class="t">VistaDerm<small>Practice management that keeps records and patients organised.</small></span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></li>
+        <li><button type="button" data-i="4" aria-pressed="false"><span class="n">05</span><span class="t">Dermapreneur<small>Guidance for doctors building their practice into a business.</small></span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></li>
+      </ul>
+      <div class="acts dx-acts">
+        <a class="btn-arrow k" href="#derm"><span class="b">Join the Doctor Portal</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
+        <a class="btn-brk" href="#wwd"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Practice Solutions<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
+      </div>
+    </div>
+    <div class="guide">
+      <div class="cover"><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg></div>
+      <div><p class="eyebrow" style="color:#a3a3a3">Featured clinical resource · for healthcare professionals</p><h3>The Acne Treatment Pathway: A Practical Guide</h3><p class="s">Free for registered dermatologists in the Doctor Portal.</p></div>
+      <a class="btn-arrow w" href="#derm"><span class="b">Get the Guide</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 06 Therapy areas -->
+<section class="ta band" id="therapy">
+  <div class="wrap">
+    <div class="ta-head">
+      <div><p class="eyebrow">For healthcare professionals</p><h2 class="ta-h">Every Concern. The Right Care.</h2></div>
+      <a class="ta-link" href="#therapy">All therapy areas<svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
+    </div>
+    <div class="xmq" aria-hidden="true"><div class="xmq-in" id="xmq"><span>Acne</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Pigmentation</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Hair and Scalp</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Psoriasis</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Eczema and Dermatitis</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Fungal Infections</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Ageing Skin</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Rosacea</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Vitiligo</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Urticaria</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Sun Protection</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Acne</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Pigmentation</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Hair and Scalp</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Psoriasis</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Eczema and Dermatitis</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Fungal Infections</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Ageing Skin</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Rosacea</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Vitiligo</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Urticaria</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Sun Protection</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg></div></div>
+    <div class="ta-grid">
+      <a class="ta-card img c-acne" href="#therapy"><img src="assets/acne.webp" alt="Woman in soft daylight with mild acne on her cheek" loading="lazy" style="object-position:60% 40%"><span class="ov"></span><span class="nm">01</span><span class="tt">Acne</span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
+      <a class="ta-card img c-pig" href="#therapy"><img src="assets/clinical.jpg" alt="Dermatologist examining skin with a dermatoscope" loading="lazy"><span class="ov"></span><span class="nm">02</span><span class="tt">Pigmentation</span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
+      <a class="ta-card img c-hair" href="#therapy"><img src="assets/hair-exam.jpg" alt="Dermatologist examining a patient's scalp with a trichoscope" loading="lazy" style="object-position:50% 22%"><span class="ov"></span><span class="nm">03</span><span class="tt">Hair and Scalp</span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
+      <a class="ta-card img c-pso" href="#therapy"><img src="assets/dermsplit.jpg" alt="Dermatologist in consultation with a patient" loading="lazy"><span class="ov"></span><span class="nm">04</span><span class="tt">Psoriasis</span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
+      <a class="ta-card img c-ecz" href="#therapy"><img src="assets/cream.jpg" alt="Soothing moisturising cream texture" loading="lazy"><span class="ov"></span><span class="nm">05</span><span class="tt">Eczema and Dermatitis</span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
+      <a class="ta-card img c-fun" href="#therapy"><img src="assets/fungal.webp" alt="Circular fungal rash on a woman's upper back" loading="lazy" style="object-position:68% 72%"><span class="ov"></span><span class="nm">06</span><span class="tt">Fungal Infections</span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
+      <a class="ta-card img c-age" href="#therapy"><img src="assets/cosmetology.jpg" alt="Gentle in-clinic skin treatment" loading="lazy"><span class="ov"></span><span class="nm">07</span><span class="tt">Ageing Skin</span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
+      <a class="ta-card all c-all" href="#therapy"><span class="nm">11 areas</span><span class="tt">All Therapy Areas</span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 07 Film -->
+<section class="film" aria-label="Brand film">
+  <div class="media" id="filmMedia">
+    <video autoplay muted loop playsinline poster="assets/dermsplit.jpg" aria-hidden="true"><source src="assets/film.mp4" type="video/mp4"></video>
+    <div class="shade"></div>
+    <div class="over">
+      <h2>Two Decades of Care. <em>In Every Direction.</em></h2>
+      <button class="play" type="button" data-film><span class="ring"><svg class="mk" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><svg class="tri" viewBox="0 0 16 18" aria-hidden="true"><path d="M0 0l16 9-16 9z"/></svg></span>Watch the Film</button>
+      <details><summary>Read the transcript</summary><p>The transcript will be published here with the final brand film. The film on this preview is stock footage.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 08 Science and quality -->
+<section class="band" id="science">
+  <div class="wrap">
+    <p class="eyebrow">How we work</p>
+    <h2 class="h2" style="margin-top:14px">Evidence First. <em>Quality Always.</em></h2>
+    <div class="two">
+      <article><span class="lab">Research and Formulation</span><div class="ph"><img src="assets/science.jpg" alt="Scientist working in a laboratory" loading="lazy"></div><p>Every product begins with a need dermatologists see in practice, and is thoughtfully developed through formulation and testing.</p><a class="btn-brk" href="#science"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Our Science<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></article>
+      <article><span class="lab">Quality and Manufacturing</span><div class="ph"><img src="assets/quality.jpg" alt="Quality check in a manufacturing facility" loading="lazy"></div><p>Made to documented quality standards, with every batch checked before it reaches a clinic or a patient.</p><a class="btn-brk" href="#science"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Our Quality<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></article>
+    </div>
+  </div>
+</section>
+
+<!-- 09 Skin insights -->
+<section class="band" id="insights" style="padding-top:0">
+  <div class="wrap">
+    <div class="rail-head">
+      <h2 class="h2">Skin Insights.</h2>
+      <div class="arrows"><button type="button" data-rail="ins" data-d="-1" aria-label="Previous"><svg viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Prev</button><button type="button" data-rail="ins" data-d="1" aria-label="Next">Next<svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></div>
+    </div>
+    <div class="tabs" role="group" aria-label="Filter insights">
+      <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="stories" aria-pressed="false">Doctor Stories</button><button type="button" data-f="science" aria-pressed="false">Skin Science</button><button type="button" data-f="podcasts" aria-pressed="false">Podcasts</button><button type="button" data-f="news" aria-pressed="false">News</button>
+    </div>
+    <div class="rail" id="rail-ins">
+      <a class="card feature" data-c="stories" href="#insights"><div class="ph"><img src="assets/intro2.jpg" alt="Dermatologist portrait" loading="lazy"></div><div class="tx"><span class="k">Doctor story</span><h3>Building a clinic around one condition</h3><p>How a focus on acne care shaped one practice's patients, team and growth.</p><span class="link">Read the story<svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></span></div></a>
+      <a class="card" data-c="science" href="#insights"><div class="ph"><img src="assets/skinprofile.jpg" alt="" loading="lazy"></div><span class="k">Skin science · 6 min read</span><h3>What the skin barrier does, and how to protect it</h3></a>
+      <a class="card" data-c="podcasts" href="#insights"><div class="ph"><img src="assets/dermsplit.jpg" alt="" loading="lazy"></div><span class="k">Dermatalk podcast · 24 min</span><h3>Sunscreen questions patients ask most often</h3></a>
+      <a class="card" data-c="news" href="#insights"><div class="ph"><img src="assets/quality.jpg" alt="" loading="lazy"></div><span class="k">Press release</span><h3>UBIK unveils its new identity</h3></a>
+      <a class="card" data-c="science" href="#insights"><div class="ph"><img src="assets/clinical.jpg" alt="" loading="lazy"></div><span class="k">Skin science · 8 min read</span><h3>Treating pigmentation safely on Indian skin</h3></a>
+    </div>
+    <div class="progress"><i id="prog-ins"></i></div>
+    <p class="note-s">Preview articles, shown to demonstrate the layout.</p>
+  </div>
+</section>
+
+<!-- 10 Brands -->
+<section class="brands band" id="brands">
+  <div class="wrap">
+    <div class="rail-head">
+      <div><p class="eyebrow">Dermocosmetics</p><h2 class="h2" style="margin-top:14px">Thoughtful Care. <em>Every Day.</em></h2></div>
+      <div class="arrows"><button type="button" data-rail="br" data-d="-1" aria-label="Previous"><svg viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Prev</button><button type="button" data-rail="br" data-d="1" aria-label="Next">Next<svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></div>
+    </div>
+    <div class="rail" id="rail-br">
+      <a class="pack" href="#brands"><div class="ph"><img src="assets/Acmed-Facewash-Tube.png" alt="Acmed face wash tube" loading="lazy"></div><h3>Acmed</h3><span>Face wash</span></a>
+      <a class="pack" href="#brands"><div class="ph"><img src="assets/Lipidz-Cream.png" alt="Lipidz cream" loading="lazy"></div><h3>Lipidz</h3><span>Moisturising cream</span></a>
+      <a class="pack" href="#brands"><div class="ph"><img src="assets/Liftage-Serum.png" alt="Liftage serum" loading="lazy"></div><h3>Liftage</h3><span>Serum</span></a>
+      <a class="pack" href="#brands"><div class="ph"><img src="assets/Hyalu-Serum-Box.jpg" alt="Hyalu serum pack" loading="lazy"></div><h3>Hyalu</h3><span>Serum</span></a>
+      <a class="pack" href="#brands"><div class="ph"><img src="assets/Hydromax-Cream.jpg" alt="Hydromax cream" loading="lazy"></div><h3>Hydromax</h3><span>Cream</span></a>
+      <a class="pack" href="#brands"><div class="ph"><img src="assets/Trichospire-Hair-Kit-Ethiall-Remedies.png" alt="Trichospire hair kit" loading="lazy"></div><h3>Trichospire</h3><span>Hair kit</span></a>
+    </div>
+    <div class="progress"><i id="prog-br"></i></div>
+  </div>
+</section>
+
+<!-- 11 Global + work -->
+<section class="glob on-dark band" id="global">
+  <div class="wrap grid">
+    <div><p class="eyebrow">Beyond India</p><h2 class="h2" style="margin-top:14px">Made in India. <em>Trusted Abroad.</em></h2><p class="lead" style="margin-top:22px">Delivering value beyond India, UBIK exports and registers its products in markets around the world. The confirmed country list will appear here.</p><div style="margin-top:32px"><a class="btn-brk" href="#global"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Global Presence<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div></div>
+    <div class="ph"><img src="assets/global.jpg" alt="Container port with ships being loaded"></div>
+  </div>
+</section>
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="mosaic">
+      <div class="m-intro"><p class="eyebrow">Work with UBIK</p><h2 class="h2" style="margin-top:14px">Grow With Us. <em>Build With Us.</em></h2></div>
+      <a class="mt t-careers" href="#work"><img src="assets/careers.jpg" alt="UBIK team at work"><span class="lab">Careers</span></a>
+      <a class="mt t-investors" href="#work"><img src="assets/investors.jpg" alt="Business meeting"><span class="lab">Investors</span></a>
+      <a class="mt t-partners" href="#work"><img src="assets/cream.jpg" alt="Skin care formulation"><span class="lab">Partners and Export</span></a>
+      <a class="mt t-place" href="#work"><img src="assets/quality.jpg" alt="UBIK manufacturing facility"><span class="lab">Our Workplace</span></a>
+      <div class="m-text">
+        <p>A responsibility towards life starts with the people who carry it. At UBIK, our sales, science, quality and marketing teams work closely with the dermatologists they serve.</p>
+        <p>We partner with distributors abroad and with clinics building their own skincare label through BrandYou. Investors can find reports and disclosures in one place.</p>
+        <a class="btn-arrow k" href="#work"><span class="b">Explore Careers</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
+        <span class="fraud">Beware of fake job offers. UBIK never charges a fee to apply.</span>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 12 Outro: photos drift around one statement -->
+<section class="xo" id="xo" aria-label="Every direction starts here">
+  <div class="xo-float" aria-hidden="true">
+    <img class="f1" data-s="-.35" src="assets/clinical-dermatology.webp" alt="" loading="lazy">
+    <img class="f2" data-s=".25" src="assets/dermocosmetics.webp" alt="" loading="lazy">
+    <img class="f3" data-s="-.15" src="assets/careers.jpg" alt="" loading="lazy">
+    <img class="f4" data-s=".4" src="assets/cosmetology-card.webp" alt="" loading="lazy">
+    <img class="f5" data-s="-.28" src="assets/science.jpg" alt="" loading="lazy">
+    <img class="f6" data-s=".18" src="assets/practice-solutions.webp" alt="" loading="lazy">
+  </div>
+  <div class="wrap xo-in">
+    <p class="eyebrow">Work with UBIK</p>
+    <h2 class="xo-h">Every direction<br><em>starts here.</em></h2>
+    <div class="xo-acts"><a class="btn-arrow" href="#derm"><span class="b">Join the Doctor Portal</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a><a class="btn-brk" href="#work"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Careers at UBIK<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div>
+  </div>
+</section>
+</main>
+
+<!-- 12 Footer -->
+<footer class="ftr" id="footer">
+  <div class="wrap inner">
+    <div class="news">
+      <div><h2>Stay Connected.</h2><p class="lead" style="margin-top:14px;color:#c9c9c9">Clinical updates, Dermatalk and event invitations, once a month.</p></div>
+      <form id="newsForm" novalidate>
+        <div class="row"><label for="email" class="sr" style="position:absolute;left:-9999px">Email address</label><input id="email" type="email" placeholder="Email address" autocomplete="email" required><button type="submit">Subscribe</button></div>
+        <label for="hcp"><input id="hcp" type="checkbox"> I am a registered healthcare professional</label>
+        <p class="msg" id="newsMsg" role="status"></p>
+      </form>
+    </div>
+    <div class="cols">
+      <div class="brand"><a class="logo" href="#top"><img src="assets/logo-white.svg" alt="UBIK Solutions"></a><p class="about">An unconventional pharma company focused on dermatology and cosmetology, working alongside dermatologists since 2003.</p></div>
+      <div><h4>Company</h4><ul><li><a href="#who">About</a></li><li><a href="#who">Our Story</a></li><li><a href="#global">Global Presence</a></li><li><a href="#insights">News</a></li></ul></div>
+      <div><h4>Doctors</h4><ul><li><a href="#derm">Doctor Portal</a></li><li><a href="#therapy">Therapy Areas</a></li><li><a href="#derm">Practice Solutions</a></li><li><a href="#insights">Skin Insights</a></li></ul></div>
+      <div><h4>Brands</h4><ul><li><a href="#brands">Our Brands</a></li><li><a href="#science">Quality</a></li><li><a href="#work">Partners</a></li></ul></div>
+      <div class="safety"><h4>Contacts and services</h4><ul><li><a href="#footer">Report a Side Effect</a></li><li><a href="#footer">Medical Information</a></li><li><a href="#footer">Press Area</a></li><li><a href="#footer">Ethics and Compliance</a></li><li><a href="#work">Recruitment Fraud Notice</a></li><li><a href="#footer">Contact</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 UBIK Solutions Pvt. Ltd. · Rajkot, Gujarat, India</span><span><a href="#footer">Privacy</a> · <a href="#footer">Terms</a> · <a href="#footer">Cookies</a> · Product information is for healthcare professionals only</span></div>
+  </div>
+  <div class="ftr-mark" id="ftrMark" role="img" aria-label="Beyond">
+    <span class="bw" aria-hidden="true">B</span><span class="bw" aria-hidden="true">E</span><span class="bw" aria-hidden="true">Y</span>
+    <svg class="bo" aria-hidden="true" viewBox="94.25 558.167 184.583 185.833"><g id="ftrNeedle">
+      <path class="bl" d="M120.399 640.065L144.922 612.329L137.282 612.329C130.175 612.329 123.413 615.394 118.728 620.739L94.487 648.395L101.915 648.395C108.985 648.395 115.716 645.362 120.399 640.065Z"/>
+      <path class="bl" d="M101.919 649.598L94.298 649.598L119.914 680.812C124.601 686.522 131.599 689.832 138.987 689.832L146.583 689.832L120.999 658.628C116.312 652.912 109.31 649.598 101.919 649.598Z"/>
+      <path class="bl" d="M175.845 584.305L148.109 608.828L148.109 601.188C148.109 594.081 151.174 587.319 156.519 582.634L184.175 558.393L184.175 565.821C184.175 572.891 181.142 579.622 175.845 584.305Z"/>
+      <path class="bl" d="M185.378 565.825L185.378 558.204L216.592 583.82C222.302 588.507 225.612 595.505 225.612 602.893L225.612 610.489L194.408 584.905C188.692 580.218 185.378 573.216 185.378 565.825Z"/>
+      <path class="bl" d="M175.845 717.927L148.109 693.404L148.109 701.044C148.109 708.151 151.174 714.913 156.519 719.598L184.175 743.839L184.175 736.411C184.175 729.341 181.142 722.609 175.845 717.927Z"/>
+      <path class="bl" d="M185.378 736.407L185.378 744.028L216.592 718.412C222.302 713.725 225.612 706.727 225.612 699.339L225.612 691.743L194.408 717.327C188.692 722.014 185.378 729.016 185.378 736.407Z"/>
+      <path class="bl hot" d="M252.747 640.065L228.224 612.329L235.864 612.329C242.971 612.329 249.733 615.394 254.418 620.739L278.659 648.395L271.231 648.395C264.161 648.395 257.43 645.362 252.747 640.065Z"/>
+      <path class="bl hot" d="M271.227 649.598L278.848 649.598L253.232 680.812C248.545 686.522 241.547 689.832 234.159 689.832L226.563 689.832L252.147 658.628C256.834 652.912 263.836 649.598 271.227 649.598Z"/>
+    </g></svg><span class="bw" aria-hidden="true">N</span><span class="bw" aria-hidden="true">D</span>
+  </div>
+</footer>
+
+<dialog class="vid" id="filmDlg" aria-label="UBIK brand film">
+  <button class="x" type="button" id="filmClose" aria-label="Close film">×</button>
+  <video id="filmFull" controls playsinline preload="none" poster="assets/dermsplit.jpg"><source src="assets/film.mp4" type="video/mp4"></video>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+  /* Expand icon references into real shapes (fragment refs can fail inside the artifact frame) */
+  document.querySelectorAll("svg use").forEach(u => {
+    const id = (u.getAttribute("href") || u.getAttribute("xlink:href") || "").slice(1);
+    const sym = document.getElementById(id); if (!sym) return;
+    const svg = u.ownerSVGElement;
+    Array.from(sym.children).forEach(c => svg.insertBefore(c.cloneNode(true), u));
+    u.remove();
+  });
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+
+  /* Header: solid after the hero top, mobile menu */
+  const hdr = $('#hdr');
+  /* transparent over the hero film; the glass bar returns once Who We Are has slid up under the header */
+  const setHdr = () => hdr.classList.toggle('solid', window.scrollY > window.innerHeight - 96);
+  setHdr(); window.addEventListener('scroll', setHdr, {passive:true});
+  const menuBtn = $('#menuBtn'), mob = $('#mob');
+  menuBtn.addEventListener('click', () => {
+    const open = mob.hidden; mob.hidden = !open; hdr.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  $$('#mob a').forEach(a => a.addEventListener('click', () => { mob.hidden = true; hdr.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }));
+
+  /* Film dialog */
+  const dlg = $('#filmDlg'), full = $('#filmFull');
+  $$('[data-film]').forEach(b => b.addEventListener('click', () => {
+    if (typeof dlg.showModal === 'function') { dlg.showModal(); full.play().catch(()=>{}); }
+  }));
+  const closeDlg = () => { full.pause(); dlg.close(); };
+  $('#filmClose').addEventListener('click', closeDlg);
+  dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
+  dlg.addEventListener('close', () => full.pause());
+
+  /* Services: point at one to change the picture */
+  const caps = ['iDoc Academy','iDoc Solutions','BrandYou','VistaDerm','Dermapreneur'];
+  const imgs = $$('#stage img'), items = $$('#svc li');
+  const pick = i => {
+    items.forEach((li, k) => { li.classList.toggle('on', k===i); li.querySelector('button').setAttribute('aria-pressed', String(k===i)); });
+    imgs.forEach((im, k) => im.classList.toggle('on', k===i));
+    $('#stageCap').textContent = caps[i];
+  };
+  $$('#svc button').forEach(b => { const i = +b.dataset.i; b.addEventListener('mouseenter', () => pick(i)); b.addEventListener('focus', () => pick(i)); b.addEventListener('click', () => pick(i)); });
+
+  /* Carousels: arrows, progress, filters */
+  function rail(id){
+    const r = $('#rail-'+id), bar = $('#prog-'+id), btns = $$(`[data-rail="${id}"]`);
+    const upd = () => {
+      const max = r.scrollWidth - r.clientWidth;
+      const p = max > 0 ? r.scrollLeft / max : 1;
+      const vis = Math.min(1, r.clientWidth / r.scrollWidth);
+      bar.style.width = (vis*100) + '%'; bar.style.left = (p * (1 - vis) * 100) + '%';
+      btns[0].disabled = r.scrollLeft < 4; btns[1].disabled = r.scrollLeft > max - 4;
+    };
+    btns.forEach(b => b.addEventListener('click', () => {
+      const card = r.querySelector('a:not([hidden])');
+      const step = card ? card.getBoundingClientRect().width + 24 : r.clientWidth * .8;
+      r.scrollBy({left: step * (+b.dataset.d), behavior: reduce ? 'auto' : 'smooth'});
+    }));
+    r.addEventListener('scroll', upd, {passive:true}); window.addEventListener('resize', upd); upd();
+    return upd;
+  }
+  const updIns = rail('ins'); rail('br');
+  $$('.tabs button').forEach(b => b.addEventListener('click', () => {
+    $$('.tabs button').forEach(x => x.setAttribute('aria-pressed', String(x===b)));
+    const f = b.dataset.f;
+    $$('#rail-ins .card').forEach(c => c.hidden = !(f==='all' || c.dataset.c===f));
+    $('#rail-ins').scrollLeft = 0; updIns();
+  }));
+
+  /* Newsletter (preview: nothing is sent) */
+  $('#newsForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const em = $('#email'), msg = $('#newsMsg');
+    if (!em.value || !em.checkValidity()) { msg.textContent = 'Enter a valid email address, for example name@clinic.in.'; em.focus(); return; }
+    msg.textContent = 'This preview does not send yet. On the live site, ' + em.value + ' would now be subscribed' + ($('#hcp').checked ? ' to clinical updates.' : ' to general news.');
+  });
+
+  /* Count-up: final value shows at rest, counts once on entry */
+  function countUp(el){
+    const end = +el.dataset.count, start = el.hasAttribute('data-plain') ? end - 23 : 0, t0 = performance.now(), dur = 1400;
+    const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(start + (end - start) * e); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+
+  /* 04 What we do: every card gets the tallest title box and the tallest description box,
+     so headings start on one line and descriptions on another at any screen width */
+  (function(){
+    const cards = $$('.wx-card'); if (!cards.length) return;
+    const eq = () => {
+      ['h3', 'p'].forEach(sel => {
+        const els = cards.map(c => c.querySelector('.tx ' + sel));
+        els.forEach(e => e.style.minHeight = '');
+        const h = Math.max(...els.map(e => e.offsetHeight));
+        els.forEach(e => e.style.minHeight = h + 'px');
+      });
+    };
+    eq(); window.addEventListener('resize', eq);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(eq);
+    window.addEventListener('load', eq);
+  })();
+
+  /* 04 What we do: prev / next step one card; disabled at either end */
+  (function(){
+    const tr = $('#track'), btns = $$('[data-wx]'); if (!tr || !btns.length) return;
+    const nav = btns[0].parentElement;
+    const upd = () => { const max = tr.scrollWidth - tr.clientWidth; nav.style.visibility = max > 4 ? '' : 'hidden'; btns[0].disabled = tr.scrollLeft < 4; btns[1].disabled = tr.scrollLeft > max - 4; };
+    btns.forEach(b => b.addEventListener('click', () => { const c = tr.querySelector('.wx-card'); tr.scrollBy({left: c.offsetWidth * (+b.dataset.wx), behavior: reduce ? 'auto' : 'smooth'}); }));
+    tr.addEventListener('scroll', upd, {passive: true}); window.addEventListener('resize', upd); upd();
+  })();
+
+  if (reduce || !window.gsap || !window.ScrollTrigger) {
+    $$('#statement .w').forEach(w => w.classList.add('lit'));
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Smooth scroll */
+  let lenis = null;
+  if (window.Lenis) {
+    lenis = new Lenis({lerp: .075, smoothWheel: true, wheelMultiplier: .95, syncTouch: true, syncTouchLerp: .08, touchInertiaMultiplier: 28, touchMultiplier: 1.1});
+    if (!window.__preDone && document.getElementById('pre')) lenis.stop();
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const id = a.getAttribute('href'); const t = id.length > 1 ? document.querySelector(id) : null;
+      if (t) { e.preventDefault(); lenis.scrollTo(t, {offset: -110, duration: 1.1}); }
+    }));
+  } else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    /* Fallback smooth wheel if Lenis could not load */
+    let target = window.scrollY, cur = window.scrollY;
+    const max = () => document.documentElement.scrollHeight - window.innerHeight;
+    window.addEventListener('wheel', e => {
+      if (e.ctrlKey || document.documentElement.classList.contains('is-loading')) return;
+      e.preventDefault(); target = Math.max(0, Math.min(max(), target + e.deltaY));
+    }, {passive: false});
+    window.addEventListener('scroll', () => { if (Math.abs(window.scrollY - cur) > 2) { target = cur = window.scrollY; } }, {passive: true});
+    gsap.ticker.add(() => { if (Math.abs(target - cur) < .5) return; cur += (target - cur) * .09; window.scrollTo(0, cur); });
+  }
+
+  /* 02 Hero: text rises in */
+  const heroIn = () => gsap.from('.xh-h1, .xh-sub, .xh-over .acts', {y: 40, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: .12, delay: .2});
+  if (window.__preDone || !document.getElementById('pre')) heroIn();
+  else { gsap.set('.xh-h1, .xh-sub, .xh-over .acts', {opacity: 0}); window.__onPreDone = () => { gsap.set('.xh-h1, .xh-sub, .xh-over .acts', {opacity: 1}); heroIn(); if (lenis) lenis.start(); ScrollTrigger.refresh(); }; }
+
+  /* 03 Who we are: a 3D fly-through.
+     The photographs sit in a perspective space. Each pair starts far away (small, near the centre), then flies
+     towards the camera: z climbs, the photo grows ever faster and drifts outward, picks up a touch of motion blur
+     and leaves past the edge of the screen. The first pair is already in flight while the section rises below the
+     hero, so there is never an empty frame. The statement goes from blur to sharp as one block with the first pair.
+     One pin (top to end) and one scrubbed timeline that starts before the pin; both reverse cleanly. */
+  (function(){
+    const sec = $('#who'), pin = $('#xwPin'); if (!sec || !pin) return;
+    const imgs = $$('#who .xw-img');
+    imgs.forEach(f => { const im = f.querySelector('img'); if (im && im.decode) im.decode().catch(() => {}); });
+    const pairsN = 1 + Math.max(...imgs.map(f => +f.dataset.pair));
+    const STEP = 1.4, FLY = 1.35;                       /* a new pair every STEP; each flight lasts FLY */
+    const flyEnd = (pairsN - 1) * STEP + FLY;
+    const total = flyEnd + .08;                         /* brief hold on the statement, then the section scrolls away */
+    const unit = () => window.innerHeight * .45;   /* shorter scroll per step */         /* scroll distance per timeline unit */
+    const pre = .9;                                      /* units played while the section rises into view */
+
+    const pinST = ScrollTrigger.create({trigger: sec, pin: pin, start: 'top top',
+      end: () => '+=' + Math.round(unit() * (total - pre)), anticipatePin: 1, invalidateOnRefresh: true});
+    const tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: sec, start: () => 'top top+=' + Math.round(Math.min(window.innerHeight, unit() * pre)),
+      end: () => pinST.end, scrub: .8, invalidateOnRefresh: true}});
+
+    const side = el => { const r = parseFloat(getComputedStyle(el).left) / innerWidth; return r < .5 ? -1 : 1; };
+    const vside = el => { const t = parseFloat(getComputedStyle(el).top) / innerHeight; return t < .5 ? -1 : 1; };
+
+    imgs.forEach(el => {
+      const k = +el.dataset.pair, second = imgs.filter(f => +f.dataset.pair === k).indexOf(el) === 1;
+      const at = k * STEP + (second ? .1 : 0);
+      gsap.set(el, {xPercent: -50, yPercent: -50, z: -620, x: 0, y: () => vside(el) * innerHeight * .03, opacity: 0, filter: 'blur(0px)', force3D: true});
+      /* far to near: accelerating approach */
+      tl.to(el, {z: 560, x: () => side(el) * innerWidth * .15, y: () => vside(el) * innerHeight * .1, duration: FLY, ease: 'power1.in'}, at)
+        /* opacity follows size: faint while small, fully clear mid-way, faint again as it grows large */
+        .to(el, {opacity: .3, duration: FLY * .1, ease: 'none'}, at)
+        .to(el, {opacity: 1, duration: FLY * .35, ease: 'sine.inOut'}, at + FLY * .1)
+        .to(el, {opacity: .25, duration: FLY * .3, ease: 'sine.inOut'}, at + FLY * .5)
+        /* motion blur only in the final rush, then gone past the frame */
+        .to(el, {filter: 'blur(4px)', duration: FLY * .2, ease: 'power1.in'}, at + FLY * .75)
+        .to(el, {opacity: 0, duration: FLY * .2, ease: 'power1.in'}, at + FLY * .8);
+    });
+
+    /* the statement is centred and fully on screen from the moment the section arrives (no entrance effect) */
+
+    /* hold, then soften and hand over to the next section */
+    /* no white wash: the pin releases and the cream section scrolls up, with What We Do rising right behind it */
+    tl.to({}, {duration: .08}, flyEnd);
+  })();
+
+  /* 04 What we do (immersive): text prism and image prism turn a quarter each step, the image prism a beat
+     ahead of the text, so the two read as connected faces of one object. One pin, one scrubbed timeline. */
+  (function(){
+    const sec = $('#wwd'), pin = $('#xcPin'), T = $('#xcText'), I = $('#xcImg'); if (!sec || !pin || !T || !I) return;
+    const n = 4, num = $('#xcNum'), bar = $('#xcBar'), stage = $('#xcStage');
+    /* the prisms' depth must match the faces' depth (half the panel height). Read it from layout, which is not
+       affected by the entrance zoom, and re-read it whenever the layout changes (resize, orientation, refresh);
+       a stale value makes the front faces render larger or smaller than their slot */
+    const half = () => stage.offsetHeight / (innerWidth <= 760 ? 4 : 2);
+    gsap.set([T, I], {rotationX: 0, transformOrigin: '50% 50%'});
+    const setDepth = () => gsap.set([T, I], {z: -half()});
+    setDepth(); ScrollTrigger.addEventListener('refresh', setDepth); addEventListener('resize', setDepth);
+    const tl = gsap.timeline({scrollTrigger: {trigger: sec, pin: pin, start: 'top top',
+      end: () => '+=' + Math.round(innerHeight * .7 * (n - 1) + innerHeight * .25), scrub: .9, anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: st => { const k = Math.min(n - 1, Math.round(st.progress * (n - 1) * 1.08)); num.textContent = '0' + (k + 1); bar.style.width = (25 + 75 * k / (n - 1)) + '%'; }}});
+    /* entrance: while the section scrolls up into place, the composition grows from a smaller, slightly tilted
+       state to full size; it lands exactly as the pin starts, so the cube interaction takes over without a break */
+    const zoom = document.getElementById('xcZoom');
+    const zin = gsap.timeline({scrollTrigger: {trigger: sec, start: 'top 55%', end: 'top top', scrub: .9, invalidateOnRefresh: true,
+      onUpdate: st => { if (st.progress >= .8) zoom.style.filter = 'none'; }}});
+    zin.fromTo(zoom, {scale: .55, rotationX: 16, y: () => -innerHeight * .1, transformPerspective: 1400},
+                     {scale: 1, rotationX: 0, y: 0, duration: 1, ease: 'expo.out', immediateRender: true}, 0)
+       /* blur eases out over the first 78%; by the time it is switched off it is already 0 */
+       .fromTo(zoom, {filter: 'blur(12px)'}, {filter: 'blur(0px)', duration: .78, ease: 'sine.inOut', immediateRender: true}, 0);
+    for (let k = 1; k < n; k++) {
+      const at = (k - 1) * 1.15;
+      /* image leads, text follows a moment later; a slight pull back mid-turn shows the depth of the prism */
+      tl.to(I, {rotationX: 90 * k, duration: 1, ease: 'power2.inOut'}, at)
+        .to(T, {rotationX: 90 * k, duration: 1, ease: 'power2.inOut'}, at + .12)
+        .to(stage, {scale: .94, duration: .55, ease: 'sine.inOut'}, at)
+        .to(stage, {scale: 1, duration: .55, ease: 'sine.inOut'}, at + .5);
+    }
+    tl.to({}, {duration: .3});
+    /* each face is lit by how directly it faces the viewer: turning away it dims and softens a touch,
+       turning in it brightens into focus, so outgoing and incoming services overlap with no pop */
+    const faces = [T, I].map(pr => ({pr, f: [...pr.querySelectorAll('.xc-face')]}));
+    const shade = () => faces.forEach(({pr, f}) => {
+      const rot = gsap.getProperty(pr, 'rotationX') || 0;
+      f.forEach((el, i) => {
+        const v = Math.max(0, Math.cos((rot - 90 * i) * Math.PI / 180));
+        el.style.setProperty('--sh', ((1 - v) * .38).toFixed(3));
+        el.style.filter = v > .995 ? 'none' : `blur(${((1 - v) * 3).toFixed(2)}px)`;
+      });
+    });
+    gsap.ticker.add(shade); shade();
+  })();
+
+  /* 04 What we do: card 1 fades up, then the other three slide out from behind it, left to right */
+  gsap.matchMedia().add('(min-width: 1101px) and (prefers-reduced-motion: no-preference)', () => {
+    const sec = $('#wwd'), cards = $$('#wwd .wx-card'); if (!sec || cards.length < 2) return;
+    const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+    cards.forEach((c, i) => { c.style.zIndex = String(cards.length - i); c.style.willChange = 'transform'; });
+    /* plays by itself once the cards come into view; resets when you scroll back above, so it plays again */
+    /* no visible stack: cards wait hidden exactly behind card 1; it fades up and the others slide out from under it */
+    const tl = gsap.timeline({defaults: {ease: 'power3.out'}, scrollTrigger: {
+      trigger: '#track', start: 'top 92%', toggleActions: 'play none none reset', invalidateOnRefresh: true}});
+    cards.forEach((c, i) => {
+      if (!i) { tl.fromTo(c, {autoAlpha: 0, y: 40}, {autoAlpha: 1, y: 0, duration: .6}, 0); return; }
+      tl.fromTo(c,
+        {x: () => -step() * i, autoAlpha: 0},
+        {x: 0, autoAlpha: 1, duration: .7},
+        .3 + (i - 1) * .11);
+    });
+    return () => cards.forEach(c => { c.style.zIndex = ''; c.style.willChange = ''; });
+  });
+
+  /* ===== Section motions (immersive). Each section has its own idea; none moves its text. ===== */
+  /* Therapy areas: marquee drifts by itself and speeds up with scroll velocity, in either direction */
+  (function(){
+    const m = $('#xmq'); if (!m) return;
+    const loop = gsap.to(m, {xPercent: -50, duration: 48, ease: 'none', repeat: -1});
+    let boost = gsap.quickTo(loop, 'timeScale', {duration: .6, ease: 'power2.out'});
+    ScrollTrigger.create({trigger: '#therapy', start: 'top bottom', end: 'bottom top',
+      onUpdate: st => { const v = st.getVelocity() / 300; boost(Math.max(-6, Math.min(6, 1 + v))); setTimeout(() => boost(1), 120); }});
+  })();
+  /* Therapy tiles: uncover from the bottom edge, staggered */
+  gsap.fromTo('.ta-card', {clipPath: 'inset(100% 0% 0% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'power3.inOut', stagger: .07,
+    scrollTrigger: {trigger: '.ta-grid', start: 'top 80%'}});
+  /* Beyond the clinic: the service photo drifts a little slower than the page */
+  $$('#stage img').forEach(im => gsap.fromTo(im, {yPercent: -4}, {yPercent: 4, ease: 'none', scrollTrigger: {trigger: '#stage', start: 'top bottom', end: 'bottom top', scrub: true}}));
+  /* Science: photos settle with depth (parallax inside their frames) */
+  $$('.two .ph img').forEach(im => gsap.fromTo(im, {yPercent: -6, scale: 1.14}, {yPercent: 6, scale: 1.06, ease: 'none', scrollTrigger: {trigger: im.parentElement, start: 'top bottom', end: 'bottom top', scrub: true}}));
+  /* Brands: on desktop the product rail glides sideways as you scroll past */
+  gsap.matchMedia().add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
+    const r = $('#rail-br'); if (!r) return;
+    /* the rail glides towards its scroll-linked target instead of jumping to it */
+    let goal = r.scrollLeft, cur = r.scrollLeft;
+    const st = ScrollTrigger.create({trigger: '#brands', start: 'top 70%', end: 'bottom 30%',
+      onUpdate: s => { goal = (r.scrollWidth - r.clientWidth) * s.progress; }});
+    const tick = () => { if (Math.abs(goal - cur) < .3) return; cur += (goal - cur) * .1; r.style.scrollSnapType = 'none'; r.scrollLeft = cur; };
+    gsap.ticker.add(tick);
+    return () => { st.kill(); gsap.ticker.remove(tick); r.style.scrollSnapType = ''; };
+  });
+  /* Global: the photo opens from the left edge, then drifts slowly */
+  (function(){
+    const ph = $('.glob .ph'), im = ph && ph.querySelector('img'); if (!ph || !im) return;
+    gsap.fromTo(ph, {clipPath: 'inset(0% 100% 0% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'power3.inOut', scrollTrigger: {trigger: ph, start: 'top 78%'}});
+    gsap.fromTo(im, {scale: 1.18, xPercent: -3}, {scale: 1.05, xPercent: 3, ease: 'none', scrollTrigger: {trigger: ph, start: 'top bottom', end: 'bottom top', scrub: true}});
+  })();
+
+  /* 07 Film grows to full width */
+  gsap.to('#filmMedia', {clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: {trigger: '.film', start: 'top 85%', end: 'top 5%', scrub: true}});
+  gsap.from('.film .over > *', {opacity: 0, filter: 'blur(8px)', stagger: .1, duration: 1, ease: 'power2.out', scrollTrigger: {trigger: '.film', start: 'top 55%'}});
+
+  /* 12 Footer compass: blades assemble as you reach the end, then the red needle follows the pointer */
+  (function(){
+    const box = $('#ftrMark'), needle = $('#ftrNeedle'); if (!box || !needle) return;
+    const bl = $$('#ftrNeedle .bl');
+    const scatter = [[-260,-40,-70],[-240,80,60],[-60,-220,50],[70,-240,-60],[-80,240,-50],[60,220,70],[260,-60,80],[250,70,-40]];
+    gsap.timeline({scrollTrigger: {trigger: box, start: 'top bottom', end: 'bottom bottom', scrub: 1.2}})
+      .fromTo($$('#ftrMark .bw'), {yPercent: 70, opacity: 0}, {yPercent: 0, opacity: 1, ease: 'power3.out', stagger: .08}, 0)
+      .fromTo(bl, {x: i => scatter[i][0], y: i => scatter[i][1], rotation: i => scatter[i][2], transformOrigin: '50% 50%'},
+        {x: 0, y: 0, rotation: 0, ease: 'power3.out', stagger: 0.04}, .1);
+    const rot = gsap.quickTo(needle, 'rotation', {duration: 0.9, ease: 'power3.out'});
+    gsap.set(needle, {transformOrigin: '50% 50%'});
+    let last = 0;
+    const toward = e => {
+      const r = box.querySelector('svg.bo').getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      let a = Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI;
+      while (a - last > 180) a -= 360; while (a - last < -180) a += 360;
+      last = a; rot(a);
+    };
+    const ftr = $('#footer');
+    ftr.addEventListener('pointermove', toward);
+    ftr.addEventListener('pointerleave', () => { const back = Math.round(last / 360) * 360; last = back; rot(back); });
+  })();
+
+  /* 11b Work with UBIK: tiles start half revealed and slide open as you scroll in */
+  const rad = () => (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--radius')) || 0) + 'px';
+  const reveal = {
+    't-careers':  'inset(0% 50% 0% 0%',
+    't-investors':'inset(0% 50% 0% 0%',
+    't-partners': 'inset(0% 50% 0% 0%',
+    't-place':    'inset(0% 50% 0% 0%'
+  };
+  $$('.mosaic .mt').forEach(el => {
+    const key = Object.keys(reveal).find(k => el.classList.contains(k)); if (!key) return;
+    const img = el.querySelector('img'), lab = el.querySelector('.lab');
+    const tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: el, start: 'top 95%', end: 'top 40%', scrub: 1}});
+    tl.fromTo(el, {clipPath: () => reveal[key] + ' round ' + rad() + ')'}, {clipPath: () => 'inset(0% 0% 0% 0% round ' + rad() + ')'}, 0)
+      .fromTo(img, {scale: 1.18}, {scale: 1}, 0)
+      .fromTo(lab, {y: 12}, {y: 0}, 0.4);
+  });
+  gsap.from('.m-intro .h2', {opacity: 0, filter: 'blur(8px)', duration: 1, ease: 'power2.out', scrollTrigger: {trigger: '.mosaic', start: 'top 85%'}});
+  gsap.from('.m-text > *', {opacity: 0, duration: .9, ease: 'power2.out', stagger: .08, scrollTrigger: {trigger: '.m-text', start: 'top 90%'}});
+
+  /* 08 Photos settle as they enter */
+
+  /* Gentle rise for section headings (visible at rest) */
+  $$('.band .h2, .dx-h, .ta-h').forEach(h => gsap.from(h, {opacity: 0, filter: 'blur(8px)', duration: 1, ease: 'power2.out', scrollTrigger: {trigger: h, start: 'top 88%'}}));
+  $$('.pack, .card').forEach((el, i) => gsap.from(el, {y: 28, duration: .9, ease: 'expo.out', delay: (i % 4) * .06, scrollTrigger: {trigger: el, start: 'top 94%'}}));
+
+
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+
+
+<script>
+/* Immersive version: scroll stories that run without any animation library */
+(function(){
+  const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cl = x => x < 0 ? 0 : x > 1 ? 1 : x;
+  const io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const prog = el => { const r = el.getBoundingClientRect(); return cl(-r.top / Math.max(1, r.height - innerHeight)); };
+
+  /* Hero: the film opens out of the window in the headline */
+  const bg = $('#xhBg'), xh = $('#xh'), pin = $('#xhPin'), slot = $('#xhSlot'), media = $('#xhMedia'), type = $('#xhType'), over = $('#xhOver'), shade = $('#xhShade'), cue = $('#xhCue');
+  const xt = $('#xhTicks');
+  if (xt) for (let a = 0; a < 360; a += 3) { const big = a % 30 === 0, r = a * Math.PI / 180, r1 = 470, r2 = big ? 448 : 460;
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', (r1 * Math.sin(r)).toFixed(1)); l.setAttribute('y1', (-r1 * Math.cos(r)).toFixed(1));
+    l.setAttribute('x2', (r2 * Math.sin(r)).toFixed(1)); l.setAttribute('y2', (-r2 * Math.cos(r)).toFixed(1)); xt.appendChild(l); }
+  function hero(){}   /* hero is a static full-screen film now */
+
+  /* Manifesto: each line lights up and its photo opens as it reaches the middle of the screen */
+  const lines = $$('.xm-lines .xl');
+  if (reduce) lines.forEach(l => l.classList.add('on'));
+  else { const ob = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), {rootMargin: '-38% 0px -38% 0px'}); lines.forEach(l => ob.observe(l)); }
+
+  /* Numbers: one figure per quarter of the pinned scroll; it counts up and the compass turns to it */
+  const xn = $('#xn'), stats = $$('#xnStage .xn-stat'), steps = $$('#xnSteps li'), mark = $('#xnMark');
+  const ticks = $('#xnTicks');
+  if (ticks) for (let a = 0; a < 360; a += 6) { const big = a % 30 === 0, rr = a * Math.PI / 180, r1 = 70, r2 = big ? 62 : 66;
+    const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    ln.setAttribute('x1', (r1 * Math.sin(rr)).toFixed(2)); ln.setAttribute('y1', (-r1 * Math.cos(rr)).toFixed(2));
+    ln.setAttribute('x2', (r2 * Math.sin(rr)).toFixed(2)); ln.setAttribute('y2', (-r2 * Math.cos(rr)).toFixed(2)); ticks.appendChild(ln); }
+  if (reduce && xn) xn.classList.add('static');
+  let cur = -1;
+  function numbers(){
+    if (!xn || reduce) return;
+    const p = prog(xn), n = stats.length, i = Math.min(n - 1, Math.floor(p * n * .999));
+    stats.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('past', k < i); });
+    steps.forEach((s, k) => s.classList.toggle('on', k === i));
+    /* the first figure counts while the chapter scrolls into view, so it never sits at zero */
+    const enter = cl(1 - xn.getBoundingClientRect().top / innerHeight);
+    const local = i === 0 ? Math.max(cl(enter / .9), cl((p * n) / .3)) : cl((p * n - i) / .35), to = +stats[i].dataset.to;
+    stats[i].querySelector('.xn-num').textContent = Math.round(to * io(local));
+    if (i !== cur) { cur = i; mark.style.transform = `rotate(${i * 90}deg)`; }
+  }
+
+  /* Outro: photos drift at different speeds around the statement */
+  const xo = $('#xo'), floats = $$('.xo-float img');
+  function outro(){
+    if (!xo || reduce) return;
+    const r = xo.getBoundingClientRect(), c = (r.top + r.height / 2 - innerHeight / 2);
+    floats.forEach(f => { f.style.transform = `translateY(${(c * +f.dataset.s).toFixed(1)}px)`; });
+  }
+
+  let ticking = false;
+  const run = () => { ticking = false; hero(); numbers(); outro(); };
+  const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } };
+  addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ask);
+  run();
+})();
+</script>
+
+<script>
+/* Section 2 -> 3: the arrow window.
+   The window is the UBIK logo's north chevron used as a mask over a playing film. It keeps its exact shape the
+   whole way: it rises at the foot of the screen, then grows steadily while the film inside zooms in with it.
+   In the last stretch the cream around it dissolves, so the film is left full screen. Nothing reshapes or jumps. */
+(function(){
+  const sec = document.getElementById('xv'), stage = document.getElementById('xvStage'),
+        win = document.getElementById('xvWin'), vid = document.getElementById('xvVid');
+  if (!sec || !win || !vid) return;
+
+  const play = () => { const r = vid.play(); if (r && r.catch) r.catch(() => {}); };
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play() : vid.pause()), {rootMargin: '100% 0px'}).observe(sec);
+  else play();
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap || !window.ScrollTrigger) { sec.classList.add('static'); return; }
+
+  const AR = 52.285 / 77.503;                       /* chevron height / width */
+  const cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  const ss = t => t * t * (3 - 2 * t);
+  const sio = t => .5 - .5 * Math.cos(Math.PI * t);
+
+  const st = {p: 0};
+  gsap.to(st, {p: 1, ease: 'none', scrollTrigger: {trigger: sec, start: 'top bottom', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true}});
+
+  let last = '';
+  const render = () => {
+    const vw = stage.offsetWidth, vh = stage.offsetHeight, top = stage.getBoundingClientRect().top;
+    if (top > innerHeight + 10 || top < -vh - 10) return;
+    const enter = innerHeight, pinLen = sec.offsetHeight - vh, d = st.p * (enter + pinLen);
+    const e = cl(d / enter), q = cl((d - enter) / pinLen);
+    const phone = vw <= 760;
+
+    /* size: starts small, grows steadily (eased at both ends) to a little wider than the screen */
+    const W0 = Math.min(vw * (phone ? .42 : .2), 300), W1 = Math.max(vw, vh / AR) * 1.6;
+    const g = sio(cl(q / .85));
+    const W = (W0 * (.6 + .4 * ss(e))) * Math.pow(W1 / W0, g), Hh = W * AR;
+
+    /* position: blade tips just above the foot of the screen, gliding to the centre as it grows */
+    const gap = vh * (phone ? .07 : .08);
+    const y0 = innerHeight - top - gap - Hh;               /* top edge in stage coordinates while arriving */
+    const yc = (vh - Hh) / 2;
+    const y = y0 + (yc - y0) * ss(cl(q / .7)), x = (vw - W) / 2;
+
+    /* the cream around the arrow dissolves in the last stretch, leaving the film full screen */
+    const fill = ss(cl((q - .55) / .3));
+
+    const v = W.toFixed(1) + 'px ' + Hh.toFixed(1) + 'px,100% 100%|' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px,0 0|' + fill.toFixed(3);
+    if (v !== last) {
+      const [size, pos, f] = v.split('|');
+      win.style.webkitMaskSize = win.style.maskSize = size;
+      win.style.webkitMaskPosition = win.style.maskPosition = pos;
+      win.style.setProperty('--fill', f);
+      last = v;
+    }
+    /* the film zooms in together with the arrow */
+    vid.style.transform = 'scale(' + (1 + .28 * g).toFixed(4) + ')';
+    win.style.opacity = Math.min(1, e * 2.5).toFixed(3);
+  };
+  gsap.ticker.add(render);
+  addEventListener('resize', () => { last = ''; render(); });
+  ScrollTrigger.refresh();
+})();
+</script>
+
+<script>
+/* Section 3: a plain horizontal row. Trackpad, touch or drag to scroll; the arrows step one card at a time.
+   The row's first and last cards line up with the page's content edges. */
+(function(){
+  const row = document.getElementById('xsRow'), head = document.getElementById('xsHead'),
+        prev = document.getElementById('xsPrev'), next = document.getElementById('xsNext');
+  if (!row || !head) return;
+  const edge = () => { const cs = getComputedStyle(head); row.style.setProperty('--edge', (head.getBoundingClientRect().left + parseFloat(cs.paddingLeft)) + 'px'); };
+  const step = () => { const c = row.querySelector('.xs-card'); return c ? c.offsetWidth + parseFloat(getComputedStyle(row).columnGap || 0) : row.clientWidth * .8; };
+  const state = () => { const max = row.scrollWidth - row.clientWidth - 2;
+    if (prev) prev.disabled = row.scrollLeft <= 2; if (next) next.disabled = row.scrollLeft >= max; };
+  prev && prev.addEventListener('click', () => row.scrollBy({left: -step(), behavior: 'smooth'}));
+  next && next.addEventListener('click', () => row.scrollBy({left: step(), behavior: 'smooth'}));
+  row.addEventListener('scroll', state, {passive: true});
+  /* drag with the mouse */
+  let down = false, sx = 0, sl = 0, moved = false;
+  row.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = row.scrollLeft; });
+  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx;
+    if (!moved && Math.abs(dx) > 5) { moved = true; row.classList.add('drag'); }
+    if (moved) row.scrollLeft = sl - dx; });
+  addEventListener('pointerup', () => { if (!down) return; down = false;
+    if (moved) { row.classList.remove('drag'); const s = step(); row.scrollTo({left: Math.round(row.scrollLeft / s) * s, behavior: 'smooth'}); } });
+  row.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
+  edge(); state(); addEventListener('resize', () => { edge(); state(); });
+  if (window.ScrollTrigger) ScrollTrigger.refresh();
+})();
+</script>
+<script>
+/* Section 3: scrolling the page moves the row of cards to the left. The section holds the screen until the
+   last card reaches the right content edge, then the page carries on. (Without GSAP the row stays a swipe row.) */
+(function(){
+  const sec = document.getElementById('wwd'), row = document.getElementById('xsRow');
+  if (!sec || !row || !window.gsap || !window.ScrollTrigger) return;
+  sec.classList.add('pinned');
+  const cards = [...row.querySelectorAll('.xs-card')];
+  const dist = () => { const last = cards[cards.length - 1], edge = parseFloat(getComputedStyle(row).paddingLeft) || 0;
+    return Math.max(0, last.offsetLeft + last.offsetWidth + edge - row.clientWidth); };
+  gsap.to(row, {x: () => -dist(), ease: 'none',
+    scrollTrigger: {trigger: sec, pin: true, start: 'top top', end: () => '+=' + Math.round(dist()),
+      scrub: .8, anticipatePin: 1, invalidateOnRefresh: true}});
+  ScrollTrigger.sort(); ScrollTrigger.refresh();
+})();
+</script>
+<script>
+/* Pink cursor with the UBIK arrow: grows in over a Section 3 card and glides after the mouse */
+(function(){
+  const cur = document.getElementById('uxCur'), zone = document.getElementById('xbTrack');
+  if (!cur || !zone || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  zone.classList.add('ux-cur-zone');
+  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y, raf = 0, lastEv = null;
+  const tick = () => { cx += (x - cx) * .22; cy += (y - cy) * .22; cur.style.left = cx + 'px'; cur.style.top = cy + 'px';
+    raf = (Math.abs(x - cx) > .2 || Math.abs(y - cy) > .2) ? requestAnimationFrame(tick) : 0; };
+  const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  const over = () => { if (!lastEv) return; const el = document.elementFromPoint(lastEv.clientX, lastEv.clientY);
+    cur.classList.toggle('on', !!(el && el.closest('#xbTrack .xb-card'))); };
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; lastEv = e;
+    if (!cur.classList.contains('on')) { cx = e.clientX; cy = e.clientY; }
+    x = e.clientX; y = e.clientY; over(); go(); }, {passive: true});
+  /* the cards move under a still mouse while the page scrolls, so re-check on scroll too */
+  addEventListener('scroll', over, {passive: true});
+  document.addEventListener('mouseleave', () => cur.classList.remove('on'));
+})();
+</script>
+<script>
+/* 03c What we do: one pin, smoothed scroll progress measured in pixels.
+   1. the promise sits on the right while the photo on the left is soft
+   2. the promise rises away, the photo comes into focus and the cards rise into place
+   3. the cards slide to the left as you scroll; the photo on the left follows the card in view */
+(function(){
+  const sec = document.getElementById('wwd'), pin = document.getElementById('xbPin');
+  if (!sec || !pin || !sec.classList.contains('xb') || !window.gsap || !window.ScrollTrigger) return;
+  const s1 = document.getElementById('xbS1'), track = document.getElementById('xbTrack'), R = document.getElementById('xbR'),
+        media = document.getElementById('xbMedia'), pics = media ? [...media.querySelectorAll('img')] : [], cards = [...track.querySelectorAll('.xb-card')];
+  const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, ss = t => t * t * (3 - 2 * t);
+  const arrow = document.getElementById('xbArrow'), count = document.getElementById('xbCount') && document.getElementById('xbCount').querySelector('b');
+  const hold = () => innerHeight * .25, trans = () => innerHeight * .5;
+  /* logo phase, played before everything else: 1) the mark grows at the centre of the screen, 2) it travels and
+     settles into the left column (its right-hand chevron lands exactly where the large arrow lives), 3) the heading
+     rises in line by line. The card part that follows is unchanged, just later on the same scroll. */
+  const LOGO = () => innerHeight * 1.25;
+  const wrapL = document.getElementById('xbLogoWrap'), lg = document.getElementById('xbLogo'),
+        others = [...pin.querySelectorAll('.xb-lg-o')], colL = pin.querySelector('.xb-l'), eb = s1.querySelector('.eyebrow'), h2 = s1.querySelector('.xb-h');
+  /* wrap the heading's words so its lines can be revealed one by one (colours and weights untouched) */
+  if (h2 && !h2.dataset.split) { h2.dataset.split = '1';
+    const wrapW = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) { const f = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) f.appendChild(document.createTextNode(t));
+          else { const w = document.createElement('span'); w.className = 'xb-w'; w.textContent = t; f.appendChild(w); } });
+        n.replaceWith(f); } else if (n.nodeType === 1) wrapW(n); });
+    wrapW(h2); }
+  const words = h2 ? [...h2.querySelectorAll('.xb-w')] : [];
+  let lines = [];
+  const measure = () => { const m = new Map(); words.forEach(w => { const y = Math.round(w.offsetTop); if (!m.has(y)) m.set(y, []); m.get(y).push(w); });
+    lines = [eb ? [eb] : [], ...[...m.keys()].sort((a, b) => a - b).map(k => m.get(k))].filter(l => l.length); };
+  measure(); ScrollTrigger.addEventListener('refresh', measure); if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  const VB = {x: 94.25, y: 558.167, w: 184.583, h: 185.833}, C = {x: 186.54, y: 651.08}, E = {x: 252.7, y: 651.08};
+  const mix = (a, b, t) => a + (b - a) * t;
+  const paintLogo = dRaw => {
+    const H = innerHeight, d = dRaw - H * .1, P = pin.getBoundingClientRect(), K = colL.getBoundingClientRect(), phone = innerWidth <= 760;
+    /* three continuous steps, each picking up exactly where the last one stopped (no gaps, nothing leaves the screen):
+       u1 grows the whole mark at the centre; u2 carries the whole mark into the left column, where it sits complete;
+       u3 lets the right-hand chevron grow into the large arrow while the other three fade, the pink softening to white */
+    const u1 = ss(cl(d / (H * .3))), u2 = ss(cl((d - H * .3) / (H * .35))), u3 = ss(cl((d - H * .65) / (H * .4)));
+    const kx = K.left - P.left + K.width / 2, ky = K.top - P.top + K.height / 2 + (phone ? 18 : 30);
+    /* sizes in px per logo unit */
+    const s0 = (H * (phone ? .16 : .14)) / VB.h, sBig = (H * (phone ? .34 : .42)) / VB.h;
+    const sMid = Math.min(K.width * .78, K.height * .62) / VB.w;
+    const W = phone ? Math.min(innerWidth * .96, H * .56) : Math.min(K.width * 1.2, H * .76), sEnd = W / 77.503;
+    const px = K.left - P.left + K.width * .46, py = ky;
+    /* step 1: centre of screen, small to large */
+    let sc = mix(s0, sBig, u1), ax = C.x, ay = C.y, tx = P.width / 2, ty = P.height / 2 + 20;
+    /* step 2: the whole mark glides into the column and settles at a size that fits it */
+    sc = mix(sc, sMid, u2); tx = mix(tx, kx, u2); ty = mix(ty, ky, u2);
+    /* step 3: the right-hand chevron becomes the large arrow (it grows around its own centre) */
+    sc = mix(sc, sEnd, u3); ax = mix(ax, E.x, u3); ay = mix(ay, E.y, u3); tx = mix(tx, px, u3); ty = mix(ty, py, u3);
+    lg.style.width = (VB.w * sc).toFixed(2) + 'px';
+    lg.style.transform = `translate(${(tx - (ax - VB.x) * sc).toFixed(2)}px,${(ty - (ay - VB.y) * sc).toFixed(2)}px)`;
+    /* the mark fades in gently as the white settles, already growing, so the hand-over reads as one movement */
+    lg.style.opacity = ss(cl(d / (H * .14))).toFixed(3);
+    wrapL.style.visibility = d > 0 ? 'visible' : 'hidden';
+    others.forEach(o => o.style.opacity = (1 - u3).toFixed(3));
+    /* white covers Section 2 completely first; only then does the logo appear, so the two never overlap */
+    pin.style.backgroundColor = `rgba(255,255,255,${ss(cl(dRaw / (H * .1))).toFixed(3)})`;
+    /* the column's soft pink comes in as the mark arrives; the mark's pink softens to the arrow's white as it grows */
+    const c = u2, w3 = u3;
+    colL.style.backgroundColor = c > 0 ? `rgb(${Math.round(mix(255, 248, c))},${Math.round(mix(255, 238, c))},${Math.round(mix(255, 240, c))})` : 'transparent';
+    lg.style.fill = `rgba(${Math.round(mix(237, 255, w3))},${Math.round(mix(22, 255, w3))},${Math.round(mix(81, 255, w3))},${mix(1, .6, w3).toFixed(3)})`;
+    /* the column frames the mark as it arrives */
+    const ins = [K.top - P.top, P.right - K.right, P.bottom - K.bottom, K.left - P.left].map(v => Math.max(0, v) * u2);
+    wrapL.style.clipPath = `inset(${ins.map(v => v.toFixed(1) + 'px').join(' ')})`;
+    /* heading: one line after another, a short rise and a fade, starting as the mark settles in the column */
+    const h0 = H * .6, gap = H * .07, dur = H * .2;
+    lines.forEach((ln, i) => { const t = ss(cl((d - h0 - i * gap) / dur));
+      ln.forEach(w => { w.style.opacity = t.toFixed(3); w.style.transform = `translateY(${((1 - t) * 26).toFixed(1)}px)`; }); });
+  };
+  /* one card per screen: each card's slot is exactly as wide as the right-hand area */
+  /* each slot = the visible content width plus a small gap, so one card fills the view and the next waits just off-screen */
+  const pv = n => parseFloat(getComputedStyle(track).getPropertyValue(n)) || 0;
+  const fit = () => { const cm = cards[0] && cards[0].querySelector('.xb-cm');
+    /* slot = the image's real width + the gap, so the space between images stays small on every screen size */
+    track.style.setProperty('--slot', (R.clientWidth - 2 * pv('padding-left') + pv('--gap')) + 'px');
+    if (cm) track.style.setProperty('--slot', (cm.getBoundingClientRect().width + pv('--gap')) + 'px'); };
+  fit(); ScrollTrigger.addEventListener('refreshInit', fit); addEventListener('resize', fit);
+  const dist = () => { const last = cards[cards.length - 1]; return Math.max(0, last.offsetLeft + last.offsetWidth - pv('--gap') + pv('padding-left') - R.clientWidth); };
+  const total = () => LOGO() + hold() + trans() + dist();
+  const SPEED = 1.5;
+  const pr = {p: 0};
+  let act = 0;
+  const paint = () => {
+    const d0 = pr.p * total(); paintLogo(d0);
+    const d = d0 - LOGO(), t = cl((d - hold()) / trans()), e = ss(t);
+    /* the three other chevrons step back as the cards arrive, leaving the single arrow */
+
+    gsap.set(s1, {y: -innerHeight * .3 * e, opacity: cl(1 - t * 1.8)});
+    /* as the promise rises away, the cards slide up into place; then they travel sideways with the scroll */
+    gsap.set(track, {opacity: cl(t * 1.8 - .5), y: innerHeight * .22 * (1 - e), x: -cl((d - hold() - trans()) / Math.max(1, dist())) * dist()});
+    if (media) gsap.set(media, {filter: `blur(${(22 * (1 - e)).toFixed(2)}px)`, scale: 1.06 - .06 * e});
+    const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 1;
+    const k = Math.min(cards.length - 1, Math.max(0, Math.round(Math.max(0, d - hold() - trans()) / step)));
+    if (k !== act) { pics[act] && pics[act].classList.remove('on'); pics[k] && pics[k].classList.add('on'); act = k; }
+    /* the logo arrow turns a quarter for each card: up, right, down, left; eased between stops so it settles on each */
+    if (arrow) { const f = Math.max(0, d - hold() - trans()) / step, n = Math.min(cards.length - 1, Math.floor(f)), r = f - n;
+      const turn = Math.min(cards.length - 1, n + ss(cl((r - .2) / .6)));
+      arrow.setAttribute('transform', `rotate(${(turn * 90).toFixed(2)} 252.7 651.08)`);
+      if (count) count.firstChild.textContent = '0' + (k + 1); }
+  };
+  gsap.to(pr, {p: 1, ease: 'none', onUpdate: paint, scrollTrigger: {trigger: sec, pin: pin, start: 'top top',
+    /* SPEED > 1 plays the whole section on less scroll: every wheel step moves the animation further */
+    end: () => '+=' + Math.round(total() / SPEED), scrub: .9, anticipatePin: 1, invalidateOnRefresh: true}});
+  paint(); ScrollTrigger.addEventListener('refresh', paint);
+  /* pins must be measured top to bottom so each one accounts for the space added by the pins above it */
+  ScrollTrigger.sort((a, b) => { const ea = a.trigger || a.pin, eb = b.trigger || b.pin;
+    if (!ea || !eb || ea === eb) return 0; return ea.compareDocumentPosition(eb) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
+  ScrollTrigger.refresh();
+})();
+</script>
+<script>
+/* Smooth horizontal scrolling for every sideways-scrolling row (trackpad swipes and shift+wheel):
+   the row eases towards where you scrolled instead of jumping, then snaps gently into place. */
+(function(){
+  const rows = [...document.querySelectorAll('.rail, .wx-track, .xs-row')];
+  rows.forEach(r => {
+    if (getComputedStyle(r).overflowX === 'visible') return;
+    let goal = r.scrollLeft, cur = r.scrollLeft, raf = 0, idle = 0;
+    const step = () => {
+      cur += (goal - cur) * .12; r.scrollLeft = cur;
+      if (Math.abs(goal - cur) > .4) raf = requestAnimationFrame(step);
+      else { raf = 0; r.scrollLeft = goal; clearTimeout(idle); idle = setTimeout(() => { r.style.scrollSnapType = ''; r.style.scrollBehavior = ''; }, 120); }
+    };
+    r.addEventListener('wheel', e => {
+      const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!dx) return;                         /* vertical wheel: leave it to the page */
+      const max = r.scrollWidth - r.clientWidth;
+      if (!raf) { cur = goal = r.scrollLeft; }
+      goal = Math.max(0, Math.min(max, goal + dx));
+      e.preventDefault(); e.stopPropagation();
+      r.style.scrollSnapType = 'none'; r.style.scrollBehavior = 'auto';
+      if (!raf) raf = requestAnimationFrame(step);
+    }, {passive: false});
+  });
+})();
+</script>
+</body></html>
