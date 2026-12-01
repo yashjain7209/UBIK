@@ -854,12 +854,10 @@ html.logo-wait .hdr .logo{opacity:0}
 .xb{position:relative;background:#fff}
 .xb-pin{position:relative;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(260px,30%) 1fr;overflow:hidden}
 .xb-l{position:relative;background:#f8eef0;overflow:hidden}
-.xb-comp{position:absolute;left:50%;top:calc(50% + 40px);width:min(72%,340px);height:auto;translate:-50% -50%;overflow:visible}
-.xb-comp-base{fill:#efd2da}
-.xb-comp-on{fill:var(--red)}
+.xb-big{position:absolute;left:46%;top:calc(50% + 30px);width:min(150%,95vh);height:auto;translate:-50% -50%;overflow:visible;fill:#fff;filter:drop-shadow(0 30px 60px rgba(160,60,90,.12))}
 .xb-count{position:absolute;left:0;right:0;bottom:clamp(28px,6vh,64px);margin:0;text-align:center;font-size:14px;font-weight:600;letter-spacing:.12em;color:#b98a97}
 .xb-count b{color:var(--red);font-weight:700}
-@media (max-width:760px){.xb-comp{width:auto;height:62%}.xb-count{bottom:12px}}
+@media (max-width:760px){.xb-big{width:min(120vw,70vh)}.xb-count{bottom:12px}}
 .xb-media{position:absolute;left:50%;top:calc(50% + 40px);width:min(70%,320px);aspect-ratio:3/4;translate:-50% -50%;border-radius:16px;overflow:hidden;
   box-shadow:0 40px 80px -40px rgba(60,20,30,.35);will-change:filter,transform}
 .xb-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
@@ -1209,7 +1207,7 @@ html.logo-wait .hdr .logo{opacity:0}
 <section class="xb" id="wwd" aria-label="What we do">
   <div class="xb-pin" id="xbPin">
     <div class="xb-l" aria-hidden="true">
-      <svg class="xb-comp" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><g class="xb-comp-base"><g><path d="M175.845 584.305L148.109 608.828L148.109 601.188C148.109 594.081 151.174 587.319 156.519 582.634L184.175 558.393L184.175 565.821C184.175 572.891 181.142 579.622 175.845 584.305Z"/><path d="M185.378 565.825L185.378 558.204L216.592 583.82C222.302 588.507 225.612 595.505 225.612 602.893L225.612 610.489L194.408 584.905C188.692 580.218 185.378 573.216 185.378 565.825Z"/></g><g><path d="M252.747 640.065L228.224 612.329L235.864 612.329C242.971 612.329 249.733 615.394 254.418 620.739L278.659 648.395L271.231 648.395C264.161 648.395 257.43 645.362 252.747 640.065Z"/><path d="M271.227 649.598L278.848 649.598L253.232 680.812C248.545 686.522 241.547 689.832 234.159 689.832L226.563 689.832L252.147 658.628C256.834 652.912 263.836 649.598 271.227 649.598Z"/></g><g><path d="M175.845 717.927L148.109 693.404L148.109 701.044C148.109 708.151 151.174 714.913 156.519 719.598L184.175 743.839L184.175 736.411C184.175 729.341 181.142 722.609 175.845 717.927Z"/><path d="M185.378 736.407L185.378 744.028L216.592 718.412C222.302 713.725 225.612 706.727 225.612 699.339L225.612 691.743L194.408 717.327C188.692 722.014 185.378 729.016 185.378 736.407Z"/></g><g><path d="M120.399 640.065L144.922 612.329L137.282 612.329C130.175 612.329 123.413 615.394 118.728 620.739L94.487 648.395L101.915 648.395C108.985 648.395 115.716 645.362 120.399 640.065Z"/><path d="M101.919 649.598L94.298 649.598L119.914 680.812C124.601 686.522 131.599 689.832 138.987 689.832L146.583 689.832L120.999 658.628C116.312 652.912 109.31 649.598 101.919 649.598Z"/></g></g><g class="xb-comp-on" id="xbArrow"><path d="M175.845 584.305L148.109 608.828L148.109 601.188C148.109 594.081 151.174 587.319 156.519 582.634L184.175 558.393L184.175 565.821C184.175 572.891 181.142 579.622 175.845 584.305Z"/><path d="M185.378 565.825L185.378 558.204L216.592 583.82C222.302 588.507 225.612 595.505 225.612 602.893L225.612 610.489L194.408 584.905C188.692 580.218 185.378 573.216 185.378 565.825Z"/></g></svg>
+      <svg class="xb-big" viewBox="148.109 558.204 77.503 52.285" aria-hidden="true"><g id="xbArrow"><path d="M175.845 584.305L148.109 608.828L148.109 601.188C148.109 594.081 151.174 587.319 156.519 582.634L184.175 558.393L184.175 565.821C184.175 572.891 181.142 579.622 175.845 584.305Z"/><path d="M185.378 565.825L185.378 558.204L216.592 583.82C222.302 588.507 225.612 595.505 225.612 602.893L225.612 610.489L194.408 584.905C188.692 580.218 185.378 573.216 185.378 565.825Z"/></g></svg>
       <p class="xb-count" id="xbCount"><b>01</b> / 04</p>
     </div>
     <div class="xb-r" id="xbR">
@@ -2032,7 +2030,7 @@ html.logo-wait .hdr .logo{opacity:0}
     /* the logo arrow turns a quarter for each card: up, right, down, left; eased between stops so it settles on each */
     if (arrow) { const f = Math.max(0, d - hold() - trans()) / step, n = Math.min(cards.length - 1, Math.floor(f)), r = f - n;
       const turn = Math.min(cards.length - 1, n + ss(cl((r - .2) / .6)));
-      arrow.setAttribute('transform', `rotate(${(turn * 90).toFixed(2)} 186.6 651.1)`);
+      arrow.setAttribute('transform', `rotate(${(turn * 90).toFixed(2)} 186.86 584.35)`);
       if (count) count.firstChild.textContent = '0' + (k + 1); }
   };
   gsap.to(pr, {p: 1, ease: 'none', onUpdate: paint, scrollTrigger: {trigger: sec, pin: pin, start: 'top top',
