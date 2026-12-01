@@ -1584,7 +1584,7 @@ html.logo-wait .hdr .logo{opacity:0}
   /* Smooth scroll */
   let lenis = null;
   if (window.Lenis) {
-    lenis = new Lenis({lerp: .11, smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1.2});
+    lenis = new Lenis({lerp: .075, smoothWheel: true, wheelMultiplier: .95, syncTouch: true, syncTouchLerp: .08, touchInertiaMultiplier: 28, touchMultiplier: 1.1});
     if (!window.__preDone && document.getElementById('pre')) lenis.stop();
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
@@ -1742,9 +1742,13 @@ html.logo-wait .hdr .logo{opacity:0}
   /* Brands: on desktop the product rail glides sideways as you scroll past */
   gsap.matchMedia().add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
     const r = $('#rail-br'); if (!r) return;
-    const st = ScrollTrigger.create({trigger: '#brands', start: 'top 70%', end: 'bottom 30%', scrub: true,
-      onUpdate: s => { r.scrollLeft = (r.scrollWidth - r.clientWidth) * s.progress; }});
-    return () => st.kill();
+    /* the rail glides towards its scroll-linked target instead of jumping to it */
+    let goal = r.scrollLeft, cur = r.scrollLeft;
+    const st = ScrollTrigger.create({trigger: '#brands', start: 'top 70%', end: 'bottom 30%',
+      onUpdate: s => { goal = (r.scrollWidth - r.clientWidth) * s.progress; }});
+    const tick = () => { if (Math.abs(goal - cur) < .3) return; cur += (goal - cur) * .1; r.style.scrollSnapType = 'none'; r.scrollLeft = cur; };
+    gsap.ticker.add(tick);
+    return () => { st.kill(); gsap.ticker.remove(tick); r.style.scrollSnapType = ''; };
   });
   /* Global: the photo opens from the left edge, then drifts slowly */
   (function(){
@@ -2103,12 +2107,38 @@ html.logo-wait .hdr .logo{opacity:0}
       if (count) count.firstChild.textContent = '0' + (k + 1); }
   };
   gsap.to(pr, {p: 1, ease: 'none', onUpdate: paint, scrollTrigger: {trigger: sec, pin: pin, start: 'top top',
-    end: () => '+=' + Math.round(total()), scrub: .8, anticipatePin: 1, invalidateOnRefresh: true}});
+    end: () => '+=' + Math.round(total()), scrub: 1.1, anticipatePin: 1, invalidateOnRefresh: true}});
   paint(); ScrollTrigger.addEventListener('refresh', paint);
   /* pins must be measured top to bottom so each one accounts for the space added by the pins above it */
   ScrollTrigger.sort((a, b) => { const ea = a.trigger || a.pin, eb = b.trigger || b.pin;
     if (!ea || !eb || ea === eb) return 0; return ea.compareDocumentPosition(eb) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
   ScrollTrigger.refresh();
+})();
+</script>
+<script>
+/* Smooth horizontal scrolling for every sideways-scrolling row (trackpad swipes and shift+wheel):
+   the row eases towards where you scrolled instead of jumping, then snaps gently into place. */
+(function(){
+  const rows = [...document.querySelectorAll('.rail, .wx-track, .xs-row')];
+  rows.forEach(r => {
+    if (getComputedStyle(r).overflowX === 'visible') return;
+    let goal = r.scrollLeft, cur = r.scrollLeft, raf = 0, idle = 0;
+    const step = () => {
+      cur += (goal - cur) * .12; r.scrollLeft = cur;
+      if (Math.abs(goal - cur) > .4) raf = requestAnimationFrame(step);
+      else { raf = 0; r.scrollLeft = goal; clearTimeout(idle); idle = setTimeout(() => { r.style.scrollSnapType = ''; r.style.scrollBehavior = ''; }, 120); }
+    };
+    r.addEventListener('wheel', e => {
+      const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!dx) return;                         /* vertical wheel: leave it to the page */
+      const max = r.scrollWidth - r.clientWidth;
+      if (!raf) { cur = goal = r.scrollLeft; }
+      goal = Math.max(0, Math.min(max, goal + dx));
+      e.preventDefault(); e.stopPropagation();
+      r.style.scrollSnapType = 'none'; r.style.scrollBehavior = 'auto';
+      if (!raf) raf = requestAnimationFrame(step);
+    }, {passive: false});
+  });
 })();
 </script>
 </body></html>
