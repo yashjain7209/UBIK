@@ -888,11 +888,15 @@ html.logo-wait .hdr .logo{opacity:0}
 }
 /* 02b New section: blurred photo with a white grid */
 .xg{position:relative;z-index:1;height:100vh;height:100svh;margin-top:-100vh;margin-top:-100svh;overflow:hidden;background:#e9e4da;box-shadow:0 -30px 60px -20px rgba(29,29,29,.18)}
-.xg-img{position:absolute;inset:-40px;background:url("assets/s2-profile.webp") center 30%/cover no-repeat;filter:blur(18px);transform:scale(1.04)}
+.xg-img{position:absolute;inset:-40px;background:url("assets/s2-profile.webp") center 30%/cover no-repeat;filter:blur(12px);transform:scale(1.04)}
 .xg-grid{position:absolute;inset:0;
   background-image:linear-gradient(to right,rgba(255,255,255,.4) 2px,transparent 2px),linear-gradient(to bottom,rgba(255,255,255,.4) 2px,transparent 2px);
   background-size:20% 33.333%;background-position:-1px -1px}
 @media (max-width:760px){.xg-grid{background-size:33.333% 25%}}
+/* 02b panels: a white text panel and an image panel that snap to the grid and reshape as you scroll */
+.xg-p{position:absolute;left:0;top:0;width:0;height:0;will-change:transform,width,height}
+.xg-txt{background:#fff}
+.xg-pic{background:url("assets/s2-profile.webp") center 30%/cover no-repeat}
 /* Who we are now follows the new section instead of sliding over the hero */
 .xw{margin-top:0!important}
 </style>
@@ -1197,6 +1201,8 @@ html.logo-wait .hdr .logo{opacity:0}
 <section class="xg" id="xg" aria-label="Skin, studied">
   <div class="xg-img" aria-hidden="true"></div>
   <div class="xg-grid" aria-hidden="true"></div>
+  <div class="xg-p xg-txt" id="xgTxt"></div>
+  <div class="xg-p xg-pic" id="xgPic"></div>
 </section>
 
 <!-- 03 Who we are: cinematic introduction; large photographs travel through the frame while the statement comes into focus -->
@@ -2157,6 +2163,40 @@ html.logo-wait .hdr .logo{opacity:0}
       if (!raf) raf = requestAnimationFrame(step);
     }, {passive: false});
   });
+})();
+</script>
+<script>
+/* 02b: the two panels move between three arrangements on the grid (tall, square, wide), driven by scroll.
+   Positions are in grid units, so every edge lands on a grid line. */
+(function(){
+  const sec = document.getElementById('xg'), T = document.getElementById('xgTxt'), P = document.getElementById('xgPic');
+  if (!sec || !T || !P || !window.gsap || !window.ScrollTrigger) return;
+  const D = {cols: 5, rows: 3, L: [
+      [[2, .5, 1, .6], [2, 1.1, 1, 1.4]],          /* tall: text above the picture, one column wide */
+      [[1.5, .5, 2, 1.1], [1.5, 1.6, 2, .9]],      /* square: wider text panel over a shorter picture */
+      [[1, 1, 1.5, 1], [2.5, 1, 1.5, 1]]]};        /* wide: text and picture side by side */
+  const M = {cols: 3, rows: 4, L: [
+      [[1, .75, 1, .75], [1, 1.5, 1, 1.75]],
+      [[.5, .75, 2, 1.25], [.5, 2, 2, 1]],
+      [[0, 1.5, 1.5, 1], [1.5, 1.5, 1.5, 1]]]};
+  const cl = v => v < 0 ? 0 : v > 1 ? 1 : v, ss = t => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
+  const pr = {p: 0};
+  const paint = () => {
+    const g = innerWidth <= 760 ? M : D, cw = sec.clientWidth / g.cols, rh = sec.clientHeight / g.rows;
+    /* hold, change, hold, change, hold */
+    const f = pr.p * 2, n = Math.min(1, Math.floor(f)), t = ss(cl(((f - n) - .25) / .5));
+    [T, P].forEach((el, k) => {
+      const a = g.L[n][k], b = g.L[Math.min(2, n + 1)][k], r = a.map((v, i) => mix(v, b[i], t));
+      el.style.transform = `translate(${(r[0] * cw).toFixed(1)}px,${(r[1] * rh).toFixed(1)}px)`;
+      el.style.width = (r[2] * cw).toFixed(1) + 'px'; el.style.height = (r[3] * rh).toFixed(1) + 'px';
+    });
+  };
+  gsap.to(pr, {p: 1, ease: 'none', onUpdate: paint, scrollTrigger: {trigger: sec, pin: true, start: 'top top',
+    end: () => '+=' + Math.round(innerHeight * 1.6), scrub: .9, anticipatePin: 1, invalidateOnRefresh: true}});
+  paint(); addEventListener('resize', paint);
+  ScrollTrigger.sort((a, b) => { const ea = a.trigger || a.pin, eb = b.trigger || b.pin;
+    if (!ea || !eb || ea === eb) return 0; return ea.compareDocumentPosition(eb) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
+  ScrollTrigger.refresh();
 })();
 </script>
 </body></html>
