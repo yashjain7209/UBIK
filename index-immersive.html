@@ -2054,6 +2054,8 @@ html.logo-wait .hdr .logo{opacity:0}
     /* the brand pink settles into the soft white of the column as it lands */
     const c = ss(cl((u2 - .55) / .45));
     lg.style.fill = `rgba(${Math.round(mix(237, 255, c))},${Math.round(mix(22, 255, c))},${Math.round(mix(81, 255, c))},${mix(1, .6, c).toFixed(3)})`;
+    /* no pink panel while the logo is on show: the column stays white and its soft pink comes in only as the logo lands */
+    colL.style.backgroundColor = `rgb(${Math.round(mix(255, 248, c))},${Math.round(mix(255, 238, c))},${Math.round(mix(255, 240, c))})`;
     /* the column frames it once it arrives */
     const ins = [K.top - P.top, P.right - K.right, P.bottom - K.bottom, K.left - P.left].map(v => Math.max(0, v) * u2);
     wrapL.style.clipPath = `inset(${ins.map(v => v.toFixed(1) + 'px').join(' ')})`;
