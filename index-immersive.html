@@ -870,8 +870,8 @@ html.logo-wait .hdr .logo{opacity:0}
 .xb-h{margin:0;max-width:13em;font-size:clamp(34px,4.2vw,66px);font-weight:600;line-height:1.07;letter-spacing:-.025em;color:var(--ink)}
 .xb-h span:not(.xb-w){color:#a3a3a3}
 .xb-h .xb-w{display:inline-block;color:inherit;will-change:transform,opacity}
-.xb-track{position:absolute;left:0;top:calc(50% + 40px);translate:0 -50%;display:flex;gap:0;padding-left:0;opacity:0;will-change:transform,opacity}
-.xb-card{flex:0 0 var(--slot,75vw);width:var(--slot,75vw);box-sizing:border-box;padding:0 clamp(32px,5vw,90px);display:block;color:var(--ink);text-decoration:none}
+.xb-track{--pad:clamp(32px,5vw,90px);--gap:28px;position:absolute;left:0;top:calc(50% + 40px);translate:0 -50%;display:flex;gap:0;padding-left:var(--pad);opacity:0;will-change:transform,opacity}
+.xb-card{flex:0 0 var(--slot,75vw);width:var(--slot,75vw);box-sizing:border-box;padding:0 var(--gap) 0 0;display:block;color:var(--ink);text-decoration:none}
 .xb-cm{position:relative;display:block;width:min(100%,calc((100svh - 260px) * 1.5));aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:#efe9df}
 .xb-cm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .9s cubic-bezier(.2,.7,.2,1)}
 .xb-card:hover .xb-cm img{scale:1.04}
@@ -883,8 +883,7 @@ html.logo-wait .hdr .logo{opacity:0}
   .xb-media{width:auto;height:70%;top:calc(50% + 36px)}
   .xb-s1{left:20px;right:20px;top:45%}
   .xb-h{font-size:clamp(28px,8vw,40px)}
-  .xb-track{top:45%}
-  .xb-card{padding:0 20px}
+  .xb-track{top:45%;--pad:20px;--gap:16px}
   .xb-cm{width:min(100%,calc((66svh - 120px) * 1.5))}
 }
 </style>
@@ -2065,9 +2064,11 @@ html.logo-wait .hdr .logo{opacity:0}
       ln.forEach(w => { w.style.opacity = t.toFixed(3); w.style.transform = `translateY(${((1 - t) * 26).toFixed(1)}px)`; }); });
   };
   /* one card per screen: each card's slot is exactly as wide as the right-hand area */
-  const fit = () => track.style.setProperty('--slot', R.clientWidth + 'px');
+  /* each slot = the visible content width plus a small gap, so one card fills the view and the next waits just off-screen */
+  const pv = n => parseFloat(getComputedStyle(track).getPropertyValue(n)) || 0;
+  const fit = () => track.style.setProperty('--slot', (R.clientWidth - 2 * pv('padding-left') + pv('--gap')) + 'px');
   fit(); ScrollTrigger.addEventListener('refreshInit', fit); addEventListener('resize', fit);
-  const dist = () => { const last = cards[cards.length - 1]; return Math.max(0, last.offsetLeft + last.offsetWidth - R.clientWidth); };
+  const dist = () => { const last = cards[cards.length - 1]; return Math.max(0, last.offsetLeft + last.offsetWidth - pv('--gap') + pv('padding-left') - R.clientWidth); };
   const total = () => LOGO() + hold() + trans() + dist();
   const pr = {p: 0};
   let act = 0;
