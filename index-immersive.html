@@ -1914,8 +1914,8 @@ html.logo-wait .hdr .logo{opacity:0}
     /* position: blade tips just above the foot of the screen, gliding to the centre as it grows */
     const gap = vh * (phone ? .07 : .08);
     const y0 = innerHeight - top - gap - Hh;               /* top edge in stage coordinates while arriving */
-    const yc = (vh - Hh) / 2;
-    const y = y0 + (yc - y0) * ss(cl(q / .7)), x = (vw - W) / 2;
+    /* it stays anchored at the bottom of the screen the whole way: all the growth happens upward from there */
+    const y = y0, x = (vw - W) / 2;
 
     /* the cream around the arrow dissolves in the last stretch, leaving the film full screen */
     const fill = ss(cl((q - .55) / .3));
