@@ -683,7 +683,7 @@ html.logo-wait .hdr .logo{opacity:0}
 }
 
 /* ===== Section 2: cinematic introduction ===== */
-.xw{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;box-shadow:0 -30px 60px -20px rgba(29,29,29,.18);background:radial-gradient(120% 90% at 50% 45%,#fbf6ea 0%,#f5ecd9 55%,#efe3ca 100%)}
+.xw{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;box-shadow:0 -30px 60px -20px rgba(29,29,29,.18);background:#fff}
 .xw-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
 .xw-stage{position:absolute;inset:0;z-index:1;perspective:1000px;perspective-origin:50% 48%;transform-style:preserve-3d}
 .xw-img{position:absolute;margin:0;left:var(--cx);top:var(--cy);transform:translate(-50%,-50%);overflow:hidden;opacity:0;will-change:transform,opacity,filter;backface-visibility:hidden;box-shadow:0 40px 80px -40px rgba(60,40,10,.45)}
@@ -692,10 +692,10 @@ html.logo-wait .hdr .logo{opacity:0}
 .xw-img img{width:100%;height:100%;object-fit:cover;display:block}
 /* a soft cream halo keeps the statement legible wherever a photo passes behind it */
 .xw-copy{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
-.xw-copy::before{content:"";position:absolute;left:50%;top:50%;width:min(64vw,900px);height:min(52vh,520px);translate:-50% -50%;background:radial-gradient(closest-side,rgba(250,243,228,.92),rgba(250,243,228,.6) 55%,rgba(250,243,228,0));z-index:-1}
+.xw-copy::before{content:"";position:absolute;left:50%;top:50%;width:min(64vw,900px);height:min(52vh,520px);translate:-50% -50%;background:radial-gradient(closest-side,rgba(255,255,255,.92),rgba(255,255,255,.6) 55%,rgba(255,255,255,0));z-index:-1}
 .xw-copy a{pointer-events:auto}
 .xw-eb{color:#8a7f6c}
-.xw-h{margin-top:18px;max-width:19ch;font-size:clamp(24px,3vw,46px);line-height:1.12;letter-spacing:-.025em;font-weight:700;color:var(--ink)}
+.xw-h{margin-top:18px;max-width:19ch;font-size:clamp(28px,3.6vw,56px);line-height:1.12;letter-spacing:-.025em;font-weight:700;color:var(--ink)}
 .xw-h .xw-pink,.xw-h .xw-pink .xw-w{color:var(--red)}
 .xw-cta{margin-top:32px}
 .xw-caret{display:inline-block;width:.07em;height:.9em;margin-left:.08em;vertical-align:-.08em;background:var(--red);animation:xwBlink 1s steps(1) infinite}
@@ -708,7 +708,7 @@ html.logo-wait .hdr .logo{opacity:0}
   .xw-img{left:var(--mx);top:var(--my)}
   .xw-img.po{width:36vw}
   .xw-img.la{width:58vw}
-  .xw-h{font-size:clamp(22px,6.4vw,30px)}
+  .xw-h{font-size:clamp(25px,7vw,34px)}
   .xw-copy::before{width:96vw;height:44vh}
 }
 
@@ -1604,29 +1604,7 @@ html.logo-wait .hdr .logo{opacity:0}
         .to(el, {opacity: 0, duration: FLY * .2, ease: 'power1.in'}, at + FLY * .8);
     });
 
-    /* the statement is centred and on screen from the moment the section arrives: its words type in one at a
-       time (a word every ~90 ms, no sliding), then the button fades up. Scrolling back above resets it. */
-    const h = $('#xwH'), cta = $('#who .xw-cta');
-    if (h && !h.dataset.split) {
-      h.dataset.split = '1';
-      const wrap = node => { [...node.childNodes].forEach(n => {
-        if (n.nodeType === 3) { const frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(t => { if (!t) return;
-            if (/^\s+$/.test(t)) frag.appendChild(document.createTextNode(t));
-            else { const w = document.createElement('span'); w.className = 'xw-w'; w.textContent = t; frag.appendChild(w); } });
-          n.replaceWith(frag); }
-        else if (n.nodeType === 1) wrap(n); }); };
-      wrap(h);
-      const caret = document.createElement('span'); caret.className = 'xw-caret'; caret.setAttribute('aria-hidden', 'true'); h.appendChild(caret);
-    }
-    const words = $$('#xwH .xw-w');
-    gsap.set(words, {opacity: 0}); if (cta) gsap.set(cta, {opacity: 0});
-    const type = gsap.timeline({paused: true});
-    words.forEach((w, i) => type.set(w, {opacity: 1}, .12 + i * .09));
-    type.add(() => h && h.classList.add('typed'), .12 + words.length * .09 + .5);
-    if (cta) type.to(cta, {opacity: 1, duration: .6, ease: 'power2.out'}, .12 + words.length * .09 + .1);
-    ScrollTrigger.create({trigger: sec, start: 'top 70%', invalidateOnRefresh: true,
-      onEnter: () => type.play(), onLeaveBack: () => { type.pause(0); h && h.classList.remove('typed'); }});
+    /* the statement is centred and fully on screen from the moment the section arrives (no entrance effect) */
 
     /* hold, then soften and hand over to the next section */
     /* no white wash: the pin releases and the cream section scrolls up, with What We Do rising right behind it */
