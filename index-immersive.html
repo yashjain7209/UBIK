@@ -1623,7 +1623,7 @@ html.logo-wait .hdr .logo{opacity:0}
     const pairsN = 1 + Math.max(...imgs.map(f => +f.dataset.pair));
     const STEP = 1.4, FLY = 1.35;                       /* a new pair every STEP; each flight lasts FLY */
     const flyEnd = (pairsN - 1) * STEP + FLY;
-    const total = flyEnd + .3;                         /* brief hold on the statement, then the section scrolls away */
+    const total = flyEnd + .08;                         /* brief hold on the statement, then the section scrolls away */
     const unit = () => window.innerHeight * .45;   /* shorter scroll per step */         /* scroll distance per timeline unit */
     const pre = .9;                                      /* units played while the section rises into view */
 
@@ -1654,7 +1654,7 @@ html.logo-wait .hdr .logo{opacity:0}
 
     /* hold, then soften and hand over to the next section */
     /* no white wash: the pin releases and the cream section scrolls up, with What We Do rising right behind it */
-    tl.to({}, {duration: .3}, flyEnd);
+    tl.to({}, {duration: .08}, flyEnd);
   })();
 
   /* 04 What we do (immersive): text prism and image prism turn a quarter each step, the image prism a beat
@@ -2021,7 +2021,7 @@ html.logo-wait .hdr .logo{opacity:0}
   /* logo phase, played before everything else: 1) the mark grows at the centre of the screen, 2) it travels and
      settles into the left column (its right-hand chevron lands exactly where the large arrow lives), 3) the heading
      rises in line by line. The card part that follows is unchanged, just later on the same scroll. */
-  const LOGO = () => innerHeight * 1.35;
+  const LOGO = () => innerHeight * 1.25;
   const wrapL = document.getElementById('xbLogoWrap'), lg = document.getElementById('xbLogo'),
         others = [...pin.querySelectorAll('.xb-lg-o')], colL = pin.querySelector('.xb-l'), eb = s1.querySelector('.eyebrow'), h2 = s1.querySelector('.xb-h');
   /* wrap the heading's words so its lines can be revealed one by one (colours and weights untouched) */
@@ -2040,7 +2040,7 @@ html.logo-wait .hdr .logo{opacity:0}
   const VB = {x: 94.25, y: 558.167, w: 184.583, h: 185.833}, C = {x: 186.54, y: 651.08}, E = {x: 252.7, y: 651.08};
   const mix = (a, b, t) => a + (b - a) * t;
   const paintLogo = dRaw => {
-    const H = innerHeight, d = dRaw - H * .2, P = pin.getBoundingClientRect(), K = colL.getBoundingClientRect(), phone = innerWidth <= 760;
+    const H = innerHeight, d = dRaw - H * .1, P = pin.getBoundingClientRect(), K = colL.getBoundingClientRect(), phone = innerWidth <= 760;
     /* three continuous steps, each picking up exactly where the last one stopped (no gaps, nothing leaves the screen):
        u1 grows the whole mark at the centre; u2 carries the whole mark into the left column, where it sits complete;
        u3 lets the right-hand chevron grow into the large arrow while the other three fade, the pink softening to white */
@@ -2059,11 +2059,12 @@ html.logo-wait .hdr .logo{opacity:0}
     sc = mix(sc, sEnd, u3); ax = mix(ax, E.x, u3); ay = mix(ay, E.y, u3); tx = mix(tx, px, u3); ty = mix(ty, py, u3);
     lg.style.width = (VB.w * sc).toFixed(2) + 'px';
     lg.style.transform = `translate(${(tx - (ax - VB.x) * sc).toFixed(2)}px,${(ty - (ay - VB.y) * sc).toFixed(2)}px)`;
-    lg.style.opacity = cl(d / (H * .06)).toFixed(3);
+    /* the mark fades in gently as the white settles, already growing, so the hand-over reads as one movement */
+    lg.style.opacity = ss(cl(d / (H * .14))).toFixed(3);
     wrapL.style.visibility = d > 0 ? 'visible' : 'hidden';
     others.forEach(o => o.style.opacity = (1 - u3).toFixed(3));
     /* white covers Section 2 completely first; only then does the logo appear, so the two never overlap */
-    pin.style.backgroundColor = `rgba(255,255,255,${ss(cl(dRaw / (H * .2))).toFixed(3)})`;
+    pin.style.backgroundColor = `rgba(255,255,255,${ss(cl(dRaw / (H * .1))).toFixed(3)})`;
     /* the column's soft pink comes in as the mark arrives; the mark's pink softens to the arrow's white as it grows */
     const c = u2, w3 = u3;
     colL.style.backgroundColor = c > 0 ? `rgb(${Math.round(mix(255, 248, c))},${Math.round(mix(255, 238, c))},${Math.round(mix(255, 240, c))})` : 'transparent';
