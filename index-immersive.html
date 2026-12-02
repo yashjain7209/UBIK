@@ -1079,8 +1079,8 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 .xh-btn{--h:56px;display:inline-flex;align-items:center;height:var(--h);padding:0 34px;border-radius:0 calc(var(--h) * .5) 0 calc(var(--h) * .5);font:500 clamp(15px,1.15vw,19px)/1 var(--font);letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:background .3s ease,color .3s ease,border-color .3s ease}
 .xh-btn.fill{background:var(--red);color:#fff;border:1px solid var(--red)}
 .xh-btn.fill:hover{background:#d4114a;border-color:#d4114a}
-.xh-btn.line{background:transparent;color:#ffb3c7;border:1.5px solid #ff8fac}
-.xh-btn.line:hover{background:rgba(237,22,81,.16);color:#fff}
+.xh-btn.line{background:transparent;color:#fff;border:1.5px solid #fff}
+.xh-btn.line:hover{background:#fff;color:var(--ink)}
 .xh-flow{position:absolute;left:0;right:0;bottom:2%;width:100%;height:20%;z-index:2;pointer-events:none;overflow:visible}
 .xh-flow path{fill:none;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:6 0;animation:xhFlow 14s ease-in-out infinite alternate}
 .xh-flow .f1{stroke:rgba(255,143,172,.75)}.xh-flow .f2{stroke:rgba(237,22,81,.7);animation-duration:17s}
@@ -1090,21 +1090,25 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 .xh-pill{position:absolute;right:clamp(20px,3vw,56px);bottom:clamp(24px,5vh,56px);z-index:3;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   color:#fff;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
 .xh-fab{position:absolute;left:clamp(14px,1.6vw,24px);bottom:clamp(14px,1.6vw,24px);z-index:3;width:58px;height:58px;border-radius:50%;background:var(--ink);display:grid;place-items:center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.xh-fab svg{width:26px;height:26px;fill:var(--red)}
-.xh-fab:hover{transform:rotate(90deg)}
+.xh-fab svg{width:16px;height:24px;fill:#fff;margin-left:3px}
+.xh-fab{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}
+.xh-fab:hover{background:rgba(255,255,255,.22)!important}
+.xh-fab:hover{transform:translateX(4px)}
 /* nav as a white bar inside the card while the hero is on screen */
 /* nav: the same open, transparent bar as when scrolled, from the start; over the hero it sits just inside the card,
    below the announcement bar, with light text over the photo */
-.hdr:not(.solid):not(.open){top:calc(var(--annH) + 8px)!important;padding:0!important}
-.hdr:not(.solid):not(.open) .main{background:transparent!important;border-color:transparent!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.hdr:not(.solid):not(.open) .main .wrap{height:84px!important;max-width:calc(var(--max) + 64px)!important;padding-left:max(32px,var(--gut-l))!important;padding-right:max(32px,var(--gut-r))!important}
+.hdr:not(.solid):not(.open){top:calc(var(--annH) + 8px + 14px)!important;padding:0 calc(var(--frm) + clamp(12px,2vw,32px))!important}
+/* outlined rectangle around the nav while it sits over the hero */
+.hdr:not(.solid):not(.open) .main{max-width:calc(var(--max) + 64px);margin:0 auto;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.42)!important;border-radius:4px!important;box-shadow:none!important;-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}
+.hdr:not(.solid):not(.open) .main .wrap{height:76px!important;max-width:none!important;padding-left:28px!important;padding-right:16px!important}
 .hdr:not(.solid):not(.open) .main nav a{color:#fff!important}
 .hdr:not(.solid):not(.open) .portal{background:var(--red);color:#fff}
 .hdr:not(.solid):not(.open) .portal:hover{background:#d4114a}
 .hdr .glob-btn{display:none!important}
 @media (max-width:900px){
   :root{--annH:40px;--frm:8px}.xh-ann{padding:0 44px;font-size:12px}
-  .hdr:not(.solid):not(.open) .main .wrap{height:68px!important;padding-left:24px!important;padding-right:20px!important}
+  .hdr:not(.solid):not(.open){padding:0 calc(var(--frm) + 10px)!important}
+  .hdr:not(.solid):not(.open) .main .wrap{height:64px!important;padding-left:18px!important;padding-right:10px!important}
   .xh-frame .xh-over{max-width:none;right:24px}.xh-pill{display:none}}
 /* hero picture: fills the whole card; white text sits low on the left over a soft shade, under the faces */
 .xh-frame .xh-media{inset:0!important;width:auto;height:auto;z-index:1}
@@ -1112,8 +1116,17 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 .xh-frame .xh-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,12,14,.62) 0%,rgba(20,12,14,.3) 32%,rgba(20,12,14,0) 55%),linear-gradient(90deg,rgba(20,12,14,.5),rgba(20,12,14,.18) 38%,rgba(20,12,14,0) 58%)}
 .xh-frame .xh-over{top:calc(50% + 36px);bottom:auto;translate:0 -50%}
 .xh-frame .xh-flow{bottom:0;height:12%}
-.xh-frame .xh-h1{font-size:clamp(40px,4.6vw,84px)}
+.xh-frame .xh-h1{font-size:clamp(48px,6.2vw,116px)}
 @media (max-width:900px){.xh-img{object-position:55% 40%}.xh-frame .xh-over{bottom:96px}}
+/* hero foot: a row of UBIK arrows that rise one after another, hold, then tip over in the same order, like dominoes */
+.xh-dom{position:absolute;left:clamp(100px,9vw,140px);right:clamp(300px,26vw,380px);bottom:clamp(34px,5.4vh,62px);height:26px;z-index:3;display:flex;justify-content:space-between;pointer-events:none}
+.xh-dom svg{width:17px;height:26px;flex:none;fill:#fff;opacity:0;transform-origin:50% 100%;animation:xhDom 6.4s cubic-bezier(.3,.7,.2,1) infinite}
+.xh-dom svg:nth-child(3n+2){fill:var(--red)}
+@keyframes xhDom{0%{opacity:0;transform:translateY(8px) rotate(-70deg) scale(.6)}
+  9%{opacity:1;transform:none}70%{opacity:1;transform:none}
+  80%{opacity:0;transform:translateX(6px) rotate(80deg) scale(.8)}100%{opacity:0;transform:translateX(6px) rotate(80deg) scale(.8)}}
+@media (max-width:900px){.xh-dom{left:96px;right:20px;bottom:44px}.xh-frame .xh-over{top:calc(50% - 10px)}.xh-btn{--h:50px;padding:0 22px;font-size:15px}.xh-frame .xh-over .acts{gap:10px}}
+@media (prefers-reduced-motion:reduce){.xh-dom svg{animation:none;opacity:.8}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1404,6 +1417,7 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
       <div class="xh-media" id="xhMedia" aria-hidden="true">
         <img class="xh-img" src="assets/hero-trio-hd.jpg" alt="" fetchpriority="high" decoding="async">
       </div>
+      <div class="xh-dom" id="xhDom" aria-hidden="true"></div>
       <div class="xh-over" id="xhOver">
         <h1 class="xh-h1">An Unconventional <em>Pharma</em> Company</h1>
         <p class="xh-sub">Delivering value beyond expectations in every direction.</p>
@@ -1413,7 +1427,7 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
         </div>
       </div>
       <span class="xh-pill" aria-hidden="true">Dermatology &middot; In every direction</span>
-      <a class="xh-fab" href="#who" aria-label="Scroll to Who we are"><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg></a>
+      <a class="xh-fab" href="#who" aria-label="Scroll to Who we are"><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
     </div>
   </div>
 </section>
@@ -2610,6 +2624,16 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 (function(){
   const ann = document.getElementById('xhAnn'), x = document.getElementById('xhAnnX'); if (!ann || !x) return;
   x.addEventListener('click', () => { ann.classList.add('gone'); document.documentElement.style.setProperty('--annH', '0px'); });
+})();
+</script>
+<script>
+/* hero domino arrows: as many as fit the row, each one starting a beat after its neighbour */
+(function(){
+  const row = document.getElementById('xhDom'); if (!row) return;
+  const sym = document.getElementById('ch-r'), D = sym ? sym.innerHTML : '';
+  const build = () => { const n = Math.max(6, Math.floor(row.clientWidth / 34)); if (row.childElementCount === n) return;
+    row.innerHTML = Array.from({length: n}, (_, i) => `<svg viewBox="226 612 53 78" style="animation-delay:${(i * .09).toFixed(2)}s">${D}</svg>`).join(''); };
+  build(); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(build, 200); });
 })();
 </script>
 </body></html>
