@@ -902,6 +902,10 @@ html.logo-wait .hdr .logo{opacity:0}
 .hdr.solid.on-dark:not(.open) .logo .dk{display:none}
 .hdr.solid.on-dark:not(.open) .menu-btn span{background:#fff}
 .hdr.on-dark{background:transparent}
+/* sticky bar: once the page scrolls, the nav stays pinned to the top on a frosted band so it reads over any section */
+.hdr.solid:not(.open) .main{background:rgba(255,255,255,.82)!important;-webkit-backdrop-filter:blur(16px) saturate(1.4)!important;backdrop-filter:blur(16px) saturate(1.4)!important;border-bottom:1px solid rgba(29,29,29,.06)!important;transition:background .35s ease!important}
+.hdr.solid.on-dark:not(.open) .main{background:rgba(29,29,29,.72)!important;border-bottom-color:rgba(255,255,255,.08)!important}
+.hdr.solid:not(.open) .main .wrap{height:72px!important}
 /* 06 Therapy areas (immersive) */
 .tc{position:relative;background:#fff}
 .tc-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
@@ -1072,7 +1076,7 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 .xh-frame .xh-h1 em{font-style:normal;font-weight:600;color:var(--red)}
 .xh-frame .xh-over .xh-sub{margin-top:clamp(18px,2.6vh,28px);max-width:none;font-size:clamp(17px,1.55vw,26px);font-weight:400;line-height:1.35;letter-spacing:-.015em;color:rgba(255,255,255,.92)}
 .xh-frame .xh-over .acts{margin-top:clamp(24px,3.6vh,40px);display:flex;gap:16px;flex-wrap:wrap}
-.xh-btn{display:inline-flex;align-items:center;height:clamp(48px,5.2vh,58px);padding:0 clamp(22px,2vw,34px);border-radius:3px;font:500 clamp(15px,1.15vw,19px)/1 var(--font);letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:background .3s ease,color .3s ease,border-color .3s ease}
+.xh-btn{--h:56px;display:inline-flex;align-items:center;height:var(--h);padding:0 34px;border-radius:0 calc(var(--h) * .5) 0 calc(var(--h) * .5);font:500 clamp(15px,1.15vw,19px)/1 var(--font);letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:background .3s ease,color .3s ease,border-color .3s ease}
 .xh-btn.fill{background:var(--red);color:#fff;border:1px solid var(--red)}
 .xh-btn.fill:hover{background:#d4114a;border-color:#d4114a}
 .xh-btn.line{background:transparent;color:#ffb3c7;border:1.5px solid #ff8fac}
@@ -1089,34 +1093,24 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 .xh-fab svg{width:26px;height:26px;fill:var(--red)}
 .xh-fab:hover{transform:rotate(90deg)}
 /* nav as a white bar inside the card while the hero is on screen */
-.hdr:not(.solid):not(.open){top:calc(var(--annH) + 8px + 12px)!important;padding:0 calc(var(--frm) + clamp(12px,2vw,32px))!important}
-.hdr:not(.solid):not(.open) .main{max-width:1320px;margin:0 auto}
-.hdr:not(.solid):not(.open) .main{background:#fff!important;border-radius:4px!important;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)!important}
-.hdr:not(.solid):not(.open) .main .wrap{height:76px!important;max-width:none!important;padding-left:24px!important;padding-right:14px!important}
-.hdr:not(.solid):not(.open) .main nav a{color:var(--ink)!important}
-.hdr:not(.solid):not(.open) .logo .lt{display:none}.hdr:not(.solid):not(.open) .logo .dk{display:block}
-.hdr:not(.solid):not(.open) .menu-btn span{background:var(--ink)}
-.hdr .glob-btn{display:none}
-.hdr:not(.solid):not(.open) .glob-btn{display:inline-flex;align-items:center;height:46px;padding:0 22px;border:1.5px solid var(--red);border-radius:3px;color:var(--red);font:600 15px/1 var(--font);text-decoration:none;white-space:nowrap}
-.hdr:not(.solid):not(.open) .glob-btn:hover{background:rgba(237,22,81,.08)}
-.hdr:not(.solid):not(.open) .portal{--h:46px;background:var(--red)!important;color:#fff!important;border-radius:3px!important;padding:0 22px!important}
-.hdr:not(.solid):not(.open) .portal svg{display:none}
-/* white nav bar across screen sizes: tighter link spacing on smaller laptops, the outline button drops first,
-   then the links fold into the menu button (1080px and below) */
-@media (max-width:1366px){.hdr:not(.solid):not(.open) .main nav{gap:clamp(14px,1.6vw,26px)!important}.hdr:not(.solid):not(.open) .main nav a{font-size:15px}}
-@media (max-width:1240px){.hdr .glob-btn{display:none!important}}
-@media (max-width:1080px){.hdr .glob-btn{display:none!important}.hdr:not(.solid):not(.open) .main .wrap{height:68px!important;padding-right:10px!important}}
-@media (min-width:1921px){.hdr:not(.solid):not(.open) .main{max-width:1480px}}
-@media (max-width:900px){.hdr .glob-btn{display:none!important}
+/* nav: the same open, transparent bar as when scrolled, from the start; over the hero it sits just inside the card,
+   below the announcement bar, with light text over the photo */
+.hdr:not(.solid):not(.open){top:calc(var(--annH) + 8px)!important;padding:0!important}
+.hdr:not(.solid):not(.open) .main{background:transparent!important;border-color:transparent!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.hdr:not(.solid):not(.open) .main .wrap{height:84px!important;max-width:calc(var(--max) + 64px)!important;padding-left:max(32px,var(--gut-l))!important;padding-right:max(32px,var(--gut-r))!important}
+.hdr:not(.solid):not(.open) .main nav a{color:#fff!important}
+.hdr:not(.solid):not(.open) .portal{background:var(--red);color:#fff}
+.hdr:not(.solid):not(.open) .portal:hover{background:#d4114a}
+.hdr .glob-btn{display:none!important}
+@media (max-width:900px){
   :root{--annH:40px;--frm:8px}.xh-ann{padding:0 44px;font-size:12px}
-  .hdr:not(.solid):not(.open){padding:0 calc(var(--frm) + 10px)!important}
-  .hdr:not(.solid):not(.open) .main .wrap{height:64px!important}
-  .xh-frame .xh-over{max-width:none;right:24px;bottom:150px}.xh-flow{height:13%}.xh-pill{display:none}}
+  .hdr:not(.solid):not(.open) .main .wrap{height:68px!important;padding-left:24px!important;padding-right:20px!important}
+  .xh-frame .xh-over{max-width:none;right:24px;bottom:150px}.xh-pill{display:none}}
 /* hero picture: fills the whole card; white text sits low on the left over a soft shade, under the faces */
 .xh-frame .xh-media{inset:0!important;width:auto;height:auto;z-index:1}
 .xh-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
 .xh-frame .xh-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,12,14,.62) 0%,rgba(20,12,14,.3) 32%,rgba(20,12,14,0) 55%),linear-gradient(90deg,rgba(20,12,14,.35),rgba(20,12,14,0) 50%)}
-.xh-frame .xh-over{top:auto;bottom:clamp(72px,11vh,120px)}
+.xh-frame .xh-over{top:auto;bottom:clamp(120px,19vh,200px)}
 .xh-frame .xh-flow{bottom:0;height:12%}
 .xh-frame .xh-h1{font-size:clamp(40px,4.6vw,84px)}
 @media (max-width:900px){.xh-img{object-position:55% 40%}.xh-frame .xh-over{bottom:96px}}
