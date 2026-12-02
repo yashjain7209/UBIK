@@ -1041,6 +1041,15 @@ html.logo-wait .hdr .logo{opacity:0}
 .dz-hr{transform-origin:0% 50%}
 /* one heading weight for every section after the locked first three: semibold (600), as in Beyond the Clinic */
 #wwd ~ * h2, #wwd ~ * h2 em, #wwd ~ * h2 span, footer h2, footer h2 em, footer h2 span{font-weight:600!important}
+/* Story flow: sections after the opening sit on one shared background that eases between tones */
+#derm,#therapy,#science,#insights,#brands,#work,#xo{background:transparent!important;border-top:0!important}
+/* the one dark chapter melts in and out of its neighbours instead of starting on a hard edge */
+#global{background:linear-gradient(180deg,rgba(29,29,29,0) 0,#1d1d1d 9vh,#1d1d1d calc(100% - 9vh),rgba(29,29,29,0) 100%)!important;border-top:0!important;padding-block:clamp(110px,14vh,160px)!important}
+.tc{background:transparent!important}
+body{transition:none}
+/* one heading entrance for every chapter: words rise out of a mask */
+.fh-m{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.fh-w{display:inline-block;will-change:transform}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1443,19 +1452,6 @@ html.logo-wait .hdr .logo{opacity:0}
     </div>
     <div class="wrap tc-copy">
       <h2 class="tc-h" id="tcH">Every concern deserves <em>the right care.</em> From acne to ageing skin, we build every therapy around what dermatologists see in practice.</h2>
-    </div>
-  </div>
-</section>
-
-<!-- 07 Film -->
-<section class="film" aria-label="Brand film">
-  <div class="media" id="filmMedia">
-    <video autoplay muted loop playsinline poster="assets/dermsplit.jpg" aria-hidden="true"><source src="assets/film.mp4" type="video/mp4"></video>
-    <div class="shade"></div>
-    <div class="over">
-      <h2>Two Decades of Care. <em>In Every Direction.</em></h2>
-      <button class="play" type="button" data-film><span class="ring"><svg class="mk" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><svg class="tri" viewBox="0 0 16 18" aria-hidden="true"><path d="M0 0l16 9-16 9z"/></svg></span>Watch the Film</button>
-      <details><summary>Read the transcript</summary><p>The transcript will be published here with the final brand film. The film on this preview is stock footage.</p></details>
     </div>
   </div>
 </section>
@@ -1912,7 +1908,7 @@ html.logo-wait .hdr .logo{opacity:0}
   })();
 
   /* 07 Film grows to full width */
-  gsap.to('#filmMedia', {clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: {trigger: '.film', start: 'top 85%', end: 'top 5%', scrub: true}});
+  if (document.getElementById('filmMedia')) gsap.to('#filmMedia', {clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: {trigger: '.film', start: 'top 85%', end: 'top 5%', scrub: true}});
   gsap.from('.film .over > *', {opacity: 0, filter: 'blur(8px)', stagger: .1, duration: 1, ease: 'power2.out', scrollTrigger: {trigger: '.film', start: 'top 55%'}});
 
   /* 12 Footer compass: blades assemble as you reach the end, then the red needle follows the pointer */
@@ -1961,7 +1957,7 @@ html.logo-wait .hdr .logo{opacity:0}
   /* 08 Photos settle as they enter */
 
   /* Gentle rise for section headings (visible at rest) */
-  $$('.band .h2, .dx-h:not(.dz-h), .ta-h').forEach(h => gsap.from(h, {opacity: 0, filter: 'blur(8px)', duration: 1, ease: 'power2.out', scrollTrigger: {trigger: h, start: 'top 88%'}}));
+  /* chapter headings use the shared masked rise (see Story flow script) */
   $$('.pack, .card').forEach((el, i) => gsap.from(el, {y: 28, duration: .9, ease: 'expo.out', delay: (i % 4) * .06, scrollTrigger: {trigger: el, start: 'top 94%'}}));
 
 
@@ -2491,6 +2487,47 @@ html.logo-wait .hdr .logo{opacity:0}
     gsap.timeline({scrollTrigger: {trigger: r, start: 'top 82%', once: true}})
       .to(im, {clipPath: 'inset(0% 0% 0% 0% round 14px)', duration: 1.1, ease: 'expo.out'}, 0)
       .to(parts, {y: 0, opacity: 1, duration: .8, ease: 'power3.out', stagger: .08}, .1);
+  });
+})();
+</script>
+<script>
+/* Story flow, for every section after the locked opening:
+   - the page background eases to each chapter's tone as it arrives, so chapters blend instead of cutting
+     (dark chapters fade the canvas to ink and their text is already light)
+   - every chapter heading enters the same way: its words rise out of a mask, one after another, followed by the
+     eyebrow and any intro paragraph; the same rhythm in every chapter makes the page read as one story */
+(function(){
+  if (!window.gsap || !window.ScrollTrigger) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const WARM = '#f8f5ef', WHITE = '#ffffff', INK = '#1d1d1d';
+  const tones = [['derm', WARM], ['therapy', WARM], ['science', WHITE], ['insights', WHITE], ['brands', WARM],
+                 ['work', WHITE], ['xo', WARM]];
+  const body = document.body;
+  body.style.backgroundColor = WHITE;
+  tones.forEach(([id, c], k) => {
+    const el = document.getElementById(id); if (!el) return;
+    const prev = k ? tones[k - 1][1] : INK;
+    ScrollTrigger.create({trigger: el, start: 'top 55%', end: 'bottom 45%',
+      onEnter: () => gsap.to(body, {backgroundColor: c, duration: reduce ? 0 : .9, ease: 'power2.out', overwrite: 'auto'}),
+      onEnterBack: () => gsap.to(body, {backgroundColor: c, duration: reduce ? 0 : .9, ease: 'power2.out', overwrite: 'auto'}),
+      onLeaveBack: () => gsap.to(body, {backgroundColor: prev, duration: reduce ? 0 : .9, ease: 'power2.out', overwrite: 'auto'})});
+  });
+  if (reduce) return;
+  /* shared heading entrance */
+  const heads = [...document.querySelectorAll('#science .h2, #insights .h2, #brands .h2, #global .h2, #work .h2')];
+  heads.forEach(h => {
+    const walk = n => [...n.childNodes].forEach(c => {
+      if (c.nodeType === 3) { const f = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.appendChild(document.createTextNode(' ')); return; }
+          const m = document.createElement('span'); m.className = 'fh-m'; const i = document.createElement('span'); i.className = 'fh-w'; i.textContent = w; m.appendChild(i); f.appendChild(m); });
+        c.replaceWith(f); }
+      else if (c.nodeType === 1 && !c.classList.contains('fh-m') && c.tagName !== 'BR') walk(c); });
+    walk(h);
+    const sec = h.closest('section'), eb = sec && sec.querySelector('.eyebrow'), lead = h.parentElement && h.parentElement.querySelector('p:not(.eyebrow)');
+    const tl = gsap.timeline({scrollTrigger: {trigger: h, start: 'top 86%', once: true}});
+    tl.from(h.querySelectorAll('.fh-w'), {yPercent: 115, duration: 1, ease: 'expo.out', stagger: .045}, 0);
+    if (eb && eb.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING) tl.from(eb, {opacity: 0, y: 12, duration: .7, ease: 'power2.out'}, 0);
+    if (lead) tl.from(lead, {opacity: 0, y: 18, duration: .9, ease: 'power2.out'}, .25);
   });
 })();
 </script>
