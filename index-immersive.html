@@ -812,6 +812,7 @@ html.logo-wait .hdr .logo{opacity:0}
 .xv.static{height:auto}
 .xv.static .xv-stage{position:relative}
 .xv.static .xv-win{-webkit-mask-image:none;mask-image:none}
+.xv.static .xv-over{opacity:1;visibility:visible}
 /* Section 3: What we do, a simple side-by-side row that scrolls horizontally */
 .xs{position:relative;background:#fff;padding:clamp(80px,11vh,140px) 0}
 .xs .xs-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:clamp(32px,5vh,56px)}
@@ -978,6 +979,16 @@ html.logo-wait .hdr .logo{opacity:0}
   animation:xmGrain .9s steps(6) infinite}
 @keyframes xmGrain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
 @media (prefers-reduced-motion:reduce){.xm-screen{clip-path:none}.xm-grain{animation:none}}
+/* arrow reveal: once the film fills the screen, a centred title and a play button appear over it */
+.xv-over{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,4vh,40px);text-align:center;color:#fff;padding:0 24px;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.42),rgba(0,0,0,.14) 70%);opacity:0;visibility:hidden;will-change:opacity}
+.xv-h{margin:0;max-width:16em;font-size:clamp(32px,4.6vw,72px);font-weight:700;line-height:1.06;letter-spacing:-.03em}
+.xv-h em{font-style:normal;color:#fff}
+.xv-h .xv-l{display:block;will-change:transform,opacity}
+.xv-play{color:#fff}
+.xv-play .ring{width:76px;height:76px}.xv-play .ring svg.mk{width:76px;height:76px}
+.xv-play .tri{width:16px;height:18px}
+.xv-play .tri path{fill:#fff}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1328,6 +1339,10 @@ html.logo-wait .hdr .logo{opacity:0}
   <div class="xv-stage" id="xvStage">
     <div class="xv-win" id="xvWin">
       <video id="xvVid" muted loop playsinline preload="auto" poster="assets/dermsplit.jpg" aria-hidden="true"><source src="assets/film.mp4" type="video/mp4"></video>
+    </div>
+    <div class="xv-over" id="xvOver">
+      <h2 class="xv-h">Two Decades of Care. <em>In Every Direction.</em></h2>
+      <button class="play xv-play" type="button" data-film><span class="ring"><svg class="mk" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><svg class="tri" viewBox="0 0 16 18" aria-hidden="true"><path d="M0 0l16 9-16 9z"/></svg></span>Watch the Film</button>
     </div>
   </div>
 </section>
@@ -1977,7 +1992,7 @@ html.logo-wait .hdr .logo{opacity:0}
    In the last stretch the cream around it dissolves, so the film is left full screen. Nothing reshapes or jumps. */
 (function(){
   const sec = document.getElementById('xv'), stage = document.getElementById('xvStage'),
-        win = document.getElementById('xvWin'), vid = document.getElementById('xvVid');
+        win = document.getElementById('xvWin'), vid = document.getElementById('xvVid'), over = document.getElementById('xvOver');
   if (!sec || !win || !vid) return;
 
   const play = () => { const r = vid.play(); if (r && r.catch) r.catch(() => {}); };
@@ -2017,6 +2032,9 @@ html.logo-wait .hdr .logo{opacity:0}
 
     /* the cream around the arrow dissolves in the last stretch, leaving the film full screen */
     const fill = ss(cl((q - .55) / .3));
+    /* the title and play button come in only once the arrow has fully opened */
+    if (over) { const o = ss(cl((q - .86) / .1)); over.style.opacity = o.toFixed(3); over.style.visibility = o > .01 ? 'visible' : 'hidden';
+      over.style.transform = `translateY(${((1 - o) * 24).toFixed(1)}px)`; }
 
     const v = W.toFixed(1) + 'px ' + Hh.toFixed(1) + 'px,100% 100%|' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px,0 0|' + fill.toFixed(3);
     if (v !== last) {
