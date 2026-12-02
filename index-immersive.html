@@ -1128,6 +1128,11 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 .xh-frame .xh-over{top:calc(50% + 36px);bottom:auto;translate:0 -50%}
 .xh-frame .xh-flow{bottom:0;height:12%}
 .xh-frame .xh-h1{font-size:clamp(44px,5.5vw,104px)}
+/* headline always reads as two whole lines, "An Unconventional" / "Pharma Company"; the subline stays on one line on larger screens */
+.xh-frame .xh-over{max-width:none!important;right:auto}
+.xh-frame .xh-h1 .xh-l{display:block;white-space:nowrap}
+@media (min-width:761px){.xh-frame .xh-over .xh-sub{white-space:nowrap}}
+@media (max-width:420px){.xh-frame .xh-h1{font-size:clamp(34px,9.6vw,44px)}}
 @media (max-width:900px){.xh-img{object-position:55% 40%}.xh-frame .xh-over{bottom:96px}}
 @media (max-width:900px){.xh-frame .xh-over{top:calc(50% - 10px)}.xh-btn{--h:50px;padding:0 22px;font-size:15px}.xh-frame .xh-over .acts{gap:10px}}
 /* scroll cue: one UBIK arrow pointing down, in frosted white glass, gently nudging downward */
@@ -1426,7 +1431,7 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
       </div>
       <a class="xh-down" href="#who" aria-label="Scroll down"><svg viewBox="148 691 78 53" aria-hidden="true"><use href="#ch-d"/></svg></a>
       <div class="xh-over" id="xhOver">
-        <h1 class="xh-h1">An Unconventional <em>Pharma</em> Company</h1>
+        <h1 class="xh-h1"><span class="xh-l">An Unconventional</span> <span class="xh-l"><em>Pharma</em> Company</span></h1>
         <p class="xh-sub">Delivering value beyond expectations in every direction.</p>
         <div class="acts">
           <a class="xh-btn fill" href="#who">Know UBIK</a>
