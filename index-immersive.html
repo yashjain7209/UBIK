@@ -1009,6 +1009,19 @@ html.logo-wait .hdr .logo{opacity:0}
 .dz-body::before{content:"";position:absolute;left:calc(var(--dzg) / -2);top:-.2em;bottom:-.2em;width:1px;
   background:linear-gradient(180deg,rgba(29,29,29,0),rgba(29,29,29,.12) 20%,rgba(29,29,29,.12) 80%,rgba(29,29,29,0))}
 @media (max-width:760px){.dz-grid{grid-template-columns:1fr}.dz-body::before{display:none}}
+/* Beyond the Clinic: practice solutions as rows under the statement; the heading stays pinned on the left */
+.dz .dz-h{position:sticky;top:120px}
+.dz-hr{height:1px;margin:clamp(40px,6vh,64px) 0 clamp(8px,1vh,16px);
+  background:linear-gradient(90deg,rgba(29,29,29,0),rgba(29,29,29,.12) 15%,rgba(29,29,29,.12) 85%,rgba(29,29,29,0))}
+.dz-rows{list-style:none;margin:0;padding:0}
+.dz-row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,2.6vw,40px);align-items:start;padding:clamp(28px,4vh,44px) 0;will-change:transform,opacity}
+.dz-n{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;color:#a8a3a3;font-variant-numeric:tabular-nums}
+.dz-t{margin:10px 0 0;font-size:clamp(20px,1.7vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+.dz-d{margin:12px 0 0;font-size:15px;line-height:1.55;color:#6b6767;max-width:24em}
+.dz-img{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#ece7df}
+.dz-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .9s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.dz-img:hover img{scale:1.05}
+@media (max-width:760px){.dz .dz-h{position:static}.dz-row{grid-template-columns:1fr}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1377,7 +1390,32 @@ html.logo-wait .hdr .logo{opacity:0}
 <section class="derm band dz" id="derm">
   <div class="wrap dz-grid">
     <h2 class="dx-h dz-h">Beyond the Clinic. <em>Beside Every Doctor.</em></h2>
-    <p class="dz-body">The knowledge, tools and support every doctor needs to grow with confidence.</p>
+    <div class="dz-right">
+      <p class="dz-body">The knowledge, tools and support every doctor needs to grow with confidence.</p>
+      <div class="dz-hr" aria-hidden="true"></div>
+      <ul class="dz-rows" aria-label="Practice solutions">
+        <li class="dz-row">
+          <div class="dz-txt"><span class="dz-n">01</span><h3 class="dz-t">iDoc Academy</h3><p class="dz-d">Continuing education that keeps dermatologists ahead of an evolving field, from new therapies to clinical case reviews.</p></div>
+          <div class="dz-img"><img src="assets/investors.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 40%"></div>
+        </li>
+        <li class="dz-row">
+          <div class="dz-txt"><span class="dz-n">02</span><h3 class="dz-t">iDoc Solutions</h3><p class="dz-d">Branding, marketing and patient communication that help a practice earn trust and stand out in its community.</p></div>
+          <div class="dz-img"><img src="assets/careers.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 35%"></div>
+        </li>
+        <li class="dz-row">
+          <div class="dz-txt"><span class="dz-n">03</span><h3 class="dz-t">BrandYou</h3><p class="dz-d">Private-label skincare, formulated and developed under your practice's own name, ready for your patients.</p></div>
+          <div class="dz-img"><img src="assets/cream.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
+        </li>
+        <li class="dz-row">
+          <div class="dz-txt"><span class="dz-n">04</span><h3 class="dz-t">VistaDerm</h3><p class="dz-d">Practice management that keeps records, appointments and follow-ups organised in one place.</p></div>
+          <div class="dz-img"><img src="assets/dermsplit.jpg" alt="" loading="lazy" decoding="async" style="object-position:62% 40%"></div>
+        </li>
+        <li class="dz-row">
+          <div class="dz-txt"><span class="dz-n">05</span><h3 class="dz-t">Dermapreneur</h3><p class="dz-d">Guidance for doctors building their practice into a business, from planning to growth.</p></div>
+          <div class="dz-img"><img src="assets/clinical.jpg" alt="" loading="lazy" decoding="async" style="object-position:55% 35%"></div>
+        </li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -2397,6 +2435,19 @@ html.logo-wait .hdr .logo{opacity:0}
     els.forEach((w, i) => { const t = Math.max(0, Math.min(1, q - i)); const c = [207, 202, 202].map((v, k) => Math.round(v + ([29, 29, 29][k] - v) * t)); w.style.color = `rgb(${c})`; }); };
   gsap.to(pr, {p: 1, ease: 'none', onUpdate: paint, scrollTrigger: {trigger: bd, start: 'top 80%', end: 'bottom 45%', scrub: .6}});
   paint();
+})();
+</script>
+<script>
+/* Beyond the Clinic rows: each one slides up and settles as it scrolls into view; its picture eases from a slow zoom */
+(function(){
+  const rows = [...document.querySelectorAll('#derm .dz-row')]; if (!rows.length || !window.gsap || !window.ScrollTrigger) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  rows.forEach(r => {
+    const img = r.querySelector('img');
+    gsap.fromTo(r, {y: 90, opacity: 0}, {y: 0, opacity: 1, ease: 'power2.out', scrollTrigger: {trigger: r, start: 'top 98%', end: 'top 62%', scrub: .7}});
+    gsap.fromTo(img, {scale: 1.18, yPercent: 6}, {scale: 1, yPercent: 0, ease: 'none', scrollTrigger: {trigger: r, start: 'top bottom', end: 'bottom 40%', scrub: .7}});
+  });
+  ScrollTrigger.refresh();
 })();
 </script>
 </body></html>
