@@ -1138,6 +1138,11 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 @keyframes xhDom{0%{opacity:0;transform:translateX(calc(var(--dx) * -1))}
   20%{opacity:1;transform:none}66%{opacity:1;transform:none}
   86%{opacity:0;transform:translateX(calc(var(--dx) * -1))}100%{opacity:0;transform:translateX(calc(var(--dx) * -1))}}
+/* the chip is the last link of the chain: it slides in as the final arrow lands and leaves with them */
+.xh-pill{animation:xhPill 12s cubic-bezier(.65,0,.35,1) infinite;will-change:transform,opacity}
+@keyframes xhPill{0%{opacity:0;transform:translateX(-40px) scale(.92)}20%{opacity:1;transform:none}66%{opacity:1;transform:none}
+  86%{opacity:0;transform:translateX(-40px) scale(.92)}100%{opacity:0;transform:translateX(-40px) scale(.92)}}
+@media (prefers-reduced-motion:reduce){.xh-pill{animation:none}}
 @media (max-width:900px){.xh-dom{left:24px;right:20px;bottom:36px}.xh-frame .xh-over{top:calc(50% - 10px)}.xh-btn{--h:50px;padding:0 22px;font-size:15px}.xh-frame .xh-over .acts{gap:10px}}
 @media (prefers-reduced-motion:reduce){.xh-dom svg{animation:none;opacity:.8}}
 </style>
@@ -1439,7 +1444,7 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
           <button class="xh-btn line" type="button" data-film>Watch the Film</button>
         </div>
       </div>
-      <span class="xh-pill" aria-hidden="true">Dermatology &middot; In every direction</span>
+      <span class="xh-pill" id="xhPill" aria-hidden="true">Dermatology &middot; In every direction</span>
     </div>
   </div>
 </section>
@@ -2646,7 +2651,8 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
   const build = () => { const n = Math.max(6, Math.floor(row.clientWidth / 34)); if (row.childElementCount !== n)
     row.innerHTML = Array.from({length: n}, (_, i) => `<svg viewBox="226 612 53 78" style="animation-delay:${(i * .1).toFixed(2)}s">${D}</svg>`).join('');
     const k = row.children.length, step = k > 1 ? (row.clientWidth - 17) / (k - 1) : 0;   /* layout spacing, unaffected by the running transforms */
-    [...row.children].forEach((c, i) => c.style.setProperty('--dx', (i * step).toFixed(1) + 'px')); };
+    [...row.children].forEach((c, i) => c.style.setProperty('--dx', (i * step).toFixed(1) + 'px'));
+    const pill = document.getElementById('xhPill'); if (pill) pill.style.animationDelay = (k * .1).toFixed(2) + 's'; };
   build(); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(build, 200); });
 })();
 </script>
