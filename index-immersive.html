@@ -804,11 +804,11 @@ html.logo-wait .hdr .logo{opacity:0}
 .xc-t{border:0}
 
 /* Section 2 -> 3: arrow-window film reveal */
-.xv{--pin:95vh;position:relative;height:calc(100vh + var(--pin));background:var(--ink)}
+.xv{--pin:140vh;position:relative;height:calc(100vh + var(--pin));background:var(--ink)}
 .xv-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .xv-win{position:absolute;inset:0;background:#1d1d1d;--chev:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22148.109%20558.204%2077.503%2052.285%22%3E%3Cpath%20d%3D%22M175.845%20584.305L148.109%20608.828L148.109%20601.188C148.109%20594.081%20151.174%20587.319%20156.519%20582.634L184.175%20558.393L184.175%20565.821C184.175%20572.891%20181.142%20579.622%20175.845%20584.305Z%22%2F%3E%3Cpath%20d%3D%22M185.378%20565.825L185.378%20558.204L216.592%20583.82C222.302%20588.507%20225.612%20595.505%20225.612%20602.893L225.612%20610.489L194.408%20584.905C188.692%20580.218%20185.378%20573.216%20185.378%20565.825Z%22%2F%3E%3C%2Fsvg%3E");-webkit-mask-image:var(--chev),linear-gradient(rgba(0,0,0,var(--fill,0)),rgba(0,0,0,var(--fill,0)));mask-image:var(--chev),linear-gradient(rgba(0,0,0,var(--fill,0)),rgba(0,0,0,var(--fill,0)));-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:0 0,100% 100%;mask-size:0 0,100% 100%;-webkit-mask-position:50% 100%,0 0;mask-position:50% 100%,0 0}
 .xv-win video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 50%;will-change:transform;backface-visibility:hidden}
-@media (max-width:760px){.xv{--pin:80vh}}
+@media (max-width:760px){.xv{--pin:115vh}}
 .xv.static{height:auto}
 .xv.static .xv-stage{position:relative}
 .xv.static .xv-win{-webkit-mask-image:none;mask-image:none}
@@ -2033,24 +2033,25 @@ html.logo-wait .hdr .logo{opacity:0}
 
     /* size: starts small, grows steadily (eased at both ends) to a little wider than the screen */
     const W0 = Math.min(vw * (phone ? .42 : .2), 300), W1 = Math.max(vw, vh / AR) * 1.6;
-    const g = sio(cl(q / .85));
+    /* 1) only the words while the section arrives; 2) the arrow rises from below; 3) it grows into the film */
+    const rise = ss(cl(q / .2)), g = sio(cl((q - .2) / .65));
     const W = (W0 * (.6 + .4 * ss(e))) * Math.pow(W1 / W0, g), Hh = W * AR;
 
     /* position: blade tips just above the foot of the screen, gliding to the centre as it grows */
     const gap = vh * (phone ? .07 : .08);
     /* sits low: the ends of the blades run off the bottom of the screen, so only the tip and body show */
-    const y0 = innerHeight - top - Hh * .8;               /* top edge in stage coordinates while arriving */
+    const y0 = innerHeight - top - Hh * .8 + (1 - rise) * Hh * 1.1;   /* starts hidden below the edge, rises into place */
     const yc = (vh - Hh) / 2;
-    const y = y0 + (yc - y0) * ss(cl(q / .7)), x = (vw - W) / 2;
+    const y = y0 + (yc - y0) * ss(cl((q - .2) / .55)), x = (vw - W) / 2;
 
     /* the cream around the arrow dissolves in the last stretch, leaving the film full screen */
-    const fill = ss(cl((q - .55) / .3));
+    const fill = ss(cl((q - .62) / .26));
     /* the four lines light up one by one while the section slides in, then soften away as the arrow grows past them */
     /* fully visible from the moment the section appears; only fades as the arrow grows past it */
-    if (lines) { const out = ss(cl(q / .3)); lines.style.opacity = (1 - out).toFixed(3);
+    if (lines) { const out = ss(cl((q - .26) / .26)); lines.style.opacity = (1 - out).toFixed(3);
       lines.style.filter = out > .01 ? `blur(${(out * 8).toFixed(1)}px)` : 'none'; lines.style.transform = `scale(${(1 - .06 * out).toFixed(3)})`; }
     /* the title and play button come in only once the arrow has fully opened */
-    if (over) { const o = ss(cl((q - .86) / .1)); over.style.opacity = o.toFixed(3); over.style.visibility = o > .01 ? 'visible' : 'hidden';
+    if (over) { const o = ss(cl((q - .88) / .09)); over.style.opacity = o.toFixed(3); over.style.visibility = o > .01 ? 'visible' : 'hidden';
       over.style.transform = `translateY(${((1 - o) * 24).toFixed(1)}px)`; }
 
     const v = W.toFixed(1) + 'px ' + Hh.toFixed(1) + 'px,100% 100%|' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px,0 0|' + fill.toFixed(3);
