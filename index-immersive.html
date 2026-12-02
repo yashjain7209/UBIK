@@ -2320,7 +2320,7 @@ html.logo-wait .hdr .logo{opacity:0}
     /* ink fill only once the section has landed and is held on screen (the first ~40% of the run is the arrival) */
     const q = cl((pr.p - .2) / .22) * words.length;   /* written as the section lands, before the photos move */
     words.forEach((w, i) => { const tt = cl(q - i), pink = !!w.closest('em');
-      const c0 = [217, 214, 214], c1 = pink ? [237, 22, 81] : [29, 29, 29];
+      const c0 = [217, 214, 214], c1 = [29, 29, 29];
       w.style.color = `rgb(${c0.map((v, k) => Math.round(v + (c1[k] - v) * tt)).join(',')})`; });
   };
   addEventListener('resize', paint);
