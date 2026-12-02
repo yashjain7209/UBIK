@@ -2460,8 +2460,11 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
     /* photos sit at the top of the section, just under the header; the statement follows after a clear gap */
     const between = phone ? 28 : Math.max(36, H * .045), head = phone ? 76 : 96, groupH = rowH + between + c.height;
     const groupTop = head + (phone ? 8 : 14);
-    copy.style.bottom = Math.max(24, H - groupTop - groupH) + 'px';
-    lay = {L, gap, sw, top: groupTop};
+    const spare = Math.max(24, H - groupTop - groupH);
+    copy.style.bottom = spare + 'px';
+    /* no dead space: the next section starts right under the statement once the pin lets go */
+    sec.style.marginBottom = (phone ? 0 : -Math.max(0, spare - 24)) + 'px';
+    lay = {L, gap, sw, top: groupTop, shift: rowH + between};
   };
   addEventListener('resize', () => { lay = null; });
   const pr = {p: 0};
@@ -2481,6 +2484,10 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
       const cp = f.querySelector('.tc-cap'), ct = cl((t - .82) / .18);
       cp.style.opacity = ct.toFixed(3); cp.style.transform = `translateY(${((1 - ct) * 8).toFixed(1)}px)`;
     });
+    /* the statement waits at the top where the photo row will be (so there is no empty band above it as the section
+       arrives), then steps down to make room as the photos settle in above it */
+    const ts = io(cl((pr.p - .42) / .42));
+    copy.style.transform = `translate3d(0,${(-lay.shift * (1 - ts)).toFixed(1)}px,0)`;
     /* ink fill only once the section has landed and is held on screen (the first ~40% of the run is the arrival) */
     const q = cl((pr.p - .2) / .22) * words.length;   /* written as the section lands, before the photos move */
     words.forEach((w, i) => { const tt = cl(q - i), pink = !!w.closest('em');
