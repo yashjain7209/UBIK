@@ -1089,7 +1089,8 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 .xh-fab svg{width:26px;height:26px;fill:var(--red)}
 .xh-fab:hover{transform:rotate(90deg)}
 /* nav as a white bar inside the card while the hero is on screen */
-.hdr:not(.solid):not(.open){top:calc(var(--annH) + 8px + 12px)!important;padding:0 calc(var(--frm) + clamp(16px,8vw,170px))!important}
+.hdr:not(.solid):not(.open){top:calc(var(--annH) + 8px + 12px)!important;padding:0 calc(var(--frm) + clamp(12px,2vw,32px))!important}
+.hdr:not(.solid):not(.open) .main{max-width:1320px;margin:0 auto}
 .hdr:not(.solid):not(.open) .main{background:#fff!important;border-radius:4px!important;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)!important}
 .hdr:not(.solid):not(.open) .main .wrap{height:76px!important;max-width:none!important;padding-left:24px!important;padding-right:14px!important}
 .hdr:not(.solid):not(.open) .main nav a{color:var(--ink)!important}
@@ -1100,6 +1101,12 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 .hdr:not(.solid):not(.open) .glob-btn:hover{background:rgba(237,22,81,.08)}
 .hdr:not(.solid):not(.open) .portal{--h:46px;background:var(--red)!important;color:#fff!important;border-radius:3px!important;padding:0 22px!important}
 .hdr:not(.solid):not(.open) .portal svg{display:none}
+/* white nav bar across screen sizes: tighter link spacing on smaller laptops, the outline button drops first,
+   then the links fold into the menu button (1080px and below) */
+@media (max-width:1366px){.hdr:not(.solid):not(.open) .main nav{gap:clamp(14px,1.6vw,26px)!important}.hdr:not(.solid):not(.open) .main nav a{font-size:15px}}
+@media (max-width:1240px){.hdr .glob-btn{display:none!important}}
+@media (max-width:1080px){.hdr .glob-btn{display:none!important}.hdr:not(.solid):not(.open) .main .wrap{height:68px!important;padding-right:10px!important}}
+@media (min-width:1921px){.hdr:not(.solid):not(.open) .main{max-width:1480px}}
 @media (max-width:900px){.hdr .glob-btn{display:none!important}
   :root{--annH:40px;--frm:8px}.xh-ann{padding:0 44px;font-size:12px}
   .hdr:not(.solid):not(.open){padding:0 calc(var(--frm) + 10px)!important}
@@ -1401,7 +1408,7 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
     </div>
     <div class="xh-card" id="xhCard">
       <div class="xh-media" id="xhMedia" aria-hidden="true">
-        <img class="xh-img" src="assets/hero-trio.jpg" alt="" fetchpriority="high" decoding="async">
+        <img class="xh-img" src="assets/hero-trio-hd.jpg" alt="" fetchpriority="high" decoding="async">
       </div>
       <svg class="xh-flow" id="xhFlow" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true">
         <path class="f1" d="M0 120 C 260 40, 420 230, 700 150 S 1150 60, 1600 210"/>
