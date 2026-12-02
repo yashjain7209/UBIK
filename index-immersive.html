@@ -1015,8 +1015,9 @@ html.logo-wait .hdr .logo{opacity:0}
 @media (max-width:760px){.dz-grid{grid-template-columns:1fr}.dz-right::before{display:none}}
 /* Beyond the Clinic: practice solutions as rows under the statement; the heading stays pinned on the left */
 .dz .dz-h{position:sticky;top:120px}
-.dz-hr{height:1px;margin:clamp(40px,6vh,64px) 0 clamp(8px,1vh,16px);
-  background:linear-gradient(90deg,rgba(29,29,29,0),rgba(29,29,29,.12) 15%,rgba(29,29,29,.12) 85%,rgba(29,29,29,0))}
+.dz-hr{height:1px;margin:clamp(40px,6vh,64px) 0 clamp(8px,1vh,16px) calc(var(--dzg) / -2);width:calc(100% + var(--dzg) / 2);
+  background:linear-gradient(90deg,rgba(29,29,29,.12),rgba(29,29,29,.12) 85%,rgba(29,29,29,0))}
+@media (max-width:760px){.dz-hr{margin-left:0;width:100%}}
 .dz-rows{list-style:none;margin:0;padding:0}
 .dz-row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,2.6vw,40px);align-items:start;padding:clamp(28px,4vh,44px) 0;will-change:transform,opacity}
 .dz-n{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;color:#a8a3a3;font-variant-numeric:tabular-nums}
