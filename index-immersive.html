@@ -1003,7 +1003,12 @@ html.logo-wait .hdr .logo{opacity:0}
 .dz-body{margin:0;font-size:var(--fs-h2);line-height:1.12;letter-spacing:-.03em;font-weight:600;color:var(--ink);max-width:none;text-indent:0;text-align:left}
 .dz-body .dw{color:#cfcaca}
 .dz-mk{display:inline-block;width:.78em;height:.78em;vertical-align:-.06em;margin-right:.28em;fill:var(--red)}
-@media (max-width:760px){.dz-grid{grid-template-columns:1fr}}
+.dz-grid{--dzg:clamp(32px,5vw,96px);gap:var(--dzg)}
+.dz-body{position:relative}
+/* a very light vertical divider between the two columns, fading out at both ends */
+.dz-body::before{content:"";position:absolute;left:calc(var(--dzg) / -2);top:-.2em;bottom:-.2em;width:1px;
+  background:linear-gradient(180deg,rgba(29,29,29,0),rgba(29,29,29,.12) 20%,rgba(29,29,29,.12) 80%,rgba(29,29,29,0))}
+@media (max-width:760px){.dz-grid{grid-template-columns:1fr}.dz-body::before{display:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
