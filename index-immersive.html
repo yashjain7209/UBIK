@@ -2294,7 +2294,7 @@ html.logo-wait .hdr .logo{opacity:0}
     const L = c.left - P.left + parseFloat(cs.paddingLeft), CW = c.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const gap = phone ? 6 : Math.max(10, CW * .011), sw = (CW - gap * 4) / 5, rowH = sw * 7 / 5 + (phone ? 36 : 40);
     /* photos sit at the top of the section, just under the header; the statement follows after a clear gap */
-    const between = phone ? 44 : Math.max(64, H * .09), head = phone ? 76 : 96, groupH = rowH + between + c.height;
+    const between = phone ? 28 : Math.max(36, H * .045), head = phone ? 76 : 96, groupH = rowH + between + c.height;
     const groupTop = head + (phone ? 8 : 14);
     copy.style.bottom = Math.max(24, H - groupTop - groupH) + 'px';
     lay = {L, gap, sw, top: groupTop};
