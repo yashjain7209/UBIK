@@ -1000,10 +1000,10 @@ html.logo-wait .hdr .logo{opacity:0}
 .dz{padding-block:clamp(96px,14vh,160px)}
 .dz-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,96px);align-items:start}
 .dz .dz-h{margin:0;max-width:11em;font-weight:600;font-size:clamp(24px,2.6vw,40px)}
-.dz-body{margin:0;font-size:clamp(24px,2.6vw,40px);line-height:1.12;letter-spacing:-.03em;font-weight:600;color:var(--ink);max-width:none;text-indent:0;text-align:left}
+.dz-body{margin:0;font-size:clamp(24px,2.6vw,40px);line-height:1.12;letter-spacing:-.03em;font-weight:600;color:var(--ink);max-width:19.5em;text-indent:0;text-align:left}
 .dz-body .dw{color:#cfcaca}
 .dz-mk{display:inline-block;width:.78em;height:.78em;vertical-align:-.06em;margin-right:.28em;fill:var(--red)}
-.dz-grid{--dzg:clamp(24px,3vw,56px);gap:var(--dzg);grid-template-columns:minmax(0,.4fr) minmax(0,.6fr)}
+.dz-grid{--dzg:clamp(24px,3vw,56px);gap:var(--dzg);grid-template-columns:minmax(0,.34fr) minmax(0,.66fr)}
 .dz-body{position:relative}
 /* a very light vertical divider between the two columns, fading out at both ends */
 .dz-body::before{content:"";position:absolute;left:calc(var(--dzg) / -2);top:-.2em;bottom:-.2em;width:1px;
@@ -1022,6 +1022,13 @@ html.logo-wait .hdr .logo{opacity:0}
 .dz-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .9s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .dz-img:hover img{scale:1.05}
 @media (max-width:760px){.dz .dz-h{position:static}.dz-row{grid-template-columns:1fr}}
+/* stacked cards: each row is a card that pins below the header; the next one slides up over it while the one
+   underneath settles back (slightly smaller and dimmer), building a neat stack */
+.dz-rows{padding-bottom:6vh}
+.dz-row{position:sticky;top:calc(116px + var(--k,0) * 14px);background:#fff;border-radius:22px;padding:clamp(18px,1.8vw,28px);margin-bottom:clamp(24px,4vh,40px);
+  box-shadow:0 1px 0 rgba(29,29,29,.04),0 24px 60px -36px rgba(40,20,25,.25);transform-origin:50% 0%;will-change:transform,filter}
+.dz-row .dz-img{border-radius:14px}
+@media (max-width:760px){.dz-row{position:relative;top:auto}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1391,7 +1398,7 @@ html.logo-wait .hdr .logo{opacity:0}
   <div class="wrap dz-grid">
     <h2 class="dx-h dz-h">Beyond the Clinic. <em>Beside Every Doctor.</em></h2>
     <div class="dz-right">
-      <p class="dz-body">The knowledge, tools and support every doctor needs to grow with confidence.</p>
+      <p class="dz-body">The knowledge, tools and support every doctor needs to grow with confidence, from the first consultation to a thriving, trusted practice.</p>
       <div class="dz-hr" aria-hidden="true"></div>
       <ul class="dz-rows" aria-label="Practice solutions">
         <li class="dz-row">
@@ -2438,14 +2445,20 @@ html.logo-wait .hdr .logo{opacity:0}
 })();
 </script>
 <script>
-/* Beyond the Clinic rows: each one slides up and settles as it scrolls into view; its picture eases from a slow zoom */
+/* Beyond the Clinic rows: stacked cards. Each card pins under the header (a little lower than the one before) and the
+   next slides up over it; the covered card eases back (scale and dim) in step with the scroll */
 (function(){
   const rows = [...document.querySelectorAll('#derm .dz-row')]; if (!rows.length || !window.gsap || !window.ScrollTrigger) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  rows.forEach(r => {
-    const img = r.querySelector('img');
-    gsap.fromTo(r, {y: 90, opacity: 0}, {y: 0, opacity: 1, ease: 'power2.out', scrollTrigger: {trigger: r, start: 'top 98%', end: 'top 62%', scrub: .7}});
-    gsap.fromTo(img, {scale: 1.18, yPercent: 6}, {scale: 1, yPercent: 0, ease: 'none', scrollTrigger: {trigger: r, start: 'top bottom', end: 'bottom 40%', scrub: .7}});
+  rows.forEach((r, i) => r.style.setProperty('--k', i));
+  gsap.matchMedia().add('(min-width: 761px)', () => {
+    rows.forEach((r, i) => {
+      const img = r.querySelector('img'), next = rows[i + 1];
+      gsap.fromTo(r, {y: 60, opacity: 0}, {y: 0, opacity: 1, ease: 'power2.out', scrollTrigger: {trigger: r, start: 'top 100%', end: 'top 70%', scrub: .6}});
+      gsap.fromTo(img, {scale: 1.15}, {scale: 1, ease: 'none', scrollTrigger: {trigger: r, start: 'top bottom', end: 'top 30%', scrub: .6}});
+      if (next) gsap.fromTo(r, {scale: 1, filter: 'brightness(1)'}, {scale: .92, filter: 'brightness(.9)', ease: 'none', immediateRender: false,
+        scrollTrigger: {trigger: next, start: 'top bottom', end: () => 'top ' + (116 + (i + 1) * 14) + 'px', scrub: .6}});
+    });
   });
   ScrollTrigger.refresh();
 })();
