@@ -1143,6 +1143,12 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 @keyframes xhDown{0%,100%{transform:translateY(-3px);opacity:.75}50%{transform:translateY(5px);opacity:1}}
 @media (prefers-reduced-motion:reduce){.xh-down svg{animation:none}}
 @media (max-width:900px){.xh-down{left:24px;bottom:32px}}
+/* normal transition from the hero into Who we are: the hero scrolls away and Section 2 follows directly below it
+   (no sticky hold, no overlap, no shadow) */
+.xh{height:100vh!important;height:100svh!important}
+.xh-pin{position:relative!important}
+.xw{margin-top:0!important;box-shadow:none!important}
+.hdr:not(.solid):not(.open){position:absolute!important}   /* the white nav box scrolls away with the hero */
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
