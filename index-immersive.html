@@ -906,11 +906,15 @@ html.logo-wait .hdr .logo{opacity:0}
 .tc-floats{position:absolute;inset:0;z-index:1;pointer-events:none}
 .tc-f{position:absolute;left:0;top:0;margin:0;will-change:transform}
 .tc-fr{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:5/7}
+/* hover: the picture zooms gently inside its frame (uses scale, separate from the scroll drift) */
+.tc-fr{pointer-events:auto}
+.tc-fr img{scale:1;transition:scale .9s cubic-bezier(.2,.7,.2,1)}
+.tc-fr:hover img{scale:1.08}
 .tc-blank{background:linear-gradient(160deg,#fff6f8,#fdecf0)}
 .tc-all{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(8px,1.2vh,14px);padding:0 clamp(14px,1.6vw,26px);color:var(--ink);text-decoration:none;pointer-events:auto}
 .tc-all{overflow:hidden;isolation:isolate}
 /* hover: a pink circle grows out of the bottom-right corner until it fills the card; the text turns white */
-.tc-all::before{content:"";position:absolute;z-index:-1;right:0;bottom:0;width:300%;aspect-ratio:1;border-radius:50%;background:var(--red);
+.tc-all::before{content:"";position:absolute;z-index:-1;right:0;bottom:0;width:420%;aspect-ratio:1;border-radius:50%;background:var(--red);
   transform:translate(50%,50%) scale(0);transition:transform .75s cubic-bezier(.65,0,.35,1)}
 .tc-all:hover::before,.tc-all:focus-visible::before{transform:translate(50%,50%) scale(1)}
 .tc-all-n,.tc-all-t{transition:color .45s ease .1s}
@@ -2319,7 +2323,7 @@ html.logo-wait .hdr .logo{opacity:0}
     if (!lay) layout();
     const H = pin.clientHeight, W = pin.clientWidth, vw = W / 100, phone = W <= 760, {L, gap, sw, top} = lay;
     figs.forEach((f, i) => {
-      const slot = order.indexOf(i), t = io(cl((pr.p - .44 - .03 * i) / .5));   /* photos only start once the statement is written */
+      const slot = order.indexOf(i), t = io(cl((pr.p - .42 - .025 * i) / .4));   /* photos only start once the statement is written */
       const w0 = +f.dataset.w * vw * (phone ? 2.3 : 1), x0 = Math.min(+f.dataset.x * vw * (phone ? .9 : 1), W - w0), y0 = +f.dataset.y * H;
       /* on the way up each photo also rises a little faster or slower than the others, then all meet in the row */
       const drift = (1 - t) * t * H * (+f.dataset.s - 1) * 1.6;
