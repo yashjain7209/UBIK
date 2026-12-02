@@ -1006,9 +1006,10 @@ html.logo-wait .hdr .logo{opacity:0}
 .dz-grid{--dzg:clamp(24px,3vw,56px);gap:var(--dzg);grid-template-columns:minmax(0,.34fr) minmax(0,.66fr)}
 .dz-body{position:relative}
 /* a very light vertical divider between the two columns, fading out at both ends */
-.dz-body::before{content:"";position:absolute;left:calc(var(--dzg) / -2);top:-.2em;bottom:-.2em;width:1px;transform:scaleY(var(--dzv,1));
+.dz-right{position:relative}
+.dz-right::before{content:"";position:absolute;left:calc(var(--dzg) / -2);top:-.2em;bottom:calc(-1 * clamp(96px,14vh,160px));width:1px;transform:scaleY(var(--dzv,1));
   background:linear-gradient(180deg,rgba(29,29,29,0),rgba(29,29,29,.12) 20%,rgba(29,29,29,.12) 80%,rgba(29,29,29,0))}
-@media (max-width:760px){.dz-grid{grid-template-columns:1fr}.dz-body::before{display:none}}
+@media (max-width:760px){.dz-grid{grid-template-columns:1fr}.dz-right::before{display:none}}
 /* Beyond the Clinic: practice solutions as rows under the statement; the heading stays pinned on the left */
 .dz .dz-h{position:sticky;top:120px}
 .dz-hr{height:1px;margin:clamp(40px,6vh,64px) 0 clamp(8px,1vh,16px);
@@ -1026,13 +1027,13 @@ html.logo-wait .hdr .logo{opacity:0}
    underneath settles back (slightly smaller and dimmer), building a neat stack */
 .dz-rows{padding-bottom:6vh}
 .dz-row{position:sticky;top:calc(116px + var(--k,0) * 14px);background:#f8f5ef;border:1px solid rgba(29,29,29,.06);border-radius:22px;padding:clamp(18px,1.8vw,28px);margin-bottom:clamp(24px,4vh,40px);
-  box-shadow:0 1px 0 rgba(29,29,29,.04),0 24px 60px -36px rgba(40,20,25,.25);transform-origin:50% 0%;will-change:transform,filter}
+  box-shadow:none;transform-origin:50% 0%;will-change:transform,filter}
 .dz-row .dz-img{border-radius:14px}
 @media (max-width:760px){.dz-row{position:relative;top:auto}}
 /* Beyond the Clinic landing: heading lines rise out of masks, the dividers draw themselves, card contents follow */
 .dz-ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
 .dz-ln > *{display:inline-block;will-change:transform}
-.dz-body::before{transform-origin:50% 0%}
+.dz-right::before{transform-origin:50% 0%}
 .dz-hr{transform-origin:0% 50%}
 </style>
 
