@@ -1100,7 +1100,15 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 .hdr:not(.solid):not(.open){top:calc(var(--annH) + 8px + 14px)!important;padding:0 calc(var(--frm) + clamp(12px,2vw,32px))!important}
 /* outlined rectangle around the nav while it sits over the hero */
 .hdr:not(.solid):not(.open) .main{max-width:calc(var(--max) + 64px);margin:0 auto;background:#fff!important;border:1px solid #fff!important;border-radius:4px!important;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.hdr:not(.solid):not(.open) .main .wrap{height:76px!important;max-width:none!important;padding-left:28px!important;padding-right:16px!important}
+.hdr:not(.solid):not(.open) .main .wrap{height:64px!important;max-width:none!important;padding-left:22px!important;padding-right:10px!important}
+/* compact: like the reference, the white bar spans about four fifths of the card, centred; links sit in the middle */
+@media (min-width:1081px){
+  .hdr:not(.solid):not(.open) .main{width:min(80%,1560px);max-width:none}
+  .hdr:not(.solid):not(.open) .main nav{flex:1 1 auto!important;justify-content:center!important;gap:clamp(18px,1.9vw,32px)!important}
+  .hdr:not(.solid):not(.open) .main nav a{font-size:15px}
+  .hdr:not(.solid):not(.open) .portal{--h:44px}
+  .hdr:not(.solid):not(.open) .logo img{height:40px;width:auto}}
+@media (min-width:1081px) and (max-width:1300px){.hdr:not(.solid):not(.open) .main{width:92%}}
 .hdr:not(.solid):not(.open) .main nav a{color:var(--ink)!important}
 .hdr:not(.solid):not(.open) .main nav a:hover{color:var(--red)!important}
 .hdr:not(.solid):not(.open) .logo .lt{display:none!important}.hdr:not(.solid):not(.open) .logo .dk{display:block!important}
