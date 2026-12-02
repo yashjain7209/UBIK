@@ -904,7 +904,7 @@ html.logo-wait .hdr .logo{opacity:0}
 .tc{position:relative;background:#fff}
 .tc-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
 .tc-floats{position:absolute;inset:0;z-index:1;pointer-events:none}
-.tc-f{position:absolute;left:0;top:0;margin:0;border-radius:14px;overflow:hidden;aspect-ratio:3/4;will-change:transform;box-shadow:0 40px 70px -40px rgba(30,20,25,.45)}
+.tc-f{position:absolute;left:0;top:0;margin:0;border-radius:14px;overflow:hidden;aspect-ratio:5/7;will-change:transform;box-shadow:0 40px 70px -40px rgba(30,20,25,.45)}
 .tc-f img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;will-change:transform}
 .tc-copy{position:absolute;left:0;right:0;bottom:clamp(56px,10vh,110px);z-index:2}
 .tc-eb{margin:0 0 22px;color:var(--red)}
@@ -1359,34 +1359,6 @@ html.logo-wait .hdr .logo{opacity:0}
       <h2 class="tc-h" id="tcH">Every concern deserves <em>the right care.</em> From acne to ageing skin, we build every therapy around what dermatologists see in practice.</h2>
     </div>
   </div>
-  <div class="wrap tc-listwrap">
-    <div class="tc-bar"><span>Explore therapy areas</span><a href="#therapy">All 11 areas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
-    <ul class="tc-list" id="tcList">
-      <li class="tc-row" data-img="assets/acne.webp" data-pos="60% 40%"><a href="#therapy">
-        <span class="tc-n">01</span><span class="tc-thumb" style="background-image:url('assets/acne.webp');background-position:60% 40%"></span>
-        <span class="tc-name">Acne</span><span class="tc-desc">Targeted care for breakouts, marks and sensitive, acne-prone skin.</span><span class="tc-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li>
-      <li class="tc-row" data-img="assets/clinical.jpg" data-pos="60% 30%"><a href="#therapy">
-        <span class="tc-n">02</span><span class="tc-thumb" style="background-image:url('assets/clinical.jpg');background-position:60% 30%"></span>
-        <span class="tc-name">Pigmentation</span><span class="tc-desc">Treatments that even out melasma, dark spots and uneven tone.</span><span class="tc-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li>
-      <li class="tc-row" data-img="assets/hair-exam.jpg" data-pos="50% 22%"><a href="#therapy">
-        <span class="tc-n">03</span><span class="tc-thumb" style="background-image:url('assets/hair-exam.jpg');background-position:50% 22%"></span>
-        <span class="tc-name">Hair and Scalp</span><span class="tc-desc">Solutions for hair fall, thinning and everyday scalp concerns.</span><span class="tc-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li>
-      <li class="tc-row" data-img="assets/dermsplit.jpg" data-pos="50% 35%"><a href="#therapy">
-        <span class="tc-n">04</span><span class="tc-thumb" style="background-image:url('assets/dermsplit.jpg');background-position:50% 35%"></span>
-        <span class="tc-name">Psoriasis</span><span class="tc-desc">Long-term management that calms flare-ups and protects the skin barrier.</span><span class="tc-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li>
-      <li class="tc-row" data-img="assets/cream.jpg" data-pos="50% 50%"><a href="#therapy">
-        <span class="tc-n">05</span><span class="tc-thumb" style="background-image:url('assets/cream.jpg');background-position:50% 50%"></span>
-        <span class="tc-name">Eczema and Dermatitis</span><span class="tc-desc">Gentle relief that restores comfort to dry, irritated skin.</span><span class="tc-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li>
-      <li class="tc-row" data-img="assets/fungal.webp" data-pos="68% 72%"><a href="#therapy">
-        <span class="tc-n">06</span><span class="tc-thumb" style="background-image:url('assets/fungal.webp');background-position:68% 72%"></span>
-        <span class="tc-name">Fungal Infections</span><span class="tc-desc">Effective therapies that clear infection and help prevent it returning.</span><span class="tc-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li>
-      <li class="tc-row" data-img="assets/cosmetology.jpg" data-pos="55% 40%"><a href="#therapy">
-        <span class="tc-n">07</span><span class="tc-thumb" style="background-image:url('assets/cosmetology.jpg');background-position:55% 40%"></span>
-        <span class="tc-name">Ageing Skin</span><span class="tc-desc">Science-led care for fine lines, firmness and radiance.</span><span class="tc-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li>
-    </ul>
-  </div>
-  <div class="tc-peek" id="tcPeek" aria-hidden="true"></div>
-  <div class="tc-dot" id="tcDot" aria-hidden="true"></div>
 </section>
 
 <!-- 07 Film -->
@@ -2281,12 +2253,24 @@ html.logo-wait .hdr .logo{opacity:0}
   const io = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const order = figs.map(f => +f.dataset.x).map((x, i) => [x, i]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
   const place = () => {};
+  /* the photo row and the statement sit together as one centred group, with a short, even gap between them */
+  let lay = null;
+  const layout = () => {
+    const H = pin.clientHeight, W = pin.clientWidth, phone = W <= 760, cs = getComputedStyle(copy);
+    copy.style.bottom = '0px';
+    const c = copy.getBoundingClientRect(), P = pin.getBoundingClientRect();
+    const L = c.left - P.left + parseFloat(cs.paddingLeft), CW = c.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const gap = phone ? 6 : Math.max(10, CW * .011), sw = (CW - gap * 4) / 5, rowH = sw * 7 / 5;
+    const between = phone ? 36 : Math.max(44, H * .06), head = phone ? 76 : 96, groupH = rowH + between + c.height;
+    const groupTop = head + Math.max(0, (H - head - groupH) / 2);
+    copy.style.bottom = Math.max(24, H - groupTop - groupH) + 'px';
+    lay = {L, gap, sw, top: groupTop};
+  };
+  addEventListener('resize', () => { lay = null; });
   const pr = {p: 0};
   const paint = () => {
-    const H = pin.clientHeight, W = pin.clientWidth, vw = W / 100, phone = W <= 760;
-    const cs = getComputedStyle(copy), c = copy.getBoundingClientRect(), P = pin.getBoundingClientRect();
-    const L = c.left - P.left + parseFloat(cs.paddingLeft), CW = c.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    const gap = phone ? 8 : Math.max(16, CW * .025), sw = (CW - gap * 4) / 5, top = phone ? 90 : Math.max(84, H * .1);
+    if (!lay) layout();
+    const H = pin.clientHeight, W = pin.clientWidth, vw = W / 100, phone = W <= 760, {L, gap, sw, top} = lay;
     figs.forEach((f, i) => {
       const slot = order.indexOf(i), t = io(cl((pr.p - .04 * i) / .74));
       const w0 = +f.dataset.w * vw * (phone ? 2.3 : 1), x0 = Math.min(+f.dataset.x * vw * (phone ? .9 : 1), W - w0), y0 = +f.dataset.y * H;
@@ -2306,35 +2290,8 @@ html.logo-wait .hdr .logo{opacity:0}
   addEventListener('resize', paint);
   ScrollTrigger.create({trigger: pin, pin: true, start: 'top top', end: () => '+=' + Math.round(innerHeight * 1.6), anticipatePin: 1});
   gsap.to(pr, {p: 1, ease: 'none', onUpdate: paint, scrollTrigger: {trigger: pin, start: 'top bottom',
-    end: () => '+=' + Math.round(innerHeight * 2.6), scrub: .9, invalidateOnRefresh: true, onRefresh: paint}});
+    end: () => '+=' + Math.round(innerHeight * 2.6), scrub: .9, invalidateOnRefresh: true, onRefresh: () => { lay = null; paint(); }}});
   paint();
-  /* list rows rise in */
-  const rows = [...sec.querySelectorAll('.tc-row')];
-  gsap.from(rows, {y: 40, opacity: 0, duration: 1, ease: 'power3.out', stagger: .08, scrollTrigger: {trigger: '#tcList', start: 'top 85%'}});
-  gsap.from('.tc-bar', {opacity: 0, y: 20, duration: .8, ease: 'power2.out', scrollTrigger: {trigger: '.tc-bar', start: 'top 90%'}});
-  /* cursor picture + dot (mouse only) */
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const peek = document.getElementById('tcPeek'), dot = document.getElementById('tcDot'), list = document.getElementById('tcList');
-    const px = gsap.quickTo(peek, 'x', {duration: .7, ease: 'power3.out'}), py = gsap.quickTo(peek, 'y', {duration: .7, ease: 'power3.out'});
-    const dx = gsap.quickTo(dot, 'x', {duration: .25, ease: 'power3.out'}), dy = gsap.quickTo(dot, 'y', {duration: .25, ease: 'power3.out'});
-    let inSec = false;
-    addEventListener('pointermove', e => {
-      const r = sec.getBoundingClientRect(), on = e.clientY >= r.top && e.clientY <= r.bottom;
-      if (on !== inSec) { inSec = on; gsap.to(dot, {opacity: on ? 1 : 0, duration: .3}); }
-      dx(e.clientX); dy(e.clientY); px(e.clientX + 28); py(e.clientY - peek.offsetHeight / 2);
-    }, {passive: true});
-    rows.forEach(row => {
-      const a = row.querySelector('a');
-      a.addEventListener('mouseenter', () => { list.classList.add('dim');
-        peek.style.backgroundImage = `url('${row.dataset.img}')`; peek.style.backgroundPosition = row.dataset.pos;
-        gsap.to(peek, {opacity: 1, scale: 1, rotate: 0, duration: .5, ease: 'power3.out', overwrite: 'auto'});
-        gsap.to(dot, {scale: 0, duration: .25}); });
-      a.addEventListener('mouseleave', () => { list.classList.remove('dim');
-        gsap.to(peek, {opacity: 0, scale: .9, rotate: -3, duration: .4, ease: 'power2.out', overwrite: 'auto'});
-        gsap.to(dot, {scale: 1, duration: .25}); });
-    });
-    gsap.set(peek, {scale: .9, rotate: -3});
-  }
   ScrollTrigger.sort((a, b) => { const ea = a.trigger || a.pin, eb = b.trigger || b.pin;
     if (!ea || !eb || ea === eb) return 0; return ea.compareDocumentPosition(eb) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
   ScrollTrigger.refresh();
