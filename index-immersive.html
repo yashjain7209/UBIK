@@ -1514,10 +1514,23 @@ html.logo-wait .hdr .logo{opacity:0}
   /* Services: point at one to change the picture */
   const caps = ['iDoc Academy','iDoc Solutions','BrandYou','VistaDerm','Dermapreneur'];
   const imgs = $$('#stage img'), items = $$('#svc li');
+  /* smooth cross-dissolve: the new picture fades in on top (softly sharpening and settling from a slight zoom) while the
+     previous one stays underneath until it is covered, then quietly drops away; the caption fades across too */
+  let cur = 0, zTop = 2;
+  const cap = $('#stageCap');
+  imgs.forEach((im, k) => { im.style.transition = 'none'; if (window.gsap) gsap.set(im, {opacity: k === 0 ? 1 : 0, zIndex: k === 0 ? 1 : 0}); });
   const pick = i => {
     items.forEach((li, k) => { li.classList.toggle('on', k===i); li.querySelector('button').setAttribute('aria-pressed', String(k===i)); });
+    if (i === cur) return;
+    const prev = imgs[cur], next = imgs[i]; cur = i;
     imgs.forEach((im, k) => im.classList.toggle('on', k===i));
-    $('#stageCap').textContent = caps[i];
+    if (!window.gsap) { cap.textContent = caps[i]; return; }
+    gsap.killTweensOf(next, 'opacity,scale,filter');
+    gsap.set(next, {zIndex: ++zTop});
+    gsap.fromTo(next, {opacity: 0, scale: 1.06, filter: 'blur(6px)'}, {opacity: 1, scale: 1, filter: 'blur(0px)', duration: .9, ease: 'power2.out', overwrite: 'auto'});
+    imgs.forEach(im => { if (im !== next) gsap.to(im, {opacity: 0, duration: .5, delay: .45, ease: 'power1.out', overwrite: 'auto'}); });
+    gsap.to(cap, {opacity: 0, y: 4, duration: .18, ease: 'power1.in', overwrite: 'auto', onComplete: () => {
+      cap.textContent = caps[i]; gsap.to(cap, {opacity: 1, y: 0, duration: .35, ease: 'power2.out'}); }});
   };
   $$('#svc button').forEach(b => { const i = +b.dataset.i; b.addEventListener('mouseenter', () => pick(i)); b.addEventListener('focus', () => pick(i)); b.addEventListener('click', () => pick(i)); });
 
