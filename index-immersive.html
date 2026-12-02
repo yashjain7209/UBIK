@@ -1057,7 +1057,7 @@ body{transition:none}
 .fh-w{display:inline-block;will-change:transform}
 /* Hero, framed: an announcement bar, then the film inside a rounded card on an ink frame; the nav sits in the
    card as a white bar; light, large headline with one pink word; flowing lines along the foot */
-:root{--annH:34px;--frm:16px}
+:root{--annH:8px;--frm:16px}   /* announcement bar removed: --annH now only evens the frame (card top = 16px) */
 .xh-frame .xh-pin{background:#fde8ee}
 .xh-ann{position:absolute;left:0;right:0;top:0;height:var(--annH);z-index:6;background:#fde8ee;display:flex;align-items:center;justify-content:center;padding:0 56px;color:var(--ink);font-size:clamp(12px,.95vw,14px);font-weight:500;transition:height .4s ease,opacity .3s ease}
 .xh-ann p{margin:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1117,7 +1117,7 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 .hdr:not(.solid):not(.open) .portal:hover{background:#d4114a}
 .hdr .glob-btn{display:none!important}
 @media (max-width:900px){
-  :root{--annH:30px;--frm:8px}.xh-ann{padding:0 40px;font-size:11.5px}
+  :root{--annH:0px;--frm:8px}.xh-ann{padding:0 40px;font-size:11.5px}
   .hdr:not(.solid):not(.open){padding:0 calc(var(--frm) + 10px)!important}
   .hdr:not(.solid):not(.open) .main .wrap{height:64px!important;padding-left:18px!important;padding-right:10px!important}
   .xh-frame .xh-over{max-width:none;right:24px}.xh-pill{display:none}}
@@ -1420,10 +1420,6 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 <!-- 02 Hero: the film opens out of the headline as you scroll -->
 <section class="xh xh-frame" id="xh" aria-label="Introduction">
   <div class="xh-pin" id="xhPin">
-    <div class="xh-ann" id="xhAnn">
-      <p>Are you a registered dermatologist? Get clinical resources and practice tools | <a href="#derm">Join the Doctor Portal &rarr;</a></p>
-      <button type="button" class="xh-ann-x" id="xhAnnX" aria-label="Close announcement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    </div>
     <div class="xh-card" id="xhCard">
       <div class="xh-media" id="xhMedia" aria-hidden="true">
         <img class="xh-img" src="assets/hero-trio-hd.jpg" alt="" fetchpriority="high" decoding="async">
@@ -1707,7 +1703,7 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
   /* Header: solid after the hero top, mobile menu */
   const hdr = $('#hdr');
   /* transparent over the hero film; the glass bar returns once Who We Are has slid up under the header */
-  const setHdr = () => hdr.classList.toggle('solid', window.scrollY > (document.querySelector('.xh-frame') ? 60 : window.innerHeight - 96));
+  const setHdr = () => hdr.classList.toggle('solid', window.scrollY > window.innerHeight - 96);   /* sticky band only once Section 2 reaches the top; over the hero the white nav box stays */
   setHdr(); window.addEventListener('scroll', setHdr, {passive:true});
   const menuBtn = $('#menuBtn'), mob = $('#mob');
   menuBtn.addEventListener('click', () => {
