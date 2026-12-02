@@ -1105,22 +1105,14 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
   .hdr:not(.solid):not(.open){padding:0 calc(var(--frm) + 10px)!important}
   .hdr:not(.solid):not(.open) .main .wrap{height:64px!important}
   .xh-frame .xh-over{max-width:none;right:24px;bottom:150px}.xh-flow{height:13%}.xh-pill{display:none}}
-/* hero picture (replaces the film): the group sits at the foot of the card on its own soft pink; text reads in ink above */
-.xh-frame .xh-card{background:#ffebed}
-.xh-frame .xh-media{inset:auto 0 0 auto!important;width:min(66%,calc((100svh - var(--annH) - 24px) * 1.25));aspect-ratio:736/423;height:auto;z-index:2}
-.xh-frame .xh-media{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%);mask-image:linear-gradient(90deg,transparent,#000 9%)}
-.xh-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}
-.xh-frame .xh-flow{z-index:1}
-.xh-frame .xh-flow .f1{stroke:rgba(237,22,81,.35)}.xh-frame .xh-flow .f2{stroke:rgba(237,22,81,.55)}
-.xh-frame .xh-flow .f3{stroke:rgba(29,29,29,.18)}.xh-frame .xh-flow .f4{stroke:rgba(255,143,172,.6)}
-.xh-frame .xh-flow .d2{fill:var(--ink)}
-.xh-frame .xh-over{top:clamp(150px,22vh,220px);bottom:auto;color:var(--ink);max-width:min(46vw,760px)}
-.xh-frame .xh-h1{color:var(--ink)}
-.xh-frame .xh-over .xh-sub{color:#4a4545}
-.xh-frame .xh-btn.line{color:var(--red);border-color:var(--red)}
-.xh-frame .xh-btn.line:hover{background:rgba(237,22,81,.08);color:var(--red)}
-.xh-frame .xh-pill{background:rgba(29,29,29,.72)}
-@media (max-width:900px){.xh-frame .xh-media{width:150%;right:-25%!important;-webkit-mask-image:none;mask-image:none}.xh-frame .xh-over{top:110px;max-width:none}}
+/* hero picture: fills the whole card; white text sits low on the left over a soft shade, under the faces */
+.xh-frame .xh-media{inset:0!important;width:auto;height:auto;z-index:1}
+.xh-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+.xh-frame .xh-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,12,14,.62) 0%,rgba(20,12,14,.3) 32%,rgba(20,12,14,0) 55%),linear-gradient(90deg,rgba(20,12,14,.35),rgba(20,12,14,0) 50%)}
+.xh-frame .xh-over{top:auto;bottom:clamp(72px,11vh,120px)}
+.xh-frame .xh-flow{bottom:0;height:12%}
+.xh-frame .xh-h1{font-size:clamp(40px,4.6vw,84px)}
+@media (max-width:900px){.xh-img{object-position:55% 40%}.xh-frame .xh-over{bottom:96px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1409,7 +1401,7 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
     </div>
     <div class="xh-card" id="xhCard">
       <div class="xh-media" id="xhMedia" aria-hidden="true">
-        <img class="xh-img" src="assets/hero-group.jpg" alt="" fetchpriority="high" decoding="async">
+        <img class="xh-img" src="assets/hero-trio.jpg" alt="" fetchpriority="high" decoding="async">
       </div>
       <svg class="xh-flow" id="xhFlow" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true">
         <path class="f1" d="M0 120 C 260 40, 420 230, 700 150 S 1150 60, 1600 210"/>
