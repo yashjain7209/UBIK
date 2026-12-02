@@ -1125,7 +1125,8 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 /* hero picture: fills the whole card; white text sits low on the left over a soft shade, under the faces */
 .xh-frame .xh-media{inset:0!important;width:auto;height:auto;z-index:1}
 .xh-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
-.xh-frame .xh-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,12,14,.62) 0%,rgba(20,12,14,.3) 32%,rgba(20,12,14,0) 55%),linear-gradient(90deg,rgba(20,12,14,.5),rgba(20,12,14,.18) 38%,rgba(20,12,14,0) 58%)}
+.xh-frame .xh-media::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,12,14,.62) 0%,rgba(20,12,14,.3) 32%,rgba(20,12,14,0) 55%),linear-gradient(90deg,rgba(20,12,14,.7),rgba(20,12,14,.42) 38%,rgba(20,12,14,.08) 60%,rgba(20,12,14,0) 72%)}
+@media (max-width:900px){.xh-frame .xh-media::after{background:linear-gradient(0deg,rgba(20,12,14,.82) 0%,rgba(20,12,14,.66) 40%,rgba(20,12,14,.45) 62%,rgba(20,12,14,.1) 85%,rgba(20,12,14,0) 100%)}}
 .xh-frame .xh-over{top:calc(50% + 36px);bottom:auto;translate:0 -50%}
 .xh-frame .xh-flow{bottom:0;height:12%}
 .xh-frame .xh-h1{font-size:clamp(44px,5.5vw,104px)}
@@ -1165,6 +1166,18 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 @media (min-width:761px) and (max-width:1180px) and (orientation:portrait){
   .xb-track{--pad:40px;--gap:20px}.xb-s1{left:40px}
 }
+/* Every Concern: the statement sits over the photos in difference mode (ink on the page, inverted over an image).
+   The pinned stage carries the page tone itself so the blend has a real backdrop while pinned. */
+#therapy .tc-pin{background:#f8f5ef}   /* kept equal to the page tone by script (story flow fades it) */
+#therapy .tc-copy{mix-blend-mode:difference}
+#therapy .tc-h,#therapy .tc-h .tw{color:rgb(31,31,25)}
+@media (prefers-reduced-motion:reduce){#therapy .tc-copy{mix-blend-mode:normal}#therapy .tc-h,#therapy .tc-h .tw{color:var(--ink)!important}}
+/* hero slideshow: photos cross-fade slowly, each drifting in a gentle zoom while it is on screen */
+.xh-frame .xh-img{opacity:0;transform:scale(1.08);transition:opacity 1.8s cubic-bezier(.4,0,.2,1),transform 9s linear;will-change:opacity,transform}
+.xh-frame .xh-img.on{opacity:1;transform:scale(1);z-index:1}
+.xh-frame .xh-img.was{opacity:1;transform:scale(1);transition:none}
+.xh-frame .xh-media::after{z-index:1}
+@media (prefers-reduced-motion:reduce){.xh-frame .xh-img{transition:opacity .01s;transform:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1298,10 +1311,11 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 
   /* Timeline (seconds) */
   var SWEEP = [0, .7], CHEV = .08, CHEV_D = .5, CHEV_GAP = .05, SPIN = .35, SPIN_D = 1.1, HOLD = .1, LAB = 2.75, OUT_D = 1.1;
-  var spinEnd = SPIN + SPIN_D, extra = 0, outStart = null, t0 = performance.now(), done = false, progress = 0;
+  var PACE = 1.45, spinEnd = SPIN + SPIN_D, extra = 0, outStart = null, t0 = performance.now(), done = false, progress = 0;
 
   function frame(now){
-    var t = (now - t0) / 1000;
+    /* whole opening plays 1.45x faster on one clock, so every curve keeps its shape (about 1.7s instead of 2.5s) */
+    var t = (now - t0) / 1000 * PACE;
 
     /* 1. Dial: fades up and sweeps in clockwise from north while turning gently into place */
     var s = eo(seg(t, SWEEP[0], SWEEP[1]));
@@ -1345,7 +1359,7 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
     /* 4. Exit: dial dissolves, three chevrons fade, the west chevron flies up and becomes the K of the logo */
     if (outStart === null && loaded && t >= spinEnd + HOLD) {
       outStart = t; window.__preDone = true; root.classList.remove('is-loading');
-      if (typeof window.__onPreDone === 'function') setTimeout(window.__onPreDone, 350);
+      if (typeof window.__onPreDone === 'function') setTimeout(window.__onPreDone, 240);
     }
     if (outStart !== null) {
       var u = t - outStart;
@@ -1449,7 +1463,12 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
   <div class="xh-pin" id="xhPin">
     <div class="xh-card" id="xhCard">
       <div class="xh-media" id="xhMedia" aria-hidden="true">
-        <img class="xh-img" src="assets/hero-trio-hd.jpg" alt="" fetchpriority="high" decoding="async">
+        <img class="xh-img on" src="assets/hero-trio-hd.jpg" alt="" fetchpriority="high" decoding="async" style="object-position:50% 35%">
+        <img class="xh-img" src="assets/hero-s1.jpg" alt="" decoding="async" style="object-position:62% 30%">
+        <img class="xh-img" src="assets/hero-s2.jpg" alt="" decoding="async" style="object-position:66% 25%">
+        <img class="xh-img" src="assets/hero-s3.jpg" alt="" decoding="async" style="object-position:62% 35%">
+        <img class="xh-img" src="assets/hero-s4.jpg" alt="" decoding="async" style="object-position:70% 30%">
+        <img class="xh-img" src="assets/hero-s5.jpg" alt="" decoding="async" style="object-position:58% 35%">
       </div>
       <a class="xh-down" href="#who" aria-label="Scroll down"><svg viewBox="148 691 78 53" aria-hidden="true"><use href="#ch-d"/></svg></a>
       <div class="xh-over" id="xhOver">
@@ -2299,7 +2318,7 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
   /* logo phase, played before everything else: 1) the mark grows at the centre of the screen, 2) it travels and
      settles into the left column (its right-hand chevron lands exactly where the large arrow lives), 3) the heading
      rises in line by line. The card part that follows is unchanged, just later on the same scroll. */
-  const LOGO = () => innerHeight * 1.25;
+  const LOGO = () => innerHeight * 1.53;
   const wrapL = document.getElementById('xbLogoWrap'), lg = document.getElementById('xbLogo'),
         others = [...pin.querySelectorAll('.xb-lg-o')], colL = pin.querySelector('.xb-l'), eb = s1.querySelector('.eyebrow'), h2 = s1.querySelector('.xb-h');
   /* wrap the heading's words so its lines can be revealed one by one (colours and weights untouched) */
@@ -2318,7 +2337,7 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
   const VB = {x: 94.25, y: 558.167, w: 184.583, h: 185.833}, C = {x: 186.54, y: 651.08}, E = {x: 252.7, y: 651.08};
   const mix = (a, b, t) => a + (b - a) * t;
   const paintLogo = dRaw => {
-    const H = innerHeight, d = dRaw - H * .1, P = pin.getBoundingClientRect(), K = colL.getBoundingClientRect(), phone = matchMedia('(max-width:760px), (max-width:1180px) and (orientation:portrait)').matches;
+    const H = innerHeight, d = dRaw - H * .38, P = pin.getBoundingClientRect(), K = colL.getBoundingClientRect(), phone = matchMedia('(max-width:760px), (max-width:1180px) and (orientation:portrait)').matches;
     /* three continuous steps, each picking up exactly where the last one stopped (no gaps, nothing leaves the screen):
        u1 grows the whole mark at the centre; u2 carries the whole mark into the left column, where it sits complete;
        u3 lets the right-hand chevron grow into the large arrow while the other three fade, the pink softening to white */
@@ -2342,10 +2361,13 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
     wrapL.style.visibility = d > 0 ? 'visible' : 'hidden';
     others.forEach(o => o.style.opacity = (1 - u3).toFixed(3));
     /* white covers Section 2 completely first; only then does the logo appear, so the two never overlap */
-    pin.style.backgroundColor = `rgba(255,255,255,${ss(cl(dRaw / (H * .1))).toFixed(3)})`;
+    { const a = ss(cl(dRaw / (H * .45))), g = 1 - u2;          /* a: how much of Section 2 is covered; g: pinkness left */
+      const tone = (r, gg, b) => `rgba(${Math.round(mix(255, r, g))},${Math.round(mix(255, gg, g))},${Math.round(mix(255, b, g))},${a.toFixed(3)})`;
+      pin.style.backgroundColor = `rgba(255,255,255,${a.toFixed(3)})`;
+      pin.style.backgroundImage = `linear-gradient(180deg,${tone(253, 232, 238)} 0%,${tone(253, 240, 243)} 38%,${tone(255, 255, 255)} 100%)`; }
     /* the column's soft pink comes in as the mark arrives; the mark's pink softens to the arrow's white as it grows */
     const c = u2, w3 = u3;
-    colL.style.backgroundColor = c > 0 ? `rgb(${Math.round(mix(255, 248, c))},${Math.round(mix(255, 238, c))},${Math.round(mix(255, 240, c))})` : 'transparent';
+    colL.style.backgroundColor = c > 0 ? `rgba(248,238,240,${c.toFixed(3)})` : 'transparent';
     lg.style.fill = `rgba(${Math.round(mix(237, 255, w3))},${Math.round(mix(22, 255, w3))},${Math.round(mix(81, 255, w3))},${mix(1, .6, w3).toFixed(3)})`;
     /* the column frames the mark as it arrives */
     const ins = [K.top - P.top, P.right - K.right, P.bottom - K.bottom, K.left - P.left].map(v => Math.max(0, v) * u2);
@@ -2505,7 +2527,9 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
     /* ink fill only once the section has landed and is held on screen (the first ~40% of the run is the arrival) */
     const q = cl((pr.p - .2) / .22) * words.length;   /* written as the section lands, before the photos move */
     words.forEach((w, i) => { const tt = cl(q - i), pink = !!w.closest('em');
-      const c0 = [217, 214, 214], c1 = [29, 29, 29];
+      /* the statement is drawn in difference mode, so each colour is written as (page tone - wanted colour): on the
+         plain background it reads grey then ink, over a photo it inverts whatever is behind it */
+      const BG = (getComputedStyle(pin).backgroundColor.match(/[\d.]+/g) || [248, 245, 239]).slice(0, 3).map(Number), c0 = [217, 214, 214].map((v, k) => BG[k] - v), c1 = [29, 29, 29].map((v, k) => BG[k] - v);
       w.style.color = `rgb(${c0.map((v, k) => Math.round(v + (c1[k] - v) * tt)).join(',')})`; });
   };
   addEventListener('resize', paint);
@@ -2627,7 +2651,7 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
   body.style.backgroundColor = WHITE;
   tones.forEach(([id, c], k) => {
     const el = document.getElementById(id); if (!el) return;
-    const prev = k ? tones[k - 1][1] : INK;
+    const prev = k ? tones[k - 1][1] : WHITE;   /* the film section above paints its own ink */
     ScrollTrigger.create({trigger: el, start: 'top 55%', end: 'bottom 45%',
       onEnter: () => gsap.to(body, {backgroundColor: c, duration: reduce ? 0 : .9, ease: 'power2.out', overwrite: 'auto'}),
       onEnterBack: () => gsap.to(body, {backgroundColor: c, duration: reduce ? 0 : .9, ease: 'power2.out', overwrite: 'auto'}),
@@ -2657,6 +2681,48 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 (function(){
   const ann = document.getElementById('xhAnn'), x = document.getElementById('xhAnnX'); if (!ann || !x) return;
   x.addEventListener('click', () => { ann.classList.add('gone'); document.documentElement.style.setProperty('--annH', '0px'); });
+})();
+</script>
+<script>
+/* Beyond the Clinic: the horizontal line is pinned under the header while the cards stack beneath it. Once the last
+   card starts scrolling away, the line moves up with it by the same amount, so a card never slides over the line. */
+(function(){
+  const sec = document.getElementById('derm'); if (!sec) return;
+  const hr = sec.querySelector('.dz-hr'), rows = [...sec.querySelectorAll('.dz-row')]; if (!hr || !rows.length) return;
+  const last = rows[rows.length - 1];
+  let raf = 0;
+  const sync = () => { raf = 0;
+    if (getComputedStyle(hr).position !== 'sticky') { hr.style.top = ''; return; }
+    const want = parseFloat(getComputedStyle(last).top) || 0;          /* where the last card is held while sticky */
+    const lift = Math.min(0, last.getBoundingClientRect().top - want); /* < 0 once it has let go and moves up */
+    hr.style.top = (110 + lift).toFixed(1) + 'px'; };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(sync); }, {passive: true});
+  addEventListener('resize', sync); sync();
+})();
+</script>
+<script>
+/* hero slideshow: a new photo every 6s; pauses while the hero is off screen or the tab is hidden */
+(function(){
+  const imgs = [...document.querySelectorAll('#xhMedia .xh-img')]; if (imgs.length < 2) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let i = 0, vis = true, timer = 0;
+  const next = () => { const out = imgs[i]; out.classList.add('was'); out.classList.remove('on');
+    i = (i + 1) % imgs.length; imgs[i].classList.add('on');
+    setTimeout(() => out.classList.remove('was'), 2000); };
+  const run = () => { clearInterval(timer); if (vis && !document.hidden && !document.getElementById('pre')) timer = setInterval(next, 6000); };
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; run(); }).observe(document.getElementById('xh'));
+  document.addEventListener('visibilitychange', run);
+  const start = () => document.getElementById('pre') ? setTimeout(start, 200) : run(); start();
+})();
+</script>
+<script>
+/* the Every Concern stage needs a solid backdrop for its difference-mode statement, but it must always match the
+   page tone, which eases between chapters; copy the body colour onto it every frame while it is near the screen */
+(function(){
+  const pin = document.getElementById('tcPin'); if (!pin || !window.gsap) return;
+  const sec = document.getElementById('therapy'); let last = '';
+  gsap.ticker.add(() => { const r = sec.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
+    const c = getComputedStyle(document.body).backgroundColor; if (c !== last) { last = c; pin.style.backgroundColor = c; } });
 })();
 </script>
 </body></html>
