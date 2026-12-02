@@ -1006,7 +1006,7 @@ html.logo-wait .hdr .logo{opacity:0}
 .dz-grid{--dzg:clamp(24px,3vw,56px);gap:var(--dzg);grid-template-columns:minmax(0,.34fr) minmax(0,.66fr)}
 .dz-body{position:relative}
 /* a very light vertical divider between the two columns, fading out at both ends */
-.dz-body::before{content:"";position:absolute;left:calc(var(--dzg) / -2);top:-.2em;bottom:-.2em;width:1px;
+.dz-body::before{content:"";position:absolute;left:calc(var(--dzg) / -2);top:-.2em;bottom:-.2em;width:1px;transform:scaleY(var(--dzv,1));
   background:linear-gradient(180deg,rgba(29,29,29,0),rgba(29,29,29,.12) 20%,rgba(29,29,29,.12) 80%,rgba(29,29,29,0))}
 @media (max-width:760px){.dz-grid{grid-template-columns:1fr}.dz-body::before{display:none}}
 /* Beyond the Clinic: practice solutions as rows under the statement; the heading stays pinned on the left */
@@ -1029,6 +1029,11 @@ html.logo-wait .hdr .logo{opacity:0}
   box-shadow:0 1px 0 rgba(29,29,29,.04),0 24px 60px -36px rgba(40,20,25,.25);transform-origin:50% 0%;will-change:transform,filter}
 .dz-row .dz-img{border-radius:14px}
 @media (max-width:760px){.dz-row{position:relative;top:auto}}
+/* Beyond the Clinic landing: heading lines rise out of masks, the dividers draw themselves, card contents follow */
+.dz-ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.dz-ln > *{display:inline-block;will-change:transform}
+.dz-body::before{transform-origin:50% 0%}
+.dz-hr{transform-origin:0% 50%}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1396,7 +1401,7 @@ html.logo-wait .hdr .logo{opacity:0}
 <!-- 05 For dermatologists -->
 <section class="derm band dz" id="derm">
   <div class="wrap dz-grid">
-    <h2 class="dx-h dz-h">Beyond the Clinic. <em>Beside Every Doctor.</em></h2>
+    <h2 class="dx-h dz-h"><span class="dz-ln"><span>Beyond the Clinic.</span></span><span class="dz-ln"><em>Beside Every Doctor.</em></span></h2>
     <div class="dz-right">
       <p class="dz-body">The knowledge, tools and support every doctor needs to grow with confidence, from the first consultation to a thriving, trusted practice.</p>
       <div class="dz-hr" aria-hidden="true"></div>
@@ -1957,7 +1962,7 @@ html.logo-wait .hdr .logo{opacity:0}
   /* 08 Photos settle as they enter */
 
   /* Gentle rise for section headings (visible at rest) */
-  $$('.band .h2, .dx-h, .ta-h').forEach(h => gsap.from(h, {opacity: 0, filter: 'blur(8px)', duration: 1, ease: 'power2.out', scrollTrigger: {trigger: h, start: 'top 88%'}}));
+  $$('.band .h2, .dx-h:not(.dz-h), .ta-h').forEach(h => gsap.from(h, {opacity: 0, filter: 'blur(8px)', duration: 1, ease: 'power2.out', scrollTrigger: {trigger: h, start: 'top 88%'}}));
   $$('.pack, .card').forEach((el, i) => gsap.from(el, {y: 28, duration: .9, ease: 'expo.out', delay: (i % 4) * .06, scrollTrigger: {trigger: el, start: 'top 94%'}}));
 
 
@@ -2461,6 +2466,33 @@ html.logo-wait .hdr .logo{opacity:0}
     });
   });
   ScrollTrigger.refresh();
+})();
+</script>
+<script>
+/* Beyond the Clinic, landing choreography (plays once as the section arrives, then the scroll-driven parts take over):
+   heading lines slide up out of their masks, the vertical divider grows down, the statement fades up,
+   the horizontal rule draws across; inside each stacked card the number, title and text rise in sequence
+   while the photo opens from the bottom like a curtain */
+(function(){
+  const sec = document.getElementById('derm'); if (!sec || !sec.classList.contains('dz') || !window.gsap || !window.ScrollTrigger) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const lines = sec.querySelectorAll('.dz-ln > *'), body = sec.querySelector('.dz-body'), hr = sec.querySelector('.dz-hr');
+  gsap.set(lines, {yPercent: 110});
+  gsap.set(body, {y: 30, opacity: 0});
+  gsap.set(hr, {scaleX: 0});
+  sec.style.setProperty('--dzv', 0);
+  const tl = gsap.timeline({scrollTrigger: {trigger: sec, start: 'top 72%', once: true}});
+  tl.to(lines, {yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: .12}, 0)
+    .to(sec, {'--dzv': 1, duration: 1.2, ease: 'power3.inOut'}, .15)
+    .to(body, {y: 0, opacity: 1, duration: 1, ease: 'power3.out'}, .25)
+    .to(hr, {scaleX: 1, duration: 1.3, ease: 'power3.inOut'}, .55);
+  sec.querySelectorAll('.dz-row').forEach(r => {
+    const parts = r.querySelectorAll('.dz-n, .dz-t, .dz-d'), im = r.querySelector('.dz-img');
+    gsap.set(parts, {y: 24, opacity: 0}); gsap.set(im, {clipPath: 'inset(100% 0% 0% 0% round 14px)'});
+    gsap.timeline({scrollTrigger: {trigger: r, start: 'top 82%', once: true}})
+      .to(im, {clipPath: 'inset(0% 0% 0% 0% round 14px)', duration: 1.1, ease: 'expo.out'}, 0)
+      .to(parts, {y: 0, opacity: 1, duration: .8, ease: 'power3.out', stagger: .08}, .1);
+  });
 })();
 </script>
 </body></html>
