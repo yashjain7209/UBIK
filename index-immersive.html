@@ -900,6 +900,46 @@ html.logo-wait .hdr .logo{opacity:0}
 .hdr.solid.on-dark:not(.open) .logo .lt{display:block}
 .hdr.solid.on-dark:not(.open) .logo .dk{display:none}
 .hdr.solid.on-dark:not(.open) .menu-btn span{background:#fff}
+/* 06 Therapy areas (immersive) */
+.tc{position:relative;background:#fff}
+.tc-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
+.tc-floats{position:absolute;inset:0;z-index:1;pointer-events:none}
+.tc-f{position:absolute;left:0;top:0;margin:0;border-radius:14px;overflow:hidden;aspect-ratio:3/4;will-change:transform;box-shadow:0 40px 70px -40px rgba(30,20,25,.45)}
+.tc-f img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;will-change:transform}
+.tc-copy{position:absolute;left:0;right:0;bottom:clamp(56px,10vh,110px);z-index:2}
+.tc-eb{margin:0 0 22px;color:var(--red)}
+.tc-h{margin:0;max-width:15.5em;font-size:clamp(34px,4.3vw,68px);font-weight:600;line-height:1.06;letter-spacing:-.03em;color:#d9d6d6}
+.tc-h em{font-style:normal}
+.tc-h .tw{color:#d9d6d6;will-change:color}
+.tc-listwrap{position:relative;z-index:4;padding-bottom:clamp(72px,10vh,120px)}
+.tc-bar{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid #e6e3e3;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.tc-bar a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+.tc-bar a svg,.tc-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tc-bar a:hover{color:var(--red)}
+.tc-list{list-style:none;margin:0;padding:0}
+.tc-row{border-bottom:1px solid #e6e3e3}
+.tc-row a{display:grid;grid-template-columns:64px minmax(0,1.1fr) minmax(0,1fr) 56px;align-items:center;gap:24px;padding:clamp(22px,3vh,32px) 0;color:var(--ink);text-decoration:none;cursor:none}
+.tc-n{font-size:13px;font-weight:600;letter-spacing:.1em;color:#a8a4a4;font-variant-numeric:tabular-nums}
+.tc-thumb{display:none}
+.tc-name{font-size:clamp(24px,2.5vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1.1;transition:transform .6s cubic-bezier(.2,.7,.2,1),color .4s ease}
+.tc-desc{font-size:15px;line-height:1.5;color:#6b6767;max-width:30em;transition:color .4s ease}
+.tc-go{justify-self:end;width:52px;height:52px;border-radius:50%;border:1px solid #e0dcdc;display:grid;place-items:center;color:var(--ink);transition:background .4s ease,border-color .4s ease,color .4s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.tc-row a:hover .tc-name,.tc-row a:focus-visible .tc-name{transform:translateX(14px);color:var(--red)}
+.tc-row a:hover .tc-go,.tc-row a:focus-visible .tc-go{background:var(--red);border-color:var(--red);color:#fff;transform:rotate(45deg)}
+.tc-list.dim .tc-row a:not(:hover) .tc-name{color:#c9c5c5}
+.tc-peek{position:fixed;left:0;top:0;z-index:40;width:min(22vw,320px);aspect-ratio:3/4;border-radius:14px;overflow:hidden;pointer-events:none;opacity:0;
+  background-size:cover;background-position:center;box-shadow:0 40px 80px -40px rgba(30,20,25,.5);will-change:transform,opacity}
+.tc-dot{position:fixed;left:0;top:0;z-index:41;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--red);pointer-events:none;opacity:0;will-change:transform}
+@media (hover:none),(pointer:coarse){.tc-peek,.tc-dot{display:none}.tc-row a{cursor:pointer}}
+@media (max-width:760px){
+  .tc-copy{bottom:48px}
+  .tc-h{font-size:clamp(28px,7.6vw,38px)}
+  .tc-row a{grid-template-columns:64px minmax(0,1fr) 40px;gap:14px}
+  .tc-n{display:none}.tc-thumb{display:block;width:64px;aspect-ratio:1;border-radius:10px;background-size:cover}
+  .tc-desc{grid-column:2/3;grid-row:2;font-size:14px;margin-top:-8px}
+  .tc-go{width:40px;height:40px;grid-row:1/3;grid-column:3}
+  .tc-row a .tc-thumb{grid-row:1/3}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1303,25 +1343,51 @@ html.logo-wait .hdr .logo{opacity:0}
   </div>
 </section>
 
-<!-- 06 Therapy areas -->
-<section class="ta band" id="therapy">
-  <div class="wrap">
-    <div class="ta-head">
-      <div><p class="eyebrow">For healthcare professionals</p><h2 class="ta-h">Every Concern. The Right Care.</h2></div>
-      <a class="ta-link" href="#therapy">All therapy areas<svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
+<!-- 06 Therapy areas: a statement that writes itself in ink as you scroll while photographs float up past it,
+     then the therapy areas as a list; pointing at a row brings its picture to the cursor -->
+<section class="tc" id="therapy" aria-label="Therapy areas">
+  <div class="tc-pin" id="tcPin">
+    <div class="tc-floats" aria-hidden="true">
+      <figure class="tc-f" data-x="25" data-w="15" data-y="1.08" data-s="1.0"><img src="assets/clinical.jpg" alt="Dermatologist examining skin with a dermatoscope" loading="eager" decoding="async" style="object-position:60% 30%"></figure>
+      <figure class="tc-f" data-x="63" data-w="14" data-y="1.3" data-s="0.82"><img src="assets/hair-exam.jpg" alt="Dermatologist examining a patient's scalp" loading="eager" decoding="async" style="object-position:50% 22%"></figure>
+      <figure class="tc-f" data-x="4" data-w="15" data-y="1.62" data-s="1.12"><img src="assets/acne.webp" alt="Woman in soft daylight with mild acne on her cheek" loading="eager" decoding="async" style="object-position:60% 40%"></figure>
+      <figure class="tc-f" data-x="45" data-w="12" data-y="1.95" data-s="1.3"><img src="assets/cream.jpg" alt="Soothing moisturising cream texture" loading="eager" decoding="async" style="object-position:50% 50%"></figure>
+      <figure class="tc-f" data-x="80" data-w="15" data-y="1.58" data-s="0.95"><img src="assets/cosmetology.jpg" alt="Gentle in-clinic skin treatment" loading="eager" decoding="async" style="object-position:55% 40%"></figure>
+      <figure class="tc-f" data-x="30" data-w="16" data-y="2.35" data-s="1.15"><img src="assets/dermsplit.jpg" alt="Dermatologist in consultation with a patient" loading="eager" decoding="async" style="object-position:50% 35%"></figure>
     </div>
-    <div class="xmq" aria-hidden="true"><div class="xmq-in" id="xmq"><span>Acne</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Pigmentation</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Hair and Scalp</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Psoriasis</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Eczema and Dermatitis</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Fungal Infections</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Ageing Skin</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Rosacea</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Vitiligo</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Urticaria</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Sun Protection</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Acne</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Pigmentation</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Hair and Scalp</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Psoriasis</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Eczema and Dermatitis</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Fungal Infections</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Ageing Skin</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Rosacea</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Vitiligo</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Urticaria</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><span>Sun Protection</span><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg></div></div>
-    <div class="ta-grid">
-      <a class="ta-card img c-acne" href="#therapy"><img src="assets/acne.webp" alt="Woman in soft daylight with mild acne on her cheek" loading="lazy" style="object-position:60% 40%"><span class="ov"></span><span class="nm">01</span><span class="tt">Acne</span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
-      <a class="ta-card img c-pig" href="#therapy"><img src="assets/clinical.jpg" alt="Dermatologist examining skin with a dermatoscope" loading="lazy"><span class="ov"></span><span class="nm">02</span><span class="tt">Pigmentation</span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
-      <a class="ta-card img c-hair" href="#therapy"><img src="assets/hair-exam.jpg" alt="Dermatologist examining a patient's scalp with a trichoscope" loading="lazy" style="object-position:50% 22%"><span class="ov"></span><span class="nm">03</span><span class="tt">Hair and Scalp</span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
-      <a class="ta-card img c-pso" href="#therapy"><img src="assets/dermsplit.jpg" alt="Dermatologist in consultation with a patient" loading="lazy"><span class="ov"></span><span class="nm">04</span><span class="tt">Psoriasis</span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
-      <a class="ta-card img c-ecz" href="#therapy"><img src="assets/cream.jpg" alt="Soothing moisturising cream texture" loading="lazy"><span class="ov"></span><span class="nm">05</span><span class="tt">Eczema and Dermatitis</span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
-      <a class="ta-card img c-fun" href="#therapy"><img src="assets/fungal.webp" alt="Circular fungal rash on a woman's upper back" loading="lazy" style="object-position:68% 72%"><span class="ov"></span><span class="nm">06</span><span class="tt">Fungal Infections</span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
-      <a class="ta-card img c-age" href="#therapy"><img src="assets/cosmetology.jpg" alt="Gentle in-clinic skin treatment" loading="lazy"><span class="ov"></span><span class="nm">07</span><span class="tt">Ageing Skin</span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
-      <a class="ta-card all c-all" href="#therapy"><span class="nm">11 areas</span><span class="tt">All Therapy Areas</span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
+    <div class="wrap tc-copy">
+      <p class="eyebrow tc-eb">For healthcare professionals</p>
+      <h2 class="tc-h" id="tcH">Every concern deserves <em>the right care.</em> From acne to ageing skin, we build every therapy around what dermatologists see in practice.</h2>
     </div>
   </div>
+  <div class="wrap tc-listwrap">
+    <div class="tc-bar"><span>Explore therapy areas</span><a href="#therapy">All 11 areas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+    <ul class="tc-list" id="tcList">
+      <li class="tc-row" data-img="assets/acne.webp" data-pos="60% 40%"><a href="#therapy">
+        <span class="tc-n">01</span><span class="tc-thumb" style="background-image:url('assets/acne.webp');background-position:60% 40%"></span>
+        <span class="tc-name">Acne</span><span class="tc-desc">Targeted care for breakouts, marks and sensitive, acne-prone skin.</span><span class="tc-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li>
+      <li class="tc-row" data-img="assets/clinical.jpg" data-pos="60% 30%"><a href="#therapy">
+        <span class="tc-n">02</span><span class="tc-thumb" style="background-image:url('assets/clinical.jpg');background-position:60% 30%"></span>
+        <span class="tc-name">Pigmentation</span><span class="tc-desc">Treatments that even out melasma, dark spots and uneven tone.</span><span class="tc-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li>
+      <li class="tc-row" data-img="assets/hair-exam.jpg" data-pos="50% 22%"><a href="#therapy">
+        <span class="tc-n">03</span><span class="tc-thumb" style="background-image:url('assets/hair-exam.jpg');background-position:50% 22%"></span>
+        <span class="tc-name">Hair and Scalp</span><span class="tc-desc">Solutions for hair fall, thinning and everyday scalp concerns.</span><span class="tc-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li>
+      <li class="tc-row" data-img="assets/dermsplit.jpg" data-pos="50% 35%"><a href="#therapy">
+        <span class="tc-n">04</span><span class="tc-thumb" style="background-image:url('assets/dermsplit.jpg');background-position:50% 35%"></span>
+        <span class="tc-name">Psoriasis</span><span class="tc-desc">Long-term management that calms flare-ups and protects the skin barrier.</span><span class="tc-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li>
+      <li class="tc-row" data-img="assets/cream.jpg" data-pos="50% 50%"><a href="#therapy">
+        <span class="tc-n">05</span><span class="tc-thumb" style="background-image:url('assets/cream.jpg');background-position:50% 50%"></span>
+        <span class="tc-name">Eczema and Dermatitis</span><span class="tc-desc">Gentle relief that restores comfort to dry, irritated skin.</span><span class="tc-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li>
+      <li class="tc-row" data-img="assets/fungal.webp" data-pos="68% 72%"><a href="#therapy">
+        <span class="tc-n">06</span><span class="tc-thumb" style="background-image:url('assets/fungal.webp');background-position:68% 72%"></span>
+        <span class="tc-name">Fungal Infections</span><span class="tc-desc">Effective therapies that clear infection and help prevent it returning.</span><span class="tc-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li>
+      <li class="tc-row" data-img="assets/cosmetology.jpg" data-pos="55% 40%"><a href="#therapy">
+        <span class="tc-n">07</span><span class="tc-thumb" style="background-image:url('assets/cosmetology.jpg');background-position:55% 40%"></span>
+        <span class="tc-name">Ageing Skin</span><span class="tc-desc">Science-led care for fine lines, firmness and radiance.</span><span class="tc-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></li>
+    </ul>
+  </div>
+  <div class="tc-peek" id="tcPeek" aria-hidden="true"></div>
+  <div class="tc-dot" id="tcDot" aria-hidden="true"></div>
 </section>
 
 <!-- 07 Film -->
@@ -1760,8 +1826,7 @@ html.logo-wait .hdr .logo{opacity:0}
       onUpdate: st => { const v = st.getVelocity() / 300; boost(Math.max(-6, Math.min(6, 1 + v))); setTimeout(() => boost(1), 120); }});
   })();
   /* Therapy tiles: uncover from the bottom edge, staggered */
-  gsap.fromTo('.ta-card', {clipPath: 'inset(100% 0% 0% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'power3.inOut', stagger: .07,
-    scrollTrigger: {trigger: '.ta-grid', start: 'top 80%'}});
+  /* (therapy tiles replaced by the immersive list) */
   /* Beyond the clinic: the service photo drifts a little slower than the page */
   $$('#stage img').forEach(im => gsap.fromTo(im, {yPercent: -4}, {yPercent: 4, ease: 'none', scrollTrigger: {trigger: '#stage', start: 'top bottom', end: 'bottom top', scrub: true}}));
   /* Science: photos settle with depth (parallax inside their frames) */
@@ -2189,6 +2254,76 @@ html.logo-wait .hdr .logo{opacity:0}
     hdr.classList.toggle('on-dark', avg < .45); };
   addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(check); }, {passive: true});
   addEventListener('resize', check); setTimeout(check, 500);
+})();
+</script>
+<script>
+/* 06 Therapy areas, immersive:
+   - pinned stage: the statement fills with ink word by word as you scroll; the accent phrase fills in brand pink
+   - photographs float up past it at different speeds (parallax), each picture drifting inside its own frame
+   - the list: rows rise in; pointing at a row brings that therapy's picture to the cursor, and a pink dot follows */
+(function(){
+  const sec = document.getElementById('therapy');
+  if (!sec || !sec.classList.contains('tc') || !window.gsap || !window.ScrollTrigger) return;
+  const pin = document.getElementById('tcPin'), h = document.getElementById('tcH'), figs = [...sec.querySelectorAll('.tc-f')];
+  /* words */
+  const words = [];
+  const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) { const fr = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) fr.appendChild(document.createTextNode(' '));
+        else { const sp = document.createElement('span'); sp.className = 'tw'; sp.textContent = w; fr.appendChild(sp); words.push(sp); } });
+      c.replaceWith(fr); } else if (c.nodeType === 1 && !c.classList.contains('tw')) walk(c); });
+  walk(h);
+  /* floats */
+  const ph = () => innerWidth <= 760;
+  const place = () => figs.forEach(f => { const w = +f.dataset.w * (ph() ? 2.3 : 1), x = Math.min(+f.dataset.x * (ph() ? .9 : 1), 100 - w);
+    f.style.width = w + 'vw'; f.style.left = x + 'vw'; });
+  place(); addEventListener('resize', place);
+  const pr = {p: 0};
+  const paint = () => {
+    const H = pin.clientHeight, T = H * 1.6;
+    figs.forEach(f => { const y = +f.dataset.y * H - pr.p * T * +f.dataset.s;
+      f.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
+      const r = (y + f.offsetHeight / 2) / H; f.firstChild.style.transform = `translate3d(0,${((r - .5) * 10).toFixed(2)}%,0)`; });
+    /* ink fill: across the first 60% of the run */
+    const q = Math.min(1, Math.max(0, (pr.p - .06) / .54)) * words.length;
+    words.forEach((w, i) => { const t = Math.min(1, Math.max(0, q - i)), pink = !!w.closest('em');
+      const c0 = [217, 214, 214], c1 = pink ? [237, 22, 81] : [29, 29, 29];
+      w.style.color = `rgb(${c0.map((v, k) => Math.round(v + (c1[k] - v) * t)).join(',')})`; });
+  };
+  ScrollTrigger.create({trigger: pin, pin: true, start: 'top top', end: () => '+=' + Math.round(innerHeight * 1.6), anticipatePin: 1});
+  gsap.to(pr, {p: 1, ease: 'none', onUpdate: paint, scrollTrigger: {trigger: pin, start: 'top bottom',
+    end: () => '+=' + Math.round(innerHeight * 2.6), scrub: .9, invalidateOnRefresh: true, onRefresh: () => { place(); paint(); }}});
+  paint();
+  /* list rows rise in */
+  const rows = [...sec.querySelectorAll('.tc-row')];
+  gsap.from(rows, {y: 40, opacity: 0, duration: 1, ease: 'power3.out', stagger: .08, scrollTrigger: {trigger: '#tcList', start: 'top 85%'}});
+  gsap.from('.tc-bar', {opacity: 0, y: 20, duration: .8, ease: 'power2.out', scrollTrigger: {trigger: '.tc-bar', start: 'top 90%'}});
+  /* cursor picture + dot (mouse only) */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const peek = document.getElementById('tcPeek'), dot = document.getElementById('tcDot'), list = document.getElementById('tcList');
+    const px = gsap.quickTo(peek, 'x', {duration: .7, ease: 'power3.out'}), py = gsap.quickTo(peek, 'y', {duration: .7, ease: 'power3.out'});
+    const dx = gsap.quickTo(dot, 'x', {duration: .25, ease: 'power3.out'}), dy = gsap.quickTo(dot, 'y', {duration: .25, ease: 'power3.out'});
+    let inSec = false;
+    addEventListener('pointermove', e => {
+      const r = sec.getBoundingClientRect(), on = e.clientY >= r.top && e.clientY <= r.bottom;
+      if (on !== inSec) { inSec = on; gsap.to(dot, {opacity: on ? 1 : 0, duration: .3}); }
+      dx(e.clientX); dy(e.clientY); px(e.clientX + 28); py(e.clientY - peek.offsetHeight / 2);
+    }, {passive: true});
+    rows.forEach(row => {
+      const a = row.querySelector('a');
+      a.addEventListener('mouseenter', () => { list.classList.add('dim');
+        peek.style.backgroundImage = `url('${row.dataset.img}')`; peek.style.backgroundPosition = row.dataset.pos;
+        gsap.to(peek, {opacity: 1, scale: 1, rotate: 0, duration: .5, ease: 'power3.out', overwrite: 'auto'});
+        gsap.to(dot, {scale: 0, duration: .25}); });
+      a.addEventListener('mouseleave', () => { list.classList.remove('dim');
+        gsap.to(peek, {opacity: 0, scale: .9, rotate: -3, duration: .4, ease: 'power2.out', overwrite: 'auto'});
+        gsap.to(dot, {scale: 1, duration: .25}); });
+    });
+    gsap.set(peek, {scale: .9, rotate: -3});
+  }
+  ScrollTrigger.sort((a, b) => { const ea = a.trigger || a.pin, eb = b.trigger || b.pin;
+    if (!ea || !eb || ea === eb) return 0; return ea.compareDocumentPosition(eb) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
+  ScrollTrigger.refresh();
 })();
 </script>
 </body></html>
