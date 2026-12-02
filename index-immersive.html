@@ -1130,7 +1130,7 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 .xh-frame .xh-h1{font-size:clamp(48px,6.2vw,116px)}
 @media (max-width:900px){.xh-img{object-position:55% 40%}.xh-frame .xh-over{bottom:96px}}
 /* hero foot: a row of UBIK arrows that rise one after another, hold, then tip over in the same order, like dominoes */
-.xh-dom{position:absolute;left:clamp(100px,9vw,140px);right:clamp(300px,26vw,380px);bottom:clamp(34px,5.4vh,62px);height:26px;z-index:3;display:flex;justify-content:space-between;pointer-events:none}
+.xh-dom{position:absolute;left:clamp(24px,4vw,64px);right:clamp(300px,26vw,380px);bottom:clamp(34px,5.4vh,62px);height:26px;z-index:3;display:flex;justify-content:space-between;pointer-events:none}
 .xh-dom svg{width:17px;height:26px;flex:none;fill:rgba(255,255,255,.34);stroke:rgba(255,255,255,.75);stroke-width:1.4;paint-order:stroke;
   filter:drop-shadow(0 2px 6px rgba(0,0,0,.18));opacity:0;will-change:transform,opacity;animation:xhDom 12s cubic-bezier(.65,0,.35,1) infinite}
 .xh-dom svg:first-child{animation:none;opacity:1;fill:rgba(255,255,255,.5)}
@@ -1138,7 +1138,7 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 @keyframes xhDom{0%{opacity:0;transform:translateX(calc(var(--dx) * -1))}
   20%{opacity:1;transform:none}66%{opacity:1;transform:none}
   86%{opacity:0;transform:translateX(calc(var(--dx) * -1))}100%{opacity:0;transform:translateX(calc(var(--dx) * -1))}}
-@media (max-width:900px){.xh-dom{left:96px;right:20px;bottom:44px}.xh-frame .xh-over{top:calc(50% - 10px)}.xh-btn{--h:50px;padding:0 22px;font-size:15px}.xh-frame .xh-over .acts{gap:10px}}
+@media (max-width:900px){.xh-dom{left:24px;right:20px;bottom:36px}.xh-frame .xh-over{top:calc(50% - 10px)}.xh-btn{--h:50px;padding:0 22px;font-size:15px}.xh-frame .xh-over .acts{gap:10px}}
 @media (prefers-reduced-motion:reduce){.xh-dom svg{animation:none;opacity:.8}}
 </style>
 
@@ -1440,7 +1440,6 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
         </div>
       </div>
       <span class="xh-pill" aria-hidden="true">Dermatology &middot; In every direction</span>
-      <a class="xh-fab" href="#who" aria-label="Scroll to Who we are"><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
     </div>
   </div>
 </section>
