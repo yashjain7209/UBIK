@@ -996,6 +996,14 @@ html.logo-wait .hdr .logo{opacity:0}
 .xv-lines em{font-style:normal;color:var(--red)}
 .xv-win{z-index:2}
 .xv.static .xv-lines{display:none}
+/* Beyond the Clinic: two columns, heading left, statement right, both on the page margins */
+.dz{padding-block:clamp(96px,14vh,160px)}
+.dz-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,96px);align-items:start}
+.dz .dz-h{margin:0;max-width:11em}
+.dz-body{margin:0;font-size:var(--fs-h2);line-height:1.12;letter-spacing:-.03em;font-weight:700;color:var(--ink);max-width:none;text-indent:1.6em}
+.dz-body .dw{color:#cfcaca}
+.dz-mk{display:inline-block;width:.78em;height:.78em;vertical-align:-.06em;margin-right:.28em;fill:var(--red)}
+@media (max-width:760px){.dz-grid{grid-template-columns:1fr}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1361,39 +1369,10 @@ html.logo-wait .hdr .logo{opacity:0}
 </section>
 
 <!-- 05 For dermatologists -->
-<section class="derm band" id="derm">
-  <div class="wrap">
-    <div class="dx">
-      <div class="dx-intro">
-        <p class="eyebrow">Beyond the prescription</p>
-        <h2 class="dx-h">Beyond the Clinic. <em>Beside Every Doctor.</em></h2>
-        <p class="dx-lead">A dermatologist's responsibility doesn't end with treating patients. Our practice solutions bring the knowledge, tools and support to help doctors grow with confidence and focus on what matters most: their patients.</p>
-      </div>
-      <div class="stage dx-stage" id="stage">
-        <img class="on" src="assets/dermsplit.jpg" alt="Dermatologist in consultation with a patient" style="object-position:62% 40%">
-        <img src="assets/careers.jpg" alt="Team planning clinic marketing at a whiteboard">
-        <img src="assets/cream.jpg" alt="Texture of a skin care formulation">
-        <img src="assets/clinical.jpg" alt="Dermatologist examining a patient's skin">
-        <img src="assets/investors.jpg" alt="Dermatologists at a business workshop">
-        <span class="cap" id="stageCap">iDoc Academy</span>
-      </div>
-      <ul class="dx-nav" id="svc">
-        <li class="on"><button type="button" data-i="0" aria-pressed="true"><span class="n">01</span><span class="t">iDoc Academy<small>Continuing education that keeps dermatologists ahead of an evolving field.</small></span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></li>
-        <li><button type="button" data-i="1" aria-pressed="false"><span class="n">02</span><span class="t">iDoc Solutions<small>Branding, marketing and communication for a practice patients trust.</small></span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></li>
-        <li><button type="button" data-i="2" aria-pressed="false"><span class="n">03</span><span class="t">BrandYou<small>Private-label skincare, developed under your practice's own name.</small></span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></li>
-        <li><button type="button" data-i="3" aria-pressed="false"><span class="n">04</span><span class="t">VistaDerm<small>Practice management that keeps records and patients organised.</small></span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></li>
-        <li><button type="button" data-i="4" aria-pressed="false"><span class="n">05</span><span class="t">Dermapreneur<small>Guidance for doctors building their practice into a business.</small></span><svg class="ar" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></li>
-      </ul>
-      <div class="acts dx-acts">
-        <a class="btn-arrow k" href="#derm"><span class="b">Join the Doctor Portal</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
-        <a class="btn-brk" href="#wwd"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Practice Solutions<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
-      </div>
-    </div>
-    <div class="guide">
-      <div class="cover"><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg></div>
-      <div><p class="eyebrow" style="color:#a3a3a3">Featured clinical resource · for healthcare professionals</p><h3>The Acne Treatment Pathway: A Practical Guide</h3><p class="s">Free for registered dermatologists in the Doctor Portal.</p></div>
-      <a class="btn-arrow w" href="#derm"><span class="b">Get the Guide</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
-    </div>
+<section class="derm band dz" id="derm">
+  <div class="wrap dz-grid">
+    <h2 class="dx-h dz-h"><svg class="dz-mk" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg>Beyond the Clinic. <em>Beside Every Doctor.</em></h2>
+    <p class="dz-body">The knowledge, tools and support every doctor needs to grow with confidence.</p>
   </div>
 </section>
 
@@ -2401,6 +2380,18 @@ html.logo-wait .hdr .logo{opacity:0}
   ScrollTrigger.sort((a, b) => { const ea = a.trigger || a.pin, eb2 = b.trigger || b.pin;
     if (!ea || !eb2 || ea === eb2) return 0; return ea.compareDocumentPosition(eb2) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
   ScrollTrigger.refresh();
+})();
+</script>
+<script>
+/* Beyond the Clinic: the statement on the right reads itself in, word by word from pale grey to ink, as you scroll */
+(function(){
+  const bd = document.querySelector('.dz-body'); if (!bd || !window.gsap || !window.ScrollTrigger) return;
+  const words = bd.textContent.trim().split(/\s+/); bd.innerHTML = words.map(w => `<span class="dw">${w}</span>`).join(' ');
+  const els = [...bd.querySelectorAll('.dw')], pr = {p: 0};
+  const paint = () => { const q = pr.p * els.length;
+    els.forEach((w, i) => { const t = Math.max(0, Math.min(1, q - i)); const c = [207, 202, 202].map((v, k) => Math.round(v + ([29, 29, 29][k] - v) * t)); w.style.color = `rgb(${c})`; }); };
+  gsap.to(pr, {p: 1, ease: 'none', onUpdate: paint, scrollTrigger: {trigger: bd, start: 'top 80%', end: 'bottom 45%', scrub: .6}});
+  paint();
 })();
 </script>
 </body></html>
