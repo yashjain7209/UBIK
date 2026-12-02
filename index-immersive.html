@@ -1099,9 +1099,12 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
    below the announcement bar, with light text over the photo */
 .hdr:not(.solid):not(.open){top:calc(var(--annH) + 8px + 14px)!important;padding:0 calc(var(--frm) + clamp(12px,2vw,32px))!important}
 /* outlined rectangle around the nav while it sits over the hero */
-.hdr:not(.solid):not(.open) .main{max-width:calc(var(--max) + 64px);margin:0 auto;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.42)!important;border-radius:4px!important;box-shadow:none!important;-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}
+.hdr:not(.solid):not(.open) .main{max-width:calc(var(--max) + 64px);margin:0 auto;background:#fff!important;border:1px solid #fff!important;border-radius:4px!important;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .hdr:not(.solid):not(.open) .main .wrap{height:76px!important;max-width:none!important;padding-left:28px!important;padding-right:16px!important}
-.hdr:not(.solid):not(.open) .main nav a{color:#fff!important}
+.hdr:not(.solid):not(.open) .main nav a{color:var(--ink)!important}
+.hdr:not(.solid):not(.open) .main nav a:hover{color:var(--red)!important}
+.hdr:not(.solid):not(.open) .logo .lt{display:none!important}.hdr:not(.solid):not(.open) .logo .dk{display:block!important}
+.hdr:not(.solid):not(.open) .menu-btn span{background:var(--ink)!important}
 .hdr:not(.solid):not(.open) .portal{background:var(--red);color:#fff}
 .hdr:not(.solid):not(.open) .portal:hover{background:#d4114a}
 .hdr .glob-btn{display:none!important}
