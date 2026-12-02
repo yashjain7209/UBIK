@@ -990,10 +990,9 @@ html.logo-wait .hdr .logo{opacity:0}
 .xv-play .tri{width:16px;height:18px}
 .xv-play .tri path{fill:#fff}
 /* arrow reveal: four lines centred on the black screen; they light up as you arrive, then give way to the arrow */
-.xv-lines{position:absolute;left:0;right:0;top:46%;translate:0 -50%;z-index:1;margin:0;padding:0 24px;text-align:center;color:#fff;
-  font-size:clamp(30px,4.4vw,68px);font-weight:700;line-height:1.14;letter-spacing:-.03em;will-change:opacity,transform,filter}
-.xv-lines span{display:block;opacity:.14;transition:opacity .5s ease}
-.xv-lines span.on{opacity:1}
+.xv-lines{position:absolute;left:0;right:0;top:46%;translate:0 -50%;z-index:3;pointer-events:none;margin:0;padding:0 24px;text-align:center;color:#fff;
+  font-size:clamp(24px,3.2vw,48px);font-weight:700;line-height:1.18;letter-spacing:-.03em;will-change:opacity,transform,filter}
+.xv-lines span{display:block}
 .xv-lines em{font-style:normal;color:var(--red)}
 .xv-win{z-index:2}
 .xv.static .xv-lines{display:none}
@@ -2047,9 +2046,8 @@ html.logo-wait .hdr .logo{opacity:0}
     /* the cream around the arrow dissolves in the last stretch, leaving the film full screen */
     const fill = ss(cl((q - .55) / .3));
     /* the four lines light up one by one while the section slides in, then soften away as the arrow grows past them */
-    if (lines) { const k = Math.floor(cl((e - .6) / .38) * 4.999);
-      lineEls.forEach((l, i) => l.classList.toggle('on', e > .6 && i <= k));
-      const inn = ss(cl((e - .5) / .25)), out = ss(cl(q / .3)); lines.style.opacity = (inn * (1 - out)).toFixed(3);
+    /* fully visible from the moment the section appears; only fades as the arrow grows past it */
+    if (lines) { const out = ss(cl(q / .3)); lines.style.opacity = (1 - out).toFixed(3);
       lines.style.filter = out > .01 ? `blur(${(out * 8).toFixed(1)}px)` : 'none'; lines.style.transform = `scale(${(1 - .06 * out).toFixed(3)})`; }
     /* the title and play button come in only once the arrow has fully opened */
     if (over) { const o = ss(cl((q - .86) / .1)); over.style.opacity = o.toFixed(3); over.style.visibility = o > .01 ? 'visible' : 'hidden';
