@@ -907,6 +907,14 @@ html.logo-wait .hdr .logo{opacity:0}
 .tc-f{position:absolute;left:0;top:0;margin:0;will-change:transform}
 .tc-fr{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:5/7}
 .tc-blank{background:linear-gradient(160deg,#fff6f8,#fdecf0)}
+.tc-all{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(8px,1.2vh,14px);padding:0 clamp(14px,1.6vw,26px);color:var(--ink);text-decoration:none;pointer-events:auto}
+.tc-all-n{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.tc-all-t{font-size:clamp(19px,1.75vw,28px);font-weight:600;line-height:1.12;letter-spacing:-.02em}
+.tc-all-d{font-size:clamp(12px,.9vw,14px);line-height:1.5;color:#6b6767;max-width:17em}
+.tc-all-go{margin-top:6px;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tc-all-go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tc-all:hover .tc-all-go{transform:rotate(45deg)}
+@media (max-width:760px){.tc-all-d,.tc-all-n{display:none}.tc-all-t{font-size:10px}.tc-all-go{width:22px;height:22px}.tc-all-go svg{width:10px;height:10px}}
 .tc-cap{margin-top:14px;font-size:clamp(15px,1.2vw,19px);font-weight:600;letter-spacing:-.01em;color:var(--ink);opacity:0;will-change:opacity,transform}
 @media (max-width:760px){.tc-cap{font-size:11px;margin-top:8px;line-height:1.2}}
 .tc-fr img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;will-change:transform}
@@ -1378,7 +1386,7 @@ html.logo-wait .hdr .logo{opacity:0}
       <figure class="tc-f" data-x="25" data-w="15" data-y="1.08" data-s="1.0"><span class="tc-fr"><img src="assets/clinical.jpg" alt="Dermatologist examining skin with a dermatoscope" loading="eager" decoding="async" style="object-position:60% 30%"></span><figcaption class="tc-cap">Pigmentation</figcaption></figure>
       <figure class="tc-f" data-x="63" data-w="14" data-y="1.3" data-s="0.82"><span class="tc-fr"><img src="assets/hair-exam.jpg" alt="Dermatologist examining a patient's scalp" loading="eager" decoding="async" style="object-position:50% 22%"></span><figcaption class="tc-cap">Hair and Scalp</figcaption></figure>
       <figure class="tc-f" data-x="4" data-w="15" data-y="1.62" data-s="1.12"><span class="tc-fr"><img src="assets/acne.webp" alt="Woman in soft daylight with mild acne on her cheek" loading="eager" decoding="async" style="object-position:60% 40%"></span><figcaption class="tc-cap">Acne</figcaption></figure>
-      <figure class="tc-f" data-x="80" data-w="15" data-y="1.58" data-s="0.95"><span class="tc-fr tc-blank"></span><figcaption class="tc-cap">Ageing Skin</figcaption></figure>
+      <figure class="tc-f" data-x="80" data-w="15" data-y="1.58" data-s="0.95"><span class="tc-fr tc-blank"><a class="tc-all" href="#therapy"><span class="tc-all-n">12 areas</span><span class="tc-all-t">All Therapy Areas</span><span class="tc-all-d">From everyday concerns to complex conditions, care for every skin and every stage of life.</span><span class="tc-all-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></span><figcaption class="tc-cap" aria-hidden="true">&nbsp;</figcaption></figure>
       <figure class="tc-f" data-x="30" data-w="16" data-y="2.35" data-s="1.15"><span class="tc-fr"><img src="assets/dermsplit.jpg" alt="Dermatologist in consultation with a patient" loading="eager" decoding="async" style="object-position:50% 35%"></span><figcaption class="tc-cap">Psoriasis</figcaption></figure>
     </div>
     <div class="wrap tc-copy">
