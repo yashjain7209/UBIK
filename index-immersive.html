@@ -1029,7 +1029,7 @@ html.logo-wait .hdr .logo{opacity:0}
 /* stacked cards: each row is a card that pins below the header; the next one slides up over it while the one
    underneath settles back (slightly smaller and dimmer), building a neat stack */
 .dz-rows{padding-bottom:6vh}
-.dz-row{position:sticky;top:calc(116px + var(--k,0) * 14px);background:#f8f5ef;border:1px solid rgba(29,29,29,.06);border-radius:22px;padding:clamp(18px,1.8vw,28px);margin-bottom:clamp(24px,4vh,40px);
+.dz-row{position:sticky;top:calc(116px + var(--k,0) * 14px);background:#f8f5ef;border:0;border-radius:0;padding:clamp(18px,1.8vw,28px);margin-bottom:clamp(24px,4vh,40px);
   box-shadow:none;transform-origin:50% 0%;will-change:transform,filter}
 .dz-row .dz-img{border-radius:14px}
 @media (max-width:760px){.dz-row{position:relative;top:auto}}
@@ -2465,7 +2465,7 @@ html.logo-wait .hdr .logo{opacity:0}
       const img = r.querySelector('img'), next = rows[i + 1];
       gsap.fromTo(r, {y: 60, opacity: 0}, {y: 0, opacity: 1, ease: 'power2.out', scrollTrigger: {trigger: r, start: 'top 100%', end: 'top 70%', scrub: .6}});
       gsap.fromTo(img, {scale: 1.15}, {scale: 1, ease: 'none', scrollTrigger: {trigger: r, start: 'top bottom', end: 'top 30%', scrub: .6}});
-      if (next) gsap.fromTo(r, {scale: 1, filter: 'brightness(1)'}, {scale: .92, filter: 'brightness(.9)', ease: 'none', immediateRender: false,
+      if (next) gsap.fromTo(r, {scale: 1}, {scale: .94, ease: 'none', immediateRender: false,
         scrollTrigger: {trigger: next, start: 'top bottom', end: () => 'top ' + (116 + (i + 1) * 14) + 'px', scrub: .6}});
     });
   });
