@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/idoc-consult.webp"><link rel="preload" as="image" href="assets/science.jpg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap">
 <style>
 /* Layout: full-bleed bands on a 1280px grid; white-led brand (70/20/10 white, black, neon red), square corners, no shadows or gradients. Single deliberate look. */
 :root{
@@ -901,6 +901,7 @@ html.logo-wait .hdr .logo{opacity:0}
 .hdr.solid.on-dark:not(.open) .logo .lt{display:block}
 .hdr.solid.on-dark:not(.open) .logo .dk{display:none}
 .hdr.solid.on-dark:not(.open) .menu-btn span{background:#fff}
+.hdr.on-dark{background:transparent}
 /* 06 Therapy areas (immersive) */
 .tc{position:relative;background:#fff}
 .tc-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
@@ -1050,6 +1051,60 @@ body{transition:none}
 /* one heading entrance for every chapter: words rise out of a mask */
 .fh-m{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 .fh-w{display:inline-block;will-change:transform}
+/* Hero, framed: an announcement bar, then the film inside a rounded card on an ink frame; the nav sits in the
+   card as a white bar; light, large headline with one pink word; flowing lines along the foot */
+:root{--annH:46px;--frm:16px}
+.xh-frame .xh-pin{background:var(--ink)}
+.xh-ann{position:absolute;left:0;right:0;top:0;height:var(--annH);z-index:6;background:#f8f5ef;display:flex;align-items:center;justify-content:center;padding:0 56px;color:var(--ink);font-size:clamp(12px,1.05vw,16px);font-weight:500;transition:height .4s ease,opacity .3s ease}
+.xh-ann p{margin:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xh-ann a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.xh-ann a:hover{color:var(--red)}
+.xh-ann-x{position:absolute;right:max(16px,3vw);top:50%;translate:0 -50%;width:32px;height:32px;border:0;background:none;cursor:pointer;color:var(--ink);display:grid;place-items:center}
+.xh-ann-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.xh-ann.gone{height:0;opacity:0;pointer-events:none}
+body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-events:none}
+.xh-ann{transition:height .4s ease,opacity .3s ease,transform .4s ease}
+.xh-card{position:absolute;left:var(--frm);right:var(--frm);top:calc(var(--annH) + 8px);bottom:var(--frm);border-radius:clamp(18px,2.2vw,32px);overflow:hidden;z-index:2;transition:top .4s ease}
+.xh-frame .xh-media{position:absolute;inset:0;clip-path:none!important}
+.xh-frame .xh-shade{opacity:1;background:linear-gradient(90deg,rgba(20,12,14,.62) 0%,rgba(20,12,14,.34) 45%,rgba(20,12,14,.05) 75%),linear-gradient(0deg,rgba(20,12,14,.35),rgba(20,12,14,0) 40%)}
+.xh-frame .xh-over{position:absolute;left:clamp(24px,4vw,64px);right:auto;bottom:clamp(110px,22vh,230px);top:auto;z-index:3;max-width:min(52vw,820px);padding:0;color:#fff}
+.xh-frame .xh-h1{margin:0;max-width:none;font-size:clamp(44px,5.6vw,104px);font-weight:300;line-height:1.04;letter-spacing:-.035em;color:#fff}
+.xh-frame .xh-h1 em{font-style:normal;font-weight:600;color:var(--red)}
+.xh-frame .xh-over .xh-sub{margin-top:clamp(18px,2.6vh,28px);max-width:none;font-size:clamp(17px,1.55vw,26px);font-weight:400;line-height:1.35;letter-spacing:-.015em;color:rgba(255,255,255,.92)}
+.xh-frame .xh-over .acts{margin-top:clamp(24px,3.6vh,40px);display:flex;gap:16px;flex-wrap:wrap}
+.xh-btn{display:inline-flex;align-items:center;height:clamp(48px,5.2vh,58px);padding:0 clamp(22px,2vw,34px);border-radius:3px;font:500 clamp(15px,1.15vw,19px)/1 var(--font);letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:background .3s ease,color .3s ease,border-color .3s ease}
+.xh-btn.fill{background:var(--red);color:#fff;border:1px solid var(--red)}
+.xh-btn.fill:hover{background:#d4114a;border-color:#d4114a}
+.xh-btn.line{background:transparent;color:#ffb3c7;border:1.5px solid #ff8fac}
+.xh-btn.line:hover{background:rgba(237,22,81,.16);color:#fff}
+.xh-flow{position:absolute;left:0;right:0;bottom:2%;width:100%;height:20%;z-index:2;pointer-events:none;overflow:visible}
+.xh-flow path{fill:none;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:6 0;animation:xhFlow 14s ease-in-out infinite alternate}
+.xh-flow .f1{stroke:rgba(255,143,172,.75)}.xh-flow .f2{stroke:rgba(237,22,81,.7);animation-duration:17s}
+.xh-flow .f3{stroke:rgba(255,255,255,.45);animation-duration:20s}.xh-flow .f4{stroke:rgba(248,214,224,.5);animation-duration:23s}
+.xh-flow circle{fill:#ff8fac}.xh-flow .d2{fill:#fff}.xh-flow .d3{fill:var(--red)}
+@keyframes xhFlow{from{transform:translateY(-6px)}to{transform:translateY(10px)}}
+.xh-pill{position:absolute;right:clamp(20px,3vw,56px);bottom:clamp(24px,5vh,56px);z-index:3;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  color:#fff;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
+.xh-fab{position:absolute;left:clamp(14px,1.6vw,24px);bottom:clamp(14px,1.6vw,24px);z-index:3;width:58px;height:58px;border-radius:50%;background:var(--ink);display:grid;place-items:center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.xh-fab svg{width:26px;height:26px;fill:var(--red)}
+.xh-fab:hover{transform:rotate(90deg)}
+/* nav as a white bar inside the card while the hero is on screen */
+.hdr:not(.solid):not(.open){top:calc(var(--annH) + 8px + 12px)!important;padding:0 calc(var(--frm) + clamp(16px,8vw,170px))!important}
+.hdr:not(.solid):not(.open) .main{background:#fff!important;border-radius:4px!important;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)!important}
+.hdr:not(.solid):not(.open) .main .wrap{height:76px!important;max-width:none!important;padding-left:24px!important;padding-right:14px!important}
+.hdr:not(.solid):not(.open) .main nav a{color:var(--ink)!important}
+.hdr:not(.solid):not(.open) .logo .lt{display:none}.hdr:not(.solid):not(.open) .logo .dk{display:block}
+.hdr:not(.solid):not(.open) .menu-btn span{background:var(--ink)}
+.hdr .glob-btn{display:none}
+.hdr:not(.solid):not(.open) .glob-btn{display:inline-flex;align-items:center;height:46px;padding:0 22px;border:1.5px solid var(--red);border-radius:3px;color:var(--red);font:600 15px/1 var(--font);text-decoration:none;white-space:nowrap}
+.hdr:not(.solid):not(.open) .glob-btn:hover{background:rgba(237,22,81,.08)}
+.hdr:not(.solid):not(.open) .portal{--h:46px;background:var(--red)!important;color:#fff!important;border-radius:3px!important;padding:0 22px!important}
+.hdr:not(.solid):not(.open) .portal svg{display:none}
+@media (max-width:900px){.hdr .glob-btn{display:none!important}
+  :root{--annH:40px;--frm:8px}.xh-ann{padding:0 44px;font-size:12px}
+  .hdr:not(.solid):not(.open){padding:0 calc(var(--frm) + 10px)!important}
+  .hdr:not(.solid):not(.open) .main .wrap{height:64px!important}
+  .xh-frame .xh-over{max-width:none;right:24px;bottom:150px}.xh-flow{height:13%}.xh-pill{display:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1318,6 +1373,7 @@ body{transition:none}
     <nav aria-label="Main">
       <a href="#who">About</a><a href="#wwd">What We Do</a><a href="#therapy">Therapy Areas</a><a href="#derm">For Dermatologists</a><a href="#science">Science</a><a href="#brands">Our Brands</a>
     </nav>
+    <a class="glob-btn" href="#global">UBIK Global</a>
     <a class="btn-arrow portal" href="#derm"><span class="b">Doctor Portal</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
   </div></div>
@@ -1329,19 +1385,34 @@ body{transition:none}
 
 <main id="top">
 <!-- 02 Hero: the film opens out of the headline as you scroll -->
-<section class="xh" id="xh" aria-label="Introduction">
+<section class="xh xh-frame" id="xh" aria-label="Introduction">
   <div class="xh-pin" id="xhPin">
-    <div class="xh-media" id="xhMedia" aria-hidden="true">
-      <video id="heroVid" autoplay muted loop playsinline poster="assets/hero-poster.jpg"><source src="assets/hero.mp4" type="video/mp4"></video>
-      <div class="xh-shade" id="xhShade"></div>
+    <div class="xh-ann" id="xhAnn">
+      <p>Are you a registered dermatologist? Get clinical resources and practice tools | <a href="#derm">Join the Doctor Portal &rarr;</a></p>
+      <button type="button" class="xh-ann-x" id="xhAnnX" aria-label="Close announcement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <div class="xh-over wrap" id="xhOver">
-      <h1 class="xh-h1">An Unconventional Pharma Company</h1>
-      <p class="xh-sub">Delivering value beyond expectations in every direction.</p>
-      <div class="acts">
-        <a class="btn-arrow w" href="#who"><span class="b">Know UBIK</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
-        <button class="play" type="button" data-film><span class="ring"><svg class="mk" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg><svg class="tri" viewBox="0 0 16 18" aria-hidden="true"><path d="M0 0l16 9-16 9z"/></svg></span>Watch the Film</button>
+    <div class="xh-card" id="xhCard">
+      <div class="xh-media" id="xhMedia" aria-hidden="true">
+        <video id="heroVid" autoplay muted loop playsinline poster="assets/hero-poster.jpg"><source src="assets/hero.mp4" type="video/mp4"></video>
+        <div class="xh-shade" id="xhShade"></div>
       </div>
+      <svg class="xh-flow" id="xhFlow" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true">
+        <path class="f1" d="M0 120 C 260 40, 420 230, 700 150 S 1150 60, 1600 210"/>
+        <path class="f2" d="M0 190 C 220 120, 460 270, 760 210 S 1180 120, 1600 160"/>
+        <path class="f3" d="M0 240 C 300 200, 520 90, 820 170 S 1250 280, 1600 120"/>
+        <path class="f4" d="M0 80 C 320 150, 600 40, 900 110 S 1300 230, 1600 60"/>
+        <circle class="d1" r="4" cx="520" cy="152"/><circle class="d2" r="4" cx="1020" cy="140"/><circle class="d3" r="4" cx="380" cy="196"/>
+      </svg>
+      <div class="xh-over" id="xhOver">
+        <h1 class="xh-h1">An Unconventional <em>Pharma</em> Company</h1>
+        <p class="xh-sub">Delivering value beyond expectations in every direction.</p>
+        <div class="acts">
+          <a class="xh-btn fill" href="#who">Know UBIK</a>
+          <button class="xh-btn line" type="button" data-film>Watch the Film</button>
+        </div>
+      </div>
+      <span class="xh-pill" aria-hidden="true">Dermatology &middot; In every direction</span>
+      <a class="xh-fab" href="#who" aria-label="Scroll to Who we are"><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg></a>
     </div>
   </div>
 </section>
@@ -1611,7 +1682,7 @@ body{transition:none}
   /* Header: solid after the hero top, mobile menu */
   const hdr = $('#hdr');
   /* transparent over the hero film; the glass bar returns once Who We Are has slid up under the header */
-  const setHdr = () => hdr.classList.toggle('solid', window.scrollY > window.innerHeight - 96);
+  const setHdr = () => hdr.classList.toggle('solid', window.scrollY > (document.querySelector('.xh-frame') ? 60 : window.innerHeight - 96));
   setHdr(); window.addEventListener('scroll', setHdr, {passive:true});
   const menuBtn = $('#menuBtn'), mob = $('#mob');
   menuBtn.addEventListener('click', () => {
@@ -2321,6 +2392,8 @@ body{transition:none}
     hdr.classList.toggle('on-dark', avg < .45); };
   addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(check); }, {passive: true});
   addEventListener('resize', check); setTimeout(check, 500);
+  /* the framed hero's announcement bar slides away when the header turns solid: look again once it has gone */
+  let was = false; new MutationObserver(() => { const n = hdr.classList.contains('solid'); if (n !== was) { was = n; setTimeout(check, 480); } }).observe(hdr, {attributes: true, attributeFilter: ['class']});
 })();
 </script>
 <script>
@@ -2529,6 +2602,13 @@ body{transition:none}
     if (eb && eb.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING) tl.from(eb, {opacity: 0, y: 12, duration: .7, ease: 'power2.out'}, 0);
     if (lead) tl.from(lead, {opacity: 0, y: 18, duration: .9, ease: 'power2.out'}, .25);
   });
+})();
+</script>
+<script>
+/* framed hero: closing the announcement bar lifts the card and the nav bar into its place */
+(function(){
+  const ann = document.getElementById('xhAnn'), x = document.getElementById('xhAnnX'); if (!ann || !x) return;
+  x.addEventListener('click', () => { ann.classList.add('gone'); document.documentElement.style.setProperty('--annH', '0px'); });
 })();
 </script>
 </body></html>
