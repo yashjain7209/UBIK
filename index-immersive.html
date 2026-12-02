@@ -1057,14 +1057,14 @@ body{transition:none}
 .fh-w{display:inline-block;will-change:transform}
 /* Hero, framed: an announcement bar, then the film inside a rounded card on an ink frame; the nav sits in the
    card as a white bar; light, large headline with one pink word; flowing lines along the foot */
-:root{--annH:46px;--frm:16px}
+:root{--annH:34px;--frm:16px}
 .xh-frame .xh-pin{background:#fde8ee}
-.xh-ann{position:absolute;left:0;right:0;top:0;height:var(--annH);z-index:6;background:#fde8ee;display:flex;align-items:center;justify-content:center;padding:0 56px;color:var(--ink);font-size:clamp(12px,1.05vw,16px);font-weight:500;transition:height .4s ease,opacity .3s ease}
+.xh-ann{position:absolute;left:0;right:0;top:0;height:var(--annH);z-index:6;background:#fde8ee;display:flex;align-items:center;justify-content:center;padding:0 56px;color:var(--ink);font-size:clamp(12px,.95vw,14px);font-weight:500;transition:height .4s ease,opacity .3s ease}
 .xh-ann p{margin:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .xh-ann a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:600}
 .xh-ann a:hover{color:var(--red)}
-.xh-ann-x{position:absolute;right:max(16px,3vw);top:50%;translate:0 -50%;width:32px;height:32px;border:0;background:none;cursor:pointer;color:var(--ink);display:grid;place-items:center}
-.xh-ann-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.xh-ann-x{position:absolute;right:max(16px,3vw);top:50%;translate:0 -50%;width:28px;height:28px;border:0;background:none;cursor:pointer;color:var(--ink);display:grid;place-items:center}
+.xh-ann-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .xh-ann.gone{height:0;opacity:0;pointer-events:none}
 body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-events:none}
 .xh-ann{transition:height .4s ease,opacity .3s ease,transform .4s ease}
@@ -1117,7 +1117,7 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 .hdr:not(.solid):not(.open) .portal:hover{background:#d4114a}
 .hdr .glob-btn{display:none!important}
 @media (max-width:900px){
-  :root{--annH:40px;--frm:8px}.xh-ann{padding:0 44px;font-size:12px}
+  :root{--annH:30px;--frm:8px}.xh-ann{padding:0 40px;font-size:11.5px}
   .hdr:not(.solid):not(.open){padding:0 calc(var(--frm) + 10px)!important}
   .hdr:not(.solid):not(.open) .main .wrap{height:64px!important;padding-left:18px!important;padding-right:10px!important}
   .xh-frame .xh-over{max-width:none;right:24px}.xh-pill{display:none}}
