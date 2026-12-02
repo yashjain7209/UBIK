@@ -1872,7 +1872,7 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
     const STEP = 1.4, FLY = 1.35;                       /* a new pair every STEP; each flight lasts FLY */
     const flyEnd = (pairsN - 1) * STEP + FLY;
     const total = flyEnd + .08;                         /* brief hold on the statement, then the section scrolls away */
-    const unit = () => window.innerHeight * .45;   /* shorter scroll per step */         /* scroll distance per timeline unit */
+    const unit = () => window.innerHeight * .27;   /* shorter scroll per step (pinned part about 0.9 screen) */         /* scroll distance per timeline unit */
     const pre = .9;                                      /* units played while the section rises into view */
 
     const pinST = ScrollTrigger.create({trigger: sec, pin: pin, start: 'top top',
