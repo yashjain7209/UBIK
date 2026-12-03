@@ -1169,10 +1169,14 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 }
 /* Every Concern: the statement sits over the photos in difference mode (ink on the page, inverted over an image).
    The pinned stage carries the page tone itself so the blend has a real backdrop while pinned. */
-#therapy .tc-pin{background:#f8f5ef}   /* kept equal to the page tone by script (story flow fades it) */
+/* Every Concern on black: the stage is ink; soft feathered bands above and below fade the page tone into ink and
+   back out, so the section melts in rather than starting with a hard edge */
+#therapy .tc-pin{background:#1d1d1d}
+body #therapy{padding-block:30vh!important;background:linear-gradient(180deg,rgba(29,29,29,0) 0,#1d1d1d 30vh,#1d1d1d calc(100% - 30vh),rgba(29,29,29,0) 100%)!important}
+#therapy .tc-cap{color:#ece8e8}
 #therapy .tc-copy{mix-blend-mode:difference}
 #therapy .tc-h,#therapy .tc-h .tw{color:rgb(31,31,25)}
-@media (prefers-reduced-motion:reduce){#therapy .tc-copy{mix-blend-mode:normal}#therapy .tc-h,#therapy .tc-h .tw{color:var(--ink)!important}}
+@media (prefers-reduced-motion:reduce){#therapy .tc-copy{mix-blend-mode:normal}#therapy .tc-h,#therapy .tc-h .tw{color:#f4f1f1!important}}
 /* hero slideshow: photos cross-fade slowly, each drifting in a gentle zoom while it is on screen */
 .xh-frame .xh-img{opacity:0;transform:scale(1.08);transition:opacity 1.8s cubic-bezier(.4,0,.2,1),transform 9s linear;will-change:opacity,transform}
 .xh-frame .xh-img.on{opacity:1;transform:scale(1);z-index:1}
@@ -2530,7 +2534,9 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
     words.forEach((w, i) => { const tt = cl(q - i), pink = !!w.closest('em');
       /* the statement is drawn in difference mode, so each colour is written as (page tone - wanted colour): on the
          plain background it reads grey then ink, over a photo it inverts whatever is behind it */
-      const BG = (getComputedStyle(pin).backgroundColor.match(/[\d.]+/g) || [248, 245, 239]).slice(0, 3).map(Number), c0 = [217, 214, 214].map((v, k) => BG[k] - v), c1 = [29, 29, 29].map((v, k) => BG[k] - v);
+      const BG = (getComputedStyle(pin).backgroundColor.match(/[\d.]+/g) || [29, 29, 29]).slice(0, 3).map(Number), dark = BG[0] + BG[1] + BG[2] < 384;
+      const enc = t => t.map((v, k) => dark ? Math.min(255, BG[k] + v) : BG[k] - v);   /* (stage, wanted) -> colour to draw in difference mode */
+      const c0 = enc(dark ? [58, 56, 58] : [217, 214, 214]), c1 = enc(dark ? [226, 226, 226] : [29, 29, 29]);
       w.style.color = `rgb(${c0.map((v, k) => Math.round(v + (c1[k] - v) * tt)).join(',')})`; });
   };
   addEventListener('resize', paint);
@@ -2714,16 +2720,6 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
   new IntersectionObserver(es => { vis = es[0].isIntersecting; run(); }).observe(document.getElementById('xh'));
   document.addEventListener('visibilitychange', run);
   const start = () => document.getElementById('pre') ? setTimeout(start, 200) : run(); start();
-})();
-</script>
-<script>
-/* the Every Concern stage needs a solid backdrop for its difference-mode statement, but it must always match the
-   page tone, which eases between chapters; copy the body colour onto it every frame while it is near the screen */
-(function(){
-  const pin = document.getElementById('tcPin'); if (!pin || !window.gsap) return;
-  const sec = document.getElementById('therapy'); let last = '';
-  gsap.ticker.add(() => { const r = sec.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
-    const c = getComputedStyle(document.body).backgroundColor; if (c !== last) { last = c; pin.style.backgroundColor = c; } });
 })();
 </script>
 </body></html>
