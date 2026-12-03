@@ -1174,6 +1174,8 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 /* Every Concern on solid brand black, hard edges (no fade) */
 #therapy .tc-pin{background:var(--ink)}
 body #therapy{background:var(--ink)!important}
+/* breathing room under the statement before the next section (wide screens leave almost none inside the pinned stage) */
+@media (min-width:761px){body #therapy{padding-bottom:clamp(64px,10vh,120px)!important}}
 #therapy .tc-cap{color:#ece8e8}
 #therapy .tc-copy{mix-blend-mode:difference}
 #therapy .tc-h,#therapy .tc-h .tw{color:rgb(255,255,255)}
