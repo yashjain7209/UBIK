@@ -1223,6 +1223,9 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 .card.feature .tx h3{margin:14px 0 0;max-width:none;text-wrap:pretty}
 .card.feature .tx p{margin:16px 0 0;max-width:none;line-height:1.6}
 .card.feature .tx .link{margin-top:auto;padding-top:24px}
+/* How We Work: the cover that slides away to uncover each photo (page colour, composited transform) */
+#science .two .ph{position:relative}
+.hw-cv{position:absolute;inset:-1px;z-index:2;background:#fff;pointer-events:none;will-change:transform;transform:scaleY(0)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2788,29 +2791,31 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 })();
 </script>
 <script>
-/* How We Work entrance: the two photos arrive from opposite directions. The first opens downward from the top, the
-   second upward from the bottom, each like a curtain, while the picture inside glides the other way and settles, so
-   the image seems to slide into its frame. The frames themselves drift in a little from the same side. Labels lead,
-   text and buttons follow. */
+/* How We Work entrance: the two photos arrive from opposite directions. The first is uncovered from the top, the
+   second from the bottom, by a page-coloured cover that slides away, while the picture inside glides the other way and
+   settles, and the frame drifts in from its own side. Everything moves with transforms only (no clip-path repaints),
+   on long, soft easing, so it stays smooth. Labels lead, text and buttons follow. Plays each time you land on the
+   section (from above or below) and resets once you have left it. */
 (function(){
   if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const row = document.querySelector('#science .two'), cards = row ? [...row.querySelectorAll('article')] : []; if (!cards.length) return;
-  /* plays each time you land on the section (from above or below) and resets once you have left it, so it is always
-     seen arriving rather than already finished */
-  const tl = gsap.timeline({paused: true, scrollTrigger: {trigger: row, start: 'top 62%', end: 'bottom 25%',
-    toggleActions: 'restart reset restart reset'}});
+  /* the covers always match the page colour, which eases between chapters right as this section arrives */
+  const tint = () => { const bg = getComputedStyle(document.body).backgroundColor; row.querySelectorAll('.hw-cv').forEach(v => v.style.backgroundColor = bg); };
+  const tl = gsap.timeline({paused: true, onUpdate: tint, onStart: tint, scrollTrigger: {trigger: row, start: 'top 62%', end: 'bottom 25%',
+    toggleActions: 'restart reset restart reset', onEnter: tint, onEnterBack: tint}});
   cards.forEach((c, i) => {
     const fromTop = i % 2 === 0, lab = c.querySelector('.lab'), ph = c.querySelector('.ph'), im = ph && ph.querySelector('img'),
-          rest = c.querySelectorAll('p, .btn-brk'), at = i * .16;
-    gsap.set(lab, {opacity: 0, y: 16}); gsap.set(rest, {opacity: 0, y: 24});
-    gsap.set(ph, {clipPath: fromTop ? 'inset(0% 0% 100% 0%)' : 'inset(100% 0% 0% 0%)', y: fromTop ? -70 : 70});
-    if (im) gsap.set(im, {translate: fromTop ? '0 -22%' : '0 22%'});
-    tl.to(lab, {opacity: 1, y: 0, duration: .8, ease: 'power3.out'}, at)
-      .to(ph, {clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.inOut'}, at + .05)
-      .to(ph, {y: 0, duration: 1.8, ease: 'expo.out'}, at + .05);
-    if (im) tl.to(im, {translate: '0 0%', duration: 2, ease: 'expo.out'}, at + .1);
-    tl.to(rest, {opacity: 1, y: 0, duration: .9, ease: 'power3.out', stagger: .1}, at + .9);
+          rest = c.querySelectorAll('p, .btn-brk'), at = i * .22;
+    if (!ph) return;
+    let cv = ph.querySelector('.hw-cv'); if (!cv) { cv = document.createElement('span'); cv.className = 'hw-cv'; cv.setAttribute('aria-hidden', 'true'); ph.appendChild(cv); }
+    gsap.set(cv, {transformOrigin: fromTop ? '50% 100%' : '50% 0%'});
+    tl.fromTo(lab, {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 1, ease: 'power2.out'}, at)
+      .fromTo(cv, {scaleY: 1}, {scaleY: 0, duration: 1.7, ease: 'power3.inOut'}, at + .05)
+      .fromTo(ph, {y: fromTop ? -48 : 48}, {y: 0, duration: 2, ease: 'power3.out'}, at + .05);
+    if (im) tl.fromTo(im, {translate: fromTop ? '0 -14%' : '0 14%'}, {translate: '0 0%', duration: 2.2, ease: 'power3.out'}, at + .05);
+    tl.fromTo(rest, {opacity: 0, y: 22}, {opacity: 1, y: 0, duration: 1.1, ease: 'power2.out', stagger: .12}, at + 1);
   });
+  tl.timeScale(1.4);   /* the whole entrance plays about 40% quicker (photo fully open in ~1.2s) */
 })();
 </script>
 </body></html>
