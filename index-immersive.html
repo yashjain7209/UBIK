@@ -1194,6 +1194,8 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 .xb-r{clip-path:inset(0 0 0 calc(clamp(32px,5vw,90px) - 6px))}
 @media (max-width:760px), (max-width:1180px) and (orientation:portrait){.xb-r{clip-path:inset(0 0 0 14px)}}
 @media (min-width:761px) and (max-width:1180px) and (orientation:portrait){.xb-r{clip-path:inset(0 0 0 34px)}}
+/* What we do: the row's vertical centring is done in the script (yPercent), not with a CSS translate */
+.xb-track{translate:none!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2421,7 +2423,8 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 
     gsap.set(s1, {y: -innerHeight * .3 * e, opacity: cl(1 - t * 1.8)});
     /* as the promise rises away, the cards slide up into place; then they travel sideways with the scroll */
-    gsap.set(track, {opacity: cl(t * 1.8 - .5), y: innerHeight * .1 * (1 - e), x: -slideX(d)});
+    /* centred by GSAP itself (yPercent), never by a CSS translate it would read once, before the photos had a height */
+    gsap.set(track, {opacity: cl(t * 1.8 - .5), yPercent: -50, y: innerHeight * .1 * (1 - e), x: -slideX(d)});
     { const X = -slideX(d), pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
       cards.forEach(c => { const left = c.offsetLeft - pad + X, w = c.offsetWidth || 1;   /* a card leaving at the left fades out */
         c.style.opacity = cl(1 + left / (w * .45)).toFixed(3); }); }
