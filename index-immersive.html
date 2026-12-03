@@ -1254,6 +1254,19 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 #insights .card.feature{border-radius:14px!important;overflow:hidden}
 #insights .card.feature .ph{border-radius:0!important}
 #insights .card:hover .ph img,#insights .card .ph img{transform:none!important;scale:1!important}   /* no zoom on hover */
+/* Skin Insights Prev / Next: larger pill buttons with the UBIK chevron; Next is the filled pink action, Prev an
+   outline; hovering fills either in pink and nudges the chevron; a button at the end of the row fades back */
+#insights .arrows{gap:12px}
+#insights .arrows button{height:52px;padding:0 24px;gap:12px;border:1.5px solid var(--red);border-radius:999px;background:transparent;
+  font:700 13px/1 var(--font);letter-spacing:.14em;color:var(--red);transition:background-color .3s ease,color .3s ease,opacity .3s ease}
+#insights .arrows button svg{height:12px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+#insights .arrows button[data-d="1"]{background:var(--red);color:#fff}
+#insights .arrows button:hover:not(:disabled){background:var(--red);color:#fff}
+#insights .arrows button[data-d="1"]:hover:not(:disabled) svg{transform:translateX(4px)}
+#insights .arrows button[data-d="-1"]:hover:not(:disabled) svg{transform:translateX(-4px)}
+#insights .arrows button:disabled{opacity:.32;cursor:default;background:transparent;color:var(--red)}
+#insights .rail-head{align-items:center}
+@media (max-width:640px){#insights .arrows button{height:44px;padding:0 16px;font-size:12px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
