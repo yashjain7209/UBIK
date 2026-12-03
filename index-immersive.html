@@ -1205,6 +1205,17 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 .tc-logo{flex:none;width:clamp(170px,16.4vw,330px);height:clamp(68px,9.5vh,96px);display:grid;place-items:center;border-right:1px solid rgba(255,255,255,.12);
   color:rgba(255,255,255,.78);font-size:clamp(14px,1.15vw,18px);font-weight:700;letter-spacing:.02em;white-space:nowrap}
 @media (max-width:760px){.tc-trust{gap:14px}.tc-logo{width:150px;height:60px;font-size:13px}}
+/* How We Work: two equal editorial cards (label, image, text, button); images zoom gently on hover; the cards
+   fade up as the section arrives. Two columns from tablet up, stacked on phones. */
+#science .two{gap:clamp(24px,3vw,48px);margin-top:clamp(40px,6vh,64px)}
+#science .two article{gap:clamp(14px,1.8vh,20px)}
+#science .two .lab{color:var(--ink)}
+#science .two .ph{aspect-ratio:4/3;width:100%}
+#science .two .ph img{display:block;transition:scale .8s cubic-bezier(.2,.7,.2,1)}
+#science .two article:hover .ph img,#science .two article:focus-within .ph img{scale:1.04}
+#science .two p{font-size:clamp(15px,1.15vw,17px);line-height:1.6}
+@media (max-width:640px){#science .two{gap:44px}}
+@media (prefers-reduced-motion:reduce){#science .two .ph img{transition:none}#science .two article:hover .ph img{scale:1}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1626,8 +1637,8 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     <p class="eyebrow">How we work</p>
     <h2 class="h2" style="margin-top:14px">Evidence First. <em>Quality Always.</em></h2>
     <div class="two">
-      <article><span class="lab">Research and Formulation</span><div class="ph"><img src="assets/science.jpg" alt="Scientist working in a laboratory" loading="lazy"></div><p>Every product begins with a need dermatologists see in practice, and is thoughtfully developed through formulation and testing.</p><a class="btn-brk" href="#science"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Our Science<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></article>
-      <article><span class="lab">Quality and Manufacturing</span><div class="ph"><img src="assets/quality.jpg" alt="Quality check in a manufacturing facility" loading="lazy"></div><p>Made to documented quality standards, with every batch checked before it reaches a clinic or a patient.</p><a class="btn-brk" href="#science"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Our Quality<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></article>
+      <article><span class="lab">Research and Formulation</span><div class="ph"><img src="assets/how-lab.jpg" alt="Researcher in blue gloves examining samples under a microscope in a dermatology laboratory" loading="lazy" decoding="async" style="object-position:42% 40%"></div><p>Every product begins with a need dermatologists see in practice, and is thoughtfully developed through formulation and testing.</p><a class="btn-brk" href="#science"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Our Science<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></article>
+      <article><span class="lab">Quality and Manufacturing</span><div class="ph"><img src="assets/how-vials.jpg" alt="Sealed medicine vials arranged on a clean white surface" loading="lazy" decoding="async" style="object-position:54% 50%"></div><p>Made to documented quality standards, with every batch checked before it reaches a clinic or a patient.</p><a class="btn-brk" href="#science"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Our Quality<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></article>
     </div>
   </div>
 </section>
@@ -2767,6 +2778,15 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
       if (x > 0) x -= half; if (x < -half) x += half; t.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`; }
     requestAnimationFrame(tick); };
   x = -half / 2; requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* How We Work: the two cards fade up, one after the other, when the section comes into view */
+(function(){
+  if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cards = document.querySelectorAll('#science .two article'); if (!cards.length) return;
+  gsap.from(cards, {opacity: 0, y: 40, duration: 1, ease: 'power3.out', stagger: .14,
+    scrollTrigger: {trigger: '#science .two', start: 'top 85%', once: true}});
 })();
 </script>
 </body></html>
