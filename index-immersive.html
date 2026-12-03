@@ -1601,7 +1601,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
       <figure class="tc-f" data-x="63" data-w="14" data-y="1.3" data-s="0.82"><span class="tc-fr"><img src="assets/hair-exam.jpg" alt="Dermatologist examining a patient's scalp" loading="eager" decoding="async" style="object-position:50% 22%"></span><figcaption class="tc-cap">Hair and Scalp</figcaption></figure>
       <figure class="tc-f" data-x="4" data-w="15" data-y="1.62" data-s="1.12"><span class="tc-fr"><img src="assets/acne.webp" alt="Woman in soft daylight with mild acne on her cheek" loading="eager" decoding="async" style="object-position:60% 40%"></span><figcaption class="tc-cap">Acne</figcaption></figure>
       <figure class="tc-f" data-x="80" data-w="15" data-y="1.58" data-s="0.95"><span class="tc-fr tc-blank"><a class="tc-all" href="#therapy"><span class="tc-all-n">12 areas</span><span class="tc-all-t">All Therapy Areas</span></a></span><figcaption class="tc-cap" aria-hidden="true">&nbsp;</figcaption></figure>
-      <figure class="tc-f" data-x="30" data-w="16" data-y="2.35" data-s="1.15"><span class="tc-fr"><img src="assets/dermsplit.jpg" alt="Dermatologist in consultation with a patient" loading="eager" decoding="async" style="object-position:50% 35%"></span><figcaption class="tc-cap">Psoriasis</figcaption></figure>
+      <figure class="tc-f" data-x="30" data-w="16" data-y="2.35" data-s="1.15" data-straight="1"><span class="tc-fr"><img src="assets/dermsplit.jpg" alt="Dermatologist in consultation with a patient" loading="eager" decoding="async" style="object-position:50% 35%"></span><figcaption class="tc-cap">Psoriasis</figcaption></figure>
     </div>
     <div class="wrap tc-copy">
       <h2 class="tc-h" id="tcH">Every concern deserves <em>the right care.</em> From acne to ageing skin, we build every therapy around what dermatologists see in practice.</h2>
@@ -2533,8 +2533,11 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
       const slot = order.indexOf(i), t = io(cl((pr.p - .42 - .025 * i) / .4));   /* photos only start once the statement is written */
       const w0 = +f.dataset.w * vw * (phone ? 2.3 : 1), x0 = Math.min(+f.dataset.x * vw * (phone ? .9 : 1), W - w0), y0 = +f.dataset.y * H;
       /* on the way up each photo also rises a little faster or slower than the others, then all meet in the row */
-      const drift = (1 - t) * t * H * (+f.dataset.s - 1) * 1.6;
-      const w = mix(w0, sw, t), x = mix(x0, L + slot * (sw + gap), t), y = mix(y0, top, t) - drift;
+      /* a photo marked data-straight rises straight up into its slot (no sideways travel, no drift) */
+      const straight = f.dataset.straight === '1', xEnd = L + slot * (sw + gap);
+      const drift = straight ? 0 : (1 - t) * t * H * (+f.dataset.s - 1) * 1.6;
+      const xs = straight ? xEnd + (sw - w0) / 2 : x0;
+      const w = mix(w0, sw, t), x = straight ? xEnd + (sw - w) / 2 : mix(xs, xEnd, t), y = mix(y0, top, t) - drift;
       f.style.width = w.toFixed(1) + 'px'; f.style.left = '0px';
       f.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
       const im = f.querySelector('img'); if (im) im.style.transform = `translate3d(0,${((1 - t) * 8).toFixed(2)}%,0)`;
