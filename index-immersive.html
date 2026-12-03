@@ -1271,6 +1271,8 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 .card.feature .tx .link svg{fill:currentColor}
 .card.feature:hover .tx .link svg{transform:translateX(4px)}
 .fx-mark{fill:rgba(255,255,255,.55)!important}
+/* Thoughtful Care. Every Day.: soft blush page tone with light grey product tiles (colours after the reference) */
+#brands .pack .ph{background:#f5f5f5!important;border:0!important;border-radius:12px!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1721,7 +1723,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 <section class="brands band" id="brands">
   <div class="wrap">
     <div class="rail-head">
-      <div><p class="eyebrow">Dermocosmetics</p><h2 class="h2" style="margin-top:14px">Thoughtful Care. <em>Every Day.</em></h2></div>
+      <div><h2 class="h2">Thoughtful Care. <em>Every Day.</em></h2></div>
       <div class="arrows"><button type="button" data-rail="br" data-d="-1" aria-label="Previous"><svg viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Prev</button><button type="button" data-rail="br" data-d="1" aria-label="Next">Next<svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></div>
     </div>
     <div class="rail" id="rail-br">
@@ -2745,7 +2747,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   if (!window.gsap || !window.ScrollTrigger) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const WARM = '#f8f5ef', WHITE = '#ffffff', INK = '#1d1d1d';
-  const tones = [['derm', WARM], ['therapy', WARM], ['science', WHITE], ['insights', WHITE], ['brands', WARM],
+  const tones = [['derm', WARM], ['therapy', WARM], ['science', WHITE], ['insights', WHITE], ['brands', '#ffeeef'],
                  ['work', WHITE], ['xo', WARM]];
   const body = document.body;
   body.style.backgroundColor = WHITE;
