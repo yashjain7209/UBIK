@@ -1305,6 +1305,10 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 .legal a{color:#9d9d9d;text-decoration:none}.legal a:hover{color:#fff}
 @media (max-width:1000px){.cols{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}}
 @media (max-width:640px){.news .row{flex-direction:row;gap:0;height:58px;padding-left:20px}.news button{padding:0 18px}.news label,.news .msg{padding-left:4px}}
+/* Beyond India: the text column is centred */
+#global .grid{grid-template-columns:1fr;justify-items:center}
+#global .grid > div:first-child{text-align:center;max-width:760px}
+#global .grid > div:first-child .lead{margin-inline:auto}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1774,7 +1778,6 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 <section class="glob on-dark band" id="global">
   <div class="wrap grid">
     <div><p class="eyebrow">Beyond India</p><h2 class="h2" style="margin-top:14px">Made in India. <em>Trusted Abroad.</em></h2><p class="lead" style="margin-top:22px">Delivering value beyond India, UBIK exports and registers its products in markets around the world. The confirmed country list will appear here.</p><div style="margin-top:32px"><a class="btn-brk" href="#global"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Global Presence<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div></div>
-    <div class="ph"><img src="assets/global.jpg" alt="Container port with ships being loaded"></div>
   </div>
 </section>
 <!-- 12 Outro: photos drift around one statement -->
