@@ -1050,7 +1050,7 @@ html.logo-wait .hdr .logo{opacity:0}
 /* Story flow: sections after the opening sit on one shared background that eases between tones */
 #derm,#therapy,#science,#insights,#brands,#work,#xo{background:transparent!important;border-top:0!important}
 /* the one dark chapter melts in and out of its neighbours instead of starting on a hard edge */
-#global{background:var(--ink)!important;border-radius:clamp(20px,1.8vw,32px);overflow:hidden;margin-inline:clamp(12px,1.6vw,32px);border-top:0!important;padding-block:clamp(110px,14vh,160px)!important}
+#global{background:var(--ink)!important;border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0;overflow:hidden;border-top:0!important;padding-block:clamp(110px,14vh,160px)!important}
 .tc{background:transparent!important}
 body{transition:none}
 /* one heading entrance for every chapter: words rise out of a mask */
@@ -1282,7 +1282,44 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 .ef-w{display:inline-block;transform-origin:0 100%;will-change:transform}
 .ef-u{position:absolute;left:0;right:.25em;bottom:-.04em;height:3px;background:var(--red);border-radius:2px;transform-origin:0 50%;transform:scaleX(0)}
 /* Beyond India card: comfortable inner margins on phones */
-@media (max-width:760px){#global .wrap{padding-left:22px;padding-right:22px}}
+/* Beyond India: an animated map tours from Rajkot to the markets abroad */
+#global .grid{align-items:center}
+.gmap{position:relative;aspect-ratio:5/4;border-radius:14px;overflow:hidden;background:#fde8ee;isolation:isolate}
+.gmap-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gmap-land{fill:var(--red)}
+.gmap-route{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:3 5;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.75}
+.gmap-dots circle{fill:#fff;stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.gmap-dots circle.home{fill:var(--ink)}
+.gmap-lab{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;color:var(--ink)}
+.gmap-lab i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 6px rgba(29,29,29,.16)}
+.gmap-lab span{position:absolute;left:18px;top:-.62em;font-size:clamp(20px,2.1vw,32px);line-height:1.12;font-weight:700;letter-spacing:-.02em;white-space:pre}
+.gmap-btn{position:absolute;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.gmap-btn svg{width:15px;height:15px;fill:var(--ink)}
+.gmap-btn .pl{display:none}.gmap-btn.paused .pl{display:block}.gmap-btn.paused .pa{display:none}
+@media (max-width:1000px){.gmap{aspect-ratio:1/1;margin-top:8px}}
+/* Footer, cleaned up: calmer hairlines, a single-line pill subscribe field, quieter link columns */
+.ftr .inner{padding-top:clamp(88px,10vw,136px)}
+.news{align-items:center;gap:clamp(32px,6vw,96px);padding-bottom:clamp(56px,6vw,80px);border-bottom:1px solid rgba(255,255,255,.1)}
+.news h2{font-size:clamp(34px,4vw,56px);letter-spacing:-.03em}
+.news .row{position:relative;display:flex;align-items:center;height:64px;padding:6px 6px 6px 24px;border:1px solid rgba(255,255,255,.22);border-radius:999px;transition:border-color .3s ease;background:rgba(255,255,255,.03)}
+.news .row:focus-within{border-color:rgba(255,255,255,.6)}
+.news input[type=email]{height:100%;border:0;padding:0;background:transparent;font-size:16px;outline:none}
+.news button{height:100%;padding:0 26px;border-radius:999px;background:var(--red);color:#fff;font-size:12.5px;transition:background .25s ease}
+.news button:hover{background:#d4114a}
+.news label{font-size:13.5px;color:#9d9d9d;padding-left:24px}
+.news .msg{padding-left:24px}
+.cols{grid-template-columns:1.6fr repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,48px);padding-block:clamp(56px,6vw,80px)}
+.cols h4{margin-bottom:20px;font-size:11.5px;letter-spacing:.18em;color:#7d7d7d;font-weight:700}
+.cols ul{gap:12px}
+.cols a{font-size:15px;color:#d6d6d6;transition:color .2s ease}
+.cols a:hover{color:#fff;text-decoration:none}
+.cols .safety a{font-weight:500;color:#d6d6d6}.cols .safety a:hover{color:#fff}
+.cols .logo img{width:132px}
+.cols .about{margin-top:22px;font-size:14.5px;line-height:1.65;color:#9d9d9d;max-width:32ch}
+.legal{border-top:1px solid rgba(255,255,255,.1);padding-top:28px;font-size:12.5px;color:#7d7d7d;align-items:center}
+.legal a{color:#9d9d9d;text-decoration:none}.legal a:hover{color:#fff}
+@media (max-width:1000px){.cols{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}}
+@media (max-width:640px){.news .row{flex-direction:row;gap:0;height:58px;padding-left:20px}.news button{padding:0 18px}.news label,.news .msg{padding-left:4px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1752,7 +1789,11 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 <section class="glob on-dark band" id="global">
   <div class="wrap grid">
     <div><p class="eyebrow">Beyond India</p><h2 class="h2" style="margin-top:14px">Made in India. <em>Trusted Abroad.</em></h2><p class="lead" style="margin-top:22px">Delivering value beyond India, UBIK exports and registers its products in markets around the world. The confirmed country list will appear here.</p><div style="margin-top:32px"><a class="btn-brk" href="#global"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Global Presence<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div></div>
-    <div class="ph"><img src="assets/global.jpg" alt="Container port with ships being loaded"></div>
+    <div class="gmap" id="gmap" role="img" aria-label="Map moving from Rajkot, India, to UBIK's markets abroad">
+      <svg class="gmap-svg" viewBox="1180 700 420 336" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="gmap-land"/><path class="gmap-route"/><g class="gmap-dots"></g></svg>
+      <div class="gmap-lab" aria-hidden="true"><i></i><span></span></div>
+      <button class="gmap-btn" type="button" aria-label="Pause map animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pa" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="pl" d="M5 3l8 5-8 5z"/></svg></button>
+    </div>
   </div>
 </section>
 <!-- 12 Outro: photos drift around one statement -->
@@ -2123,11 +2164,61 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     gsap.ticker.add(tick);
     return () => { st.kill(); gsap.ticker.remove(tick); r.style.scrollSnapType = ''; };
   });
-  /* Global: the photo opens from the left edge, then drifts slowly */
+  /* Global: the map tours from Rajkot to each market, panning out and back in like a camera */
   (function(){
-    const ph = $('.glob .ph'), im = ph && ph.querySelector('img'); if (!ph || !im) return;
-    gsap.fromTo(ph, {clipPath: 'inset(0% 100% 0% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'power3.inOut', scrollTrigger: {trigger: ph, start: 'top 78%'}});
-    gsap.fromTo(im, {scale: 1.18, xPercent: -3}, {scale: 1.05, xPercent: 3, ease: 'none', scrollTrigger: {trigger: ph, start: 'top bottom', end: 'bottom top', scrub: true}});
+    const box = $('#gmap'); if (!box) return;
+    const svg = box.querySelector('svg'), land = box.querySelector('.gmap-land'), route = box.querySelector('.gmap-route'),
+      dots = box.querySelector('.gmap-dots'), lab = box.querySelector('.gmap-lab'), txt = lab.querySelector('span'), btn = box.querySelector('.gmap-btn');
+    /* x,y on the 2000-wide Mercator map in assets/world-land.svg. Markets are placeholders until the confirmed list arrives */
+    const S = [
+      {n:'Rajkot,\nIndia', p:[1393.3,811.5], w:300, home:1},
+      {n:'Kathmandu,\nNepal', p:[1474,778.2], w:320},
+      {n:'Colombo,\nSri Lanka', p:[1443.7,900], w:320},
+      {n:'Dubai,\nUAE', p:[1307.1,793.9], w:340},
+      {n:'Nairobi,\nKenya', p:[1204.6,945.8], w:380},
+      {n:'Yangon,\nMyanmar', p:[1534.2,843.7], w:340},
+      {n:'Manila,\nPhilippines', p:[1672.1,856.6], w:380}
+    ];
+    const home = S[0].p;
+    S.forEach(s => { const c = document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('cx', s.p[0]); c.setAttribute('cy', s.p[1]); c.setAttribute('r', s.home ? 2.6 : 2); if (s.home) c.classList.add('home'); dots.appendChild(c); });
+    fetch('assets/world-land.svg').then(r => r.text()).then(t => { const m = t.match(/ d="([^"]+)"/); if (m) land.setAttribute('d', m[1]); }).catch(() => {});
+    const v = {x: S[0].p[0], y: S[0].p[1], w: 900};
+    let cur = S[0];
+    const ratio = () => box.clientHeight / Math.max(1, box.clientWidth);
+    const draw = () => {
+      const h = v.w * ratio();
+      /* keep the place a little left of and below centre so the label has room */
+      const x0 = v.x - v.w * .4, y0 = v.y - h * .52;
+      svg.setAttribute('viewBox', x0 + ' ' + y0 + ' ' + v.w + ' ' + h);
+      const k = box.clientWidth / v.w;
+      lab.style.left = ((cur.p[0] - x0) * k) + 'px'; lab.style.top = ((cur.p[1] - y0) * k) + 'px';
+    };
+    const arc = (a, b) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - Math.hypot(b[0] - a[0], b[1] - a[1]) * .28; return 'M' + a + 'Q' + mx + ',' + my + ' ' + b; };
+    const tl = gsap.timeline({paused: true, repeat: -1, onUpdate: draw});
+    S.concat([S[0]]).forEach((s, i, all) => {
+      if (i === 0) {
+        tl.call(() => { cur = s; txt.textContent = s.n; route.setAttribute('d', ''); })
+          .fromTo(v, {w: 900}, {x: s.p[0], y: s.p[1], w: s.w, duration: 2.2, ease: 'power3.inOut'})
+          .fromTo(lab, {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: .6, ease: 'power2.out'}, '-=.5');
+      } else {
+        const prev = all[i - 1];
+        tl.to({}, {duration: 2.4})
+          .to(lab, {opacity: 0, y: -8, duration: .4, ease: 'power2.in'})
+          .call(() => { cur = s; txt.textContent = s.n; route.setAttribute('d', s.home ? '' : arc(home, s.p)); })
+          .to(v, {keyframes: {w: [prev.w, Math.max(prev.w, s.w) * 1.9, s.w], easeEach: 'sine.inOut'}, duration: 2.4, ease: 'power2.inOut'}, '<')
+          .to(v, {x: s.p[0], y: s.p[1], duration: 2.4, ease: 'power3.inOut'}, '<')
+          .fromTo(route, {strokeDashoffset: 0, opacity: 0}, {opacity: .75, duration: .8}, '<1')
+          .fromTo(lab, {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: .6, ease: 'power2.out'}, '-=.5');
+      }
+    });
+    let paused = false, inView = false;
+    const sync = () => { (inView && !paused) ? tl.play() : tl.pause(); };
+    new IntersectionObserver(es => { inView = es[0].isIntersecting; sync(); }, {threshold: .15}).observe(box);
+    btn.addEventListener('click', () => { paused = !paused; btn.classList.toggle('paused', paused); btn.setAttribute('aria-label', paused ? 'Play map animation' : 'Pause map animation'); sync(); });
+    addEventListener('resize', draw);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { paused = true; btn.classList.add('paused'); tl.progress(.12).pause(); }
+    gsap.fromTo(box, {clipPath: 'inset(100% 0% 0% 0% round 14px)'}, {clipPath: 'inset(0% 0% 0% 0% round 14px)', duration: 1.2, ease: 'expo.out', scrollTrigger: {trigger: box, start: 'top 82%', once: true}});
+    draw();
   })();
 
   /* 07 Film grows to full width */
