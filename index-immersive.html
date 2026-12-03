@@ -1243,11 +1243,12 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 .card.feature .k{color:var(--red)!important}
 .card.feature h3{color:var(--ink)}
 .card.feature p{color:#4a4545!important}
-.fx-mark{position:absolute;right:-8%;bottom:-10%;width:62%;max-width:300px;height:auto;z-index:-1;pointer-events:none;
+.fx-mark{position:absolute;right:clamp(20px,2.4vw,36px);bottom:clamp(20px,2.4vw,36px);width:42%;max-width:200px;height:auto;z-index:-1;pointer-events:none;
   fill:rgba(255,255,255,.62);filter:drop-shadow(0 10px 30px rgba(237,22,81,.12));
   transform-box:fill-box;transform-origin:50% 50%}   /* static */
 @keyframes fxSpin{to{rotate:360deg}}
 @media (prefers-reduced-motion:reduce){.fx-mark{animation:none}}
+@media (max-width:1000px){.fx-mark{width:22%;max-width:96px;right:18px;bottom:18px}}
 /* Skin Insights: same 14px rounded containers as the rest of the page; the feature card is one rounded panel */
 #insights .card .ph{border-radius:14px!important;overflow:hidden}
 #insights .card.feature{border-radius:14px!important;overflow:hidden}
