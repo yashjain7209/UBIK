@@ -1282,21 +1282,6 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 .ef-w{display:inline-block;transform-origin:0 100%;will-change:transform}
 .ef-u{position:absolute;left:0;right:.25em;bottom:-.04em;height:3px;background:var(--red);border-radius:2px;transform-origin:0 50%;transform:scaleX(0)}
 /* Beyond India card: comfortable inner margins on phones */
-/* Beyond India: an animated map tours from Rajkot to the markets abroad */
-#global .grid{align-items:center}
-.gmap{position:relative;aspect-ratio:5/4;border-radius:14px;overflow:hidden;background:#fde8ee;isolation:isolate}
-.gmap-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.gmap-land{fill:var(--red)}
-.gmap-route{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:3 5;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.75}
-.gmap-dots circle{fill:#fff;stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
-.gmap-dots circle.home{fill:var(--ink)}
-.gmap-lab{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;color:var(--ink)}
-.gmap-lab i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 6px rgba(29,29,29,.16)}
-.gmap-lab span{position:absolute;right:16px;top:10px;text-align:right;font-size:clamp(17px,1.6vw,24px);line-height:1.12;font-weight:700;letter-spacing:-.02em;white-space:pre}
-.gmap-btn{position:absolute;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12)}
-.gmap-btn svg{width:15px;height:15px;fill:var(--ink)}
-.gmap-btn .pl{display:none}.gmap-btn.paused .pl{display:block}.gmap-btn.paused .pa{display:none}
-@media (max-width:1000px){.gmap{aspect-ratio:1/1;margin-top:8px}}
 /* Footer, cleaned up: calmer hairlines, a single-line pill subscribe field, quieter link columns */
 .ftr .inner{padding-top:clamp(88px,10vw,136px)}
 .news{align-items:center;gap:clamp(32px,6vw,96px);padding-bottom:clamp(56px,6vw,80px);border-bottom:1px solid rgba(255,255,255,.1)}
@@ -1789,10 +1774,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 <section class="glob on-dark band" id="global">
   <div class="wrap grid">
     <div><p class="eyebrow">Beyond India</p><h2 class="h2" style="margin-top:14px">Made in India. <em>Trusted Abroad.</em></h2><p class="lead" style="margin-top:22px">Delivering value beyond India, UBIK exports and registers its products in markets around the world. The confirmed country list will appear here.</p><div style="margin-top:32px"><a class="btn-brk" href="#global"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Global Presence<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div></div>
-    <div class="gmap" id="gmap" role="img" aria-label="Map of routes from Rajkot, India, to UBIK's markets abroad">
-      <svg class="gmap-svg" viewBox="1180 700 420 336" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="gmap-land"/><path class="gmap-route"/><g class="gmap-dots"></g></svg>
-      <div class="gmap-lab" aria-hidden="true"><i></i><span></span></div>
-    </div>
+    <div class="ph"><img src="assets/global.jpg" alt="Container port with ships being loaded"></div>
   </div>
 </section>
 <!-- 12 Outro: photos drift around one statement -->
@@ -2163,41 +2145,11 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     gsap.ticker.add(tick);
     return () => { st.kill(); gsap.ticker.remove(tick); r.style.scrollSnapType = ''; };
   });
-  /* Global: a still map of routes from Rajkot to each market */
+  /* Global: the photo opens from the left edge, then drifts slowly */
   (function(){
-    const box = $('#gmap'); if (!box) return;
-    const svg = box.querySelector('svg'), land = box.querySelector('.gmap-land'), route = box.querySelector('.gmap-route'),
-      dots = box.querySelector('.gmap-dots'), lab = box.querySelector('.gmap-lab'), txt = lab.querySelector('span');
-    /* x,y on the 2000-wide Mercator map in assets/world-land.svg. Markets are placeholders until the confirmed list arrives */
-    const S = [
-      {n:'Rajkot,\nIndia', p:[1393.3,811.5], w:300, home:1},
-      {n:'Kathmandu,\nNepal', p:[1474,778.2], w:320},
-      {n:'Colombo,\nSri Lanka', p:[1443.7,900], w:320},
-      {n:'Dubai,\nUAE', p:[1307.1,793.9], w:340},
-      {n:'Nairobi,\nKenya', p:[1204.6,945.8], w:380},
-      {n:'Yangon,\nMyanmar', p:[1534.2,843.7], w:340},
-      {n:'Manila,\nPhilippines', p:[1672.1,856.6], w:380}
-    ];
-    const home = S[0].p;
-    S.forEach(s => { const c = document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('cx', s.p[0]); c.setAttribute('cy', s.p[1]); c.setAttribute('r', s.home ? 2.6 : 2); if (s.home) c.classList.add('home'); dots.appendChild(c); });
-    fetch('assets/world-land.svg').then(r => r.text()).then(t => { const m = t.match(/ d="([^"]+)"/); if (m) land.setAttribute('d', m[1]); }).catch(() => {});
-    const v = {x: S[0].p[0], y: S[0].p[1], w: 900};
-    let cur = S[0];
-    const ratio = () => box.clientHeight / Math.max(1, box.clientWidth);
-    const draw = () => {
-      const h = v.w * ratio();
-      /* centre the view on v */
-      const x0 = v.x - v.w * .5, y0 = v.y - h * .5;
-      svg.setAttribute('viewBox', x0 + ' ' + y0 + ' ' + v.w + ' ' + h);
-      const k = box.clientWidth / v.w;
-      lab.style.left = ((cur.p[0] - x0) * k) + 'px'; lab.style.top = ((cur.p[1] - y0) * k) + 'px';
-    };
-    const arc = (a, b) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - Math.hypot(b[0] - a[0], b[1] - a[1]) * .28; return 'M' + a + 'Q' + mx + ',' + my + ' ' + b; };
-    /* still map: wide view over Rajkot and every market, with a dotted route to each */
-    v.x = 1450; v.y = 840; v.w = 640;
-    txt.textContent = S[0].n;
-    route.setAttribute('d', S.slice(1).map(m => arc(home, m.p)).join(''));
-    draw();
+    const ph = $('.glob .ph'), im = ph && ph.querySelector('img'); if (!ph || !im) return;
+    gsap.fromTo(ph, {clipPath: 'inset(0% 100% 0% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'power3.inOut', scrollTrigger: {trigger: ph, start: 'top 78%'}});
+    gsap.fromTo(im, {scale: 1.18, xPercent: -3}, {scale: 1.05, xPercent: 3, ease: 'none', scrollTrigger: {trigger: ph, start: 'top bottom', end: 'bottom top', scrub: true}});
   })();
 
   /* 07 Film grows to full width */
