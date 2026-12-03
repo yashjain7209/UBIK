@@ -2740,7 +2740,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
    keyboard and reduced-motion users keep normal scrolling. */
 (function(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(pointer: fine)').matches) return;
-  let stops = [], busy = false, lastWheel = 0, quietNeeded = false;
+  let stops = [], busy = false, lastWheel = 0, quietNeeded = false, goal = null, started = 0;
   const vh = () => innerHeight;
   const docTop = el => el.getBoundingClientRect().top + scrollY;
   const build = () => {
@@ -2758,16 +2758,17 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     /* a stop just short of the next one would rest half way into an overlap: keep the later (section) stop */
     stops = stops.filter((v, i, a) => i === 0 || i === a.length - 1 || a[i + 1] - v > vh() * .55);
   };
-  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const ease = t => 1 - Math.pow(1 - t, 4);   /* responds instantly and settles softly (no slow start) */
   const go = dir => {
     const L = window.__lenis; if (!L || !stops.length) return false;
-    const y = L.animatedScroll != null ? L.animatedScroll : scrollY;
+    /* a flick during a glide continues from where that glide is heading, so quick flicks chain without waiting */
+    const y = busy && goal != null ? goal : (L.animatedScroll != null ? L.animatedScroll : scrollY);
     const target = dir > 0 ? stops.find(v => v > y + 4) : [...stops].reverse().find(v => v < y - 4);
     if (target == null) return false;
-    const dist = Math.abs(target - y) / vh();
-    busy = true;
-    L.scrollTo(target, {duration: Math.min(1.6, Math.max(.9, .75 + dist * .4)), easing: ease, lock: true, force: true,
-      onComplete: () => { busy = false; quietNeeded = true; }});
+    const dist = Math.abs(target - (L.animatedScroll != null ? L.animatedScroll : scrollY)) / vh();
+    busy = true; goal = target; started = performance.now();
+    L.scrollTo(target, {duration: Math.min(1.05, Math.max(.6, .55 + dist * .22)), easing: ease, force: true,
+      onComplete: () => { busy = false; goal = null; quietNeeded = true; }});
     return true;
   };
   addEventListener('wheel', e => {
@@ -2777,8 +2778,10 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     if (sideways && sideways.scrollWidth > sideways.clientWidth && Math.abs(e.deltaX) > 0) return;
     e.preventDefault(); e.stopImmediatePropagation();
     const now = performance.now(), gap = now - lastWheel; lastWheel = now;
-    if (busy) return;
-    if (quietNeeded && gap < 180) return;          /* still the same gesture (momentum tail) */
+    /* same gesture (trackpad momentum, or wheel events of one flick) is absorbed; a fresh flick, recognised by a short
+       pause in the input, steps again immediately, even mid-glide */
+    if (busy && (gap < 90 || now - started < 160)) return;
+    if (!busy && quietNeeded && gap < 90) return;
     quietNeeded = false;
     if (Math.abs(e.deltaY) < 3) return;
     go(Math.sign(e.deltaY));
