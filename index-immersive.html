@@ -1050,7 +1050,7 @@ html.logo-wait .hdr .logo{opacity:0}
 /* Story flow: sections after the opening sit on one shared background that eases between tones */
 #derm,#therapy,#science,#insights,#brands,#work,#xo{background:transparent!important;border-top:0!important}
 /* the one dark chapter melts in and out of its neighbours instead of starting on a hard edge */
-#global{background:var(--ink)!important;border-radius:clamp(24px,3vw,44px);overflow:hidden;border-top:0!important;padding-block:clamp(110px,14vh,160px)!important}
+#global{background:var(--ink)!important;border-radius:clamp(20px,1.8vw,32px);overflow:hidden;margin-inline:clamp(12px,1.6vw,32px);border-top:0!important;padding-block:clamp(110px,14vh,160px)!important}
 .tc{background:transparent!important}
 body{transition:none}
 /* one heading entrance for every chapter: words rise out of a mask */
@@ -1277,6 +1277,12 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 #brands .pack{gap:0!important}
 #brands .pack h3{margin:16px 0 0;padding:0 2px;font-size:17px;font-weight:600;line-height:1.25}
 #brands .pack span{display:block;margin-top:4px;padding:0 2px;font-size:14px;line-height:1.4;color:var(--grey-2)}
+/* Evidence First headline masks and the pink rule under "Quality Always." */
+.ef-m{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.ef-w{display:inline-block;transform-origin:0 100%;will-change:transform}
+.ef-u{position:absolute;left:0;right:.25em;bottom:-.04em;height:3px;background:var(--red);border-radius:2px;transform-origin:0 50%;transform:scaleX(0)}
+/* Beyond India card: comfortable inner margins on phones */
+@media (max-width:760px){#global .wrap{padding-left:22px;padding-right:22px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2748,7 +2754,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   });
   if (reduce) return;
   /* shared heading entrance */
-  const heads = [...document.querySelectorAll('#science .h2, #insights .h2, #brands .h2, #global .h2, #work .h2')];
+  const heads = [...document.querySelectorAll('#insights .h2, #brands .h2, #global .h2, #work .h2')];
   heads.forEach(h => {
     const walk = n => [...n.childNodes].forEach(c => {
       if (c.nodeType === 3) { const f = document.createDocumentFragment();
@@ -2835,6 +2841,29 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
       .to(ph, {clipPath: 'inset(0% 0% 0% 0% round 14px)', duration: 1.1, ease: 'expo.out'}, 0)
       .to(parts, {y: 0, opacity: 1, duration: .8, ease: 'power3.out', stagger: .08}, .1);
   });
+})();
+</script>
+<script>
+/* Evidence First. Quality Always. — a headline entrance that is clearly seen: each word rises out of its own mask,
+   "Evidence First." first, then "Quality Always." follows in pink while a thin pink rule draws under it. Replays each
+   time you scroll back up to it. */
+(function(){
+  const h = document.querySelector('#science .h2'); if (!h || !window.gsap || !window.ScrollTrigger) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const wrap = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) { const f = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.appendChild(document.createTextNode(' ')); return; }
+        const m = document.createElement('span'); m.className = 'ef-m'; const i = document.createElement('span'); i.className = 'ef-w'; i.textContent = w; m.appendChild(i); f.appendChild(m); });
+      c.replaceWith(f); } else if (c.nodeType === 1 && !c.classList.contains('ef-m')) wrap(c); });
+  wrap(h);
+  const em = h.querySelector('em'), first = [...h.querySelectorAll('.ef-w')].filter(w => !em || !em.contains(w)),
+        second = em ? [...em.querySelectorAll('.ef-w')] : [];
+  if (em) { em.style.position = 'relative'; const u = document.createElement('span'); u.className = 'ef-u'; u.setAttribute('aria-hidden', 'true'); em.appendChild(u); }
+  const u = h.querySelector('.ef-u');
+  gsap.timeline({scrollTrigger: {trigger: h, start: 'top 82%', end: 'bottom top', toggleActions: 'play none none reset'}})
+    .from(first, {yPercent: 120, rotate: 4, duration: 1.1, ease: 'expo.out', stagger: .09}, 0)
+    .from(second, {yPercent: 120, rotate: 4, duration: 1.1, ease: 'expo.out', stagger: .09}, .35)
+    .fromTo(u, {scaleX: 0}, {scaleX: 1, duration: 1, ease: 'expo.inOut'}, .75);
 })();
 </script>
 </body></html>
