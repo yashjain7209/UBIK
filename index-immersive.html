@@ -1050,7 +1050,7 @@ html.logo-wait .hdr .logo{opacity:0}
 /* Story flow: sections after the opening sit on one shared background that eases between tones */
 #derm,#therapy,#science,#insights,#brands,#work,#xo{background:transparent!important;border-top:0!important}
 /* the one dark chapter melts in and out of its neighbours instead of starting on a hard edge */
-#global{background:var(--ink)!important;border-top:0!important;padding-block:clamp(110px,14vh,160px)!important}
+#global{background:var(--ink)!important;border-radius:clamp(24px,3vw,44px);overflow:hidden;border-top:0!important;padding-block:clamp(110px,14vh,160px)!important}
 .tc{background:transparent!important}
 body{transition:none}
 /* one heading entrance for every chapter: words rise out of a mask */
@@ -1223,9 +1223,6 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 .card.feature .tx h3{margin:14px 0 0;max-width:none;text-wrap:pretty}
 .card.feature .tx p{margin:16px 0 0;max-width:none;line-height:1.6}
 .card.feature .tx .link{margin-top:auto;padding-top:24px}
-/* How We Work: the cover that slides away to uncover each photo (page colour, composited transform) */
-#science .two .ph{position:relative;border-radius:14px;overflow:hidden;isolation:isolate}   /* same 14px corners as the photos in the other sections */
-.hw-cv{position:absolute;inset:-1px;z-index:2;background:#fff;pointer-events:none;will-change:transform;transform:scaleY(0)}
 /* How We Work, one screen: wide, compact photos (height tied to the screen), then the card title set large like a
    heading with a small pink index, the body and the button directly under it, so the whole section reads in one view */
 #science{counter-reset:hw}
@@ -2842,31 +2839,19 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 })();
 </script>
 <script>
-/* How We Work entrance: the two photos arrive from opposite directions. The first is uncovered from the top, the
-   second from the bottom, by a page-coloured cover that slides away, while the picture inside glides the other way and
-   settles, and the frame drifts in from its own side. Everything moves with transforms only (no clip-path repaints),
-   on long, soft easing, so it stays smooth. Labels lead, text and buttons follow. Plays each time you land on the
-   section (from above or below) and resets once you have left it. */
+/* How We Work entrance, in the same language as Beyond the Clinic above it: each photo opens upward from the bottom
+   like a curtain while the card's title, text and button rise in one after another; the second card follows a beat
+   later. Plays once, as the cards arrive. (The heading uses the page-wide masked word rise.) */
 (function(){
   if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const row = document.querySelector('#science .two'), cards = row ? [...row.querySelectorAll('article')] : []; if (!cards.length) return;
-  /* the covers always match the page colour, which eases between chapters right as this section arrives */
-  const tint = () => { const bg = getComputedStyle(document.body).backgroundColor; row.querySelectorAll('.hw-cv').forEach(v => v.style.backgroundColor = bg); };
-  const tl = gsap.timeline({paused: true, onUpdate: tint, onStart: tint, scrollTrigger: {trigger: row, start: 'top 62%', end: 'bottom 25%',
-    toggleActions: 'restart reset restart reset', onEnter: tint, onEnterBack: tint}});
+  const cards = [...document.querySelectorAll('#science .two article')]; if (!cards.length) return;
   cards.forEach((c, i) => {
-    const fromTop = i % 2 === 0, lab = c.querySelector('.lab'), ph = c.querySelector('.ph'), im = ph && ph.querySelector('img'),
-          rest = c.querySelectorAll('p, .btn-brk'), at = i * .22;
-    if (!ph) return;
-    let cv = ph.querySelector('.hw-cv'); if (!cv) { cv = document.createElement('span'); cv.className = 'hw-cv'; cv.setAttribute('aria-hidden', 'true'); ph.appendChild(cv); }
-    gsap.set(cv, {transformOrigin: fromTop ? '50% 100%' : '50% 0%'});
-    tl.fromTo(lab, {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 1, ease: 'power2.out'}, at)
-      .fromTo(cv, {scaleY: 1}, {scaleY: 0, duration: 1.7, ease: 'power3.inOut'}, at + .05)
-      .fromTo(ph, {y: fromTop ? -48 : 48}, {y: 0, duration: 2, ease: 'power3.out'}, at + .05);
-    if (im) tl.fromTo(im, {translate: fromTop ? '0 -14%' : '0 14%'}, {translate: '0 0%', duration: 2.2, ease: 'power3.out'}, at + .05);
-    tl.fromTo(rest, {opacity: 0, y: 22}, {opacity: 1, y: 0, duration: 1.1, ease: 'power2.out', stagger: .12}, at + 1);
+    const ph = c.querySelector('.ph'), parts = c.querySelectorAll('.lab, p, .btn-brk');
+    gsap.set(parts, {y: 24, opacity: 0}); if (ph) gsap.set(ph, {clipPath: 'inset(100% 0% 0% 0% round 14px)'});
+    gsap.timeline({delay: i * .12, scrollTrigger: {trigger: c, start: 'top 82%', once: true}})
+      .to(ph, {clipPath: 'inset(0% 0% 0% 0% round 14px)', duration: 1.1, ease: 'expo.out'}, 0)
+      .to(parts, {y: 0, opacity: 1, duration: .8, ease: 'power3.out', stagger: .08}, .1);
   });
-  tl.timeScale(1.4);   /* the whole entrance plays about 40% quicker (photo fully open in ~1.2s) */
 })();
 </script>
 </body></html>
