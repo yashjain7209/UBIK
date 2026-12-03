@@ -1248,6 +1248,10 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   transform-box:fill-box;transform-origin:50% 50%;animation:fxSpin 60s linear infinite}   /* turns slowly, clockwise */
 @keyframes fxSpin{to{rotate:360deg}}
 @media (prefers-reduced-motion:reduce){.fx-mark{animation:none}}
+/* Skin Insights: same 14px rounded containers as the rest of the page; the feature card is one rounded panel */
+#insights .card .ph{border-radius:14px!important;overflow:hidden}
+#insights .card.feature{border-radius:14px!important;overflow:hidden}
+#insights .card.feature .ph{border-radius:0!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
