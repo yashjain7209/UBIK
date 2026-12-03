@@ -1059,7 +1059,7 @@ body{transition:none}
 /* Hero, framed: an announcement bar, then the film inside a rounded card on an ink frame; the nav sits in the
    card as a white bar; light, large headline with one pink word; flowing lines along the foot */
 :root{--annH:8px;--frm:16px}   /* announcement bar removed: --annH now only evens the frame (card top = 16px) */
-.xh-frame .xh-pin{background:#fde8ee}
+.xh-frame .xh-pin{background:#fff}
 .xh-ann{position:absolute;left:0;right:0;top:0;height:var(--annH);z-index:6;background:#fde8ee;display:flex;align-items:center;justify-content:center;padding:0 56px;color:var(--ink);font-size:clamp(12px,.95vw,14px);font-weight:500;transition:height .4s ease,opacity .3s ease}
 .xh-ann p{margin:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .xh-ann a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:600}
@@ -1154,7 +1154,7 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 .hdr:not(.solid):not(.open){position:absolute!important}   /* the white nav box scrolls away with the hero */
 /* Who we are: carries the hero's blush pink in at the top and fades to white at the bottom */
 .xw{background:#fff!important}
-.xw-pin{background:linear-gradient(180deg,#fde8ee 0%,#fdf0f3 38%,#ffffff 100%)}
+.xw-pin{background:#fff}
 /* Section 3 on smaller screens: titles wrap inside their card, cards sized to the space below the logo band */
 @media (max-width:760px), (max-width:1180px) and (orientation:portrait){
   .xb-ct{font-size:clamp(18px,4.6vw,26px);white-space:normal;overflow-wrap:anywhere;max-width:100%}
@@ -2369,7 +2369,7 @@ body #therapy{padding-block:30vh!important;background:linear-gradient(180deg,rgb
     { const a = ss(cl(dRaw / (H * .45))), g = 1 - u2;          /* a: how much of Section 2 is covered; g: pinkness left */
       const tone = (r, gg, b) => `rgba(${Math.round(mix(255, r, g))},${Math.round(mix(255, gg, g))},${Math.round(mix(255, b, g))},${a.toFixed(3)})`;
       pin.style.backgroundColor = `rgba(255,255,255,${a.toFixed(3)})`;
-      pin.style.backgroundImage = `linear-gradient(180deg,${tone(253, 232, 238)} 0%,${tone(253, 240, 243)} 38%,${tone(255, 255, 255)} 100%)`; }
+      pin.style.backgroundImage = `linear-gradient(180deg,${tone(255, 255, 255)} 0%,${tone(255, 255, 255)} 38%,${tone(255, 255, 255)} 100%)`; }
     /* the column's soft pink comes in as the mark arrives; the mark's pink softens to the arrow's white as it grows */
     const c = u2, w3 = u3;
     colL.style.backgroundColor = c > 0 ? `rgba(248,238,240,${c.toFixed(3)})` : 'transparent';
