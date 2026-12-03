@@ -1190,6 +1190,10 @@ body #therapy{background:var(--ink)!important}
 .xv.static{height:auto!important}
 body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!important;
   border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0;box-shadow:0 -30px 60px -24px rgba(0,0,0,.45)}
+/* What we do: the row is cut cleanly at its left margin, so a card that has slid past never shows as a sliver */
+.xb-r{clip-path:inset(0 0 0 calc(clamp(32px,5vw,90px) - 6px))}
+@media (max-width:760px), (max-width:1180px) and (orientation:portrait){.xb-r{clip-path:inset(0 0 0 14px)}}
+@media (min-width:761px) and (max-width:1180px) and (orientation:portrait){.xb-r{clip-path:inset(0 0 0 34px)}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2403,6 +2407,13 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   const SPEED = 1.5;
   const pr = {p: 0};
   let act = 0;
+  /* the cards move one at a time: each card comes fully into view and holds there for a while before the next slides
+     in, so the row never rests half way with cards cut off at the edge */
+  const slideX = d => { const D = dist(); if (D <= 0) return 0;
+    const st = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : D, Dn = st * (cards.length - 1) || D;
+    const raw = cl((d - hold() - trans()) / D) * Dn;   /* ends with the last card at the left margin, whole */
+    const n = Math.floor(raw / st), r = (raw - n * st) / st, eased = ss(cl((r - .3) / .4));
+    return Math.min(Dn, (n + eased) * st); };
   const paint = () => {
     const d0 = pr.p * total(); paintLogo(d0);
     const d = d0 - LOGO(), t = cl((d - hold()) / trans()), e = ss(t);
@@ -2410,7 +2421,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 
     gsap.set(s1, {y: -innerHeight * .3 * e, opacity: cl(1 - t * 1.8)});
     /* as the promise rises away, the cards slide up into place; then they travel sideways with the scroll */
-    gsap.set(track, {opacity: cl(t * 1.8 - .5), y: innerHeight * .1 * (1 - e), x: -cl((d - hold() - trans()) / Math.max(1, dist())) * dist()});
+    gsap.set(track, {opacity: cl(t * 1.8 - .5), y: innerHeight * .1 * (1 - e), x: -slideX(d)});
     if (media) gsap.set(media, {filter: `blur(${(22 * (1 - e)).toFixed(2)}px)`, scale: 1.06 - .06 * e});
     const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 1;
     const k = Math.min(cards.length - 1, Math.max(0, Math.round(Math.max(0, d - hold() - trans()) / step)));
