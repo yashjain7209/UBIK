@@ -1080,8 +1080,9 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 .xh-btn{--h:56px;display:inline-flex;align-items:center;height:var(--h);padding:0 34px;border-radius:0 calc(var(--h) * .5) 0 calc(var(--h) * .5);font:500 clamp(15px,1.15vw,19px)/1 var(--font);letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:background .3s ease,color .3s ease,border-color .3s ease}
 .xh-btn.fill{background:var(--red);color:#fff;border:1px solid var(--red)}
 .xh-btn.fill:hover{background:#d4114a;border-color:#d4114a}
-.xh-btn.line{background:transparent;color:#fff;border:1.5px solid #fff}
-.xh-btn.line:hover{background:#fff;color:var(--ink)}
+.xh-btn.line{background-color:transparent;background-image:linear-gradient(var(--red),var(--red));background-repeat:no-repeat;background-position:0 100%;background-size:100% 0%;color:#fff;border:1.5px solid #fff;
+  transition:background-size .55s cubic-bezier(.65,0,.35,1),border-color .3s ease .15s,color .2s ease .22s}
+.xh-btn.line:hover,.xh-btn.line:focus-visible{background-size:100% 100%;border-color:var(--red);color:#fff}   /* same rise-up pink fill as Our Story */
 .xh-flow{position:absolute;left:0;right:0;bottom:2%;width:100%;height:20%;z-index:2;pointer-events:none;overflow:visible}
 .xh-flow path{fill:none;stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:6 0;animation:xhFlow 14s ease-in-out infinite alternate}
 .xh-flow .f1{stroke:rgba(255,143,172,.75)}.xh-flow .f2{stroke:rgba(237,22,81,.7);animation-duration:17s}
