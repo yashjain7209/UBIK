@@ -1695,8 +1695,6 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
       <a class="card" data-c="news" href="#insights"><div class="ph"><img src="assets/quality.jpg" alt="" loading="lazy"></div><span class="k">Press release</span><h3>UBIK unveils its new identity</h3></a>
       <a class="card" data-c="science" href="#insights"><div class="ph"><img src="assets/clinical.jpg" alt="" loading="lazy"></div><span class="k">Skin science · 8 min read</span><h3>Treating pigmentation safely on Indian skin</h3></a>
     </div>
-    <div class="progress"><i id="prog-ins"></i></div>
-    <p class="note-s">Preview articles, shown to demonstrate the layout.</p>
   </div>
 </section>
 
@@ -1875,7 +1873,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
       const max = r.scrollWidth - r.clientWidth;
       const p = max > 0 ? r.scrollLeft / max : 1;
       const vis = Math.min(1, r.clientWidth / r.scrollWidth);
-      bar.style.width = (vis*100) + '%'; bar.style.left = (p * (1 - vis) * 100) + '%';
+      if (bar) { bar.style.width = (vis*100) + '%'; bar.style.left = (p * (1 - vis) * 100) + '%'; }
       btns[0].disabled = r.scrollLeft < 4; btns[1].disabled = r.scrollLeft > max - 4;
     };
     btns.forEach(b => b.addEventListener('click', () => {
