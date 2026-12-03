@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What We Do section (UBIK)</title>
+<!--
+  "What we do — One Purpose. Every Direction." from the UBIK Solutions Homepage (index.html), as a standalone,
+  copy-paste section. Open this file in a browser to see it working.
+
+  HOW IT WORKS
+  1. Layout: a header row (eyebrow, heading, sub-line on the left; Prev/Next on the right) and a horizontal row of
+     4 cards. Each card is 25% wide on desktop, 1/2.3 on tablet, 80% on phone. The row is a native horizontal
+     scroller with scroll-snap, so it also swipes on touch.
+  2. Card look: the photo fills the card (object-fit: cover; each card sets its own focal point with
+     object-position). Over the bottom half, ::before blurs the photo (backdrop-filter) and fades the blur in with a
+     mask; ::after lays a soft dark gradient on top, so the white title and text are always readable. On hover the
+     photo zooms to 1.04.
+  3. Equal text boxes (script 1): every card's title box gets the height of the tallest title, and every
+     description the height of the tallest description, so titles and texts line up across cards at any width.
+  4. Prev/Next (script 2): each click scrolls the row by one card width; buttons disable at either end and hide
+     when everything already fits.
+  5. Entrance animation (script 3, GSAP + ScrollTrigger, desktop only, skipped for reduced motion): when the row
+     comes into view, card 1 fades up; cards 2-4 start hidden exactly behind card 1 and slide out from under it to
+     their places, left to right, 0.11s apart. It resets when you scroll back above it, so it plays again.
+
+  TO REUSE: keep the :root tokens (or map them to yours), the CSS block, the <svg> icon symbols, the section markup
+  and the three scripts. Change the image paths, titles and links. GSAP is only needed for the entrance animation.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* tokens used by the section */
+:root{
+  --white:#ffffff; --ink:#1d1d1d; --red:#ed1651; --grey-1:#3f3f3f; --grey-2:#727272;
+  --font:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --max:1280px; --gut-l:max(16px, env(safe-area-inset-left,0px)); --gut-r:max(16px, env(safe-area-inset-right,0px));
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+h2,h3{margin:0;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+
+/* shared helpers */
+.wrap{max-width:calc(var(--max) + 64px);margin:0 auto;padding-left:max(32px,var(--gut-l));padding-right:max(32px,var(--gut-r))}
+@media (max-width:700px){.wrap{padding-left:var(--gut-l);padding-right:var(--gut-r)}}
+.band{padding-block:clamp(64px,7vw,112px)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--grey-2)}
+.h2{font-size:clamp(30px,3vw,46px);line-height:1.08;letter-spacing:-.025em;font-weight:700}
+.h2 em{font-style:normal;color:var(--red)}
+
+/* the section */
+.wx-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.wx-sub{margin-top:14px;max-width:52ch;color:var(--grey-1);font-size:16px;line-height:1.55}
+.wx-nav{display:flex;gap:22px}
+.wx-nav button{background:none;border:0;padding:6px 0;cursor:pointer;font:700 12px/1 var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.wx-nav button svg{height:10px;width:auto;fill:currentColor}
+.wx-nav button:disabled{color:#b9b9b9;cursor:default}
+.wx-track{display:flex;gap:0;margin-top:40px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.wx-track::-webkit-scrollbar{display:none}
+.wx-card{position:relative;flex:0 0 25%;aspect-ratio:3/4.2;min-height:400px;overflow:hidden;scroll-snap-align:start;text-decoration:none;color:var(--white);background:var(--ink)}
+.wx-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+/* soft text area: the photo blurs gently toward the bottom, then a smooth dark gradient settles over it */
+.wx-card::before{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;z-index:1;pointer-events:none;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);mask-image:linear-gradient(180deg,transparent 0%,#000 55%)}
+.wx-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(14,14,14,0) 40%,rgba(14,14,14,.28) 60%,rgba(14,14,14,.62) 82%,rgba(14,14,14,.74) 100%)}
+.wx-card:hover img{transform:scale(1.04)}
+.wx-card .tx{position:absolute;left:20px;right:20px;bottom:20px;z-index:2}
+.wx-card h3{font-size:clamp(20px,1.6vw,24px);line-height:1.15;font-weight:700;display:flex;flex-direction:column;justify-content:flex-end}
+.wx-card p{margin-top:8px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.82)}
+@media (max-width:1100px){.wx-card{flex-basis:calc(100% / 2.3)}}
+@media (max-width:700px){.wx-card{flex-basis:80%;min-height:380px}.wx-nav{display:none}}
+</style>
+</head>
+<body>
+
+<!-- UBIK arrow icons used by Prev / Next -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ch-r" viewBox="226 612 53 78"><path d="M252.747 640.065L228.224 612.329L235.864 612.329C242.971 612.329 249.733 615.394 254.418 620.739L278.659 648.395L271.231 648.395C264.161 648.395 257.43 645.362 252.747 640.065Z"/><path d="M271.227 649.598L278.848 649.598L253.232 680.812C248.545 686.522 241.547 689.832 234.159 689.832L226.563 689.832L252.147 658.628C256.834 652.912 263.836 649.598 271.227 649.598Z"/></symbol>
+  <symbol id="ch-l" viewBox="94 612 53 78"><path d="M120.399 640.065L144.922 612.329L137.282 612.329C130.175 612.329 123.413 615.394 118.728 620.739L94.487 648.395L101.915 648.395C108.985 648.395 115.716 645.362 120.399 640.065Z"/><path d="M101.919 649.598L94.298 649.598L119.914 680.812C124.601 686.522 131.599 689.832 138.987 689.832L146.583 689.832L120.999 658.628C116.312 652.912 109.31 649.598 101.919 649.598Z"/></symbol>
+</svg>
+
+<!-- What we do -->
+<section class="wwd band" id="wwd">
+  <div class="wrap wx-wrap">
+    <div class="wx-head">
+      <div>
+        <p class="eyebrow">What we do</p>
+        <h2 class="h2 wx-h" style="margin-top:14px">One Purpose. <em>Every Direction.</em></h2>
+        <p class="wx-sub">Four businesses working as one ecosystem, from the prescription to the practice, across dermatology and cosmetology.</p>
+      </div>
+      <div class="wx-nav">
+        <button type="button" data-wx="-1" aria-label="Previous"><svg viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Prev</button>
+        <button type="button" data-wx="1" aria-label="Next">Next<svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button>
+      </div>
+    </div>
+    <div class="wx-track" id="track">
+      <a class="wx-card" href="#therapy"><img src="assets/clinical-dermatology.webp" decoding="async" loading="lazy" alt="Close-up of skin cells suspended in clear spheres" style="object-position:60% 40%"><div class="tx"><h3>Clinical Dermatology</h3><p>Specialised treatments for more skin and hair concerns.</p></div></a>
+      <a class="wx-card" href="#brands"><img src="assets/dermocosmetics.webp" decoding="async" loading="lazy" alt="Woman with glowing skin holding a capsule and a glass of water" style="object-position:30% 0%"><div class="tx"><h3>Dermocosmetics</h3><p>Thoughtful everyday skincare for every skin type and need.</p></div></a>
+      <a class="wx-card" href="#therapy"><img src="assets/cosmetology-card.webp" decoding="async" loading="lazy" alt="Woman with glowing skin resting her chin on her arms beside skincare bottles" style="object-position:50% 30%"><div class="tx"><h3>Cosmetology</h3><p>Specialised products that take professional practice further.</p></div></a>
+      <a class="wx-card" href="#derm"><img src="assets/practice-solutions.webp" decoding="async" loading="lazy" alt="Dermatologist examining a patient's shoulder with a dermatoscope" style="object-position:35% 35%"><div class="tx"><h3>Practice Solutions</h3><p>Knowledge, tools and support to grow beyond the clinic.</p></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- GSAP is only needed for the entrance animation (script 3) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. Equal text boxes: every card gets the tallest title box and the tallest description box,
+        so titles start on one line and descriptions on another at any screen width */
+  (function(){
+    const cards = $$('.wx-card'); if (!cards.length) return;
+    const eq = () => {
+      ['h3', 'p'].forEach(sel => {
+        const els = cards.map(c => c.querySelector('.tx ' + sel));
+        els.forEach(e => e.style.minHeight = '');
+        const h = Math.max(...els.map(e => e.offsetHeight));
+        els.forEach(e => e.style.minHeight = h + 'px');
+      });
+    };
+    eq(); addEventListener('resize', eq);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(eq);
+    addEventListener('load', eq);
+  })();
+
+  /* 2. Prev / Next: step one card; disabled at either end, hidden when all cards already fit */
+  (function(){
+    const tr = $('#track'), btns = $$('[data-wx]'); if (!tr || !btns.length) return;
+    const nav = btns[0].parentElement;
+    const upd = () => { const max = tr.scrollWidth - tr.clientWidth; nav.style.visibility = max > 4 ? '' : 'hidden';
+      btns[0].disabled = tr.scrollLeft < 4; btns[1].disabled = tr.scrollLeft > max - 4; };
+    btns.forEach(b => b.addEventListener('click', () => { const c = tr.querySelector('.wx-card');
+      tr.scrollBy({left: c.offsetWidth * (+b.dataset.wx), behavior: reduce ? 'auto' : 'smooth'}); }));
+    tr.addEventListener('scroll', upd, {passive: true}); addEventListener('resize', upd); upd();
+  })();
+
+  /* 3. Entrance (desktop only): card 1 fades up, then the other three slide out from behind it, left to right.
+        Plays when the row comes into view; resets when you scroll back above it, so it plays again. */
+  if (reduce || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(min-width: 1101px) and (prefers-reduced-motion: no-preference)', () => {
+    const cards = $$('#wwd .wx-card'); if (cards.length < 2) return;
+    const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+    cards.forEach((c, i) => { c.style.zIndex = String(cards.length - i); c.style.willChange = 'transform'; });
+    const tl = gsap.timeline({defaults: {ease: 'power3.out'}, scrollTrigger: {
+      trigger: '#track', start: 'top 92%', toggleActions: 'play none none reset', invalidateOnRefresh: true}});
+    cards.forEach((c, i) => {
+      if (!i) { tl.fromTo(c, {autoAlpha: 0, y: 40}, {autoAlpha: 1, y: 0, duration: .6}, 0); return; }
+      tl.fromTo(c, {x: () => -step() * i, autoAlpha: 0}, {x: 0, autoAlpha: 1, duration: .7}, .3 + (i - 1) * .11);
+    });
+    return () => cards.forEach(c => { c.style.zIndex = ''; c.style.willChange = ''; });
+  });
+})();
+</script>
+</body>
+</html>
