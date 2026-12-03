@@ -1183,6 +1183,12 @@ body #therapy{padding-block:30vh!important;background:linear-gradient(180deg,rgb
 .xh-frame .xh-img.was{opacity:1;transform:scale(1);transition:none}
 .xh-frame .xh-media::after{z-index:1}
 @media (prefers-reduced-motion:reduce){.xh-frame .xh-img{transition:opacity .01s;transform:none}}
+/* Film -> Beyond the Clinic: the film frame holds (sticky) for an extra 60vh while the next section, a warm card with
+   rounded top corners, rises over it like a sheet laid on top */
+.xv{height:calc(100vh + var(--pin) + 60vh)!important}
+.xv.static{height:auto!important}
+body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!important;
+  border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0;box-shadow:0 -30px 60px -24px rgba(0,0,0,.45)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2193,7 +2199,8 @@ body #therapy{padding-block:30vh!important;background:linear-gradient(180deg,rgb
   const sio = t => .5 - .5 * Math.cos(Math.PI * t);
 
   const st = {p: 0};
-  gsap.to(st, {p: 1, ease: 'none', scrollTrigger: {trigger: sec, start: 'top bottom', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true}});
+  /* the film finishes before the extra hold at the end, during which Beyond the Clinic slides up over the held frame */
+  gsap.to(st, {p: 1, ease: 'none', scrollTrigger: {trigger: sec, start: 'top bottom', end: () => 'bottom-=' + Math.round(innerHeight * .6) + ' bottom', scrub: .6, invalidateOnRefresh: true}});
 
   let last = '';
   const render = () => {
