@@ -1238,6 +1238,14 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 #science .two p{margin-top:clamp(8px,1.2vh,12px)}
 #science .two .btn-brk{margin-top:clamp(16px,2.4vh,24px)}
 @media (max-width:640px){#science .two .ph{height:auto!important;aspect-ratio:16/10!important}}
+/* Skin Insights feature card: light pink panel, ink text, and the UBIK mark in soft white glass in the bottom-right */
+.card.feature{background:#fde8ee!important;color:var(--ink)!important}
+.card.feature .tx{position:relative;overflow:hidden;isolation:isolate}
+.card.feature .k{color:#9a5a6c!important}
+.card.feature h3{color:var(--ink)}
+.card.feature p{color:#4a4545!important}
+.fx-mark{position:absolute;right:-8%;bottom:-10%;width:62%;max-width:300px;height:auto;z-index:-1;pointer-events:none;
+  fill:rgba(255,255,255,.62);filter:drop-shadow(0 10px 30px rgba(237,22,81,.12))}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1676,7 +1684,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
       <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="stories" aria-pressed="false">Doctor Stories</button><button type="button" data-f="science" aria-pressed="false">Skin Science</button><button type="button" data-f="podcasts" aria-pressed="false">Podcasts</button><button type="button" data-f="news" aria-pressed="false">News</button>
     </div>
     <div class="rail" id="rail-ins">
-      <a class="card feature" data-c="stories" href="#insights"><div class="ph"><img src="assets/doctor-story.jpg" alt="Smiling doctor in a white coat seated in a studio chair" loading="lazy" decoding="async" style="object-position:50% 22%"></div><div class="tx"><span class="k">Doctor story</span><h3>Building a clinic around one condition</h3><p>How a focus on acne care shaped one practice's patients, team and growth.</p><span class="link">Read the story<svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></span></div></a>
+      <a class="card feature" data-c="stories" href="#insights"><div class="ph"><img src="assets/doctor-story.jpg" alt="Smiling doctor in a white coat seated in a studio chair" loading="lazy" decoding="async" style="object-position:50% 22%"></div><div class="tx"><span class="k">Doctor story</span><h3>Building a clinic around one condition</h3><p>How a focus on acne care shaped one practice's patients, team and growth.</p><span class="link">Read the story<svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></span><svg class="fx-mark" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg></div></a>
       <a class="card" data-c="science" href="#insights"><div class="ph"><img src="assets/skin-science.jpg" alt="Smiling woman with fresh, glowing skin holding her face in her hands" loading="lazy" decoding="async" style="object-position:50% 52%"></div><span class="k">Skin science · 6 min read</span><h3>What the skin barrier does, and how to protect it</h3></a>
       <a class="card" data-c="podcasts" href="#insights"><div class="ph"><img src="assets/dermsplit.jpg" alt="" loading="lazy"></div><span class="k">Dermatalk podcast · 24 min</span><h3>Sunscreen questions patients ask most often</h3></a>
       <a class="card" data-c="news" href="#insights"><div class="ph"><img src="assets/quality.jpg" alt="" loading="lazy"></div><span class="k">Press release</span><h3>UBIK unveils its new identity</h3></a>
