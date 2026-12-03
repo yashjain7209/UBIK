@@ -1216,6 +1216,13 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 #science .two p{font-size:clamp(15px,1.15vw,17px);line-height:1.6}
 @media (max-width:640px){#science .two{gap:44px}}
 @media (prefers-reduced-motion:reduce){#science .two .ph img{transition:none}#science .two article:hover .ph img{scale:1}}
+/* Skin Insights feature card: eyebrow, heading and body sit together as one aligned block at the top, sharing one
+   left edge and one measure; the link stays at the bottom */
+.card.feature .tx{justify-content:flex-start!important;gap:0!important;padding:clamp(28px,2.6vw,40px)!important}
+.card.feature .tx .k{margin:0}
+.card.feature .tx h3{margin:14px 0 0;max-width:none;text-wrap:pretty}
+.card.feature .tx p{margin:16px 0 0;max-width:none;line-height:1.6}
+.card.feature .tx .link{margin-top:auto;padding-top:24px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
