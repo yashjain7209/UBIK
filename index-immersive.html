@@ -1155,6 +1155,12 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
 /* Who we are: carries the hero's blush pink in at the top and fades to white at the bottom */
 .xw{background:#fff!important}
 .xw-pin{background:linear-gradient(180deg,#fde8ee 0%,#fdf0f3 38%,#ffffff 100%)}
+/* Section 2 as a card, like the hero: the blush frame continues round it and its top corners are rounded (the bottom
+   stays square and runs on into the next section); a hairline border outlines it */
+#who .xw-pin{background:#fde8ee;isolation:isolate}
+#who .xw-pin::before{content:"";position:absolute;left:var(--frm,16px);right:var(--frm,16px);top:var(--frm,16px);bottom:0;z-index:0;pointer-events:none;
+  border-radius:clamp(18px,2.2vw,32px) clamp(18px,2.2vw,32px) 0 0;border:1px solid rgba(237,22,81,.14);border-bottom:0;
+  background:linear-gradient(180deg,#fff6f8 0%,#fffafb 40%,#ffffff 100%)}
 /* Section 3 on smaller screens: titles wrap inside their card, cards sized to the space below the logo band */
 @media (max-width:760px), (max-width:1180px) and (orientation:portrait){
   .xb-ct{font-size:clamp(18px,4.6vw,26px);white-space:normal;overflow-wrap:anywhere;max-width:100%}
