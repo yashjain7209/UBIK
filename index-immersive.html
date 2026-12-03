@@ -1194,6 +1194,16 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0;box-shadow:0 -30px 60px -24px rgba(0,0,0,.45)}
 /* What we do: the row's vertical centring is done in the script (yPercent), not with a CSS translate */
 .xb-track{translate:none!important}
+/* Every Concern: "Trusted by" logo strip under the statement; drifts right while you scroll down, left while you
+   scroll up, always moving, looping seamlessly. Placeholders until the real partner logos are supplied. */
+.tc-trust{margin-top:clamp(28px,4.5vh,48px);display:flex;align-items:center;gap:clamp(18px,2.4vw,40px)}
+.tc-trust-l{margin:0;flex:none;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8f8a8a}
+.tc-mq{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tc-mq-t{list-style:none;margin:0;padding:0;display:flex;gap:clamp(14px,1.6vw,24px);width:max-content;will-change:transform}
+.tc-logo{flex:none;height:46px;padding:0 22px;display:grid;place-items:center;border:1px dashed rgba(255,255,255,.28);border-radius:8px;
+  color:rgba(255,255,255,.6);font-size:13px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+#therapy .tc-trust{mix-blend-mode:normal}
+@media (max-width:760px){.tc-trust{flex-direction:column;align-items:flex-start;gap:12px}.tc-mq{width:100%}.tc-logo{height:38px;font-size:12px;padding:0 16px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1605,6 +1615,10 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     </div>
     <div class="wrap tc-copy">
       <h2 class="tc-h" id="tcH">Every concern deserves <em>the right care.</em> From acne to ageing skin, we build every therapy around what dermatologists see in practice.</h2>
+      <div class="tc-trust" aria-label="Trusted by">
+        <p class="tc-trust-l">Trusted by</p>
+        <div class="tc-mq" id="tcMq"><ul class="tc-mq-t" id="tcMqT"><li class="tc-logo">Partner logo 1</li><li class="tc-logo">Partner logo 2</li><li class="tc-logo">Partner logo 3</li><li class="tc-logo">Partner logo 4</li><li class="tc-logo">Partner logo 5</li><li class="tc-logo">Partner logo 6</li><li class="tc-logo">Partner logo 7</li><li class="tc-logo">Partner logo 8</li><li class="tc-logo" aria-hidden="true">Partner logo 1</li><li class="tc-logo" aria-hidden="true">Partner logo 2</li><li class="tc-logo" aria-hidden="true">Partner logo 3</li><li class="tc-logo" aria-hidden="true">Partner logo 4</li><li class="tc-logo" aria-hidden="true">Partner logo 5</li><li class="tc-logo" aria-hidden="true">Partner logo 6</li><li class="tc-logo" aria-hidden="true">Partner logo 7</li><li class="tc-logo" aria-hidden="true">Partner logo 8</li></ul></div>
+      </div>
     </div>
   </div>
 </section>
@@ -2736,6 +2750,23 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   new IntersectionObserver(es => { vis = es[0].isIntersecting; run(); }).observe(document.getElementById('xh'));
   document.addEventListener('visibilitychange', run);
   const start = () => document.getElementById('pre') ? setTimeout(start, 200) : run(); start();
+})();
+</script>
+<script>
+/* Trusted-by strip: a steady drift whose direction follows the last scroll (down = right, up = left) and speeds up
+   while you scroll; it wraps every half-width so the doubled list loops without a seam */
+(function(){
+  const t = document.getElementById('tcMqT'); if (!t) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let x = 0, dir = 1, boost = 0, lastY = scrollY, half = 0, last = performance.now();
+  const measure = () => { half = t.scrollWidth / 2; }; measure(); addEventListener('resize', measure); addEventListener('load', measure);
+  addEventListener('scroll', () => { const dy = scrollY - lastY; lastY = scrollY;
+    if (dy) { dir = dy > 0 ? 1 : -1; boost = Math.min(10, boost + Math.abs(dy) * .05); } }, {passive: true});
+  const tick = now => { const dt = Math.min(64, now - last) / 16.67; last = now;
+    if (!reduce && half) { x += dir * (0.6 + boost) * dt; boost *= Math.pow(.92, dt);
+      if (x > 0) x -= half; if (x < -half) x += half; t.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`; }
+    requestAnimationFrame(tick); };
+  x = -half / 2; requestAnimationFrame(tick);
 })();
 </script>
 </body></html>
