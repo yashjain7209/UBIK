@@ -1171,12 +1171,12 @@ body:has(.hdr.solid) .xh-ann{opacity:0;transform:translateY(-100%);pointer-event
    The pinned stage carries the page tone itself so the blend has a real backdrop while pinned. */
 /* Every Concern on black: the stage is ink; soft feathered bands above and below fade the page tone into ink and
    back out, so the section melts in rather than starting with a hard edge */
-/* Every Concern on solid brand pink, hard edges (no fade) */
-#therapy .tc-pin{background:var(--red)}
-body #therapy{background:var(--red)!important}
-#therapy .tc-cap{color:#fff}
-#therapy .tc-copy{mix-blend-mode:normal}
-#therapy .tc-h,#therapy .tc-h .tw{color:#f69ab3}
+/* Every Concern on solid brand black, hard edges (no fade) */
+#therapy .tc-pin{background:var(--ink)}
+body #therapy{background:var(--ink)!important}
+#therapy .tc-cap{color:#ece8e8}
+#therapy .tc-copy{mix-blend-mode:difference}
+#therapy .tc-h,#therapy .tc-h .tw{color:rgb(255,255,255)}
 @media (prefers-reduced-motion:reduce){#therapy .tc-copy{mix-blend-mode:normal}#therapy .tc-h,#therapy .tc-h .tw{color:#f4f1f1!important}}
 /* hero slideshow: photos cross-fade slowly, each drifting in a gentle zoom while it is on screen */
 .xh-frame .xh-img{opacity:0;transform:scale(1.08);transition:opacity 1.8s cubic-bezier(.4,0,.2,1),transform 9s linear;will-change:opacity,transform}
@@ -2544,7 +2544,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
          plain background it reads grey then ink, over a photo it inverts whatever is behind it */
       const BG = (getComputedStyle(pin).backgroundColor.match(/[\d.]+/g) || [29, 29, 29]).slice(0, 3).map(Number), dark = BG[0] + BG[1] + BG[2] < 384;
       const enc = t => t.map((v, k) => dark ? Math.min(255, BG[k] + v) : BG[k] - v);   /* (stage, wanted) -> colour to draw in difference mode */
-      const c0 = [246, 154, 179], c1 = [255, 255, 255];   /* on the pink stage: soft pink (unwritten) to white */
+      const c0 = enc(dark ? [58, 56, 58] : [217, 214, 214]), c1 = enc(dark ? [226, 226, 226] : [29, 29, 29]);
       w.style.color = `rgb(${c0.map((v, k) => Math.round(v + (c1[k] - v) * tt)).join(',')})`; });
   };
   addEventListener('resize', paint);
