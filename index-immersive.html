@@ -1194,16 +1194,17 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0;box-shadow:0 -30px 60px -24px rgba(0,0,0,.45)}
 /* What we do: the row's vertical centring is done in the script (yPercent), not with a CSS translate */
 .xb-track{translate:none!important}
-/* Every Concern: "Trusted by" logo strip under the statement; drifts right while you scroll down, left while you
-   scroll up, always moving, looping seamlessly. Placeholders until the real partner logos are supplied. */
-.tc-trust{margin-top:clamp(28px,4.5vh,48px);display:flex;align-items:center;gap:clamp(18px,2.4vw,40px)}
-.tc-trust-l{margin:0;flex:none;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8f8a8a}
-.tc-mq{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.tc-mq-t{list-style:none;margin:0;padding:0;display:flex;gap:clamp(14px,1.6vw,24px);width:max-content;will-change:transform}
-.tc-logo{flex:none;height:46px;padding:0 22px;display:grid;place-items:center;border:1px dashed rgba(255,255,255,.28);border-radius:8px;
-  color:rgba(255,255,255,.6);font-size:13px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
-#therapy .tc-trust{mix-blend-mode:normal}
-@media (max-width:760px){.tc-trust{flex-direction:column;align-items:flex-start;gap:12px}.tc-mq{width:100%}.tc-logo{height:38px;font-size:12px;padding:0 16px}}
+/* Every Concern: "Trusted by", after the reference: a small centred label with a dot, then a full-width strip of equal
+   cells split by hairlines, a logo centred in each; it loops, drifting right while you scroll down and left while you
+   scroll up. Placeholder names until the real partner logos are supplied. */
+.tc-trust{margin-top:clamp(44px,7vh,84px);display:flex;flex-direction:column;align-items:center;gap:clamp(18px,2.6vh,28px)}
+.tc-trust-l{margin:0;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#e9e5e5}
+.tc-trust-l::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+.tc-mq{width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+.tc-mq-t{list-style:none;margin:0;padding:0;display:flex;gap:0;width:max-content;will-change:transform}
+.tc-logo{flex:none;width:clamp(170px,16.4vw,330px);height:clamp(68px,9.5vh,96px);display:grid;place-items:center;border-right:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.78);font-size:clamp(14px,1.15vw,18px);font-weight:700;letter-spacing:.02em;white-space:nowrap}
+@media (max-width:760px){.tc-trust{gap:14px}.tc-logo{width:150px;height:60px;font-size:13px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2531,10 +2532,13 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     copy.style.bottom = '0px';
     const c = copy.getBoundingClientRect(), P = pin.getBoundingClientRect();
     const L = c.left - P.left + parseFloat(cs.paddingLeft), CW = c.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    const gap = phone ? 6 : Math.max(10, CW * .011), sw = (CW - gap * 4) / 5, rowH = sw * 7 / 5 + (phone ? 36 : 40);
+    const gap = phone ? 6 : Math.max(10, CW * .011), cap = phone ? 36 : 40;
     /* photos sit at the top of the section, just under the header; the statement follows after a clear gap */
-    const between = phone ? 28 : Math.max(36, H * .045), head = phone ? 76 : 96, groupH = rowH + between + c.height;
-    const groupTop = head + (phone ? 8 : 14);
+    const between = phone ? 28 : Math.max(36, H * .045), head = phone ? 76 : 96, groupTop = head + (phone ? 8 : 14);
+    /* the photo row takes the full width when there is room, and shrinks on a short screen so the statement and the
+       Trusted-by strip below it always fit without running into the photos */
+    const roomH = H - groupTop - between - c.height - 24 - cap;
+    const sw = Math.max(60, Math.min((CW - gap * 4) / 5, roomH * 5 / 7)), rowH = sw * 7 / 5 + cap, groupH = rowH + between + c.height;
     copy.style.bottom = Math.max(24, H - groupTop - groupH) + 'px';
     lay = {L, gap, sw, top: groupTop};
   };
