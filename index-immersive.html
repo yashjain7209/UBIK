@@ -2540,7 +2540,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   fit(); ScrollTrigger.addEventListener('refreshInit', fit); addEventListener('resize', fit);
   const dist = () => { const last = cards[cards.length - 1]; return Math.max(0, last.offsetLeft + last.offsetWidth - pv('--gap') + pv('padding-left') - R.clientWidth); };
   const total = () => LOGO() + hold() + trans() + dist();
-  const SPEED = 1.5;
+  const SPEED = 1.15;
   const pr = {p: 0};
   let act = 0;
   const paint = () => {
@@ -2564,7 +2564,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   };
   gsap.to(pr, {p: 1, ease: 'none', onUpdate: paint, scrollTrigger: {trigger: sec, pin: pin, start: 'top top',
     /* SPEED > 1 plays the whole section on less scroll: every wheel step moves the animation further */
-    end: () => '+=' + Math.round(total() / SPEED), scrub: .9, anticipatePin: 1, invalidateOnRefresh: true}});
+    end: () => '+=' + Math.round(total() / SPEED), scrub: 1.2, anticipatePin: 1, invalidateOnRefresh: true}});
   paint(); ScrollTrigger.addEventListener('refresh', paint);
   /* pins must be measured top to bottom so each one accounts for the space added by the pins above it */
   ScrollTrigger.sort((a, b) => { const ea = a.trigger || a.pin, eb = b.trigger || b.pin;
