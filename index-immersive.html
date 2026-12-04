@@ -1848,6 +1848,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 </main>
 
 <!-- 12 Footer -->
+<div class="ftr-bleed" aria-hidden="true"></div>
 <footer class="ftr" id="footer">
   <div class="wrap inner">
     <a class="ftr-logo ftr-logo-top" href="#top"><img src="assets/logo-white.svg" alt="UBIK Solutions"></a>
@@ -3071,5 +3072,12 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 #footer .ftr-icons a:hover{background:#ED1651;border-color:#ED1651;color:#fff}
 #footer .ftr-icons svg{width:17px;height:17px;fill:currentColor}
 @media (max-width:700px){#footer .lg-right{flex-direction:column-reverse;align-items:flex-start}}
+/* the gutter around the footer card picks up the portrait's tone, so the image seems to carry on behind the footer */
+.ftr-bleed{position:absolute;left:0;right:0;top:0;height:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#bfbbbb 0%,#b5b0b0 55%,#a59f9f 100%)}
 </style>
+<script>
+(()=>{const bl=document.querySelector('.ftr-bleed'),xo=document.getElementById('xo'),f=document.getElementById('footer');if(!bl||!xo||!f)return;
+const set=()=>{const y=scrollY,t=xo.getBoundingClientRect().bottom+y-1,e=f.getBoundingClientRect().bottom+y;bl.style.top=t+'px';bl.style.height=Math.max(0,e-t)+'px'};
+set();addEventListener('load',set);addEventListener('resize',set);new ResizeObserver(set).observe(document.body);})();
+</script>
 </body></html>
