@@ -1318,7 +1318,6 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 #brands .pack .ph img{max-height:100%;max-width:100%;width:auto;object-fit:contain;mix-blend-mode:multiply}
 #brands .pack h3{margin:12px 0 0!important;padding:0!important;font-size:clamp(18px,1.4vw,21px)!important;font-weight:600!important;letter-spacing:-.02em;line-height:1.1!important}
 #brands .pk-btn{display:flex!important;align-items:center;justify-content:center;margin-top:16px!important;height:44px;padding:0!important;border-radius:10px;background:var(--ink);color:#fff!important;font-size:14.5px!important;font-weight:500;transition:background .25s ease}
-#brands .pack:hover .pk-btn{background:var(--red)}
 /* Footer: curved top corners, matching the dark sections above */
 .ftr{border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0}
 /* Every direction starts here: one portrait fills the whole section; the text sits in the open space on the right */
@@ -1337,6 +1336,18 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   #xo .xo-in > *{max-width:none}
   #xo .xo-acts{justify-content:center}
 }
+/* Made in India: a dotted globe rises from the bottom of the section and turns slowly, India lit */
+#global{padding-bottom:0!important}
+#global .globe{position:relative;height:clamp(260px,30vw,460px);margin-top:clamp(40px,5vw,72px);pointer-events:none}
+#global .globe canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* product cards: category under the name; "Explore product" appears over the product only on hover */
+#brands .pack .pk-top{justify-content:flex-end}
+#brands .pack > .pk-cat{margin-top:6px!important}
+#brands .pack .ph{position:relative}
+#brands .pk-btn{position:absolute;left:0;right:0;bottom:4px;margin-top:0!important;opacity:0;transform:translateY(10px);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1),background .25s ease}
+#brands .pack:hover .pk-btn,#brands .pack:focus-visible .pk-btn{opacity:1;transform:none}
+#brands .pk-btn:hover{background:var(--red)}
+@media (hover:none){#brands .pk-btn{display:none!important}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1791,12 +1802,12 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
       <div class="arrows"><button type="button" data-rail="br" data-d="-1" aria-label="Previous"><svg viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Prev</button><button type="button" data-rail="br" data-d="1" aria-label="Next">Next<svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></div>
     </div>
     <div class="rail" id="rail-br">
-      <a class="pack" href="#brands"><div class="pk-top"><span class="pk-cat"><i></i>Acne care</span><span class="pk-typ">Face wash</span></div><div class="ph"><img src="assets/Acmed-Facewash-Tube.png" alt="Acmed face wash tube" loading="lazy"></div><h3>Acmed</h3><span class="pk-btn">Explore product</span></a>
-      <a class="pack" href="#brands"><div class="pk-top"><span class="pk-cat"><i></i>Dry skin</span><span class="pk-typ">Moisturising cream</span></div><div class="ph"><img src="assets/Lipidz-Cream.png" alt="Lipidz cream" loading="lazy"></div><h3>Lipidz</h3><span class="pk-btn">Explore product</span></a>
-      <a class="pack" href="#brands"><div class="pk-top"><span class="pk-cat"><i></i>Anti-ageing</span><span class="pk-typ">Serum</span></div><div class="ph"><img src="assets/Liftage-Serum.png" alt="Liftage serum" loading="lazy"></div><h3>Liftage</h3><span class="pk-btn">Explore product</span></a>
-      <a class="pack" href="#brands"><div class="pk-top"><span class="pk-cat"><i></i>Hydration</span><span class="pk-typ">Serum</span></div><div class="ph"><img src="assets/Hyalu-Serum-Box.jpg" alt="Hyalu serum pack" loading="lazy"></div><h3>Hyalu</h3><span class="pk-btn">Explore product</span></a>
-      <a class="pack" href="#brands"><div class="pk-top"><span class="pk-cat"><i></i>Hydration</span><span class="pk-typ">Cream</span></div><div class="ph"><img src="assets/Hydromax-Cream.jpg" alt="Hydromax cream" loading="lazy"></div><h3>Hydromax</h3><span class="pk-btn">Explore product</span></a>
-      <a class="pack" href="#brands"><div class="pk-top"><span class="pk-cat"><i></i>Hair care</span><span class="pk-typ">Hair kit</span></div><div class="ph"><img src="assets/Trichospire-Hair-Kit-Ethiall-Remedies.png" alt="Trichospire hair kit" loading="lazy"></div><h3>Trichospire</h3><span class="pk-btn">Explore product</span></a>
+      <a class="pack" href="#brands"><div class="pk-top"><span class="pk-typ">Face wash</span></div><div class="ph"><img src="assets/Acmed-Facewash-Tube.png" alt="Acmed face wash tube" loading="lazy"><span class="pk-btn">Explore product</span></div><h3>Acmed</h3><span class="pk-cat"><i></i>Acne care</span></a>
+      <a class="pack" href="#brands"><div class="pk-top"><span class="pk-typ">Moisturising cream</span></div><div class="ph"><img src="assets/Lipidz-Cream.png" alt="Lipidz cream" loading="lazy"><span class="pk-btn">Explore product</span></div><h3>Lipidz</h3><span class="pk-cat"><i></i>Dry skin</span></a>
+      <a class="pack" href="#brands"><div class="pk-top"><span class="pk-typ">Serum</span></div><div class="ph"><img src="assets/Liftage-Serum.png" alt="Liftage serum" loading="lazy"><span class="pk-btn">Explore product</span></div><h3>Liftage</h3><span class="pk-cat"><i></i>Anti-ageing</span></a>
+      <a class="pack" href="#brands"><div class="pk-top"><span class="pk-typ">Serum</span></div><div class="ph"><img src="assets/Hyalu-Serum-Box.jpg" alt="Hyalu serum pack" loading="lazy"><span class="pk-btn">Explore product</span></div><h3>Hyalu</h3><span class="pk-cat"><i></i>Hydration</span></a>
+      <a class="pack" href="#brands"><div class="pk-top"><span class="pk-typ">Cream</span></div><div class="ph"><img src="assets/Hydromax-Cream.jpg" alt="Hydromax cream" loading="lazy"><span class="pk-btn">Explore product</span></div><h3>Hydromax</h3><span class="pk-cat"><i></i>Hydration</span></a>
+      <a class="pack" href="#brands"><div class="pk-top"><span class="pk-typ">Hair kit</span></div><div class="ph"><img src="assets/Trichospire-Hair-Kit-Ethiall-Remedies.png" alt="Trichospire hair kit" loading="lazy"><span class="pk-btn">Explore product</span></div><h3>Trichospire</h3><span class="pk-cat"><i></i>Hair care</span></a>
     </div>
     <div class="progress"><i id="prog-br"></i></div>
   </div>
@@ -1807,6 +1818,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   <div class="wrap grid">
     <div><p class="eyebrow">Beyond India</p><h2 class="h2" style="margin-top:14px">Made in India. <em>Trusted Abroad.</em></h2><p class="lead" style="margin-top:22px">Delivering value beyond India, UBIK exports and registers its products in markets around the world. The confirmed country list will appear here.</p><div style="margin-top:32px"><a class="btn-brk" href="#global"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Global Presence<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div></div>
   </div>
+  <div class="globe" aria-hidden="true"><canvas id="globe"></canvas></div>
 </section>
 <!-- 12 Outro: photos drift around one statement -->
 <section class="xo" id="xo" aria-label="Every direction starts here">
@@ -2915,6 +2927,53 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const im = document.querySelector('.xo-bg img'); if (!im) return;
   gsap.fromTo(im, {yPercent: -8}, {yPercent: 8, ease: 'none', scrollTrigger: {trigger: '#xo', start: 'top bottom', end: 'bottom top', scrub: true, refreshPriority: -10, invalidateOnRefresh: true}});
+})();
+</script>
+<script>
+/* Made in India globe: orthographic dotted earth drawn on canvas, turning slowly; India's dots glow brighter */
+(function(){
+  const cv = document.getElementById('globe'); if (!cv) return;
+  const ctx = cv.getContext('2d'), D = Math.PI / 180, PINK = '237,22,81';
+  let pts = null, W = 0, H = 0, R = 0, cx = 0, cy = 0, dpr = 1, lam = 72, last = 0, on = false, raf = 0;
+  const phi0 = -26 * D, sp0 = Math.sin(phi0), cp0 = Math.cos(phi0);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const size = () => {
+    dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    R = Math.min(W * .34, H * 1.25); cx = W / 2; cy = R + 56;
+  };
+  const proj = (lon, lat) => {
+    const l = (lon - lam) * D, p = lat * D, cl = Math.cos(l), cp = Math.cos(p), sp = Math.sin(p);
+    return [cx + R * cp * Math.sin(l), cy - R * (cp0 * sp - sp0 * cp * cl), sp0 * sp + cp0 * cp * cl];
+  };
+  const line = (fn, n) => { ctx.beginPath(); let pen = false; for (let i = 0; i <= n; i++) { const q = fn(i / n); if (q[2] > 0) { pen ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); pen = true; } else pen = false; } ctx.stroke(); };
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    /* sphere body with a glowing rim */
+    ctx.save(); ctx.shadowColor = 'rgba(' + PINK + ',.85)'; ctx.shadowBlur = R * .1;
+    const g = ctx.createRadialGradient(cx, cy - R * .35, R * .1, cx, cy, R);
+    g.addColorStop(0, 'rgba(38,4,15,1)'); g.addColorStop(.78, 'rgba(84,8,32,1)'); g.addColorStop(1, 'rgba(196,18,68,1)');
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill(); ctx.restore();
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(255,120,160,.9)'; ctx.stroke();
+    /* graticule */
+    ctx.lineWidth = .8; ctx.strokeStyle = 'rgba(' + PINK + ',.45)';
+    for (let lo = -180; lo < 180; lo += 20) line(t => proj(lo, -80 + 160 * t), 48);
+    for (let la = -60; la <= 60; la += 20) line(t => proj(-180 + 360 * t, la), 96);
+    if (!pts) return;
+    /* land dots */
+    const k = R / 480;
+    for (let i = 0; i < pts.length; i += 3) {
+      const q = proj(pts[i] / 10, pts[i + 1] / 10); if (q[2] <= 0 || q[1] > H + 4) continue;
+      const ind = pts[i + 2], r = (ind ? 2.4 : 1.9) * k * (.45 + .55 * q[2]);
+      ctx.fillStyle = ind ? 'rgba(255,190,210,' + (.7 + .3 * q[2]) + ')' : 'rgba(255,40,100,' + (.45 + .55 * q[2]) + ')';
+      ctx.beginPath(); ctx.arc(q[0], q[1], Math.max(.6, r), 0, Math.PI * 2); ctx.fill();
+    }
+  };
+  const loop = t => { if (!on) return; const dt = last ? Math.min(64, t - last) : 16; last = t; lam -= dt * .004; draw(); raf = requestAnimationFrame(loop); };
+  size(); draw();
+  fetch('assets/globe-dots.json').then(r => r.json()).then(a => { pts = a; draw(); }).catch(() => {});
+  addEventListener('resize', () => { size(); draw(); });
+  if (!still) new IntersectionObserver(es => { on = es[0].isIntersecting; last = 0; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(loop); }).observe(cv);
 })();
 </script>
 </body></html>
