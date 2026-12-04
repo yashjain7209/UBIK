@@ -1855,7 +1855,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
       <a class="ftr-logo ftr-logo-top" href="#top"><img src="assets/logo-white.svg" alt="UBIK Solutions"></a>
       <div class="ftr-sub">
         <form class="ftr-news" id="newsForm" novalidate>
-          <div class="fn-row"><label for="email" style="position:absolute;left:-9999px">Email address</label><input id="email" type="email" placeholder="Enter your email*" autocomplete="email" required><button type="submit">Subscribe</button></div>
+          <div class="fn-row"><label for="email" style="position:absolute;left:-9999px">Email address</label><input id="email" type="email" placeholder="Enter your email*" autocomplete="email" required><button type="submit" class="btn-arrow fn-btn"><span class="b">Subscribe</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></div>
           <label class="fn-hcp" for="hcp"><input id="hcp" type="checkbox"> I am a registered healthcare professional</label>
           <p class="fn-note">Monthly clinical updates. By signing up, you agree to our privacy policy.</p>
           <p class="msg" id="newsMsg" role="status"></p>
@@ -3042,7 +3042,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 @media (max-width:700px){#footer .legal{flex-direction:column;align-items:flex-start}}
 /* Footer, reference layout: four link columns + newsletter card on the right */
 #footer .cols{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(320px,1.7fr)!important;gap:clamp(24px,3vw,48px)!important;align-items:start}
-#footer .cols{padding-top:clamp(28px,3vw,44px)!important;padding-bottom:clamp(56px,6vw,96px)!important}
+#footer .cols{padding-top:clamp(28px,2.6vw,40px)!important;padding-bottom:clamp(28px,2.8vw,44px)!important;row-gap:28px!important}
 #footer .cols h4{color:var(--pink,#ED1651)!important;letter-spacing:0!important;text-transform:none!important;font-size:16px!important;font-weight:500!important;margin-bottom:18px}
 #footer .cols ul a{color:#ededed}
 #footer .ftr-news{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:clamp(22px,2.2vw,32px)}
@@ -3089,10 +3089,10 @@ set();addEventListener('load',set);addEventListener('resize',set);new ResizeObse
 #footer .ftr-logo-top{margin:0!important}
 #footer .ftr-sub{width:min(100%,560px)}
 #footer .ftr-news{background:none!important;border:0!important;padding:0!important;border-radius:0!important}
-#footer .fn-row{background:rgba(255,255,255,.06);border:0!important;padding:0 24px!important;height:72px;gap:20px!important}
+#footer .fn-row{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)!important;border-radius:18px;padding:8px 8px 8px 24px!important;height:auto;gap:16px!important}
+#footer .fn-row button.fn-btn{--h:52px;height:var(--h);padding:0 28px!important;font-size:15px!important;font-weight:700!important;flex:none;background:var(--red)!important;color:#fff!important;border:0!important;border-radius:0 calc(var(--h) * .5) 0 calc(var(--h) * .5)!important}
+#footer .fn-row button.fn-btn:hover{background:#d4114a!important;color:#fff!important}
 #footer .fn-row input{font-size:18px!important}
-#footer .fn-row button{font-size:17px!important;font-weight:700!important;color:#fff!important;padding:4px 0!important;border-bottom:2px solid #ED1651!important;line-height:1.2}
-#footer .fn-row button:hover{color:#ED1651!important}
 #footer .fn-hcp{margin-top:14px!important;font-size:13.5px!important}
 #footer .fn-note{margin-top:6px!important}
 #footer .ftr-sub .ftr-icons{display:flex;gap:28px;margin-top:22px}
@@ -3101,6 +3101,8 @@ set();addEventListener('load',set);addEventListener('resize',set);new ResizeObse
 #footer .ftr-sub .ftr-icons svg{width:26px!important;height:26px!important}
 #footer .cols{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 #brands .progress{display:none!important}
-@media (max-width:900px){#footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))!important}#footer .fn-row{height:60px;padding:0 18px!important}}
+#footer .cols ul a,#footer .lg-links a{display:inline-block;text-decoration:none;background-image:linear-gradient(#ED1651,#ED1651);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:color .25s ease,background-size .35s cubic-bezier(.65,0,.35,1),transform .35s cubic-bezier(.65,0,.35,1)}
+#footer .cols ul a:hover,#footer .cols ul a:focus-visible,#footer .lg-links a:hover,#footer .lg-links a:focus-visible{color:#ED1651!important;background-size:100% 1px;transform:translateX(4px)}
+@media (max-width:900px){#footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))!important}#footer .fn-row{padding:6px 6px 6px 18px!important}#footer .fn-row button.fn-btn{--h:46px;padding:0 20px!important}}
 </style>
 </body></html>
