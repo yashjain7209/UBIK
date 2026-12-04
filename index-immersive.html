@@ -1833,7 +1833,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 <!-- 11 Global + work -->
 <section class="glob on-dark band" id="global">
   <div class="wrap grid">
-    <div><p class="eyebrow">Beyond India</p><h2 class="h2" style="margin-top:14px">Made in India. <em>Trusted Abroad.</em></h2><p class="lead" style="margin-top:22px">Delivering value beyond India, UBIK exports and registers its products in markets around the world. The confirmed country list will appear here.</p><div style="margin-top:32px"><a class="btn-brk" href="#global"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Global Presence<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div></div>
+    <div><h2 class="h2">Made in India. <em>Trusted Abroad.</em></h2><p class="lead" style="margin-top:22px">Delivering value beyond India, UBIK exports and registers its products in markets around the world. The confirmed country list will appear here.</p><div style="margin-top:32px"><a class="btn-brk" href="#global"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Global Presence<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div></div>
   </div>
   <div class="globe" aria-hidden="true"><canvas id="globe"></canvas></div>
 </section>
@@ -1851,13 +1851,26 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 <footer class="ftr" id="footer">
   <div class="wrap inner">
     <div class="cols">
-      <div class="brand"><a class="logo" href="#top"><img src="assets/logo-white.svg" alt="UBIK Solutions"></a><p class="about">An unconventional pharma company focused on dermatology and cosmetology, working alongside dermatologists since 2003.</p></div>
       <div><h4>Company</h4><ul><li><a href="#who">About</a></li><li><a href="#who">Our Story</a></li><li><a href="#global">Global Presence</a></li><li><a href="#insights">News</a></li></ul></div>
       <div><h4>Doctors</h4><ul><li><a href="#derm">Doctor Portal</a></li><li><a href="#therapy">Therapy Areas</a></li><li><a href="#derm">Practice Solutions</a></li><li><a href="#insights">Skin Insights</a></li></ul></div>
       <div><h4>Brands</h4><ul><li><a href="#brands">Our Brands</a></li><li><a href="#science">Quality</a></li><li><a href="#footer">Partners</a></li></ul></div>
       <div class="safety"><h4>Contacts and services</h4><ul><li><a href="#footer">Report a Side Effect</a></li><li><a href="#footer">Medical Information</a></li><li><a href="#footer">Press Area</a></li><li><a href="#footer">Ethics and Compliance</a></li><li><a href="#footer">Recruitment Fraud Notice</a></li><li><a href="#footer">Contact</a></li></ul></div>
+      <div class="ftr-side">
+        <form class="ftr-news" id="newsForm" novalidate>
+          <p class="fn-t">Stay connected</p>
+          <div class="fn-row"><label for="email" style="position:absolute;left:-9999px">Email address</label><input id="email" type="email" placeholder="Enter your email*" autocomplete="email" required><button type="submit">Subscribe</button></div>
+          <label class="fn-hcp" for="hcp"><input id="hcp" type="checkbox"> I am a registered healthcare professional</label>
+          <p class="fn-note">Clinical updates, Dermatalk and event invitations, once a month. By signing up, I agree with the data protection policy of UBIK.</p>
+          <p class="msg" id="newsMsg" role="status"></p>
+        </form>
+        <div class="ftr-social"><a href="#footer">LinkedIn</a><a href="#footer">Instagram</a><a href="#footer">Facebook</a><a href="#footer">YouTube</a></div>
+        <p class="ftr-about">An unconventional pharma company focused on dermatology and cosmetology, working alongside dermatologists since 2003.</p>
+      </div>
     </div>
-    <div class="legal"><span>© 2026 UBIK Solutions Pvt. Ltd. · Rajkot, Gujarat, India</span><span><a href="#footer">Privacy</a> · <a href="#footer">Terms</a> · <a href="#footer">Cookies</a> · Product information is for healthcare professionals only</span></div>
+    <div class="ftr-base">
+      <a class="ftr-logo" href="#top"><img src="assets/logo-white.svg" alt="UBIK Solutions"></a>
+      <div class="legal"><span class="lg-links"><a href="#footer">Privacy</a><a href="#footer">Terms</a><a href="#footer">Cookies</a><span>Product information is for healthcare professionals only</span></span><span class="lg-copy">© 2026 UBIK Solutions Pvt. Ltd. · Rajkot, Gujarat, India</span></div>
+    </div>
   </div>
 </footer>
 
@@ -3009,8 +3022,46 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 #xo .xo-acts{justify-content:center!important}
 #xo .eyebrow{color:rgba(255,255,255,.82)!important}
 #xo .xo-h{color:#fff!important;text-shadow:0 2px 24px rgba(0,0,0,.18)}
-#xo .btn-brk{color:#fff!important}
+#xo .btn-brk{--h:56px;background-color:#fff;border-color:#fff;color:var(--ink)!important}
+#xo .btn-brk svg.r{fill:var(--red)}
+#xo .btn-brk:hover,#xo .btn-brk:focus-visible{color:#fff!important;border-color:var(--red)}
 @media (max-width:900px){.xo-bg img{object-position:58% 20%}}
 @media (min-width:901px){#xo .xo-h{font-size:clamp(44px,5.4vw,84px)!important}}
+/* Footer base: big logo, then links on the left and copyright on the right */
+#footer .ftr-base{border-top:1px solid rgba(255,255,255,.1);padding-top:clamp(36px,4vw,56px)}
+#footer .ftr-logo{display:inline-block}
+#footer .ftr-logo img{display:block;height:clamp(52px,6.2vw,92px);width:auto}
+#footer .legal{border-top:0!important;padding-top:0!important;margin-top:clamp(20px,2.2vw,32px);display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap;font-size:14px;color:#cfcfcf}
+#footer .lg-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+#footer .lg-links a{color:#e6e6e6;text-decoration:none}
+#footer .lg-links a:hover{color:#fff}
+#footer .lg-links span{color:#9d9d9d}
+#footer .lg-copy{color:#cfcfcf}
+#footer .cols .about{margin-top:0}
+@media (max-width:700px){#footer .legal{flex-direction:column;align-items:flex-start}}
+/* Footer, reference layout: four link columns + newsletter card on the right */
+#footer .cols{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(320px,1.7fr)!important;gap:clamp(24px,3vw,48px)!important;align-items:start}
+#footer .cols{padding-top:clamp(28px,3vw,44px)!important;padding-bottom:clamp(56px,6vw,96px)!important}
+#footer .cols h4{color:var(--pink,#ED1651)!important;letter-spacing:0!important;text-transform:none!important;font-size:16px!important;font-weight:500!important;margin-bottom:18px}
+#footer .cols ul a{color:#ededed}
+#footer .ftr-news{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:clamp(22px,2.2vw,32px)}
+#footer .fn-t{font-size:17px;color:#fff;margin:0 0 18px}
+#footer .fn-row{display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:10px}
+#footer .fn-row input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:17px;padding:6px 0}
+#footer .fn-row input::placeholder{color:#a8a8a8}
+#footer .fn-row button{background:none;border:0;color:#ED1651;font:inherit;font-size:17px;font-weight:600;cursor:pointer;padding:6px 0}
+#footer .fn-row button:hover{color:#ff4d7a}
+#footer .fn-hcp{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px;color:#cfcfcf;cursor:pointer}
+#footer .fn-hcp input{accent-color:#ED1651;width:16px;height:16px}
+#footer .fn-note{margin:12px 0 0;font-size:13px;line-height:1.55;color:#9d9d9d}
+#footer .ftr-news .msg{margin:8px 0 0;font-size:13px;color:#ED1651}
+#footer .ftr-social{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px}
+#footer .ftr-social a{color:#ededed;text-decoration:none;font-size:15px}
+#footer .ftr-social a:hover{color:#ED1651}
+#footer .ftr-about{margin:16px 0 0;font-size:13.5px;line-height:1.6;color:#8d8d8d;max-width:44ch}
+@media (max-width:1100px){#footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))!important}#footer .ftr-side{grid-column:1/-1}}
+#brands .pack .pk-cat i{display:none!important}
+#brands .pack h3{margin:16px 0 0!important;padding:0!important;text-align:left}
+#brands .pack > .pk-cat{display:block!important;margin:4px 0 0!important;padding:0!important;text-align:left;font-size:14px!important;line-height:1.4;color:#8a8a8a!important}
 </style>
 </body></html>
