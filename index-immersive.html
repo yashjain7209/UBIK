@@ -1050,7 +1050,7 @@ html.logo-wait .hdr .logo{opacity:0}
 /* Story flow: sections after the opening sit on one shared background that eases between tones */
 #derm,#therapy,#science,#insights,#brands,#work,#xo{background:transparent!important;border-top:0!important}
 /* the one dark chapter melts in and out of its neighbours instead of starting on a hard edge */
-#global{background:var(--ink)!important;border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0;overflow:hidden;border-top:0!important;padding-block:clamp(110px,14vh,160px)!important}
+#global{background:var(--ink)!important;border-radius:clamp(24px,3vw,44px);overflow:hidden;border-top:0!important;padding-block:clamp(110px,14vh,160px)!important}
 .tc{background:transparent!important}
 body{transition:none}
 /* one heading entrance for every chapter: words rise out of a mask */
@@ -1309,6 +1309,17 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 #global .grid{grid-template-columns:1fr;justify-items:center}
 #global .grid > div:first-child{text-align:center;max-width:760px}
 #global .grid > div:first-child .lead{margin-inline:auto}
+/* Thoughtful Care: product cards as soft grey panels with a category line, the product, its name and a full-width button */
+#brands .pack{flex:0 0 min(82vw,340px)!important;display:flex;flex-direction:column;gap:0!important;padding:22px 22px 22px;background:#f6f6f6;border-radius:24px;color:var(--ink);text-decoration:none}
+#brands .pack .pk-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;line-height:1.3;color:#9a9a9a}
+#brands .pack .pk-cat,#brands .pack .pk-typ{margin:0;padding:0;font-size:14px;color:#9a9a9a}
+#brands .pack .pk-cat{display:inline-flex;align-items:center;gap:8px}
+#brands .pack .pk-cat i{display:block;flex:none;width:7px;height:7px;border-radius:50%;background:var(--red)}
+#brands .pack .ph{background:transparent!important;border:0!important;border-radius:0!important;aspect-ratio:1/1!important;padding:18px 24px!important;margin-top:8px}
+#brands .pack .ph img{max-height:100%;max-width:100%;width:auto;object-fit:contain;mix-blend-mode:multiply}
+#brands .pack h3{margin:14px 0 0!important;padding:0!important;font-size:clamp(26px,2.2vw,32px)!important;font-weight:500!important;letter-spacing:-.02em;line-height:1.1!important}
+#brands .pk-btn{display:flex!important;align-items:center;justify-content:center;margin-top:22px!important;height:50px;padding:0!important;border-radius:12px;background:var(--ink);color:#fff!important;font-size:15.5px!important;font-weight:500;transition:background .25s ease}
+#brands .pack:hover .pk-btn{background:var(--red)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1763,12 +1774,12 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
       <div class="arrows"><button type="button" data-rail="br" data-d="-1" aria-label="Previous"><svg viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Prev</button><button type="button" data-rail="br" data-d="1" aria-label="Next">Next<svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></div>
     </div>
     <div class="rail" id="rail-br">
-      <a class="pack" href="#brands"><div class="ph"><img src="assets/Acmed-Facewash-Tube.png" alt="Acmed face wash tube" loading="lazy"></div><h3>Acmed</h3><span>Face wash</span></a>
-      <a class="pack" href="#brands"><div class="ph"><img src="assets/Lipidz-Cream.png" alt="Lipidz cream" loading="lazy"></div><h3>Lipidz</h3><span>Moisturising cream</span></a>
-      <a class="pack" href="#brands"><div class="ph"><img src="assets/Liftage-Serum.png" alt="Liftage serum" loading="lazy"></div><h3>Liftage</h3><span>Serum</span></a>
-      <a class="pack" href="#brands"><div class="ph"><img src="assets/Hyalu-Serum-Box.jpg" alt="Hyalu serum pack" loading="lazy"></div><h3>Hyalu</h3><span>Serum</span></a>
-      <a class="pack" href="#brands"><div class="ph"><img src="assets/Hydromax-Cream.jpg" alt="Hydromax cream" loading="lazy"></div><h3>Hydromax</h3><span>Cream</span></a>
-      <a class="pack" href="#brands"><div class="ph"><img src="assets/Trichospire-Hair-Kit-Ethiall-Remedies.png" alt="Trichospire hair kit" loading="lazy"></div><h3>Trichospire</h3><span>Hair kit</span></a>
+      <a class="pack" href="#brands"><div class="pk-top"><span class="pk-cat"><i></i>Acne care</span><span class="pk-typ">Face wash</span></div><div class="ph"><img src="assets/Acmed-Facewash-Tube.png" alt="Acmed face wash tube" loading="lazy"></div><h3>Acmed</h3><span class="pk-btn">Explore product</span></a>
+      <a class="pack" href="#brands"><div class="pk-top"><span class="pk-cat"><i></i>Dry skin</span><span class="pk-typ">Moisturising cream</span></div><div class="ph"><img src="assets/Lipidz-Cream.png" alt="Lipidz cream" loading="lazy"></div><h3>Lipidz</h3><span class="pk-btn">Explore product</span></a>
+      <a class="pack" href="#brands"><div class="pk-top"><span class="pk-cat"><i></i>Anti-ageing</span><span class="pk-typ">Serum</span></div><div class="ph"><img src="assets/Liftage-Serum.png" alt="Liftage serum" loading="lazy"></div><h3>Liftage</h3><span class="pk-btn">Explore product</span></a>
+      <a class="pack" href="#brands"><div class="pk-top"><span class="pk-cat"><i></i>Hydration</span><span class="pk-typ">Serum</span></div><div class="ph"><img src="assets/Hyalu-Serum-Box.jpg" alt="Hyalu serum pack" loading="lazy"></div><h3>Hyalu</h3><span class="pk-btn">Explore product</span></a>
+      <a class="pack" href="#brands"><div class="pk-top"><span class="pk-cat"><i></i>Hydration</span><span class="pk-typ">Cream</span></div><div class="ph"><img src="assets/Hydromax-Cream.jpg" alt="Hydromax cream" loading="lazy"></div><h3>Hydromax</h3><span class="pk-btn">Explore product</span></a>
+      <a class="pack" href="#brands"><div class="pk-top"><span class="pk-cat"><i></i>Hair care</span><span class="pk-typ">Hair kit</span></div><div class="ph"><img src="assets/Trichospire-Hair-Kit-Ethiall-Remedies.png" alt="Trichospire hair kit" loading="lazy"></div><h3>Trichospire</h3><span class="pk-btn">Explore product</span></a>
     </div>
     <div class="progress"><i id="prog-br"></i></div>
   </div>
