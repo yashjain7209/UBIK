@@ -1319,7 +1319,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 #brands .pack h3{margin:12px 0 0!important;padding:0!important;font-size:clamp(18px,1.4vw,21px)!important;font-weight:600!important;letter-spacing:-.02em;line-height:1.1!important}
 #brands .pk-btn{display:flex!important;align-items:center;justify-content:center;margin-top:16px!important;height:44px;padding:0!important;border-radius:10px;background:var(--ink);color:#fff!important;font-size:14.5px!important;font-weight:500;transition:background .25s ease}
 /* Footer: curved top corners, matching the dark sections above */
-.ftr{border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0}
+.ftr{border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0;margin-inline:clamp(12px,1.6vw,32px);margin-top:calc(-1 * clamp(32px,4vw,64px));position:relative;z-index:2}
 /* Every direction starts here: one portrait fills the whole section; the text sits in the open space on the right */
 #xo{min-height:clamp(620px,96vh,980px);display:flex;align-items:center;padding-block:clamp(96px,12vw,160px)}
 .xo-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
@@ -1354,6 +1354,12 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 /* the portrait opens from a rounded card to the full section as it arrives */
 #xo{background:var(--warm)!important}
 .xo-bg{will-change:clip-path}
+/* Every direction starts here: the text block stays on the right of the portrait, its lines centred */
+@media (min-width:901px){
+  #xo .xo-in{align-items:flex-end}
+  #xo .xo-in > *{width:min(44%,600px);text-align:center}
+  #xo .xo-acts{justify-content:center}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
