@@ -1348,6 +1348,9 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 #brands .pack:hover .pk-btn,#brands .pack:focus-visible .pk-btn{opacity:1;transform:none}
 #brands .pk-btn:hover{background:var(--red)}
 @media (hover:none){#brands .pk-btn{display:none!important}}
+/* "Every direction starts here" slides up over the Made in India section, which holds in place */
+#global{position:sticky;top:0;z-index:0}
+#xo{position:relative;z-index:1}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2982,6 +2985,17 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const cv = document.getElementById('globe'); if (!cv) return;
   gsap.fromTo(cv, {yPercent: 45}, {yPercent: 0, ease: 'none', scrollTrigger: {trigger: cv.parentElement, start: 'top bottom', end: 'bottom bottom', scrub: .6, refreshPriority: -10, invalidateOnRefresh: true}});
+})();
+</script>
+<script>
+/* Made in India holds still (pinned by its bottom edge) while the next section slides over it, receding slightly as it is covered */
+(function(){
+  const g = document.getElementById('global'), xo = document.getElementById('xo'); if (!g || !xo) return;
+  const fit = () => { g.style.top = Math.min(0, innerHeight - g.offsetHeight) + 'px'; };
+  fit(); addEventListener('resize', fit);
+  if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.fromTo(g, {scale: 1, filter: 'brightness(1)'}, {scale: .94, filter: 'brightness(.55)', ease: 'none', transformOrigin: '50% 100%',
+    scrollTrigger: {trigger: xo, start: 'top bottom', end: 'top top', scrub: true, refreshPriority: -10, invalidateOnRefresh: true}});
 })();
 </script>
 </body></html>
