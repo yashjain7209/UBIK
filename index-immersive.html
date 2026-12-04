@@ -2951,6 +2951,21 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     R = Math.min(W * .34, H * 1.25); cx = W / 2; cy = R + 40;
   };
+  /* markets that light up in white, one country at a time, dot by dot (placeholder list until the confirmed export markets arrive) */
+  const MK = [['Nepal',80,88.2,26.4,30.4],['Sri Lanka',79.6,82,5.9,9.9],['Bangladesh',88,92.7,20.7,26.6],['UAE',51.5,56.4,22.6,26.1],['Oman',55,59.8,16.6,24],
+    ['Saudi Arabia',36.5,50,16.5,31.5],['Iraq',38.8,48.6,29.1,37.4],['Uzbekistan',56,73,37.2,45.6],['Kenya',34,41.9,-4.7,4.6],['Uganda',29.6,34,-1.5,4.2],
+    ['Tanzania',29.3,40.4,-11.7,-1],['Nigeria',2.7,14.7,4.3,13.9],['Ghana',-3.3,1.2,4.7,11.2],['Myanmar',92.2,98.5,15,28.5],['Vietnam',102.1,109.5,8.6,23.4],['Philippines',117,126.6,5,19]];
+  let lit = null, clock = 0, CYC = 1e9;
+  const light = () => {
+    const n = pts.length / 3, grp = MK.map(() => []); lit = new Float32Array(n).fill(-1);
+    for (let j = 0; j < n; j++) { if (pts[j * 3 + 2]) continue; const lo = pts[j * 3] / 10, la = pts[j * 3 + 1] / 10;
+      for (let c = 0; c < MK.length; c++) { const m = MK[c]; if (lo >= m[1] && lo <= m[2] && la >= m[3] && la <= m[4]) { grp[c].push(j); break; } } }
+    let t0 = 900;
+    grp.forEach((g, c) => { if (!g.length) return; const m = MK[c], ox = m[1], oy = m[4];
+      g.sort((x, y) => (Math.hypot(pts[x * 3] / 10 - ox, pts[x * 3 + 1] / 10 - oy)) - (Math.hypot(pts[y * 3] / 10 - ox, pts[y * 3 + 1] / 10 - oy)));
+      const span = Math.min(2200, 260 + g.length * 90); g.forEach((j, i) => { lit[j] = t0 + span * i / g.length; }); t0 += span + 450; });
+    CYC = t0 + 5000;
+  };
   const proj = (lon, lat) => {
     const l = (lon - lam) * D, p = lat * D, cl = Math.cos(l), cp = Math.cos(p), sp = Math.sin(p);
     return [cx + R * cp * Math.sin(l), cy - R * (cp0 * sp - sp0 * cp * cl), sp0 * sp + cp0 * cp * cl];
@@ -2971,16 +2986,20 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     if (!pts) return;
     /* land dots */
     const k = R / 480;
-    for (let i = 0; i < pts.length; i += 3) {
+    const ck = clock % CYC, fade = ck > CYC - 1600 ? Math.max(0, (CYC - ck) / 1600) : 1;
+    for (let i = 0, j = 0; i < pts.length; i += 3, j++) {
       const q = proj(pts[i] / 10, pts[i + 1] / 10); if (q[2] <= 0 || q[1] > H + 4) continue;
-      const ind = pts[i + 2], r = (ind ? 2.4 : 1.9) * k * (.45 + .55 * q[2]);
-      ctx.fillStyle = ind ? 'rgba(255,190,210,' + (.7 + .3 * q[2]) + ')' : 'rgba(255,40,100,' + (.45 + .55 * q[2]) + ')';
-      ctx.beginPath(); ctx.arc(q[0], q[1], Math.max(.6, r), 0, Math.PI * 2); ctx.fill();
+      const ind = pts[i + 2], st = lit ? lit[j] : -1;
+      const a = st < 0 ? 0 : (still ? 1 : Math.min(1, Math.max(0, (ck - st) / 700)) * fade);
+      const r = (ind ? 2.4 : 1.9) * k * (.45 + .55 * q[2]) * (1 + .3 * a), rr = Math.max(.6, r);
+      if (a > 0) { ctx.fillStyle = 'rgba(255,255,255,' + (.16 * a * q[2]) + ')'; ctx.beginPath(); ctx.arc(q[0], q[1], rr * 2.8, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillStyle = ind ? 'rgba(255,190,210,' + (.7 + .3 * q[2]) + ')' : 'rgba(255,' + Math.round(40 + 215 * a) + ',' + Math.round(100 + 155 * a) + ',' + ((.45 + .55 * q[2]) * (1 - a) + (.75 + .25 * q[2]) * a) + ')';
+      ctx.beginPath(); ctx.arc(q[0], q[1], rr, 0, Math.PI * 2); ctx.fill();
     }
   };
-  const loop = t => { if (!on) return; const dt = last ? Math.min(64, t - last) : 16; last = t; lam -= dt * .004; draw(); raf = requestAnimationFrame(loop); };
+  const loop = t => { if (!on) return; const dt = last ? Math.min(64, t - last) : 16; last = t; lam -= dt * .004; clock += dt; draw(); raf = requestAnimationFrame(loop); };
   size(); draw();
-  fetch('assets/globe-dots.json').then(r => r.json()).then(a => { pts = a; draw(); }).catch(() => {});
+  fetch('assets/globe-dots.json').then(r => r.json()).then(a => { pts = a; light(); draw(); }).catch(() => {});
   addEventListener('resize', () => { size(); draw(); });
   if (!still) new IntersectionObserver(es => { on = es[0].isIntersecting; last = 0; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(loop); }).observe(cv);
 })();
