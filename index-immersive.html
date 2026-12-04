@@ -1050,7 +1050,7 @@ html.logo-wait .hdr .logo{opacity:0}
 /* Story flow: sections after the opening sit on one shared background that eases between tones */
 #derm,#therapy,#science,#insights,#brands,#work,#xo{background:transparent!important;border-top:0!important}
 /* the one dark chapter melts in and out of its neighbours instead of starting on a hard edge */
-#global{background:var(--ink)!important;border-radius:clamp(24px,3vw,44px);overflow:hidden;border-top:0!important;padding-block:clamp(110px,14vh,160px)!important}
+#global{background:var(--ink)!important;border-radius:0;overflow:hidden;border-top:0!important;padding-block:clamp(110px,14vh,160px)!important}
 .tc{background:transparent!important}
 body{transition:none}
 /* one heading entrance for every chapter: words rise out of a mask */
@@ -1351,6 +1351,9 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 /* "Every direction starts here" slides up over the Made in India section, which holds in place */
 #global{position:sticky;top:0;z-index:0}
 #xo{position:relative;z-index:1}
+/* the portrait opens from a rounded card to the full section as it arrives */
+#xo{background:var(--warm)!important}
+.xo-bg{will-change:clip-path}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2996,6 +2999,15 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   gsap.fromTo(g, {scale: 1, filter: 'brightness(1)'}, {scale: .94, filter: 'brightness(.55)', ease: 'none', transformOrigin: '50% 100%',
     scrollTrigger: {trigger: xo, start: 'top bottom', end: 'top top', scrub: true, refreshPriority: -10, invalidateOnRefresh: true}});
+})();
+</script>
+<script>
+/* Every direction starts here: the portrait starts as a small rounded card and grows to fill the section as you scroll in */
+(function(){
+  if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const bg = document.querySelector('.xo-bg'); if (!bg) return;
+  gsap.fromTo(bg, {clipPath: 'inset(12% 14% 12% 14% round 28px)'}, {clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
+    scrollTrigger: {trigger: '#xo', start: 'top 85%', end: 'top top', scrub: .5, refreshPriority: -10, invalidateOnRefresh: true}});
 })();
 </script>
 </body></html>
