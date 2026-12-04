@@ -1306,8 +1306,8 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 @media (max-width:640px){.news .row{flex-direction:row;gap:0;height:58px;padding-left:20px}.news button{padding:0 18px}.news label,.news .msg{padding-left:4px}}
 /* Beyond India: the text column is centred */
 #global .grid{grid-template-columns:1fr;justify-items:center}
-#global .grid > div:first-child{text-align:center;max-width:760px}
-#global .grid > div:first-child .lead{margin-inline:auto}
+#global .grid > div:first-child{text-align:center;max-width:820px}
+#global .grid > div:first-child .lead{margin-inline:auto;max-width:780px;text-wrap:balance}
 /* Thoughtful Care: product cards as soft grey panels with a category line, the product, its name and a full-width button */
 #brands .pack{flex:0 0 min(72vw,264px)!important;display:flex;flex-direction:column;gap:0!important;padding:18px;background:#f6f6f6;border-radius:20px;color:var(--ink);text-decoration:none}
 #brands .pack .pk-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;line-height:1.3;color:#9a9a9a}
@@ -1338,7 +1338,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 }
 /* Made in India: a dotted globe rises from the bottom of the section and turns slowly, India lit */
 #global{padding-bottom:0!important}
-#global .globe{position:relative;height:clamp(260px,30vw,460px);margin-top:clamp(40px,5vw,72px);pointer-events:none}
+#global .globe{position:relative;height:clamp(260px,30vw,460px);margin-top:clamp(4px,1vw,16px);pointer-events:none}
 #global .globe canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* product cards: category under the name; "Explore product" appears over the product only on hover */
 #brands .pack .pk-top{justify-content:flex-end}
@@ -2946,7 +2946,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   const size = () => {
     dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    R = Math.min(W * .34, H * 1.25); cx = W / 2; cy = R + 56;
+    R = Math.min(W * .34, H * 1.25); cx = W / 2; cy = R + 40;
   };
   const proj = (lon, lat) => {
     const l = (lon - lam) * D, p = lat * D, cl = Math.cos(l), cp = Math.cos(p), sp = Math.sin(p);
