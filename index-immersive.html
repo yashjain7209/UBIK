@@ -1280,7 +1280,6 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 /* Evidence First headline masks and the pink rule under "Quality Always." */
 .ef-m{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
 .ef-w{display:inline-block;transform-origin:0 100%;will-change:transform}
-.ef-u{position:absolute;left:0;right:.25em;bottom:-.04em;height:3px;background:var(--red);border-radius:2px;transform-origin:0 50%;transform:scaleX(0)}
 /* Beyond India card: comfortable inner margins on phones */
 /* Footer, cleaned up: calmer hairlines, a single-line pill subscribe field, quieter link columns */
 .ftr .inner{padding-top:clamp(88px,10vw,136px)}
@@ -2894,12 +2893,9 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   wrap(h);
   const em = h.querySelector('em'), first = [...h.querySelectorAll('.ef-w')].filter(w => !em || !em.contains(w)),
         second = em ? [...em.querySelectorAll('.ef-w')] : [];
-  if (em) { em.style.position = 'relative'; const u = document.createElement('span'); u.className = 'ef-u'; u.setAttribute('aria-hidden', 'true'); em.appendChild(u); }
-  const u = h.querySelector('.ef-u');
   gsap.timeline({scrollTrigger: {trigger: h, start: 'top 82%', end: 'bottom top', toggleActions: 'play none none reset'}})
     .from(first, {yPercent: 120, rotate: 4, duration: 1.1, ease: 'expo.out', stagger: .09}, 0)
-    .from(second, {yPercent: 120, rotate: 4, duration: 1.1, ease: 'expo.out', stagger: .09}, .35)
-    .fromTo(u, {scaleX: 0}, {scaleX: 1, duration: 1, ease: 'expo.inOut'}, .75);
+    .from(second, {yPercent: 120, rotate: 4, duration: 1.1, ease: 'expo.out', stagger: .09}, .35);
 })();
 </script>
 </body></html>
