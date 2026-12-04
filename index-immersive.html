@@ -2991,13 +2991,13 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 })();
 </script>
 <script>
-/* Made in India holds still (pinned by its bottom edge) while the next section slides over it, receding slightly as it is covered */
+/* Made in India holds still (pinned by its bottom edge) while the next section slides over it, dimming as it is covered */
 (function(){
   const g = document.getElementById('global'), xo = document.getElementById('xo'); if (!g || !xo) return;
   const fit = () => { g.style.top = Math.min(0, innerHeight - g.offsetHeight) + 'px'; };
   fit(); addEventListener('resize', fit);
   if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  gsap.fromTo(g, {scale: 1, filter: 'brightness(1)'}, {scale: .94, filter: 'brightness(.55)', ease: 'none', transformOrigin: '50% 100%',
+  gsap.fromTo(g, {filter: 'brightness(1)'}, {filter: 'brightness(.55)', ease: 'none',
     scrollTrigger: {trigger: xo, start: 'top bottom', end: 'top top', scrub: true, refreshPriority: -10, invalidateOnRefresh: true}});
 })();
 </script>
