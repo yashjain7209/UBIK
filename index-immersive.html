@@ -1321,6 +1321,22 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 #brands .pack:hover .pk-btn{background:var(--red)}
 /* Footer: curved top corners, matching the dark sections above */
 .ftr{border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0}
+/* Every direction starts here: one portrait fills the whole section; the text sits in the open space on the right */
+#xo{min-height:clamp(620px,96vh,980px);display:flex;align-items:center;padding-block:clamp(96px,12vw,160px)}
+.xo-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.xo-bg img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;object-position:30% 30%;will-change:transform}
+#xo .xo-in{width:100%;align-items:flex-end;text-align:right}
+#xo .xo-in > *{max-width:min(44%,600px)}
+@media (min-width:901px){#xo .xo-h{font-size:clamp(48px,6.2vw,100px)}}
+#xo .xo-acts{justify-content:flex-end}
+@media (max-width:900px){
+  #xo{align-items:flex-end;min-height:max(680px,100svh)}
+  .xo-bg img{object-position:38% 20%}
+  .xo-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,236,234,0) 30%,rgba(244,236,234,.82) 62%,rgba(244,236,234,.96) 100%)}
+  #xo .xo-in{align-items:center;text-align:center}
+  #xo .xo-in > *{max-width:none}
+  #xo .xo-acts{justify-content:center}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1794,14 +1810,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 </section>
 <!-- 12 Outro: photos drift around one statement -->
 <section class="xo" id="xo" aria-label="Every direction starts here">
-  <div class="xo-float" aria-hidden="true">
-    <img class="f1" data-s="-.35" src="assets/clinical-dermatology.webp" alt="" loading="lazy">
-    <img class="f2" data-s=".25" src="assets/dermocosmetics.webp" alt="" loading="lazy">
-    <img class="f3" data-s="-.15" src="assets/careers.jpg" alt="" loading="lazy">
-    <img class="f4" data-s=".4" src="assets/cosmetology-card.webp" alt="" loading="lazy">
-    <img class="f5" data-s="-.28" src="assets/science.jpg" alt="" loading="lazy">
-    <img class="f6" data-s=".18" src="assets/practice-solutions.webp" alt="" loading="lazy">
-  </div>
+  <div class="xo-bg" aria-hidden="true"><img src="assets/work-portrait.webp" alt="" loading="lazy"></div>
   <div class="wrap xo-in">
     <p class="eyebrow">Work with UBIK</p>
     <h2 class="xo-h">Every direction<br><em>starts here.</em></h2>
@@ -2898,6 +2907,14 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   gsap.timeline({scrollTrigger: {trigger: h, start: 'top 82%', end: 'bottom top', toggleActions: 'play none none reset'}})
     .from(first, {yPercent: 120, rotate: 4, duration: 1.1, ease: 'expo.out', stagger: .09}, 0)
     .from(second, {yPercent: 120, rotate: 4, duration: 1.1, ease: 'expo.out', stagger: .09}, .35);
+})();
+</script>
+<script>
+/* Every direction starts here: the portrait drifts slower than the page (parallax) */
+(function(){
+  if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const im = document.querySelector('.xo-bg img'); if (!im) return;
+  gsap.fromTo(im, {yPercent: -8}, {yPercent: 8, ease: 'none', scrollTrigger: {trigger: '#xo', start: 'top bottom', end: 'bottom top', scrub: true, refreshPriority: -10, invalidateOnRefresh: true}});
 })();
 </script>
 </body></html>
