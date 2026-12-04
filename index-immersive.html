@@ -2152,9 +2152,9 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   /* Brands: on desktop the product rail glides sideways as you scroll past */
   gsap.matchMedia().add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
     const r = $('#rail-br'); if (!r) return;
-    /* the rail glides towards its scroll-linked target instead of jumping to it */
-    let goal = r.scrollLeft, cur = r.scrollLeft;
-    const st = ScrollTrigger.create({trigger: '#brands', start: 'top 70%', end: 'bottom 30%',
+    /* the rail glides towards its scroll-linked target instead of jumping to it; it starts only once the section reaches the top, so the first card arrives aligned with the heading */
+    let goal = 0, cur = r.scrollLeft;
+    const st = ScrollTrigger.create({trigger: '#brands', start: 'top 12%', end: 'bottom top', refreshPriority: -10, invalidateOnRefresh: true,
       onUpdate: s => { goal = (r.scrollWidth - r.clientWidth) * s.progress; }});
     const tick = () => { if (Math.abs(goal - cur) < .3) return; cur += (goal - cur) * .1; r.style.scrollSnapType = 'none'; r.scrollLeft = cur; };
     gsap.ticker.add(tick);
