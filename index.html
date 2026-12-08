@@ -8,7 +8,6 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="assets/idoc-consult.webp"><link rel="preload" as="image" href="assets/science.webp">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap">
 <style>
 /* Layout: full-bleed bands on a 1280px grid; white-led brand (70/20/10 white, black, neon red), square corners, no shadows or gradients. Single deliberate look. */
@@ -1041,7 +1040,7 @@ html.logo-wait .hdr .logo{opacity:0}
    underneath settles back (slightly smaller and dimmer), building a neat stack */
 .dz-rows{padding-bottom:0}
 .dz-row{position:sticky;top:calc(130px + var(--k,0) * 14px);background:#f8f5ef;border:0;border-radius:0;padding:clamp(18px,1.8vw,28px);margin-bottom:clamp(8px,1.5vh,16px);
-  box-shadow:none;transform-origin:50% 0%;will-change:transform,filter}
+  box-shadow:none;transform-origin:50% 0%;will-change:transform,opacity}
 .dz-row .dz-img{border-radius:14px}
 @media (max-width:760px){.dz-row{position:relative;top:auto}}
 /* Beyond the Clinic landing: heading lines rise out of masks, the dividers draw themselves, card contents follow */
@@ -1358,6 +1357,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 /* the portrait opens from a rounded card to the full section as it arrives */
 #xo{background:var(--warm)!important}
 .xo-bg{will-change:clip-path}
+#global .g-dim{position:absolute;inset:0;z-index:2147483647;display:block;background:#000;opacity:0;pointer-events:none;will-change:opacity}
 /* Every direction starts here: the text block stays on the right of the portrait, its lines centred */
 @media (min-width:901px){
   #xo .xo-in{align-items:flex-end}
@@ -1728,7 +1728,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
       <span><em>Direction</em> for practices.</span>
     </h2>
     <div class="xv-win" id="xvWin">
-      <video id="xvVid" muted loop playsinline preload="auto" poster="assets/dermsplit.webp" aria-hidden="true"><source src="assets/film.mp4" type="video/mp4"></video>
+      <video id="xvVid" muted loop playsinline preload="none" poster="assets/dermsplit.webp" aria-hidden="true"><source src="assets/film.mp4" type="video/mp4"></video>
     </div>
     <div class="xv-over" id="xvOver">
       <h2 class="xv-h">Two Decades of Care. <em>In Every Direction.</em></h2>
@@ -2318,7 +2318,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   if (!sec || !win || !vid) return;
 
   const play = () => { const r = vid.play(); if (r && r.catch) r.catch(() => {}); };
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play() : vid.pause()), {rootMargin: '100% 0px'}).observe(sec);
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !sec.classList.contains('xv-under') ? play() : vid.pause()), {rootMargin: '100% 0px'}).observe(sec);   /* not while Beyond the Clinic covers it */
   else play();
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2333,7 +2333,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   /* the film finishes before the extra hold at the end, during which Beyond the Clinic slides up over the held frame */
   gsap.to(st, {p: 1, ease: 'none', scrollTrigger: {trigger: sec, start: 'top bottom', end: () => 'bottom-=' + Math.round(innerHeight * .6) + ' bottom', scrub: .6, invalidateOnRefresh: true}});
 
-  let last = '';
+  let last = '', lastMk = '', lastHid = '';
   const render = () => {
     const vw = stage.offsetWidth, vh = stage.offsetHeight, top = stage.getBoundingClientRect().top;
     if (top > innerHeight + 10 || top < -vh - 10) return;
@@ -2355,7 +2355,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     const y = y0 + (yc - y0) * ss(cl((q - .2) / .55)), x = (vw - W) / 2;
 
     /* the cream around the arrow dissolves in the last stretch, leaving the film full screen */
-    const fill = ss(cl((q - .62) / .26));
+    const fill = ss(cl((q - .62) / .26)), f1 = fill.toFixed(3) === '1.000';
     /* the four lines light up one by one while the section slides in, then soften away as the arrow grows past them */
     /* fully visible from the moment the section appears; only fades as the arrow grows past it */
     if (lines) { const out = ss(cl((q - .26) / .26)); lines.style.opacity = (1 - out).toFixed(3);
@@ -2372,6 +2372,10 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
       win.style.setProperty('--fill', f);
       last = v;
     }
+    /* perf: an all-opaque mask (fill 1) is the same as no mask; an arrow still entirely below the stage draws nothing */
+    const mk = f1 ? 'none' : '', hid = (y >= vh && fill === 0) || e === 0 ? 'hidden' : '';
+    if (mk !== lastMk) { win.style.webkitMaskImage = win.style.maskImage = mk; lastMk = mk; }
+    if (hid !== lastHid) { win.style.visibility = hid; lastHid = hid; }
     /* the film zooms in together with the arrow */
     vid.style.transform = 'scale(' + (1 + .28 * g).toFixed(4) + ')';
     win.style.opacity = Math.min(1, e * 2.5).toFixed(3);
@@ -2600,8 +2604,9 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   const hdr = document.querySelector('.hdr'); if (!hdr) return;
   const lum = c => { const m = c.match(/[\d.]+/g); if (!m || (m[3] !== undefined && +m[3] < .5)) return null;
     return (.2126 * m[0] + .7152 * m[1] + .0722 * m[2]) / 255; };
-  const bgAt = (x, y) => { const prev = hdr.style.pointerEvents; hdr.style.visibility = 'hidden';
-    let el = document.elementFromPoint(x, y); hdr.style.visibility = '';
+  /* the topmost element under the header at (x, y), read from the hit-test list instead of hiding the header and
+     probing, which restyled and repainted the header up to six times a frame while scrolling */
+  const bgAt = (x, y) => { let el = null; for (const e of document.elementsFromPoint(x, y)) if (!hdr.contains(e)) { el = e; break; }
     while (el) { if (el.tagName === 'VIDEO') return .3;
       const L = lum(getComputedStyle(el).backgroundColor); if (L !== null) return L; el = el.parentElement; }
     return 1; };
@@ -2858,6 +2863,23 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   addEventListener('resize', sync); sync();
 })();
 </script>
+<style>
+/* perf: once Beyond the Clinic has slid all the way over the held film frame, the film underneath is completely
+   covered by the opaque card; stop drawing it (masked window, video, lines) until the card moves back down */
+.xv.xv-under .xv-win,.xv.xv-under .xv-win *{visibility:hidden!important}
+.xv.xv-under .xv-over,.xv.xv-under .xv-lines,.xv.xv-under .xv-l{opacity:0!important;background:none!important;will-change:auto!important}
+</style>
+<script>
+(function(){
+  const xv = document.getElementById('xv'), derm = document.getElementById('derm'), vid = document.getElementById('xvVid');
+  if (!xv || !derm || !window.ScrollTrigger) return;
+  /* hidden from the card's top passing -48px (past its rounded corners) until the film section has left the top of the screen */
+  ScrollTrigger.create({trigger: derm, start: 'top -48px', endTrigger: xv, end: 'bottom top', onToggle: s => {
+    xv.classList.toggle('xv-under', s.isActive);
+    if (!vid) return;
+    if (s.isActive) vid.pause(); else { const r = vid.play(); if (r && r.catch) r.catch(() => {}); } }});
+})();
+</script>
 <script>
 /* hero slideshow: a new photo every 6s; pauses while the hero is off screen or the tab is hidden */
 (function(){
@@ -2942,7 +2964,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   const cv = document.getElementById('globe'); if (!cv) return;
   const ctx = cv.getContext('2d'), D = Math.PI / 180, PINK = '237,22,81';
   let pts = null, W = 0, H = 0, R = 0, cx = 0, cy = 0, dpr = 1, lam = 72, last = 0, on = false, raf = 0;
-  let phi0 = -26, sp0 = 0, cp0 = 1;
+  let phi0 = -26, sp0 = 0, cp0 = 1, disc = null;
   const tilt = () => { sp0 = Math.sin(phi0 * D); cp0 = Math.cos(phi0 * D); }; tilt();
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const size = () => {
@@ -2960,7 +2982,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     ['South Africa','af',24.5,-29,[[16.5,32.9,-34.8,-22.1]]],['Mauritius','af',57.6,-20.3,[[56.8,58.4,-20.9,-19.6]]],
     ['UK','eu',-2,54,[[-8.2,1.8,49.9,58.7]]],['USA','eu',-98,39,[[-124.7,-67,25,49],[-168,-141,54,71]]]
   ];
-  let lit = null, own = null, clock = 0, CYC = 1e9, slot = [];
+  let lit = null, own = null, clock = 0, CYC = 1e9, slot = [], DT = null;
   /* connection arcs: great circles from India to every market, lifted off the surface in the middle */
   const IN = [78.9, 21.5], AR = [];
   const vec = (lo, la) => [Math.cos(la * D) * Math.cos(lo * D), Math.cos(la * D) * Math.sin(lo * D), Math.sin(la * D)];
@@ -3022,10 +3044,15 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   const line = (fn, n) => { ctx.beginPath(); let pen = false; for (let i = 0; i <= n; i++) { const q = fn(i / n); if (q[2] > 0) { pen ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); pen = true; } else pen = false; } ctx.stroke(); };
   const draw = () => {
     ctx.clearRect(0, 0, W, H);
-    ctx.save(); ctx.shadowColor = 'rgba(' + PINK + ',.85)'; ctx.shadowBlur = R * .1;
-    const g = ctx.createRadialGradient(cx, cy - R * .35, R * .1, cx, cy, R);
-    g.addColorStop(0, 'rgba(38,4,15,1)'); g.addColorStop(.78, 'rgba(84,8,32,1)'); g.addColorStop(1, 'rgba(196,18,68,1)');
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill(); ctx.restore();
+    /* the glowing disc never changes between frames: render it (gradient + shadow blur) once per size and copy it */
+    if (!disc || disc.width !== cv.width || disc.height !== cv.height || disc.k !== R + ',' + cx + ',' + cy) {
+      disc = disc || document.createElement('canvas'); disc.width = cv.width; disc.height = cv.height; disc.k = R + ',' + cx + ',' + cy;
+      const dc = disc.getContext('2d'); dc.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dc.save(); dc.shadowColor = 'rgba(' + PINK + ',.85)'; dc.shadowBlur = R * .1;
+      const g = dc.createRadialGradient(cx, cy - R * .35, R * .1, cx, cy, R);
+      g.addColorStop(0, 'rgba(38,4,15,1)'); g.addColorStop(.78, 'rgba(84,8,32,1)'); g.addColorStop(1, 'rgba(196,18,68,1)');
+      dc.beginPath(); dc.arc(cx, cy, R, 0, Math.PI * 2); dc.fillStyle = g; dc.fill(); dc.restore(); }
+    if (disc.width && disc.height) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(disc, 0, 0); ctx.restore(); }
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(255,120,160,.9)'; ctx.stroke();
     ctx.lineWidth = .8; ctx.strokeStyle = 'rgba(' + PINK + ',.45)';
     for (let lo = -180; lo < 180; lo += 20) line(t => proj(lo, -80 + 160 * t), 48);
@@ -3033,13 +3060,24 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     if (!pts) return;
     const k = R / 480;
     const ck = clock % CYC, fade = ck > CYC - 1600 ? Math.max(0, (CYC - ck) / 1600) : 1;
+    /* per-dot trig is precomputed once (a frame only applies the rotation), and the plain dots reuse one colour string per
+       alpha step (the canvas keeps 8-bit alpha anyway) instead of building and parsing a new string for each dot */
+    if (!DT || DT.src !== pts) { const n = pts.length / 3; DT = {src: pts, co: new Float64Array(n), so: new Float64Array(n), cp: new Float64Array(n), sp: new Float64Array(n), fs: []};
+      for (let j = 0; j < n; j++) { const lo = pts[j * 3] / 10 * D, la = pts[j * 3 + 1] / 10 * D; DT.co[j] = Math.cos(lo); DT.so[j] = Math.sin(lo); DT.cp[j] = Math.cos(la); DT.sp[j] = Math.sin(la); }
+      for (let b = 0; b < 256; b++) DT.fs[b] = 'rgba(255,40,100,' + b / 255 + ')'; }
+    const cL = Math.cos(lam * D), sL = Math.sin(lam * D), q = [0, 0, 0]; let fb = -1;
     for (let i = 0, j = 0; i < pts.length; i += 3, j++) {
-      const q = proj(pts[i] / 10, pts[i + 1] / 10); if (q[2] <= 0 || q[1] > H + 4) continue;
+      { const cl = DT.co[j] * cL + DT.so[j] * sL, sl = DT.so[j] * cL - DT.co[j] * sL, cp = DT.cp[j], sp = DT.sp[j];
+        q[0] = cx + R * cp * sl; q[1] = cy - R * (cp0 * sp - sp0 * cp * cl); q[2] = sp0 * sp + cp0 * cp * cl; }
+      if (q[2] <= 0 || q[1] > H + 4) continue;
       const ind = pts[i + 2], st = lit ? lit[j] : -1;
       let a = st < 0 ? 0 : (still ? 1 : Math.min(1, Math.max(0, (ck - st) / 700)) * fade);
       /* while a country or region is shown, only its dots are lit (fully) and the timed sequence rests */
       if (F.a > 0) { const inF = own && own[j] >= 0 && F.set && F.set.includes(own[j]); a = a * (1 - F.a) + (inF ? F.a : 0); }
       const r = (ind ? 2.4 : 1.9) * k * (.45 + .55 * q[2]) * (1 + .3 * a), rr = Math.max(.6, r);
+      if (!(a > 0) && !ind) { const bb = Math.round((.45 + .55 * q[2]) * 255); if (bb !== fb) { fb = bb; ctx.fillStyle = DT.fs[bb]; }
+        ctx.beginPath(); ctx.arc(q[0], q[1], rr, 0, Math.PI * 2); ctx.fill(); continue; }
+      fb = -1;
       if (a > 0) { ctx.fillStyle = 'rgba(255,255,255,' + (.16 * a * q[2]) + ')'; ctx.beginPath(); ctx.arc(q[0], q[1], rr * 2.8, 0, Math.PI * 2); ctx.fill(); }
       ctx.fillStyle = ind ? 'rgba(255,190,210,' + (.7 + .3 * q[2]) + ')' : 'rgba(255,' + Math.round(40 + 215 * a) + ',' + Math.round(100 + 155 * a) + ',' + ((.45 + .55 * q[2]) * (1 - a) + (.75 + .25 * q[2]) * a) + ')';
       ctx.beginPath(); ctx.arc(q[0], q[1], rr, 0, Math.PI * 2); ctx.fill();
@@ -3067,7 +3105,11 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     else { F.a += (0 - F.a) * e; lam -= dt * .004; phi0 += (-26 - phi0) * e; clock += dt; }
     if (F.a < .002 && !F.set) F.a = 0; F.t += dt; AT += dt; tilt();
   };
-  const loop = t => { if (!on) return; const dt = last ? Math.min(64, t - last) : 16; last = t; step(dt); draw(); sync(); raf = requestAnimationFrame(loop); };
+  /* once the next section (#xo) has slid over the whole screen the globe under it can't be seen: its clock and the chips' highlight
+     keep running, but those frames are not drawn (the observer's root is the top edge of the viewport, so this follows the real layout) */
+  let hid = false; const xoSec = document.getElementById('xo');
+  if (xoSec && window.IntersectionObserver) new IntersectionObserver(es => { hid = es[es.length - 1].isIntersecting; }, {rootMargin: '0px 0px -100% 0px'}).observe(xoSec);
+  const loop = t => { if (!on) return; const dt = last ? Math.min(64, t - last) : 16; last = t; step(dt); if (!hid) draw(); sync(); raf = requestAnimationFrame(loop); };
   size(); draw();
   fetch('assets/globe-dots.json').then(r => r.json()).then(a => { pts = a; light(); draw(); }).catch(() => {});
   addEventListener('resize', () => { size(); draw(); });
@@ -3145,7 +3187,9 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   const fit = () => { g.style.top = Math.min(0, innerHeight - g.offsetHeight) + 'px'; };
   fit(); addEventListener('resize', fit);
   if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  gsap.fromTo(g, {filter: 'brightness(1)'}, {filter: 'brightness(.55)', ease: 'none',
+  /* dimming: a black veil fading in over the section (same pixels as brightness(.55), without re-filtering the whole section every frame) */
+  const dim = g.appendChild(document.createElement('i')); dim.className = 'g-dim'; dim.setAttribute('aria-hidden', 'true');
+  gsap.fromTo(dim, {opacity: 0}, {opacity: .45, ease: 'none',
     scrollTrigger: {trigger: xo, start: 'top bottom', end: 'top top', scrub: true, refreshPriority: -10, invalidateOnRefresh: true}});
 })();
 </script>
@@ -3396,4 +3440,43 @@ html.lenis-scrolling #brands .cx{pointer-events:none}
 @media (min-width:1081px) and (max-width:1300px){.hdr:not(.solid):not(.open) .main nav{gap:14px!important}.hdr:not(.solid):not(.open) .main .wrap{gap:24px!important}}
 @media (min-width:1081px) and (max-width:1180px){.hdr:not(.solid):not(.open) .main nav{gap:10px!important}.hdr:not(.solid):not(.open) .main .wrap{gap:20px!important}}
 </style>
+<script>
+/* the arrow-window film (film.mp4, 3.3 MB) used to download from the first byte, alongside the opening and the hero
+   photos; it now starts once the visitor is within three and a half screens of its section (the section's own observer
+   still calls play() one screen ahead, which would start it too) */
+(function(){
+  const v = document.getElementById('xvVid'), s = document.getElementById('xv'); if (!v) return;
+  const film = () => { if (v.preload !== 'auto') v.preload = 'auto'; };
+  if (!s || !('IntersectionObserver' in window)) return film();
+  const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.disconnect(); film(); } }, {rootMargin: '350% 0px'});
+  const go = () => (window.__preDone || !document.getElementById('pre')) ? (o.observe(s), film()) : setTimeout(go, 100);   /* also buffer it right after the opening, so a nav click, scrollbar jump or fast fling into #xv finds the film, not its poster */
+  go();
+})();
+</script>
+<script>
+/* lazy photos start loading about three screens before they scroll into view (the browser's own distance is much
+   shorter, so on slower connections they were still arriving while on screen); begins once the opening has finished */
+(function(){
+  if (!('IntersectionObserver' in window)) return;
+  const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { o.unobserve(e.target); e.target.loading = 'eager'; } }), {rootMargin: '300% 0px'});
+  const go = () => (window.__preDone || !document.getElementById('pre')) ? document.querySelectorAll('img[loading="lazy"]').forEach(im => o.observe(im)) : setTimeout(go, 100);
+  go();
+})();
+</script>
+<script>
+/* endless CSS loops (the hero's scroll cue, the markets marquee) were re-styled on every frame even far off screen; each
+   one is held while its element is off screen and carries on as it comes back (only an inline play-state is set and
+   cleared, so stylesheet rules such as pause-on-hover keep working) */
+(function(){
+  if (!document.getAnimations || !window.CSSAnimation || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { e.target.style.animationPlayState = e.isIntersecting ? '' : 'paused'; }), {rootMargin: '100px'});
+  const seen = new WeakSet();
+  const scan = () => { const by = new Map();
+    document.getAnimations().forEach(a => { const t = a.effect && a.effect.target; if (!t || t.nodeType !== 1 || !(a instanceof CSSAnimation)) return;
+      (by.get(t) || by.set(t, []).get(t)).push(a.effect.getComputedTiming().iterations === Infinity); });
+    by.forEach((inf, t) => { if (!seen.has(t) && inf.every(Boolean)) { seen.add(t); io.observe(t); } }); };
+  const go = () => (window.__preDone || !document.getElementById('pre')) ? scan() : setTimeout(go, 200);
+  go(); addEventListener('load', () => setTimeout(scan, 0));
+})();
+</script>
 </body></html>

@@ -1034,7 +1034,7 @@ html.logo-wait .hdr .logo{opacity:0}
    underneath settles back (slightly smaller and dimmer), building a neat stack */
 .dz-rows{padding-bottom:0}
 .dz-row{position:sticky;top:calc(130px + var(--k,0) * 14px);background:#f8f5ef;border:0;border-radius:0;padding:clamp(18px,1.8vw,28px);margin-bottom:clamp(8px,1.5vh,16px);
-  box-shadow:none;transform-origin:50% 0%;will-change:transform,filter}
+  box-shadow:none;transform-origin:50% 0%;will-change:transform,opacity}
 .dz-row .dz-img{border-radius:14px}
 @media (max-width:760px){.dz-row{position:relative;top:auto}}
 /* Beyond the Clinic landing: heading lines rise out of masks, the dividers draw themselves, card contents follow */
@@ -1351,12 +1351,18 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 /* the portrait opens from a rounded card to the full section as it arrives */
 #xo{background:var(--warm)!important}
 .xo-bg{will-change:clip-path}
+#global .g-dim{position:absolute;inset:0;z-index:2147483647;display:block;background:#000;opacity:0;pointer-events:none;will-change:opacity}
 /* Every direction starts here: the text block stays on the right of the portrait, its lines centred */
 @media (min-width:901px){
   #xo .xo-in{align-items:flex-end}
   #xo .xo-in > *{width:min(44%,600px);text-align:center}
   #xo .xo-acts{justify-content:center}
 }
+</style><style>
+/* perf: once Beyond the Clinic has slid all the way over the held film frame, the film underneath is completely
+   covered by the opaque card; stop drawing it (masked window, video, lines) until the card moves back down */
+.xv.xv-under .xv-win,.xv.xv-under .xv-win *{visibility:hidden!important}
+.xv.xv-under .xv-over,.xv.xv-under .xv-lines,.xv.xv-under .xv-l{opacity:0!important;background:none!important;will-change:auto!important}
 </style><style>
 /* Work with UBIK: new portrait, centred white heading over a soft dark fade at the bottom */
 .xo-bg img{max-width:none;object-position:50% 22%}
@@ -2060,8 +2066,9 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
   const hdr = document.querySelector('.hdr'); if (!hdr) return;
   const lum = c => { const m = c.match(/[\d.]+/g); if (!m || (m[3] !== undefined && +m[3] < .5)) return null;
     return (.2126 * m[0] + .7152 * m[1] + .0722 * m[2]) / 255; };
-  const bgAt = (x, y) => { const prev = hdr.style.pointerEvents; hdr.style.visibility = 'hidden';
-    let el = document.elementFromPoint(x, y); hdr.style.visibility = '';
+  /* the topmost element under the header at (x, y), read from the hit-test list instead of hiding the header and
+     probing, which restyled and repainted the header up to six times a frame while scrolling */
+  const bgAt = (x, y) => { let el = null; for (const e of document.elementsFromPoint(x, y)) if (!hdr.contains(e)) { el = e; break; }
     while (el) { if (el.tagName === 'VIDEO') return .3;
       const L = lum(getComputedStyle(el).backgroundColor); if (L !== null) return L; el = el.parentElement; }
     return 1; };
