@@ -2497,7 +2497,9 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     const u1 = ss(cl(d / (H * .3))), u2 = ss(cl((d - H * .3) / (H * .35))), u3 = ss(cl((d - H * .65) / (H * .4)));
     const kx = K.left - P.left + K.width / 2, ky = K.top - P.top + K.height / 2 + (phone ? 18 : 30);
     /* sizes in px per logo unit */
-    const s0 = (H * (phone ? .16 : .14)) / VB.h, sBig = (H * (phone ? .34 : .42)) / VB.h;
+    const s0 = (H * (phone ? .16 : .14)) / VB.h,
+      /* the big arrow turns about its own centre, so keep its full sweep (radius ~47 logo units) inside the column, never cropped by its edges */
+      sBig = Math.min((H * (phone ? .34 : .42)) / VB.h, (Math.min(K.width, K.height - 2 * Math.abs(ky - (K.top - P.top + K.height / 2))) * .86) / (2 * 47));
     const sMid = Math.min(K.width * .78, K.height * .62) / VB.w;
     const W = phone ? Math.min(innerWidth * .96, H * .56) : Math.min(K.width * 1.2, H * .76), sEnd = W / 77.503;
     const px = K.left - P.left + K.width * .46, py = ky;
