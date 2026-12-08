@@ -12,6 +12,7 @@ header = re.search(r'<header class="hdr" id="hdr">.*?</header>', src, re.S).grou
 footer = re.search(r'<footer class="ftr" id="footer">.*?</footer>', src, re.S).group(0)
 expand = re.search(r'  /\* Expand icon references.*?u\.remove\(\);\n  \}\);\n', src, re.S).group(0)
 glass = re.search(r'<script>\s*/\* glass header.*?</script>', src, re.S).group(0)
+agentation = re.search(r'<script>\s*/\* Agentation feedback toolbar.*?</script>', src, re.S).group(0)
 
 def relink(h):
     # in-page anchors of the homepage now point back to it; footer anchors stay on this page
@@ -360,6 +361,6 @@ out = (head_base.replace('</style></head><body>', '</style>' + styles + page_css
        + sprite + header + '\n' + main + footer + '\n'
        + '<script type="application/json" id="ppData">' + data.replace('</', '<\\/') + '</script>\n'
        + '<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>\n'
-       + page_js + '\n' + glass + '\n</body></html>\n')
+       + page_js + '\n' + glass + '\n' + agentation + '\n</body></html>\n')
 open(os.path.join(repo, 'products.html'), 'w', encoding='utf-8').write(out)
 print('products.html', len(out), 'bytes;', nP, 'products,', nC, 'categories')

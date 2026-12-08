@@ -3307,8 +3307,11 @@ let seen=0;const tick=()=>{const o=+getComputedStyle(h).opacity;if(o>.98&&!docum
 requestAnimationFrame(tick);setTimeout(()=>h.classList.add('un-in'),12000);})();
 </script>
 <script>
-/* Agentation feedback toolbar: loads only when the page is opened locally (localhost or a file), or with ?agentation in the URL */
-(function(){var h=location.hostname;if(location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/.test(h)||/[?&]agentation\b/.test(location.search)){var s=document.createElement('script');s.src='assets/vendor/agentation.js';s.defer=true;document.head.appendChild(s);}})();
+/* Agentation feedback toolbar, on computers with a mouse or trackpad only. It loads in the Claude artifact preview
+   (where window.claude exists), when the page is opened locally (localhost or a file), or with ?agentation in the URL.
+   Visitors to a published site never get it. */
+(function(){var h=location.hostname,c=window.claude;if(!matchMedia('(any-pointer:fine)').matches)return;
+if((c&&typeof c.use==='function')||location.protocol==='file:'||/^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/.test(h)||/[?&]agentation\b/.test(location.search)){var s=document.createElement('script');s.src='assets/vendor/agentation.js';s.async=true;document.head.appendChild(s);}})();
 </script>
 <style>
 /* main nav hover: a soft pill fades in behind the link (replaces the underline wipe) */
