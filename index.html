@@ -2222,11 +2222,11 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     const box = $('#ftrMark'), needle = $('#ftrNeedle'); if (!box || !needle) return;
     const bl = $$('#ftrNeedle .bl');
     const scatter = [[-260,-40,-70],[-240,80,60],[-60,-220,50],[70,-240,-60],[-80,240,-50],[60,220,70],[260,-60,80],[250,70,-40]];
-    gsap.timeline({scrollTrigger: {trigger: box, start: 'top bottom', end: 'bottom bottom', scrub: 1.2}})
+    gsap.timeline({scrollTrigger: {trigger: box, start: 'top bottom', end: 'bottom bottom', scrub: 2.4}})
       .fromTo($$('#ftrMark .bw'), {yPercent: 70, opacity: 0}, {yPercent: 0, opacity: 1, ease: 'power3.out', stagger: .08}, 0)
       .fromTo(bl, {x: i => scatter[i][0], y: i => scatter[i][1], rotation: i => scatter[i][2], transformOrigin: '50% 50%'},
-        {x: 0, y: 0, rotation: 0, ease: 'power3.out', stagger: 0.04}, .1);
-    const rot = gsap.quickTo(needle, 'rotation', {duration: 0.9, ease: 'power3.out'});
+        {x: 0, y: 0, rotation: 0, ease: 'sine.inOut', stagger: 0.06}, .1);
+    const rot = gsap.quickTo(needle, 'rotation', {duration: 2.6, ease: 'sine.out'});   /* slow, calm follow */
     gsap.set(needle, {transformOrigin: '50% 50%'});
     let last = 0;
     const toward = e => {
