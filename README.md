@@ -20,3 +20,13 @@ The page loads the Manrope font from Google Fonts and GSAP, ScrollTrigger and Le
 
 ## Publishing on GitHub Pages
 In the repository, open Settings, then Pages, choose "Deploy from a branch", select `main` and `/ (root)`, and save. The site is then served at `https://<user>.github.io/<repo>/`.
+
+## Agentation (local feedback toolbar)
+`index.html` loads the [Agentation](https://www.npmjs.com/package/agentation) toolbar only when the page is opened locally (`localhost`, `127.0.0.1` or a `file://` path), or when the URL has `?agentation` in it. Visitors to the published site never get it.
+
+The toolbar is prebuilt into `assets/vendor/agentation.js` (React is bundled in, so no CDN is needed). To rebuild it after updating the package:
+
+```bash
+npm install
+npm run build:agentation
+```
