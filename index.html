@@ -3146,4 +3146,20 @@ set();addEventListener('load',set);addEventListener('resize',set);new ResizeObse
 .xh-frame .xh-sub{color:#fff!important;opacity:1!important;font-weight:500;text-shadow:0 1px 16px rgba(0,0,0,.4)}
 @media (max-width:900px){.xh-frame .xh-media::after{background:linear-gradient(0deg,rgba(14,8,10,.88) 0%,rgba(14,8,10,.74) 42%,rgba(14,8,10,.52) 64%,rgba(14,8,10,.18) 86%,rgba(14,8,10,.05) 100%)!important}}
 </style>
+<style>
+/* Hero "un" insertion: the line first reads "An conventional"; then the words part, the pink chevron rises into the gap and "un" drops in above it */
+.xh-frame .xh-h1 .xh-un{width:0!important;margin:0!important;transition:width 1s cubic-bezier(.65,0,.35,1),margin 1s cubic-bezier(.65,0,.35,1)}
+.xh-frame .xh-h1 .xh-un-t,.xh-frame .xh-h1 .xh-caret{animation:none!important;opacity:0}
+.xh-frame .xh-h1 .xh-caret{transform:translate(-50%,.45em) rotate(-90deg) scale(.5);transition:opacity .5s ease .55s,transform .8s cubic-bezier(.34,1.56,.64,1) .55s}
+.xh-frame .xh-h1 .xh-un-t{transform:translate(-50%,-.5em);transition:opacity .5s ease 1.05s,transform .9s cubic-bezier(.34,1.56,.64,1) 1.05s}
+.xh-frame .xh-h1.un-in .xh-un{width:.7em!important;margin:0 .04em 0 .1em!important}
+.xh-frame .xh-h1.un-in .xh-caret{opacity:1;transform:translateX(-50%) rotate(-90deg)}
+.xh-frame .xh-h1.un-in .xh-un-t{opacity:1;transform:translateX(-50%)}
+</style>
+<script>
+(()=>{const h=document.querySelector('.xh-frame .xh-h1');if(!h)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('un-in');return;}
+let seen=0;const tick=()=>{const o=+getComputedStyle(h).opacity;if(o>.98&&!document.getElementById('pre')){if(!seen)seen=performance.now();if(performance.now()-seen>900){h.classList.add('un-in');return;}}requestAnimationFrame(tick)};
+requestAnimationFrame(tick);setTimeout(()=>h.classList.add('un-in'),12000);})();
+</script>
 </body></html>
