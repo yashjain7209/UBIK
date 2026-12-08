@@ -1659,7 +1659,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
       </div>
       <a class="xh-down" href="#who" aria-label="Scroll down"><svg viewBox="148 691 78 53" aria-hidden="true"><use href="#ch-d"/></svg></a>
       <div class="xh-over" id="xhOver">
-        <h1 class="xh-h1"><span class="xh-l">An Unconventional</span> <span class="xh-l"><em>Pharma</em> Company</span></h1>
+        <h1 class="xh-h1" aria-label="An Unconventional Pharma Company"><span class="xh-l" aria-hidden="true">An <span class="xh-un"><span class="xh-un-t">un</span><svg class="xh-caret" viewBox="226 612 53 78"><use href="#ch-r"/></svg></span>conventional</span> <span class="xh-l" aria-hidden="true">Pharma Company</span></h1>
         <p class="xh-sub">Delivering value beyond expectations in every direction.</p>
         <div class="acts">
           <a class="xh-btn fill" href="#who">Know UBIK</a>
@@ -3124,5 +3124,19 @@ set();addEventListener('load',set);addEventListener('resize',set);new ResizeObse
 #footer .cols ul a,#footer .lg-links a{text-decoration:none;transition:color .2s ease}
 #footer .cols ul a:hover,#footer .cols ul a:focus-visible,#footer .lg-links a:hover,#footer .lg-links a:focus-visible{color:#ED1651!important}
 @media (max-width:900px){#footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))!important}#footer .fn-row{padding:6px 6px 6px 18px!important}#footer .fn-row button.fn-btn{--h:46px;padding:0 20px!important}}
+</style>
+<style>
+/* Hero: "un" inserted above a pink UBIK chevron caret, like an editor's insertion mark; Pharma in white */
+.xh-frame .xh-h1 em{color:#fff!important;font-weight:inherit!important}
+.xh-un{position:relative;display:inline-block;width:.52em;height:1em;vertical-align:baseline;margin:0 .02em 0 -.06em}
+.xh-un-t{position:absolute;left:50%;bottom:.78em;transform:translateX(-50%);font-size:.62em;font-weight:500;letter-spacing:-.01em;line-height:1;color:var(--red);white-space:nowrap}
+.xh-caret{position:absolute;left:50%;bottom:-.04em;width:.28em;height:.42em;transform:translateX(-50%) rotate(-90deg);fill:var(--red);color:var(--red);overflow:visible}
+.xh-caret use{fill:var(--red)}
+@media (prefers-reduced-motion:no-preference){
+  .xh-un-t{animation:xhUn 1s cubic-bezier(.2,.8,.2,1) 2.4s both}
+  .xh-caret{animation:xhCaret .8s cubic-bezier(.2,.8,.2,1) 2.1s both}
+}
+@keyframes xhUn{from{opacity:0;transform:translate(-50%,.35em)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes xhCaret{from{opacity:0;transform:translate(-50%,.25em) rotate(-90deg) scale(.6)}to{opacity:1;transform:translateX(-50%) rotate(-90deg)}}
 </style>
 </body></html>
