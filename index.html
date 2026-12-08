@@ -2966,7 +2966,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   const size = () => {
     dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (H > W * .7) { R = Math.min(W, H) * .42; cx = W / 2; cy = H / 2; } else { R = Math.min(W * .34, H * 1.25); cx = W / 2; cy = R + 40; }
+    if (H > W * .7) { R = Math.min(W, H) * .4; cx = W / 2; cy = H / 2; } else { R = Math.min(W * .34, H * 1.25); cx = W / 2; cy = R + 40; }
   };
   /* [name, region, label lon, label lat, [boxes lon0, lon1, lat0, lat1]] */
   const MK = [
@@ -2979,6 +2979,17 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     ['UK','eu',-2,54,[[-8.2,1.8,49.9,58.7]]],['USA','eu',-98,39,[[-124.7,-67,25,49],[-168,-141,54,71]]]
   ];
   let lit = null, own = null, clock = 0, CYC = 1e9, slot = [];
+  /* connection arcs: great circles from India to every market, lifted off the surface in the middle */
+  const IN = [78.9, 21.5], AR = [];
+  const vec = (lo, la) => [Math.cos(la * D) * Math.cos(lo * D), Math.cos(la * D) * Math.sin(lo * D), Math.sin(la * D)];
+  MK.forEach(m => { const a = vec(IN[0], IN[1]), b = vec(m[2], m[3]);
+    const om = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))), so = Math.sin(om) || 1, N = 56, path = [];
+    const lift = .03 + .14 * (om / Math.PI);
+    for (let i = 0; i <= N; i++) { const t = i / N, f0 = Math.sin((1 - t) * om) / so, f1 = Math.sin(t * om) / so;
+      const x = f0 * a[0] + f1 * b[0], y = f0 * a[1] + f1 * b[1], z = f0 * a[2] + f1 * b[2];
+      path.push([Math.atan2(y, x) / D, Math.asin(Math.max(-1, Math.min(1, z))) / D, 1 + lift * Math.sin(Math.PI * t)]); }
+    AR.push(path); });
+  let AT = 0;
   const light = () => {
     const n = pts.length / 3, grp = MK.map(() => []); lit = new Float32Array(n).fill(-1); own = new Int16Array(n).fill(-1);
     for (let j = 0; j < n; j++) { if (pts[j * 3 + 2]) continue; const lo = pts[j * 3] / 10, la = pts[j * 3 + 1] / 10;
@@ -2998,6 +3009,33 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   const proj = (lon, lat) => {
     const l = (lon - lam) * D, p = lat * D, cl = Math.cos(l), cp = Math.cos(p), sp = Math.sin(p);
     return [cx + R * cp * Math.sin(l), cy - R * (cp0 * sp - sp0 * cp * cl), sp0 * sp + cp0 * cp * cl];
+  };
+  const projK = (lon, lat, k) => {
+    const l = (lon - lam) * D, p = lat * D, cl = Math.cos(l), cp = Math.cos(p), sp = Math.sin(p);
+    const x = k * cp * Math.sin(l), y = k * (cp0 * sp - sp0 * cp * cl), z = k * (sp0 * sp + cp0 * cp * cl);
+    return [cx + R * x, cy - R * y, z > 0 || x * x + y * y > 1];
+  };
+  const arcs = () => {
+    const foc = F.a > .02 && F.set;
+    AR.forEach((path, c) => {
+      const grow = still ? 1 : Math.min(1, Math.max(0, (AT - 400 - c * 260) / 1800)); if (grow <= 0) return;
+      const on = foc && F.set.includes(c), al = foc ? (on ? 1 : .28 * (1 - F.a) + .1) : .5;
+      const n = Math.max(1, Math.round((path.length - 1) * (1 - Math.pow(1 - grow, 3))));
+      ctx.lineWidth = on ? 1.8 : 1.1; ctx.strokeStyle = 'rgba(255,255,255,' + (al * .75) + ')';
+      ctx.beginPath(); let pen = false;
+      for (let i = 0; i <= n; i++) { const q = projK(path[i][0], path[i][1], path[i][2]);
+        if (q[2]) { pen ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); pen = true; } else pen = false; }
+      ctx.stroke();
+      /* a soft light travels from India along each finished arc */
+      if (grow >= 1 && !still) { const u = ((AT / 4200) + c * .137) % 1, i = Math.round(u * (path.length - 1)), q = projK(path[i][0], path[i][1], path[i][2]);
+        if (q[2]) { const fa = Math.sin(Math.PI * u) * al;
+          ctx.fillStyle = 'rgba(255,255,255,' + (fa * .25) + ')'; ctx.beginPath(); ctx.arc(q[0], q[1], 6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,' + fa + ')'; ctx.beginPath(); ctx.arc(q[0], q[1], 2, 0, Math.PI * 2); ctx.fill(); } }
+    });
+    /* India: the origin point */
+    const o = projK(IN[0], IN[1], 1); if (o[2]) { const pu = (AT % 2400) / 2400;
+      ctx.strokeStyle = 'rgba(255,190,210,' + (.8 * (1 - pu)) + ')'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(o[0], o[1], 4 + pu * 14, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(o[0], o[1], 3.2, 0, Math.PI * 2); ctx.fill(); }
   };
   const line = (fn, n) => { ctx.beginPath(); let pen = false; for (let i = 0; i <= n; i++) { const q = fn(i / n); if (q[2] > 0) { pen ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); pen = true; } else pen = false; } ctx.stroke(); };
   const draw = () => {
@@ -3024,6 +3062,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
       ctx.fillStyle = ind ? 'rgba(255,190,210,' + (.7 + .3 * q[2]) + ')' : 'rgba(255,' + Math.round(40 + 215 * a) + ',' + Math.round(100 + 155 * a) + ',' + ((.45 + .55 * q[2]) * (1 - a) + (.75 + .25 * q[2]) * a) + ')';
       ctx.beginPath(); ctx.arc(q[0], q[1], rr, 0, Math.PI * 2); ctx.fill();
     }
+    arcs();
     /* markers: a pulsing ring on each shown country, and a label on a single one */
     if (F.a > .02 && F.set) F.set.forEach(c => {
       const q = proj(MK[c][2], MK[c][3]); if (q[2] <= .05 || q[1] > H - 4) return;
@@ -3044,7 +3083,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     const e = 1 - Math.exp(-dt / 260);
     if (F.set) { F.a += (1 - F.a) * e; lam += wrap(F.lon - lam) * e; phi0 += ((F.lat - 34) - phi0) * e; }
     else { F.a += (0 - F.a) * e; lam -= dt * .004; phi0 += (-26 - phi0) * e; clock += dt; }
-    if (F.a < .002 && !F.set) F.a = 0; F.t += dt; tilt();
+    if (F.a < .002 && !F.set) F.a = 0; F.t += dt; AT += dt; tilt();
   };
   const loop = t => { if (!on) return; const dt = last ? Math.min(64, t - last) : 16; last = t; step(dt); draw(); sync(); raf = requestAnimationFrame(loop); };
   size(); draw();
