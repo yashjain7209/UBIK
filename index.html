@@ -1631,14 +1631,14 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   <div class="main"><div class="wrap">
     <a class="logo" href="#top" aria-label="UBIK Solutions home"><img class="lt" src="assets/logo-white.svg" alt="UBIK Solutions"><img class="dk" src="assets/logo.svg" alt="UBIK Solutions"></a>
     <nav aria-label="Main">
-      <a href="#who">About</a><a href="#wwd">What We Do</a><a href="#therapy">Therapy Areas</a><a href="#derm">For Dermatologists</a><a href="#science">Science</a><a href="#brands">Our Brands</a>
+      <a href="#who">About</a><a href="#wwd">What We Do</a><a href="#therapy">Therapy Areas</a><a href="#derm">For Dermatologists</a><a href="#science">Science</a><a href="#brands">Our Brands</a><a href="products.html">Products</a>
     </nav>
     <a class="glob-btn" href="#global">UBIK Global</a>
     <a class="btn-arrow portal" href="#derm"><span class="b">Doctor Portal</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
   </div></div>
   <div class="mob" id="mob" hidden><div class="wrap">
-    <a href="#who">About</a><a href="#wwd">What We Do</a><a href="#therapy">Therapy Areas</a><a href="#derm">For Dermatologists</a><a href="#science">Science</a><a href="#brands">Our Brands</a><a href="#derm">Doctor Portal</a>
+    <a href="#who">About</a><a href="#wwd">What We Do</a><a href="#therapy">Therapy Areas</a><a href="#derm">For Dermatologists</a><a href="#science">Science</a><a href="#brands">Our Brands</a><a href="products.html">Products</a><a href="#derm">Doctor Portal</a>
     <div class="small"><a href="#derm">Healthcare Professionals</a><a href="#therapy">Patients and Public</a><a href="#footer">Partners and Investors</a><a href="#footer">Careers</a></div>
   </div></div>
 </header>
@@ -1865,7 +1865,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     <div class="cols">
       <div><h4>Company</h4><ul><li><a href="#who">About</a></li><li><a href="#who">Our Story</a></li><li><a href="#global">Global Presence</a></li><li><a href="#insights">News</a></li></ul></div>
       <div><h4>Doctors</h4><ul><li><a href="#derm">Doctor Portal</a></li><li><a href="#therapy">Therapy Areas</a></li><li><a href="#derm">Practice Solutions</a></li><li><a href="#insights">Skin Insights</a></li></ul></div>
-      <div><h4>Brands</h4><ul><li><a href="#brands">Our Brands</a></li><li><a href="#science">Quality</a></li><li><a href="#footer">Partners</a></li></ul></div>
+      <div><h4>Brands</h4><ul><li><a href="#brands">Our Brands</a></li><li><a href="products.html">Products</a></li><li><a href="#science">Quality</a></li><li><a href="#footer">Partners</a></li></ul></div>
       <div class="safety"><h4>Contacts and services</h4><ul><li><a href="#footer">Report a Side Effect</a></li><li><a href="#footer">Medical Information</a></li><li><a href="#footer">Press Area</a></li><li><a href="#footer">Ethics and Compliance</a></li><li><a href="#footer">Recruitment Fraud Notice</a></li><li><a href="#footer">Contact</a></li></ul></div>
     </div>
     <div class="ftr-base">
@@ -3399,5 +3399,9 @@ requestAnimationFrame(tick);setTimeout(()=>h.classList.add('un-in'),12000);})();
 /* company cards: one calm, synced fade; no hover flashes while the page is scrolling */
 #brands .cx,#brands .cx h3,#brands .cx-go{transition:background-color .5s cubic-bezier(.4,0,.2,1),color .5s cubic-bezier(.4,0,.2,1),box-shadow .5s ease}
 html.lenis-scrolling #brands .cx{pointer-events:none}
+</style>
+<style>
+/* header: room for the Products link on narrower laptops */
+@media (min-width:1081px) and (max-width:1240px){.hdr .main nav{gap:20px}.hdr .main .wrap{gap:24px}}
 </style>
 </body></html>
