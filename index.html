@@ -1825,20 +1825,23 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 
 <!-- 11 Global + work -->
 <section class="glob on-dark band" id="global">
-  <div class="wrap grid">
-    <div><h2 class="h2">Made in India. <em>Trusted Abroad.</em></h2><p class="lead" style="margin-top:22px">Since inception, UBIK has aspired to lead in global markets. In a short span, our international presence has grown to 20+ countries, with world-class niche products in dermatology and cosmetology.</p>
+  <div class="wrap gx-split">
+    <div class="gx-copy"><h2 class="h2">Made in India. <em>Trusted Abroad.</em></h2><p class="lead" style="margin-top:22px">Since inception, UBIK has aspired to lead in global markets. In a short span, our international presence has grown to 20+ countries, with world-class niche products in dermatology and cosmetology.</p>
       <dl class="gx-stats">
         <div><dt><span data-n="20">0</span><i>+</i></dt><dd>Years of passion and innovation</dd></div>
         <div><dt><span data-n="200">0</span><i>+</i></dt><dd>Market-driven skin and hair care products</dd></div>
         <div><dt><span data-n="20">0</span><i>+</i></dt><dd>Country operations</dd></div>
         <div><dt><span data-n="1">0</span></dt><dd>Single-minded focus on dermatology and cosmetology</dd></div>
       </dl>
+      <div style="margin-top:32px"><a class="btn-brk" href="#global"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Global Presence<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div></div>
+    <div class="globe" aria-hidden="true"><canvas id="globe"></canvas></div>
+  </div>
+  <div class="wrap">
       <div class="gx-mk" id="gxMk">
         <div class="gx-chips" id="gxChips" role="list" aria-label="Countries where UBIK operates"><div class="gx-track" id="gxTrack"></div></div>
         <p class="gx-hint"><span class="gx-h-p">Point at</span><span class="gx-h-t">Tap</span> a country to find it on the globe</p>
-      </div><div style="margin-top:32px"><a class="btn-brk" href="#global"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Global Presence<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div></div>
+      </div>
   </div>
-  <div class="globe" aria-hidden="true"><canvas id="globe"></canvas></div>
 </section>
 <!-- 12 Outro: photos drift around one statement -->
 <section class="xo" id="xo" aria-label="Every direction starts here">
@@ -2974,7 +2977,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   const size = () => {
     dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    R = Math.min(W * .34, H * 1.25); cx = W / 2; cy = R + 40;
+    if (H > W * .7) { R = Math.min(W, H) * .42; cx = W / 2; cy = H / 2; } else { R = Math.min(W * .34, H * 1.25); cx = W / 2; cy = R + 40; }
   };
   /* [name, region, label lon, label lat, [boxes lon0, lon1, lat0, lat1]] */
   const MK = [
@@ -3058,6 +3061,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   size(); draw();
   fetch('assets/globe-dots.json').then(r => r.json()).then(a => { pts = a; light(); draw(); }).catch(() => {});
   addEventListener('resize', () => { size(); draw(); });
+  if (window.ResizeObserver) new ResizeObserver(() => { if (cv.clientWidth !== W || cv.clientHeight !== H) { size(); draw(); } }).observe(cv);
   if (!still) new IntersectionObserver(es => { on = es[0].isIntersecting; last = 0; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(loop); }).observe(cv);
 
   /* country list: one row of flags running edge to edge as a slow marquee; region tabs filter it.
@@ -3347,5 +3351,23 @@ requestAnimationFrame(tick);setTimeout(()=>h.classList.add('un-in'),12000);})();
 .tc-all:hover .tc-all-btn,.tc-all:focus-visible .tc-all-btn{background:#fff;color:var(--red)}
 .tc-all:hover .tc-all-btn svg,.tc-all:focus-visible .tc-all-btn svg{transform:translateX(3px)}
 @media (max-width:760px){.tc-all-btn{height:26px;padding:0 10px;font-size:10px;gap:5px}.tc-all-btn svg{width:5px;height:8px}}
+</style>
+<style>
+/* Made in India: copy on the left, the whole globe on the right; the country row runs full width beneath */
+#global .gx-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:center}
+#global .gx-copy{text-align:left}
+#global .gx-copy .lead{margin-inline:0;max-width:52ch;text-wrap:pretty}
+#global .gx-stats{grid-template-columns:repeat(2,minmax(0,1fr));margin:clamp(32px,3.4vw,48px) 0 0;max-width:560px;text-align:left;row-gap:clamp(24px,2.6vw,36px)}
+#global .gx-stats dd{margin:10px 0 0}
+#global .globe{height:auto;aspect-ratio:1/1;width:100%;max-width:640px;margin:0 0 0 auto}
+#global .gx-mk{margin:clamp(40px,4.4vw,64px) auto 0;max-width:none}
+@media (max-width:900px){#global .gx-split{grid-template-columns:minmax(0,1fr)}#global .globe{max-width:520px;margin:0 auto}}
+/* footer: BEYOND sits flush on the bottom edge */
+#footer{padding-bottom:0!important}
+#footer .ftr-mark{margin-bottom:-.025em}
+@media (max-width:700px){#footer .ftr-mark{margin-bottom:0;padding-bottom:6px!important}}
+/* company cards: one calm, synced fade; no hover flashes while the page is scrolling */
+#brands .cx,#brands .cx h3,#brands .cx-go{transition:background-color .5s cubic-bezier(.4,0,.2,1),color .5s cubic-bezier(.4,0,.2,1),box-shadow .5s ease}
+html.lenis-scrolling #brands .cx{pointer-events:none}
 </style>
 </body></html>
