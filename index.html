@@ -1829,7 +1829,18 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 <!-- 11 Global + work -->
 <section class="glob on-dark band" id="global">
   <div class="wrap grid">
-    <div><h2 class="h2">Made in India. <em>Trusted Abroad.</em></h2><p class="lead" style="margin-top:22px">Delivering value beyond India, UBIK exports and registers its products in markets around the world. The confirmed country list will appear here.</p><div style="margin-top:32px"><a class="btn-brk" href="#global"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Global Presence<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div></div>
+    <div><h2 class="h2">Made in India. <em>Trusted Abroad.</em></h2><p class="lead" style="margin-top:22px">Since inception, UBIK has aspired to lead in global markets. In a short span, our international presence has grown to 20+ countries, with world-class niche products in dermatology and cosmetology.</p>
+      <dl class="gx-stats">
+        <div><dt><span data-n="20">0</span><i>+</i></dt><dd>Years of passion and innovation</dd></div>
+        <div><dt><span data-n="200">0</span><i>+</i></dt><dd>Market-driven skin and hair care products</dd></div>
+        <div><dt><span data-n="20">0</span><i>+</i></dt><dd>Country operations</dd></div>
+        <div><dt><span data-n="1">0</span></dt><dd>Single-minded focus on dermatology and cosmetology</dd></div>
+      </dl>
+      <div class="gx-mk" id="gxMk">
+        <div class="gx-tabs" role="tablist" aria-label="Regions"><button type="button" class="on" data-r="all" aria-pressed="true">All markets</button><button type="button" data-r="me" aria-pressed="false">Middle East</button><button type="button" data-r="as" aria-pressed="false">Asia</button><button type="button" data-r="af" aria-pressed="false">Africa</button><button type="button" data-r="eu" aria-pressed="false">Europe and Americas</button></div>
+        <ul class="gx-chips" id="gxChips" aria-label="Countries where UBIK operates"></ul>
+        <p class="gx-hint"><span class="gx-h-p">Point at</span><span class="gx-h-t">Tap</span> a country to find it on the globe</p>
+      </div><div style="margin-top:32px"><a class="btn-brk" href="#global"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Global Presence<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div></div>
   </div>
   <div class="globe" aria-hidden="true"><canvas id="globe"></canvas></div>
 </section>
@@ -2937,33 +2948,48 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 })();
 </script>
 <script>
-/* Made in India globe: orthographic dotted earth drawn on canvas, turning slowly; India's dots glow brighter */
+/* Made in India globe: orthographic dotted earth drawn on canvas, turning slowly; India's dots glow pink.
+   UBIK's markets (from ubiksolution.com/our-global-presence) light up in white one after another, dot by dot.
+   Pointing at a country in the list turns the globe to it, lights it and pins a label; a region tab shows that region. */
 (function(){
   const cv = document.getElementById('globe'); if (!cv) return;
   const ctx = cv.getContext('2d'), D = Math.PI / 180, PINK = '237,22,81';
   let pts = null, W = 0, H = 0, R = 0, cx = 0, cy = 0, dpr = 1, lam = 72, last = 0, on = false, raf = 0;
-  const phi0 = -26 * D, sp0 = Math.sin(phi0), cp0 = Math.cos(phi0);
+  let phi0 = -26, sp0 = 0, cp0 = 1;
+  const tilt = () => { sp0 = Math.sin(phi0 * D); cp0 = Math.cos(phi0 * D); }; tilt();
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const size = () => {
     dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     R = Math.min(W * .34, H * 1.25); cx = W / 2; cy = R + 40;
   };
-  /* markets that light up in white, one country at a time, dot by dot (placeholder list until the confirmed export markets arrive) */
-  const MK = [['Nepal',80,88.2,26.4,30.4],['Sri Lanka',79.6,82,5.9,9.9],['Bangladesh',88,92.7,20.7,26.6],['UAE',51.5,56.4,22.6,26.1],['Oman',55,59.8,16.6,24],
-    ['Saudi Arabia',36.5,50,16.5,31.5],['Iraq',38.8,48.6,29.1,37.4],['Uzbekistan',56,73,37.2,45.6],['Kenya',34,41.9,-4.7,4.6],['Uganda',29.6,34,-1.5,4.2],
-    ['Tanzania',29.3,40.4,-11.7,-1],['Nigeria',2.7,14.7,4.3,13.9],['Ghana',-3.3,1.2,4.7,11.2],['Myanmar',92.2,98.5,15,28.5],['Vietnam',102.1,109.5,8.6,23.4],['Philippines',117,126.6,5,19]];
-  let lit = null, clock = 0, CYC = 1e9;
+  /* [name, region, label lon, label lat, [boxes lon0, lon1, lat0, lat1]] */
+  const MK = [
+    ['UAE','me',54.3,24,[[51.5,56.4,22.6,26.1]]],['Kuwait','me',47.6,29.3,[[46.5,48.5,28.5,30.1]]],['Qatar','me',51.2,25.3,[[50.7,51.7,24.5,26.2]]],
+    ['Oman','me',57,21,[[55,59.8,16.6,24]]],['Jordan','me',36.5,31,[[34.9,39.3,29.2,33.4]]],['Palestine','me',35.2,31.9,[[34.2,35.6,31.2,32.6]]],
+    ['Nepal','as',84,28.2,[[80,88.2,26.4,30.4]]],['Bangladesh','as',90.3,23.7,[[88,92.7,20.7,26.6]]],['Myanmar','as',96,20,[[92.2,98.5,15,28.5]]],
+    ['Vietnam','as',106,15.5,[[102.1,109.5,8.6,23.4]]],['Cambodia','as',105,12.5,[[102.3,107.6,10.4,14.7]]],
+    ['Kenya','af',37.9,.2,[[34,41.9,-4.7,4.6]]],['Uganda','af',32.4,1.4,[[29.6,34,-1.5,4.2]]],['Nigeria','af',8.1,9.5,[[2.7,14.7,4.3,13.9]]],
+    ['South Africa','af',24.5,-29,[[16.5,32.9,-34.8,-22.1]]],['Mauritius','af',57.6,-20.3,[[56.8,58.4,-20.9,-19.6]]],
+    ['UK','eu',-2,54,[[-8.2,1.8,49.9,58.7]]],['USA','eu',-98,39,[[-124.7,-67,25,49],[-168,-141,54,71]]]
+  ];
+  let lit = null, own = null, clock = 0, CYC = 1e9, slot = [];
   const light = () => {
-    const n = pts.length / 3, grp = MK.map(() => []); lit = new Float32Array(n).fill(-1);
+    const n = pts.length / 3, grp = MK.map(() => []); lit = new Float32Array(n).fill(-1); own = new Int16Array(n).fill(-1);
     for (let j = 0; j < n; j++) { if (pts[j * 3 + 2]) continue; const lo = pts[j * 3] / 10, la = pts[j * 3 + 1] / 10;
-      for (let c = 0; c < MK.length; c++) { const m = MK[c]; if (lo >= m[1] && lo <= m[2] && la >= m[3] && la <= m[4]) { grp[c].push(j); break; } } }
-    let t0 = 900;
-    grp.forEach((g, c) => { if (!g.length) return; const m = MK[c], ox = m[1], oy = m[4];
+      for (let c = 0; c < MK.length; c++) { if (MK[c][4].some(b => lo >= b[0] && lo <= b[1] && la >= b[2] && la <= b[3])) { grp[c].push(j); own[j] = c; break; } } }
+    let t0 = 900; slot = [];
+    grp.forEach((g, c) => { const ox = MK[c][4][0][0], oy = MK[c][4][0][3];
       g.sort((x, y) => (Math.hypot(pts[x * 3] / 10 - ox, pts[x * 3 + 1] / 10 - oy)) - (Math.hypot(pts[y * 3] / 10 - ox, pts[y * 3 + 1] / 10 - oy)));
-      const span = Math.min(2200, 260 + g.length * 90); g.forEach((j, i) => { lit[j] = t0 + span * i / g.length; }); t0 += span + 450; });
+      const span = Math.min(2200, 260 + g.length * 90); g.forEach((j, i) => { lit[j] = t0 + span * i / Math.max(1, g.length); });
+      slot[c] = [t0, t0 + span + 450]; t0 += span + 450; });
     CYC = t0 + 5000;
   };
+  /* focus: the countries being shown, the view to turn to, and how far the turn has got */
+  const F = {set: null, lon: 72, lat: 0, a: 0, label: -1, t: 0};
+  const view = () => { if (!F.set) return; let x = 0, y = 0, z = 0, la = 0;
+    F.set.forEach(c => { x += Math.cos(MK[c][2] * D); y += Math.sin(MK[c][2] * D); la += MK[c][3]; });
+    F.lon = Math.atan2(y, x) / D; F.lat = la / F.set.length; };
   const proj = (lon, lat) => {
     const l = (lon - lam) * D, p = lat * D, cl = Math.cos(l), cp = Math.cos(p), sp = Math.sin(p);
     return [cx + R * cp * Math.sin(l), cy - R * (cp0 * sp - sp0 * cp * cl), sp0 * sp + cp0 * cp * cl];
@@ -2971,35 +2997,95 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   const line = (fn, n) => { ctx.beginPath(); let pen = false; for (let i = 0; i <= n; i++) { const q = fn(i / n); if (q[2] > 0) { pen ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); pen = true; } else pen = false; } ctx.stroke(); };
   const draw = () => {
     ctx.clearRect(0, 0, W, H);
-    /* sphere body with a glowing rim */
     ctx.save(); ctx.shadowColor = 'rgba(' + PINK + ',.85)'; ctx.shadowBlur = R * .1;
     const g = ctx.createRadialGradient(cx, cy - R * .35, R * .1, cx, cy, R);
     g.addColorStop(0, 'rgba(38,4,15,1)'); g.addColorStop(.78, 'rgba(84,8,32,1)'); g.addColorStop(1, 'rgba(196,18,68,1)');
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill(); ctx.restore();
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(255,120,160,.9)'; ctx.stroke();
-    /* graticule */
     ctx.lineWidth = .8; ctx.strokeStyle = 'rgba(' + PINK + ',.45)';
     for (let lo = -180; lo < 180; lo += 20) line(t => proj(lo, -80 + 160 * t), 48);
     for (let la = -60; la <= 60; la += 20) line(t => proj(-180 + 360 * t, la), 96);
     if (!pts) return;
-    /* land dots */
     const k = R / 480;
     const ck = clock % CYC, fade = ck > CYC - 1600 ? Math.max(0, (CYC - ck) / 1600) : 1;
     for (let i = 0, j = 0; i < pts.length; i += 3, j++) {
       const q = proj(pts[i] / 10, pts[i + 1] / 10); if (q[2] <= 0 || q[1] > H + 4) continue;
       const ind = pts[i + 2], st = lit ? lit[j] : -1;
-      const a = st < 0 ? 0 : (still ? 1 : Math.min(1, Math.max(0, (ck - st) / 700)) * fade);
+      let a = st < 0 ? 0 : (still ? 1 : Math.min(1, Math.max(0, (ck - st) / 700)) * fade);
+      /* while a country or region is shown, only its dots are lit (fully) and the timed sequence rests */
+      if (F.a > 0) { const inF = own && own[j] >= 0 && F.set && F.set.includes(own[j]); a = a * (1 - F.a) + (inF ? F.a : 0); }
       const r = (ind ? 2.4 : 1.9) * k * (.45 + .55 * q[2]) * (1 + .3 * a), rr = Math.max(.6, r);
       if (a > 0) { ctx.fillStyle = 'rgba(255,255,255,' + (.16 * a * q[2]) + ')'; ctx.beginPath(); ctx.arc(q[0], q[1], rr * 2.8, 0, Math.PI * 2); ctx.fill(); }
       ctx.fillStyle = ind ? 'rgba(255,190,210,' + (.7 + .3 * q[2]) + ')' : 'rgba(255,' + Math.round(40 + 215 * a) + ',' + Math.round(100 + 155 * a) + ',' + ((.45 + .55 * q[2]) * (1 - a) + (.75 + .25 * q[2]) * a) + ')';
       ctx.beginPath(); ctx.arc(q[0], q[1], rr, 0, Math.PI * 2); ctx.fill();
     }
+    /* markers: a pulsing ring on each shown country, and a label on a single one */
+    if (F.a > .02 && F.set) F.set.forEach(c => {
+      const q = proj(MK[c][2], MK[c][3]); if (q[2] <= .05 || q[1] > H - 4) return;
+      const al = F.a * Math.min(1, q[2] * 2), pu = (F.t % 1600) / 1600;
+      ctx.strokeStyle = 'rgba(255,255,255,' + (al * (1 - pu) * .9) + ')'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(q[0], q[1], 5 + pu * 18, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,' + al + ')'; ctx.beginPath(); ctx.arc(q[0], q[1], 4, 0, Math.PI * 2); ctx.fill();
+      if (F.label === c) {
+        ctx.font = '600 14px Manrope, system-ui, sans-serif'; const tw = ctx.measureText(MK[c][0]).width, bw = tw + 24, bh = 30;
+        const bx = Math.min(W - bw - 6, Math.max(6, q[0] - bw / 2)), by = q[1] - bh - 14;
+        ctx.fillStyle = 'rgba(255,255,255,' + al + ')'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, bw, bh, 15) : ctx.rect(bx, by, bw, bh); ctx.fill();
+        ctx.fillStyle = 'rgba(29,29,29,' + al + ')'; ctx.textBaseline = 'middle'; ctx.fillText(MK[c][0], bx + 12, by + bh / 2 + 1);
+      }
+    });
   };
-  const loop = t => { if (!on) return; const dt = last ? Math.min(64, t - last) : 16; last = t; lam -= dt * .004; clock += dt; draw(); raf = requestAnimationFrame(loop); };
+  const wrap = d => ((d + 540) % 360) - 180;
+  const step = dt => {
+    const e = 1 - Math.exp(-dt / 260);
+    if (F.set) { F.a += (1 - F.a) * e; lam += wrap(F.lon - lam) * e; phi0 += ((F.lat - 34) - phi0) * e; }
+    else { F.a += (0 - F.a) * e; lam -= dt * .004; phi0 += (-26 - phi0) * e; clock += dt; }
+    if (F.a < .002 && !F.set) F.a = 0; F.t += dt; tilt();
+  };
+  const loop = t => { if (!on) return; const dt = last ? Math.min(64, t - last) : 16; last = t; step(dt); draw(); sync(); raf = requestAnimationFrame(loop); };
   size(); draw();
   fetch('assets/globe-dots.json').then(r => r.json()).then(a => { pts = a; light(); draw(); }).catch(() => {});
   addEventListener('resize', () => { size(); draw(); });
   if (!still) new IntersectionObserver(es => { on = es[0].isIntersecting; last = 0; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(loop); }).observe(cv);
+
+  /* country list and region tabs */
+  const list = document.getElementById('gxChips'), box = document.getElementById('gxMk'); if (!list || !box) return;
+  const chips = MK.map((m, c) => { const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'gx-chip'; b.dataset.r = m[1]; b.dataset.c = c; b.textContent = m[0]; li.appendChild(b); list.appendChild(li); return b; });
+  const tabs = [...box.querySelectorAll('.gx-tabs button')];
+  let region = 'all', pin = null;   /* pin: what a click or a region tab has chosen; hover previews on top of it */
+  const show = (set, label) => { F.set = set; F.label = label; view();
+    chips.forEach((b, c) => b.classList.toggle('on', !!set && set.length === 1 && set[0] === c));
+    if (still) { F.a = set ? 1 : 0; if (set) { lam = F.lon; phi0 = F.lat - 34; tilt(); } draw(); } };
+  const rest = () => pin ? show(pin.set, pin.label) : show(null, -1);
+  chips.forEach((b, c) => {
+    b.addEventListener('mouseenter', () => show([c], c));
+    b.addEventListener('focus', () => show([c], c));
+    b.addEventListener('click', () => { pin = {set: [c], label: c}; show([c], c); });
+  });
+  list.addEventListener('mouseleave', rest);
+  list.addEventListener('focusout', e => { if (!list.contains(e.relatedTarget)) rest(); });
+  tabs.forEach(t => t.addEventListener('click', () => {
+    region = t.dataset.r; tabs.forEach(x => { x.classList.toggle('on', x === t); x.setAttribute('aria-pressed', String(x === t)); });
+    chips.forEach(b => b.parentElement.hidden = !(region === 'all' || b.dataset.r === region));
+    const set = region === 'all' ? null : MK.map((m, c) => m[1] === region ? c : -1).filter(c => c >= 0);
+    pin = set ? {set, label: -1} : null; rest();
+  }));
+  /* while nothing is chosen, the chip of the country currently lighting up on the globe glows along with it */
+  let cur = -2;
+  function sync(){ if (F.set) { if (cur !== -2) chips.forEach(b => b.classList.remove('live')); cur = -2; return; } const ck = clock % CYC; let k = -1;
+    for (let c = 0; c < slot.length; c++) if (slot[c] && ck >= slot[c][0] && ck < slot[c][1]) { k = c; break; }
+    if (k !== cur) { cur = k; chips.forEach((b, c) => b.classList.toggle('live', c === k)); } }
+})();
+</script>
+<script>
+/* Made in India: the four figures count up the first time they come into view */
+(function(){
+  const els = [...document.querySelectorAll('#global .gx-stats [data-n]')]; if (!els.length) return;
+  const run = el => { const n = +el.dataset.n, t0 = performance.now(), d = 1400;
+    const f = t => { const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(n * e); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { els.forEach(el => el.textContent = el.dataset.n); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }), {threshold: .6});
+  els.forEach(el => io.observe(el));
 })();
 </script>
 <script>
@@ -3170,5 +3256,27 @@ requestAnimationFrame(tick);setTimeout(()=>h.classList.add('un-in'),12000);})();
 .hdr .main nav a{white-space:nowrap;padding:7px 12px;margin:0 -12px;border-radius:999px;transition:background-color .25s ease,color .25s ease}
 .hdr .main nav a:hover,.hdr .main nav a:focus-visible{background:rgba(237,22,81,.09);color:var(--red)!important}
 .hdr.solid.on-dark:not(.open) .main nav a:hover,.hdr.solid.on-dark:not(.open) .main nav a:focus-visible{background:rgba(255,255,255,.14);color:#fff!important}
+</style>
+<style>
+/* Made in India: figures, region tabs and country chips that drive the globe */
+#global .gx-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,40px);margin:clamp(36px,4vw,56px) auto 0;max-width:900px;text-align:center}
+#global .gx-stats div{padding-top:18px;border-top:1px solid rgba(255,255,255,.14)}
+#global .gx-stats dt{font-size:clamp(36px,4vw,60px);line-height:1;font-weight:600;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+#global .gx-stats dt i{font-style:normal;color:var(--red);margin-left:2px}
+#global .gx-stats dd{margin:10px auto 0;font-size:14px;line-height:1.45;color:#a9a9a9;max-width:22ch}
+#global .gx-mk{margin:clamp(40px,4.4vw,64px) auto 0;max-width:900px}
+#global .gx-tabs{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+#global .gx-tabs button{font:inherit;font-size:14px;font-weight:500;color:#cfcfcf;background:none;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;transition:background-color .25s,color .25s}
+#global .gx-tabs button:hover{color:#fff}
+#global .gx-tabs button.on{background:#fff;color:var(--ink)}
+#global .gx-chips{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#global .gx-chip{font:inherit;font-size:15px;color:#e6e6e6;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:9px 18px;cursor:pointer;transition:background-color .3s,border-color .3s,color .3s}
+#global .gx-chip.live{border-color:rgba(255,255,255,.7);color:#fff}
+#global .gx-chip:hover,#global .gx-chip:focus-visible,#global .gx-chip.on{background:var(--red);border-color:var(--red);color:#fff;outline:0}
+#global .gx-hint{margin:16px 0 0;font-size:13px;color:#8a8a8a}
+#global .gx-h-t{display:none}
+@media (hover:none){#global .gx-h-p{display:none}#global .gx-h-t{display:inline}}
+@media (max-width:700px){#global .gx-tabs{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;max-width:100%;width:auto}#global .grid,#global .grid > div{min-width:0;max-width:100%}#global .grid > div:first-child{width:100%}#global .gx-tabs::-webkit-scrollbar{display:none}#global .gx-tabs button{flex:none;white-space:nowrap}}
+@media (max-width:700px){#global .gx-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}#global .gx-tabs button{padding:8px 12px;font-size:13px}#global .gx-chip{font-size:14px;padding:8px 14px}}
 </style>
 </body></html>
