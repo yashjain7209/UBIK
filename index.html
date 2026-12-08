@@ -1824,16 +1824,16 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 
 <!-- 11 Global + work -->
 <section class="glob on-dark band" id="global">
-  <div class="wrap gx-split">
-    <div class="gx-copy"><h2 class="h2">Made in India. <em>Trusted Abroad.</em></h2><p class="lead" style="margin-top:22px">Since inception, UBIK has aspired to lead in global markets. In a short span, our international presence has grown to 20+ countries, with world-class niche products in dermatology and cosmetology.</p>
-      <div style="margin-top:32px"><a class="btn-brk" href="#global"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Global Presence<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div></div>
-    <div class="globe" aria-hidden="true"><canvas id="globe"></canvas></div>
-  </div>
   <div class="wrap">
       <div class="gx-mk" id="gxMk">
         <div class="gx-chips" id="gxChips" role="list" aria-label="Countries where UBIK operates"><div class="gx-track" id="gxTrack"></div></div>
         <p class="gx-hint"><span class="gx-h-p">Point at</span><span class="gx-h-t">Tap</span> a country to find it on the globe</p>
       </div>
+  </div>
+  <div class="wrap gx-split">
+    <div class="gx-copy"><h2 class="h2">Made in India. <em>Trusted Abroad.</em></h2><p class="lead" style="margin-top:22px">Since inception, UBIK has aspired to lead in global markets. In a short span, our international presence has grown to 20+ countries, with world-class niche products in dermatology and cosmetology.</p>
+      <div style="margin-top:32px"><a class="btn-brk" href="#global"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Global Presence<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div></div>
+    <div class="globe" aria-hidden="true"><canvas id="globe"></canvas></div>
   </div>
 </section>
 <!-- 12 Outro: photos drift around one statement -->
@@ -3389,7 +3389,7 @@ requestAnimationFrame(tick);setTimeout(()=>h.classList.add('un-in'),12000);})();
 #global .gx-stats{grid-template-columns:repeat(2,minmax(0,1fr));margin:clamp(32px,3.4vw,48px) 0 0;max-width:560px;text-align:left;row-gap:clamp(24px,2.6vw,36px)}
 #global .gx-stats dd{margin:10px 0 0}
 #global .globe{height:auto;aspect-ratio:1/1;width:100%;max-width:640px;margin:0 0 0 auto}
-#global .gx-mk{margin:clamp(40px,4.4vw,64px) auto 0;max-width:none}
+#global .gx-mk{margin:0 auto clamp(40px,4.4vw,64px);max-width:none}
 @media (max-width:900px){#global .gx-split{grid-template-columns:minmax(0,1fr)}#global .globe{max-width:520px;margin:0 auto}}
 /* footer: BEYOND sits flush on the bottom edge */
 #footer{padding-bottom:0!important}
