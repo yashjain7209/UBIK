@@ -1834,7 +1834,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
       </dl>
       <div class="gx-mk" id="gxMk">
         <div class="gx-tabs" role="tablist" aria-label="Regions"><button type="button" class="on" data-r="all" aria-pressed="true">All markets</button><button type="button" data-r="me" aria-pressed="false">Middle East</button><button type="button" data-r="as" aria-pressed="false">Asia</button><button type="button" data-r="af" aria-pressed="false">Africa</button><button type="button" data-r="eu" aria-pressed="false">Europe and Americas</button></div>
-        <ul class="gx-chips" id="gxChips" aria-label="Countries where UBIK operates"></ul>
+        <div class="gx-chips" id="gxChips" role="list" aria-label="Countries where UBIK operates"><div class="gx-track" id="gxTrack"></div></div>
         <p class="gx-hint"><span class="gx-h-p">Point at</span><span class="gx-h-t">Tap</span> a country to find it on the globe</p>
       </div><div style="margin-top:32px"><a class="btn-brk" href="#global"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Global Presence<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div></div>
   </div>
@@ -3060,34 +3060,45 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   addEventListener('resize', () => { size(); draw(); });
   if (!still) new IntersectionObserver(es => { on = es[0].isIntersecting; last = 0; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(loop); }).observe(cv);
 
-  /* country list and region tabs */
-  const list = document.getElementById('gxChips'), box = document.getElementById('gxMk'); if (!list || !box) return;
-  const chips = MK.map((m, c) => { const li = document.createElement('li'), b = document.createElement('button');
-    b.type = 'button'; b.className = 'gx-chip'; b.dataset.r = m[1]; b.dataset.c = c; b.textContent = m[0]; li.appendChild(b); list.appendChild(li); return b; });
-  const tabs = [...box.querySelectorAll('.gx-tabs button')];
+  /* country list: one row of flags running edge to edge as a slow marquee; region tabs filter it.
+     Pointing at a country pauses the row, turns the globe to it and lights it; clicking pins it */
+  const list = document.getElementById('gxChips'), track = document.getElementById('gxTrack'), box = document.getElementById('gxMk'); if (!list || !track || !box) return;
+  const slug = n => n.toLowerCase().replace(/\s+/g, '-');
+  const all = () => [...track.querySelectorAll('.gx-chip')];
+  const chip = c => { const b = document.createElement('button'); b.type = 'button'; b.className = 'gx-chip'; b.dataset.c = c; b.setAttribute('role', 'listitem');
+    b.innerHTML = `<img src="assets/flags/${slug(MK[c][0])}.png" alt="" width="22" height="22" loading="lazy" decoding="async"><span>${MK[c][0]}</span>`; return b; };
   let region = 'all', pin = null;   /* pin: what a click or a region tab has chosen; hover previews on top of it */
-  const show = (set, label) => { F.set = set; F.label = label; view();
-    chips.forEach((b, c) => b.classList.toggle('on', !!set && set.length === 1 && set[0] === c));
+  const build = () => {
+    const ids = MK.map((m, c) => (region === 'all' || m[1] === region) ? c : -1).filter(c => c >= 0);
+    track.innerHTML = ''; const g = document.createElement('div'); g.className = 'gx-grp'; track.appendChild(g);
+    /* repeat the set until one group is wider than the screen, then add a copy, so the loop never shows a gap */
+    let guard = 0; do { ids.forEach(c => g.appendChild(chip(c))); } while (g.scrollWidth < list.clientWidth + 40 && ++guard < 12);
+    const g2 = g.cloneNode(true); g2.setAttribute('aria-hidden', 'true'); g2.querySelectorAll('button').forEach(x => x.tabIndex = -1); track.appendChild(g2);
+    track.style.setProperty('--gx-dur', Math.max(18, g.scrollWidth / 38).toFixed(1) + 's');
+    if (F.set) mark(F.set);
+  };
+  const mark = set => all().forEach(b => b.classList.toggle('on', !!set && set.length === 1 && set[0] === +b.dataset.c));
+  const show = (set, label) => { F.set = set; F.label = label; view(); mark(set);
     if (still) { F.a = set ? 1 : 0; if (set) { lam = F.lon; phi0 = F.lat - 34; tilt(); } draw(); } };
   const rest = () => pin ? show(pin.set, pin.label) : show(null, -1);
-  chips.forEach((b, c) => {
-    b.addEventListener('mouseenter', () => show([c], c));
-    b.addEventListener('focus', () => show([c], c));
-    b.addEventListener('click', () => { pin = {set: [c], label: c}; show([c], c); });
-  });
+  const hit = e => e.target.closest && e.target.closest('.gx-chip');
+  track.addEventListener('mouseover', e => { const b = hit(e); if (b) show([+b.dataset.c], +b.dataset.c); });
+  track.addEventListener('focusin', e => { const b = hit(e); if (b) { list.classList.add('hold'); show([+b.dataset.c], +b.dataset.c); } });
+  track.addEventListener('click', e => { const b = hit(e); if (!b) return; const c = +b.dataset.c; pin = {set: [c], label: c}; show([c], c); });
   list.addEventListener('mouseleave', rest);
-  list.addEventListener('focusout', e => { if (!list.contains(e.relatedTarget)) rest(); });
+  list.addEventListener('focusout', e => { if (!list.contains(e.relatedTarget)) { list.classList.remove('hold'); rest(); } });
+  const tabs = [...box.querySelectorAll('.gx-tabs button')];
   tabs.forEach(t => t.addEventListener('click', () => {
     region = t.dataset.r; tabs.forEach(x => { x.classList.toggle('on', x === t); x.setAttribute('aria-pressed', String(x === t)); });
-    chips.forEach(b => b.parentElement.hidden = !(region === 'all' || b.dataset.r === region));
     const set = region === 'all' ? null : MK.map((m, c) => m[1] === region ? c : -1).filter(c => c >= 0);
-    pin = set ? {set, label: -1} : null; rest();
+    pin = set ? {set, label: -1} : null; build(); rest();
   }));
-  /* while nothing is chosen, the chip of the country currently lighting up on the globe glows along with it */
+  build(); let rw = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - rw) > 40) { rw = innerWidth; build(); } });
+  /* while nothing is chosen, the chips of the country currently lighting up on the globe glow along with it */
   let cur = -2;
-  function sync(){ if (F.set) { if (cur !== -2) chips.forEach(b => b.classList.remove('live')); cur = -2; return; } const ck = clock % CYC; let k = -1;
+  function sync(){ if (F.set) { if (cur !== -2) all().forEach(b => b.classList.remove('live')); cur = -2; return; } const ck = clock % CYC; let k = -1;
     for (let c = 0; c < slot.length; c++) if (slot[c] && ck >= slot[c][0] && ck < slot[c][1]) { k = c; break; }
-    if (k !== cur) { cur = k; chips.forEach((b, c) => b.classList.toggle('live', c === k)); } }
+    if (k !== cur) { cur = k; all().forEach(b => b.classList.toggle('live', +b.dataset.c === k)); } }
 })();
 </script>
 <script>
@@ -3282,8 +3293,15 @@ requestAnimationFrame(tick);setTimeout(()=>h.classList.add('un-in'),12000);})();
 #global .gx-tabs button{font:inherit;font-size:14px;font-weight:500;color:#cfcfcf;background:none;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;transition:background-color .25s,color .25s}
 #global .gx-tabs button:hover{color:#fff}
 #global .gx-tabs button.on{background:#fff;color:var(--ink)}
-#global .gx-chips{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-#global .gx-chip{font:inherit;font-size:15px;color:#e6e6e6;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:9px 18px;cursor:pointer;transition:background-color .3s,border-color .3s,color .3s}
+#global .gx-chips{position:relative;width:100vw;margin:24px 0 0 calc(50% - 50vw);overflow:hidden;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+#global .gx-track{display:flex;width:max-content;animation:gxMq var(--gx-dur,40s) linear infinite}
+#global .gx-grp{display:flex;gap:12px;padding-right:12px;flex:none}
+#global .gx-chips:hover .gx-track,#global .gx-chips.hold .gx-track{animation-play-state:paused}
+@keyframes gxMq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#global .gx-track{animation:none}#global .gx-chips{overflow-x:auto}}
+#global .gx-chip{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;flex:none}
+#global .gx-chip img{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+#global .gx-chip{font:inherit;font-size:15px;color:#e6e6e6;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 18px 8px 8px;cursor:pointer;transition:background-color .3s,border-color .3s,color .3s}
 #global .gx-chip.live{border-color:rgba(255,255,255,.7);color:#fff}
 #global .gx-chip:hover,#global .gx-chip:focus-visible,#global .gx-chip.on{background:var(--red);border-color:var(--red);color:#fff;outline:0}
 #global .gx-hint{margin:16px 0 0;font-size:13px;color:#8a8a8a}
