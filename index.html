@@ -302,6 +302,7 @@ section{position:relative}
 .tabs button{all:unset;cursor:pointer;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--grey-2);padding-bottom:6px;border-bottom:2px solid transparent}
 .tabs button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
 .tabs button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.tabs button{display:inline-flex;align-items:center;gap:7px}.tabs .ti{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85;transform:translateY(-1px)}
 .rail{margin-top:40px;display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .rail::-webkit-scrollbar{display:none}
 .card{flex:0 0 min(84vw,380px);scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit}
@@ -1794,7 +1795,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
       <div class="arrows"><button type="button" data-rail="ins" data-d="-1" aria-label="Previous"><svg viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Prev</button><button type="button" data-rail="ins" data-d="1" aria-label="Next">Next<svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></div>
     </div>
     <div class="tabs" role="group" aria-label="Filter insights">
-      <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="stories" aria-pressed="false">Doctor Stories</button><button type="button" data-f="science" aria-pressed="false">Skin Science</button><button type="button" data-f="podcasts" aria-pressed="false">Podcasts</button><button type="button" data-f="news" aria-pressed="false">News</button>
+      <button type="button" data-f="all" aria-pressed="true"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>All</button><button type="button" data-f="stories" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a4 4 0 0 0 8 0v-2"/><circle cx="19" cy="12" r="2"/></svg>Doctor Stories</button><button type="button" data-f="science" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6L4.5 18.5A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>Skin Science</button><button type="button" data-f="podcasts" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg>Podcasts</button><button type="button" data-f="news" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg>News</button>
     </div>
     <div class="rail" id="rail-ins">
       <a class="card feature" data-c="stories" href="#insights"><div class="ph"><img src="assets/doctor-story.webp" alt="Smiling doctor in a white coat seated in a studio chair" loading="lazy" decoding="async" style="object-position:50% 22%"></div><div class="tx"><span class="k">Doctor story</span><h3>Building a clinic around one condition</h3><p>How a focus on acne care shaped one practice's patients, team and growth.</p><span class="link">Read the story<svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></span><svg class="fx-mark" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg></div></a>
@@ -3066,14 +3067,18 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   const all = () => [...track.querySelectorAll('.gx-chip')];
   const chip = c => { const b = document.createElement('button'); b.type = 'button'; b.className = 'gx-chip'; b.dataset.c = c; b.setAttribute('role', 'listitem');
     b.innerHTML = `<img src="assets/flags/${slug(MK[c][0])}.png" alt="" width="22" height="22" loading="lazy" decoding="async"><span>${MK[c][0]}</span>`; return b; };
-  let region = 'all', pin = null;   /* pin: what a click or a region tab has chosen; hover previews on top of it */
+  let gxRO = null, region = 'all', pin = null;   /* pin: what a click or a region tab has chosen; hover previews on top of it */
   const build = () => {
     const ids = MK.map((m, c) => (region === 'all' || m[1] === region) ? c : -1).filter(c => c >= 0);
     track.innerHTML = ''; const g = document.createElement('div'); g.className = 'gx-grp'; track.appendChild(g);
     /* repeat the set until one group is wider than the screen, then add a copy, so the loop never shows a gap */
-    let guard = 0; do { ids.forEach(c => g.appendChild(chip(c))); } while (g.scrollWidth < list.clientWidth + 40 && ++guard < 12);
+    ids.forEach(c => g.appendChild(chip(c)));
+    const setW = g.scrollWidth || ids.length * 130, need = (list.clientWidth || innerWidth) + 40;
+    for (let r = 1; r * setW < need && r < 6; r++) ids.forEach(c => g.appendChild(chip(c)));
     const g2 = g.cloneNode(true); g2.setAttribute('aria-hidden', 'true'); g2.querySelectorAll('button').forEach(x => x.tabIndex = -1); track.appendChild(g2);
-    track.style.setProperty('--gx-dur', Math.max(30, g.scrollWidth / 20).toFixed(1) + 's');
+    /* speed comes from the group's real width, re-measured whenever it changes (flags and fonts load later), so it always drifts at ~12px a second */
+    const pace = () => { const w = g.scrollWidth; if (w) track.style.setProperty('--gx-dur', Math.max(60, w / 12).toFixed(1) + 's'); };
+    pace(); if (window.ResizeObserver) { if (gxRO) gxRO.disconnect(); gxRO = new ResizeObserver(pace); gxRO.observe(g); }
     if (F.set) mark(F.set);
   };
   const mark = set => all().forEach(b => b.classList.toggle('on', !!set && set.length === 1 && set[0] === +b.dataset.c));
@@ -3322,9 +3327,10 @@ requestAnimationFrame(tick);setTimeout(()=>h.classList.add('un-in'),12000);})();
 #brands .cx-d{margin-top:8px;font-size:14px;line-height:1.45;color:#7a7a7a;flex:1}
 #brands .cx-go{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:600;color:var(--ink);transition:color .3s ease}
 #brands .cx-ar{width:12px;height:12px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-#brands .cx:hover,#brands .cx:focus-visible{background:#fff;transform:translateY(-6px);box-shadow:0 18px 40px -18px rgba(29,29,29,.25);outline:0}
-#brands .cx:hover .cx-lg img,#brands .cx:focus-visible .cx-lg img{transform:scale(1.05)}
-#brands .cx:hover .cx-go,#brands .cx:focus-visible .cx-go{color:var(--red)}
+#brands .cx h3{transition:color .35s ease}
+#brands .cx:hover,#brands .cx:focus-visible{background:var(--red);outline:0}
+#brands .cx:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--red)}
+#brands .cx:hover h3,#brands .cx:focus-visible h3,#brands .cx:hover .cx-go,#brands .cx:focus-visible .cx-go{color:#fff}
 #brands .cx:hover .cx-ar,#brands .cx:focus-visible .cx-ar{transform:translate(2px,-2px)}
 @media (hover:none){#brands .cx-lg img{filter:none;opacity:1}}
 @media (max-width:1100px){#brands .cx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
