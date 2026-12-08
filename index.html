@@ -2517,8 +2517,12 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
       /* the big arrow turns about its own centre, so keep its full sweep (radius ~47 logo units) inside the column, never cropped by its edges */
       sBig = Math.min((H * (phone ? .34 : .42)) / VB.h, (Math.min(K.width, K.height - 2 * Math.abs(ky - (K.top - P.top + K.height / 2))) * .86) / (2 * 47));
     const sMid = Math.min(K.width * .78, K.height * .62) / VB.w;
-    const W = phone ? Math.min(innerWidth * .96, H * .56) : Math.min(K.width * 1.2, H * .76), sEnd = W / 77.503;
-    const px = K.left - P.left + K.width * .46, py = ky;
+    const W = phone ? Math.min(innerWidth * .96, H * .56) : Math.min(K.width * 1.2, H * .76);
+    const px = K.left - P.left + K.width * .5, py = ky;
+    /* the big arrow later turns a quarter per card about its own centre (sweep radius ~47 logo units): size it so the whole
+       turn, pointing up, right, down or left, stays inside the column with a small margin, never cropped by its edges */
+    const room = Math.min(px - (K.left - P.left), (K.right - P.left) - px, py - (K.top - P.top), (K.bottom - P.top) - py) * .92;
+    const sEnd = Math.min(W / 77.503, room / 47);
     /* step 1: centre of screen, small to large */
     let sc = mix(s0, sBig, u1), ax = C.x, ay = C.y, tx = P.width / 2, ty = P.height / 2 + 20;
     /* step 2: the whole mark glides into the column and settles at a size that fits it */
