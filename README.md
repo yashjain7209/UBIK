@@ -3,8 +3,10 @@
 A single-page homepage for UBIK Solutions.
 
 ## Files
-- `index.html`: the homepage, with the hero text left-aligned. CSS and JavaScript are inline.
-- `index-center.html`: the same page with the hero text centered, kept for comparison.
+- `index.html`: the homepage (the immersive design). CSS and JavaScript are inline.
+- `index-immersive.html`: redirects to `index.html`, so old links keep working.
+- `index-classic.html`: the previous homepage, with the hero text left-aligned, kept for reference.
+- `index-center.html`: the previous homepage with the hero text centered, kept for comparison.
 - `assets/`: images, logos and videos the pages load.
 
 ## Running it
