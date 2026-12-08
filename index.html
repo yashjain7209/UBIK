@@ -2213,25 +2213,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   if (document.getElementById('filmMedia')) gsap.to('#filmMedia', {clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: {trigger: '.film', start: 'top 85%', end: 'top 5%', scrub: true}});
   gsap.from('.film .over > *', {opacity: 0, filter: 'blur(8px)', stagger: .1, duration: 1, ease: 'power2.out', scrollTrigger: {trigger: '.film', start: 'top 55%'}});
 
-  /* 12 Footer compass: blades assemble as you reach the end, then the red needle follows the pointer */
-  (function(){
-    const box = $('#ftrMark'), needle = $('#ftrNeedle'); if (!box || !needle) return;
-    const bl = $$('#ftrNeedle .bl');
-    /* no entrance animation: BEYOND and the compass simply sit in place */
-    const rot = gsap.quickTo(needle, 'rotation', {duration: 2.6, ease: 'sine.out'});   /* slow, calm follow */
-    gsap.set(needle, {transformOrigin: '50% 50%'});
-    let last = 0;
-    const toward = e => {
-      const r = box.querySelector('svg.bo').getBoundingClientRect();
-      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      let a = Math.atan2(e.clientY - cy, e.clientX - cx) * 180 / Math.PI;
-      while (a - last > 180) a -= 360; while (a - last < -180) a += 360;
-      last = a; rot(a);
-    };
-    const ftr = $('#footer');
-    ftr.addEventListener('pointermove', toward);
-    ftr.addEventListener('pointerleave', () => { const back = Math.round(last / 360) * 360; last = back; rot(back); });
-  })();
+  /* 12 Footer compass: it stays still; no entrance animation and no rotation following the pointer */
 
   /* 11b Work with UBIK: tiles start half revealed and slide open as you scroll in */
   const rad = () => (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--radius')) || 0) + 'px';
@@ -3393,6 +3375,8 @@ if((c&&typeof c.use==='function')||location.protocol==='file:'||/^(localhost|127
 #global .gx-stats dd{margin:10px 0 0}
 #global .globe{height:auto;aspect-ratio:1/1;width:100%;max-width:640px;margin:0 0 0 auto}
 #global .gx-mk{margin:0 auto clamp(40px,4.4vw,64px);max-width:none}
+/* room under the globe now that the flag row sits at the top */
+#global{padding-bottom:clamp(56px,7vw,112px)!important}
 @media (max-width:900px){#global .gx-split{grid-template-columns:minmax(0,1fr)}#global .globe{max-width:520px;margin:0 auto}}
 /* footer: BEYOND sits flush on the bottom edge */
 #footer{padding-bottom:0!important}
@@ -3406,5 +3390,10 @@ html.lenis-scrolling #brands .cx{pointer-events:none}
 <style>
 /* header: room for the Products link on narrower laptops */
 @media (min-width:1081px) and (max-width:1240px){.hdr .main nav{gap:20px}.hdr .main .wrap{gap:24px}}
+/* floating header bar at the top: grow to fit the links and the Doctor Portal button (never past the screen edge);
+   tighter link spacing on smaller laptops */
+.hdr:not(.solid):not(.open) .main{width:fit-content!important;min-width:min(80%,1560px);max-width:calc(100% - 32px)!important}
+@media (min-width:1081px) and (max-width:1300px){.hdr:not(.solid):not(.open) .main nav{gap:14px!important}.hdr:not(.solid):not(.open) .main .wrap{gap:24px!important}}
+@media (min-width:1081px) and (max-width:1180px){.hdr:not(.solid):not(.open) .main nav{gap:10px!important}.hdr:not(.solid):not(.open) .main .wrap{gap:20px!important}}
 </style>
 </body></html>

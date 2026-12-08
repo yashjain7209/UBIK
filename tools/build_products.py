@@ -336,16 +336,7 @@ page_js = r'''<script>
   const onScroll = () => { syncH(); bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pp-hdr')) + 1); };
   addEventListener('scroll', onScroll, {passive: true}); addEventListener('resize', onScroll); setTimeout(onScroll, 60); onScroll();
 
-  /* footer: the compass needle turns towards the pointer */
-  const box = $('#ftrMark'), needle = $('#ftrNeedle');
-  if (box && needle && !reduce) { let last = 0, cur = 0, tgt = 0, raf = 0;
-    const tick = () => { cur += (tgt - cur) * .04; needle.style.transform = 'rotate(' + cur.toFixed(2) + 'deg)'; raf = Math.abs(tgt - cur) > .05 ? requestAnimationFrame(tick) : 0; };
-    needle.style.transformOrigin = '50% 50%'; needle.style.transformBox = 'fill-box';
-    const ftr = $('#footer');
-    ftr.addEventListener('pointermove', e => { const r = box.querySelector('svg.bo').getBoundingClientRect();
-      let a = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
-      while (a - last > 180) a -= 360; while (a - last < -180) a += 360; last = tgt = a; if (!raf) raf = requestAnimationFrame(tick); });
-    ftr.addEventListener('pointerleave', () => { tgt = last = Math.round(last / 360) * 360; if (!raf) raf = requestAnimationFrame(tick); }); }
+  /* footer: the compass stays still (no rotation following the pointer) */
 
   /* footer newsletter: confirm without leaving the page */
   const nf = $('#newsForm'), nm = $('#newsMsg');
