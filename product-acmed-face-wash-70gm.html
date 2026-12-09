@@ -1552,6 +1552,8 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 /* room under the globe now that the flag row sits at the top */
 #global{padding-bottom:clamp(56px,7vw,112px)!important}
 @media (max-width:900px){#global .gx-split{grid-template-columns:minmax(0,1fr)}#global .globe{max-width:520px;margin:0 auto}}
+/* the heading starts near the flag row instead of centring against the taller globe */
+@media (min-width:901px){#global .gx-copy{align-self:start;padding-top:clamp(0px,1.5vw,24px)}}
 /* footer: BEYOND sits flush on the bottom edge */
 #footer{padding-bottom:0!important}
 #footer .ftr-mark{margin-bottom:-.025em}
