@@ -286,7 +286,7 @@ section{position:relative}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:56px}
 .two article{display:flex;flex-direction:column;gap:18px}
 .two .lab{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
-.two .ph{aspect-ratio:4/3;overflow:hidden;max-width:100%}
+.two .ph{aspect-ratio:4/3;overflow:hidden;max-width:100%;background:var(--warm,#f8f5ef)}
 .two .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
 .two p{color:var(--grey-1);max-width:50ch}
 
@@ -1791,8 +1791,8 @@ body #science{background:#fff!important}
   <div class="wrap">
     <h2 class="h2">Evidence First. <em>Quality Always.</em></h2>
     <div class="two">
-      <article><span class="lab">Research and Formulation</span><div class="ph"><img src="assets/how-lab.webp" alt="Researcher in blue gloves examining samples under a microscope in a dermatology laboratory" loading="lazy" decoding="async" style="object-position:42% 40%"></div><p>Every product begins with a need dermatologists see in practice, and is thoughtfully developed through formulation and testing.</p><a class="btn-brk" href="#science"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Our Science<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></article>
-      <article><span class="lab">Quality and Manufacturing</span><div class="ph"><img src="assets/how-vials.webp" alt="Sealed medicine vials arranged on a clean white surface" loading="lazy" decoding="async" style="object-position:54% 50%"></div><p>Made to documented quality standards, with every batch checked before it reaches a clinic or a patient.</p><a class="btn-brk" href="#science"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Our Quality<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></article>
+      <article><span class="lab">Research and Formulation</span><div class="ph"><img src="assets/how-lab.webp" alt="Researcher in blue gloves examining samples under a microscope in a dermatology laboratory" loading="eager" fetchpriority="low" decoding="async" style="object-position:42% 40%"></div><p>Every product begins with a need dermatologists see in practice, and is thoughtfully developed through formulation and testing.</p><a class="btn-brk" href="#science"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Our Science<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></article>
+      <article><span class="lab">Quality and Manufacturing</span><div class="ph"><img src="assets/how-vials.webp" alt="Sealed medicine vials arranged on a clean white surface" loading="eager" fetchpriority="low" decoding="async" style="object-position:54% 50%"></div><p>Made to documented quality standards, with every batch checked before it reaches a clinic or a patient.</p><a class="btn-brk" href="#science"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Our Quality<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></article>
     </div>
   </div>
 </section>
@@ -1848,7 +1848,7 @@ body #science{background:#fff!important}
 </section>
 <!-- 12 Outro: photos drift around one statement -->
 <section class="xo" id="xo" aria-label="Every direction starts here">
-  <div class="xo-bg" aria-hidden="true"><img src="assets/work-portrait-v2.webp" alt="" loading="lazy"></div>
+  <div class="xo-bg" aria-hidden="true"><img src="assets/work-portrait-v2.webp" alt="" loading="eager" fetchpriority="low" decoding="async"></div>
   <div class="wrap xo-in">
     <h2 class="xo-h">Every direction<br><em>starts here.</em></h2>
     <div class="xo-acts"><a class="btn-arrow" href="#footer"><span class="b">Join the Doctor Portal</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a><a class="btn-brk" href="#footer"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Careers at UBIK<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div>
