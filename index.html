@@ -1542,9 +1542,9 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     });
     bpSpin.forEach(function(r){ r.el.setAttribute('transform', 'rotate(' + (t * r.v).toFixed(2) + ' ' + r.cx + ' ' + r.cy + ')'); });
 
-    /* 4. Exit: dial dissolves, three chevrons fade, the west chevron flies up and becomes the K of the logo */
+    /* 4. Exit: dial dissolves, three chevrons fade, the north arrow flies down into the hero heading and becomes the caret under "un" */
     if (outStart === null && loaded && t >= spinEnd + HOLD) {
-      outStart = t; window.__preDone = true; root.classList.remove('is-loading');
+      outStart = t; window.__preDone = true; root.classList.remove('is-loading'); root.classList.remove('logo-wait');
       if (typeof window.__onPreDone === 'function') setTimeout(window.__onPreDone, 240);
     }
     if (outStart !== null) {
@@ -1559,7 +1559,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
       }
       if (!flyDone && fly(u)) flyDone = true;
       if (pre.isConnected && u >= CURTAIN[0] + CURTAIN[1]) pre.remove();
-      if (flyDone && !pre.isConnected) return; /* stop only once both the curtain and the logo hand-off are finished */
+      if (flyDone && !pre.isConnected) return; /* stop only once both the curtain and the arrow's landing are finished */
     }
     if (pre.isConnected) {
       dial.setAttribute('transform', 'rotate(' + dialRot.toFixed(3) + ')');
@@ -1568,50 +1568,58 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     requestAnimationFrame(frame);
   }
 
-  /* The flight: the west chevron leaves the compass, travels to the header and lands exactly on the K's arms */
-  var flyDone = false, flyer = chevs[3], CURTAIN = [.2, .75];
-  var FLY0 = .05, FLY_D = .75, ov = null, ovChev, ovK, startR, logoWrap = null;
-  var PINK = [237, 22, 81];
-  var KX = 248.045, KY = 356.043, KW = 41.808, KH = 63.78; /* K arms inside the logo's viewBox */
-  function logoImg(){ var im = logoWrap && [].slice.call(logoWrap.querySelectorAll('img')).filter(function(i){ return i.offsetWidth > 0; })[0]; return im; }
-  function targetRect(){
-    var im = logoImg(); if (!im) return null; var r = im.getBoundingClientRect(), k = r.width / 185.917;
-    return {x: r.left + (KX - 105.833) * k, y: r.top + (KY - 356) * k, w: KW * k, h: KH * k, dark: im.classList.contains('dk')};
-  }
+  /* The flight: the north arrow leaves the compass and lands in the hero heading as the pink caret under "un".
+     It is the same shape as the caret (#ch-r turned a quarter left), so it lands without a swap. The target is read
+     every frame, so it follows the heading as it slides up and as the words part to make room. */
+  var flyDone = false, flyer = chevs[0], CURTAIN = [.2, .75];
+  var FLY0 = .3, FLY_D = .75, GAP_AT = .42, ov = null, startR, h1 = null, un = null, gapOpen = false;
   function lerp(a, b, x){ return a + (b - a) * x; }
+  function heading(cls){ if (h1) for (var i = 0; i < cls.length; i++) h1.classList.add(cls[i]); }
+  function targetBox(){
+    /* the caret's own box before its quarter turn: .38em x .56em, centred on the gap, bottom .08em under the baseline */
+    var r = un.getBoundingClientRect(), em = parseFloat(getComputedStyle(un).fontSize) || 16;
+    var w = .38 * em, h = .56 * em;
+    return {cx: r.left + r.width / 2, cy: r.bottom + .08 * em - h / 2, w: w, h: h};
+  }
   function fly(u){
-    if (!logoWrap) logoWrap = document.querySelector('.hdr .logo');
-    if (!logoWrap) return u >= CURTAIN[0] + CURTAIN[1] + .1;
+    if (!h1) { h1 = document.querySelector('.xh-frame .xh-h1'); un = h1 && h1.querySelector('.xh-un'); }
+    if (!h1 || !un) { if (u >= FLY0) { heading(['un-in']); return true; } return false; }
+    if (!gapOpen && u >= GAP_AT) { gapOpen = true; heading(['un-gap']); }
     if (!ov) {
       if (u < FLY0) return false;
+      var hr = h1.getBoundingClientRect();
+      if (hr.bottom < 0 || hr.top > window.innerHeight || !hr.width) {
+        /* the heading is not on screen (the page opened scrolled down): the arrow fades with the others */
+        flyer.style.opacity = (1 - q(cl((u - FLY0) / .4))).toFixed(3);
+        if (u >= FLY0 + .4) { heading(['un-in']); return true; }
+        return false;
+      }
       startR = flyer.getBoundingClientRect();
       ov = document.createElement('div');
       ov.setAttribute('aria-hidden', 'true');
       ov.style.cssText = 'position:fixed;left:0;top:0;z-index:10000;pointer-events:none;will-change:transform,width,height';
-      ov.innerHTML = '<svg viewBox="' + KX + ' ' + KY + ' ' + KW + ' ' + KH + '" preserveAspectRatio="none" style="display:block;width:100%;height:100%;overflow:visible">'
-        + '<g class="c" fill="#ed1651" transform="translate(' + KX + ' ' + KY + ') scale(' + (KW / 52.285).toFixed(5) + ' ' + (KH / 77.503).toFixed(5) + ') translate(-94.298 -612.329)">' + flyer.innerHTML + '</g>'
-        + '<g class="k" fill="#ed1651" opacity="0"><path d="M254.139 387.651L248.045 387.651L268.528 412.61C272.276 417.176 277.872 419.823 283.779 419.823L289.853 419.823L269.395 394.871C265.648 390.301 260.049 387.651 254.139 387.651Z"/><path d="M254.139 386.889L248.045 386.889L268.528 362.958C272.276 358.58 277.872 356.043 283.779 356.043L289.853 356.043L269.395 379.966C265.648 384.348 260.049 386.889 254.139 386.889Z"/></g></svg>';
+      var sym = document.getElementById('ch-r');
+      ov.innerHTML = '<svg viewBox="226 612 53 78" style="display:block;width:100%;height:100%;overflow:visible" fill="#ed1651">' + (sym ? sym.innerHTML : flyer.innerHTML) + '</svg>';
       document.body.appendChild(ov);
-      ovChev = ov.querySelector('.c'); ovK = ov.querySelector('.k');
       flyer.style.opacity = 0;
     }
-    var tr = targetRect(); if (!tr) { ov.remove(); return true; }
-    var p = cl((u - FLY0) / FLY_D), px = io(p), py = io(cl(p * 1.1)), ps = q(p);
-    var x = lerp(startR.left, tr.x, px), y = lerp(startR.top, tr.y, py);
-    var w = lerp(startR.width, tr.w, ps), h = lerp(startR.height, tr.h, ps);
-    var rot = -14 * Math.sin(Math.PI * p);
+    var tg = targetBox();
+    /* start box: the compass arrow's own outline, read back into the caret's unturned box */
+    var w0 = startR.height * 53 / 52.285, h0 = startR.width * 78 / 77.503;
+    var c0x = startR.left + startR.width / 2, c0y = startR.top + startR.height / 2;
+    var p = cl((u - FLY0) / FLY_D), px = io(p), py = io(cl(p * 1.08)), ps = q(p);
+    var cx = lerp(c0x, tg.cx, px), cy = lerp(c0y, tg.cy, py) - 26 * Math.sin(Math.PI * p);   /* a slight lift on the way */
+    var w = lerp(w0, tg.w, ps), h = lerp(h0, tg.h, ps);
+    var rot = -90 - 12 * Math.sin(Math.PI * p);   /* leans into the turn, then settles pointing up */
     ov.style.width = w.toFixed(2) + 'px'; ov.style.height = h.toFixed(2) + 'px';
-    ov.style.transform = 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) rotate(' + rot.toFixed(2) + 'deg)';
-    /* chevron blades resolve into the K's arms in the last stretch of the flight */
-    var m = q(cl((p - .5) / .42));
-    ovChev.setAttribute('opacity', (1 - m).toFixed(3)); ovK.setAttribute('opacity', m.toFixed(3));
-    /* after landing: pink settles into the logo colour, and the rest of the wordmark fades up around it */
-    var land = u - FLY0 - FLY_D;
-    var c = q(cl((land + .12) / .32)), to = tr.dark ? [35, 31, 32] : [255, 255, 255];
-    ovK.setAttribute('fill', 'rgb(' + PINK.map(function(v, i){ return Math.round(lerp(v, to[i], c)); }).join(',') + ')');
-    logoWrap.style.opacity = q(cl((land + .3) / .4)).toFixed(3); /* wordmark starts just before the K lands */
-    if (land >= .25) { ov.remove(); root.classList.remove('logo-wait'); logoWrap.style.opacity = ''; return true; }
-    return false;
+    ov.style.transform = 'translate(' + (cx - w / 2).toFixed(2) + 'px,' + (cy - h / 2).toFixed(2) + 'px) rotate(' + rot.toFixed(2) + 'deg)';
+    if (p < 1) return false;
+    /* landed: swap to the real caret once the heading is fully shown, then "un" drops in above it */
+    var shown = +getComputedStyle(h1).opacity > .97;
+    if (!shown && u < FLY0 + FLY_D + 1.6) return false;
+    heading(['un-gap', 'un-caret', 'un-txt']);
+    ov.remove(); ov = null;
+    return true;
   }
 
   if (reduce) {
@@ -2058,7 +2066,10 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   }
 
   /* 02 Hero: text rises in */
-  const heroIn = () => gsap.from('.xh-h1, .xh-sub, .xh-over .acts', {y: 40, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: .12, delay: .2});
+  const heroIn = () => {   /* quick: the heading, line and buttons rise in a little under a second, timed to the curtain */
+    gsap.from('.xh-h1, .xh-sub, .xh-over .acts', {y: 28, duration: .7, ease: 'expo.out', stagger: .06, delay: .04});
+    gsap.from('.xh-h1, .xh-sub, .xh-over .acts', {opacity: 0, duration: .35, ease: 'power2.out', stagger: .06, delay: .04});
+  };
   if (window.__preDone || !document.getElementById('pre')) heroIn();
   else { gsap.set('.xh-h1, .xh-sub, .xh-over .acts', {opacity: 0}); window.__onPreDone = () => { gsap.set('.xh-h1, .xh-sub, .xh-over .acts', {opacity: 1}); heroIn(); if (lenis) lenis.start(); ScrollTrigger.refresh(); }; }
 
@@ -3316,20 +3327,24 @@ set();addEventListener('load',set);addEventListener('resize',set);new ResizeObse
 @media (max-width:900px){.xh-frame .xh-media::after{background:linear-gradient(0deg,rgba(14,8,10,.88) 0%,rgba(14,8,10,.74) 42%,rgba(14,8,10,.52) 64%,rgba(14,8,10,.18) 86%,rgba(14,8,10,.05) 100%)!important}}
 </style>
 <style>
-/* Hero "un" insertion: the line first reads "An conventional"; then the words part, the pink chevron rises into the gap and "un" drops in above it */
-.xh-frame .xh-h1 .xh-un{width:0!important;margin:0!important;transition:width 1s cubic-bezier(.65,0,.35,1),margin 1s cubic-bezier(.65,0,.35,1)}
+/* Hero "un" insertion: the line first reads "An conventional"; the words part (un-gap), the compass arrow from the opening
+   lands in the gap as the pink caret (un-caret), and "un" drops in above it (un-txt). un-in does all three at once. */
+.xh-frame .xh-h1 .xh-un{width:0!important;margin:0!important;transition:width .45s cubic-bezier(.65,0,.35,1),margin .45s cubic-bezier(.65,0,.35,1)}
 .xh-frame .xh-h1 .xh-un-t,.xh-frame .xh-h1 .xh-caret{animation:none!important;opacity:0}
-.xh-frame .xh-h1 .xh-caret{transform:translate(-50%,.45em) rotate(-90deg) scale(.5);transition:opacity .5s ease .55s,transform .8s cubic-bezier(.34,1.56,.64,1) .55s}
-.xh-frame .xh-h1 .xh-un-t{transform:translate(-50%,-.5em);transition:opacity .5s ease 1.05s,transform .9s cubic-bezier(.34,1.56,.64,1) 1.05s}
-.xh-frame .xh-h1.un-in .xh-un{width:.7em!important;margin:0 .04em 0 .1em!important}
-.xh-frame .xh-h1.un-in .xh-caret{opacity:1;transform:translateX(-50%) rotate(-90deg)}
-.xh-frame .xh-h1.un-in .xh-un-t{opacity:1;transform:translateX(-50%)}
+.xh-frame .xh-h1 .xh-caret{transform:translateX(-50%) rotate(-90deg)}
+.xh-frame .xh-h1 .xh-un-t{transform:translate(-50%,-.5em);transition:opacity .3s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.xh-frame .xh-h1.un-gap .xh-un,.xh-frame .xh-h1.un-in .xh-un{width:.7em!important;margin:0 .04em 0 .1em!important}
+.xh-frame .xh-h1.un-caret .xh-caret{opacity:1}
+.xh-frame .xh-h1.un-in .xh-caret{opacity:1;transition:opacity .35s ease .2s}
+.xh-frame .xh-h1.un-txt .xh-un-t,.xh-frame .xh-h1.un-in .xh-un-t{opacity:1;transform:translateX(-50%)}
+.xh-frame .xh-h1.un-in .xh-un-t{transition-delay:.35s}
+@media (prefers-reduced-motion:reduce){.xh-frame .xh-h1 .xh-un,.xh-frame .xh-h1 .xh-un-t,.xh-frame .xh-h1 .xh-caret{transition:none!important}}
 </style>
 <script>
+/* the opening drives the insertion; this only covers reduced motion and a safety net if the opening never hands over */
 (()=>{const h=document.querySelector('.xh-frame .xh-h1');if(!h)return;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('un-in');return;}
-let seen=0;const tick=()=>{const o=+getComputedStyle(h).opacity;if(o>.98&&!document.getElementById('pre')){if(!seen)seen=performance.now();if(performance.now()-seen>900){h.classList.add('un-in');return;}}requestAnimationFrame(tick)};
-requestAnimationFrame(tick);setTimeout(()=>h.classList.add('un-in'),12000);})();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!document.getElementById('pre')){h.classList.add('un-in');return;}
+setTimeout(()=>h.classList.add('un-in'),12000);})();
 </script>
 <script>
 /* Agentation feedback toolbar, on computers with a mouse or trackpad only. It loads in the Claude artifact preview
