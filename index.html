@@ -1572,7 +1572,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
      It is the same shape as the caret (#ch-r turned a quarter left), so it lands without a swap. The target is read
      every frame, so it follows the heading as it slides up and as the words part to make room. */
   var flyDone = false, flyer = chevs[0], CURTAIN = [.2, .75];
-  var FLY0 = .3, FLY_D = .75, GAP_AT = .42, ov = null, startR, h1 = null, un = null, gapOpen = false;
+  var FLY0 = .28, FLY_D = .95, GAP_AT = .4, ov = null, startR, h1 = null, un = null, gapOpen = false;
   function lerp(a, b, x){ return a + (b - a) * x; }
   function heading(cls){ if (h1) for (var i = 0; i < cls.length; i++) h1.classList.add(cls[i]); }
   function targetBox(){
@@ -1597,7 +1597,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
       startR = flyer.getBoundingClientRect();
       ov = document.createElement('div');
       ov.setAttribute('aria-hidden', 'true');
-      ov.style.cssText = 'position:fixed;left:0;top:0;z-index:10000;pointer-events:none;will-change:transform,width,height';
+      ov.style.cssText = 'position:fixed;left:0;top:0;z-index:10000;pointer-events:none;will-change:transform;transform-origin:50% 50%';
       var sym = document.getElementById('ch-r');
       ov.innerHTML = '<svg viewBox="226 612 53 78" style="display:block;width:100%;height:100%;overflow:visible" fill="#ed1651">' + (sym ? sym.innerHTML : flyer.innerHTML) + '</svg>';
       document.body.appendChild(ov);
@@ -1607,12 +1607,16 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     /* start box: the compass arrow's own outline, read back into the caret's unturned box */
     var w0 = startR.height * 53 / 52.285, h0 = startR.width * 78 / 77.503;
     var c0x = startR.left + startR.width / 2, c0y = startR.top + startR.height / 2;
-    var p = cl((u - FLY0) / FLY_D), px = io(p), py = io(cl(p * 1.08)), ps = q(p);
+    /* gentle cubic in-out on every channel, so the arrow glides rather than snaps */
+    var p = cl((u - FLY0) / FLY_D), sm = function(x){ return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+    var px = sm(p), py = sm(cl(p * 1.05)), ps = sm(p);
     var cx = lerp(c0x, tg.cx, px), cy = lerp(c0y, tg.cy, py) - 26 * Math.sin(Math.PI * p);   /* a slight lift on the way */
-    var w = lerp(w0, tg.w, ps), h = lerp(h0, tg.h, ps);
+    /* the box is the caret's own size; the start size is a scale, so the browser only composites (no relayout per frame) */
+    var sx = lerp(w0 / tg.w, 1, ps), sy = lerp(h0 / tg.h, 1, ps), w = tg.w, h = tg.h;
     var rot = -90 - 12 * Math.sin(Math.PI * p);   /* leans into the turn, then settles pointing up */
-    ov.style.width = w.toFixed(2) + 'px'; ov.style.height = h.toFixed(2) + 'px';
-    ov.style.transform = 'translate(' + (cx - w / 2).toFixed(2) + 'px,' + (cy - h / 2).toFixed(2) + 'px) rotate(' + rot.toFixed(2) + 'deg)';
+    var ws = w.toFixed(2) + 'px', hs = h.toFixed(2) + 'px';
+    if (ov.style.width !== ws) ov.style.width = ws; if (ov.style.height !== hs) ov.style.height = hs;
+    ov.style.transform = 'translate3d(' + (cx - w / 2).toFixed(2) + 'px,' + (cy - h / 2).toFixed(2) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
     if (p < 1) return false;
     /* landed: swap to the real caret once the heading is fully shown, then "un" drops in above it */
     var shown = +getComputedStyle(h1).opacity > .97;
@@ -2067,8 +2071,8 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
 
   /* 02 Hero: text rises in */
   const heroIn = () => {   /* quick: the heading, line and buttons rise in a little under a second, timed to the curtain */
-    gsap.from('.xh-h1, .xh-sub, .xh-over .acts', {y: 28, duration: .7, ease: 'expo.out', stagger: .06, delay: .04});
-    gsap.from('.xh-h1, .xh-sub, .xh-over .acts', {opacity: 0, duration: .35, ease: 'power2.out', stagger: .06, delay: .04});
+    gsap.from('.xh-h1, .xh-sub, .xh-over .acts', {y: 24, duration: 1, ease: 'power3.out', stagger: .08, delay: .04});
+    gsap.from('.xh-h1, .xh-sub, .xh-over .acts', {opacity: 0, duration: .6, ease: 'power1.out', stagger: .08, delay: .04});
   };
   if (window.__preDone || !document.getElementById('pre')) heroIn();
   else { gsap.set('.xh-h1, .xh-sub, .xh-over .acts', {opacity: 0}); window.__onPreDone = () => { gsap.set('.xh-h1, .xh-sub, .xh-over .acts', {opacity: 1}); heroIn(); if (lenis) lenis.start(); ScrollTrigger.refresh(); }; }
@@ -3329,10 +3333,10 @@ set();addEventListener('load',set);addEventListener('resize',set);new ResizeObse
 <style>
 /* Hero "un" insertion: the line first reads "An conventional"; the words part (un-gap), the compass arrow from the opening
    lands in the gap as the pink caret (un-caret), and "un" drops in above it (un-txt). un-in does all three at once. */
-.xh-frame .xh-h1 .xh-un{width:0!important;margin:0!important;transition:width .45s cubic-bezier(.65,0,.35,1),margin .45s cubic-bezier(.65,0,.35,1)}
+.xh-frame .xh-h1 .xh-un{width:0!important;margin:0!important;transition:width .6s cubic-bezier(.45,0,.2,1),margin .6s cubic-bezier(.45,0,.2,1)}
 .xh-frame .xh-h1 .xh-un-t,.xh-frame .xh-h1 .xh-caret{animation:none!important;opacity:0}
 .xh-frame .xh-h1 .xh-caret{transform:translateX(-50%) rotate(-90deg)}
-.xh-frame .xh-h1 .xh-un-t{transform:translate(-50%,-.5em);transition:opacity .3s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.xh-frame .xh-h1 .xh-un-t{transform:translate(-50%,-.35em);transition:opacity .45s ease,transform .6s cubic-bezier(.22,1,.36,1)}
 .xh-frame .xh-h1.un-gap .xh-un,.xh-frame .xh-h1.un-in .xh-un{width:.7em!important;margin:0 .04em 0 .1em!important}
 .xh-frame .xh-h1.un-caret .xh-caret{opacity:1}
 .xh-frame .xh-h1.un-in .xh-caret{opacity:1;transition:opacity .35s ease .2s}
