@@ -14,7 +14,8 @@ def load(repo):
     footer = re.search(r'<footer class="ftr" id="footer">.*?</footer>', src, re.S).group(0)
     expand = re.search(r'  /\* Expand icon references.*?u\.remove\(\);\n  \}\);\n', src, re.S).group(0)
     glass = re.search(r'<script>\s*/\* glass header.*?</script>', src, re.S).group(0)
-    agentation = re.search(r'<script>\s*/\* Agentation feedback toolbar.*?</script>', src, re.S).group(0)
+    m_ag = re.search(r'<script>\s*/\* Agentation feedback toolbar.*?</script>', src, re.S)
+    agentation = m_ag.group(0) if m_ag else ''
 
     def relink(h):
         # in-page anchors of the homepage now point back to it; footer anchors stay on this page
