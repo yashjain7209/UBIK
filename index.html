@@ -1699,8 +1699,6 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
       <figure class="xw-img la" data-pair="0" style="--cx:86%;--cy:64%;--mx:66%;--my:82%"><img src="assets/who-lab.webp" alt="Scientist pipetting a sample in a laboratory" style="object-position:40% 35%" loading="eager" decoding="async"></figure>
       <figure class="xw-img la" data-pair="1" style="--cx:15%;--cy:66%;--mx:34%;--my:82%"><img src="assets/who-team.webp" alt="Three smiling dermatologists in white coats" style="object-position:50% 30%" loading="eager" decoding="async"></figure>
       <figure class="xw-img po" data-pair="1" style="--cx:87%;--cy:40%;--mx:70%;--my:20%"><img src="assets/who-skin.webp" alt="Close-up of healthy skin on a woman's shoulder" style="object-position:50% 30%" loading="eager" decoding="async"></figure>
-      <figure class="xw-img po" data-pair="2" style="--cx:88%;--cy:46%;--mx:68%;--my:20%"><img src="assets/who-facial.webp" alt="Skin treatment during a facial" style="object-position:50% 45%" loading="eager" decoding="async"></figure>
-      <figure class="xw-img po" data-pair="2" style="--cx:14%;--cy:38%;--mx:32%;--my:82%"><img src="assets/who-face.webp" alt="Close-up of a woman's face showing natural skin texture" style="object-position:40% 35%" loading="eager" decoding="async"></figure>
     </div>
     <div class="xw-copy wrap" id="xwCopy">
       <h2 class="xw-h" id="xwH">We believe healthcare is beyond profession; <span class="xw-pink">it is a responsibility towards life.</span></h2>
@@ -2090,7 +2088,7 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     const STEP = 1.4, FLY = 1.8;   /* flights overlap the next pair a little, so there is always gentle motion */                       /* a new pair every STEP; each flight lasts FLY */
     const flyEnd = (pairsN - 1) * STEP + FLY;
     const total = flyEnd + .08;                         /* brief hold on the statement, then the section scrolls away */
-    const unit = () => window.innerHeight * .45;   /* slower: more scroll per step (pinned part about 1.5 screens) */         /* scroll distance per timeline unit */
+    const unit = () => window.innerHeight * .49;   /* two pairs of photos over about 1.6 screens of scroll */         /* scroll distance per timeline unit */
     const pre = .9;                                      /* units played while the section rises into view */
 
     /* the pin holds an extra 60% of a screen after the photos finish, while the film rises over it as a rounded sheet */
