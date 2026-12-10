@@ -1196,7 +1196,10 @@ body #therapy{background:var(--ink)!important}
 body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!important;
   border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0;box-shadow:0 -30px 60px -24px rgba(0,0,0,.45)}
 /* What we do now uses the Beyond the Clinic layout: heading on the left, statement and stacked cards on the right */
-#wwd.dz{position:relative;z-index:2;background:#f8f5ef;overflow:clip}   /* keeps the sticky divider line inside the section */
+#wwd.dz{position:relative;z-index:2;background:#f8f5ef;overflow:clip}
+/* Film: rises over the held Who we are frame as a sheet with rounded top corners (the bottom stays square) */
+#xv{z-index:3;margin-top:-60vh;margin-top:-60svh;border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0;
+  overflow:clip;box-shadow:0 -30px 60px -24px rgba(0,0,0,.35)}   /* keeps the sticky divider line inside the section */
 #wwd .dz-h{font-weight:600}
 .dz-a{color:inherit;text-decoration:none}
 .dz-a::after{content:"";position:absolute;inset:0;z-index:1}
@@ -2090,10 +2093,12 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     const unit = () => window.innerHeight * .45;   /* slower: more scroll per step (pinned part about 1.5 screens) */         /* scroll distance per timeline unit */
     const pre = .9;                                      /* units played while the section rises into view */
 
+    /* the pin holds an extra 60% of a screen after the photos finish, while the film rises over it as a rounded sheet */
+    const HOLD = () => Math.round(window.innerHeight * .6);
     const pinST = ScrollTrigger.create({trigger: sec, pin: pin, start: 'top top',
-      end: () => '+=' + Math.round(unit() * (total - pre)), anticipatePin: 1, invalidateOnRefresh: true});
+      end: () => '+=' + (Math.round(unit() * (total - pre)) + HOLD()), anticipatePin: 1, invalidateOnRefresh: true});
     const tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: sec, start: () => 'top top+=' + Math.round(Math.min(window.innerHeight, unit() * pre)),
-      end: () => pinST.end, scrub: 1.2, invalidateOnRefresh: true}});
+      end: () => pinST.end - HOLD(), scrub: 1.2, invalidateOnRefresh: true}});
 
     const side = el => { const r = parseFloat(getComputedStyle(el).left) / innerWidth; return r < .5 ? -1 : 1; };
     const vside = el => { const t = parseFloat(getComputedStyle(el).top) / innerHeight; return t < .5 ? -1 : 1; };
