@@ -1189,6 +1189,11 @@ body #therapy{background:var(--ink)!important}
 .xv.static{height:auto!important}
 body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!important;
   border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0;box-shadow:0 -30px 60px -24px rgba(0,0,0,.45)}
+/* What we do now uses the Beyond the Clinic layout: heading on the left, statement and stacked cards on the right */
+#wwd.dz{position:relative;z-index:2;background:#f8f5ef}
+#wwd .dz-h{font-weight:600}
+.dz-a{color:inherit;text-decoration:none}
+.dz-a::after{content:"";position:absolute;inset:0;z-index:1}
 /* What we do: the row's vertical centring is done in the script (yPercent), not with a CSS translate */
 .xb-track{translate:none!important}
 /* Every Concern: "Trusted by", after the reference: a small centred label with a dot, then a full-width strip of equal
@@ -1734,21 +1739,21 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
   <div class="top"><div class="wrap">
     <a href="index.html#global" style="display:inline-flex;align-items:center;gap:8px"><svg viewBox="94.25 558.167 184.583 185.833" width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#compass"/></svg>UBIK Global</a>
     <nav class="aud" aria-label="Audiences">
-      <a href="index.html#derm">Healthcare Professionals</a><a href="index.html#therapy">Patients and Public</a><a href="#footer">Partners and Investors</a><a href="#footer">Careers</a>
+      <a href="index.html#derm">Healthcare Professionals</a><a href="index.html#insights">Patients and Public</a><a href="#footer">Partners and Investors</a><a href="#footer">Careers</a>
     </nav>
   </div></div>
   <div class="main"><div class="wrap">
     <a class="logo" href="index.html" aria-label="UBIK Solutions home"><img class="lt" src="assets/logo-white.svg" alt="UBIK Solutions"><img class="dk" src="assets/logo.svg" alt="UBIK Solutions"></a>
     <nav aria-label="Main">
-      <a href="index.html#who">About</a><a href="index.html#wwd">What We Do</a><a href="index.html#therapy">Therapy Areas</a><a href="index.html#derm">For Dermatologists</a><a href="index.html#science">Science</a><a href="index.html#brands">Our Brands</a><a href="products.html" aria-current="page">Products</a>
+      <a href="index.html#who">About</a><a href="index.html#wwd">What We Do</a><a href="index.html#derm">For Dermatologists</a><a href="index.html#science">Science</a><a href="index.html#brands">Our Brands</a><a href="products.html" aria-current="page">Products</a>
     </nav>
     <a class="glob-btn" href="index.html#global">UBIK Global</a>
     <a class="btn-arrow portal" href="index.html#derm"><span class="b">Doctor Portal</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
   </div></div>
   <div class="mob" id="mob" hidden><div class="wrap">
-    <a href="index.html#who">About</a><a href="index.html#wwd">What We Do</a><a href="index.html#therapy">Therapy Areas</a><a href="index.html#derm">For Dermatologists</a><a href="index.html#science">Science</a><a href="index.html#brands">Our Brands</a><a href="products.html" aria-current="page">Products</a><a href="index.html#derm">Doctor Portal</a>
-    <div class="small"><a href="index.html#derm">Healthcare Professionals</a><a href="index.html#therapy">Patients and Public</a><a href="#footer">Partners and Investors</a><a href="#footer">Careers</a></div>
+    <a href="index.html#who">About</a><a href="index.html#wwd">What We Do</a><a href="index.html#derm">For Dermatologists</a><a href="index.html#science">Science</a><a href="index.html#brands">Our Brands</a><a href="products.html" aria-current="page">Products</a><a href="index.html#derm">Doctor Portal</a>
+    <div class="small"><a href="index.html#derm">Healthcare Professionals</a><a href="index.html#insights">Patients and Public</a><a href="#footer">Partners and Investors</a><a href="#footer">Careers</a></div>
   </div></div>
 </header>
 <main id="top">
@@ -1813,7 +1818,7 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
     </div>
     <div class="cols">
       <div><h4>Company</h4><ul><li><a href="index.html#who">About</a></li><li><a href="index.html#who">Our Story</a></li><li><a href="index.html#global">Global Presence</a></li><li><a href="index.html#insights">News</a></li></ul></div>
-      <div><h4>Doctors</h4><ul><li><a href="index.html#derm">Doctor Portal</a></li><li><a href="index.html#therapy">Therapy Areas</a></li><li><a href="index.html#derm">Practice Solutions</a></li><li><a href="index.html#insights">Skin Insights</a></li></ul></div>
+      <div><h4>Doctors</h4><ul><li><a href="index.html#derm">Doctor Portal</a></li><li></li><li><a href="index.html#derm">Practice Solutions</a></li><li><a href="index.html#insights">Skin Insights</a></li></ul></div>
       <div><h4>Brands</h4><ul><li><a href="index.html#brands">Our Brands</a></li><li><a href="products.html">Products</a></li><li><a href="index.html#science">Quality</a></li><li><a href="#footer">Partners</a></li></ul></div>
       <div class="safety"><h4>Contacts and services</h4><ul><li><a href="#footer">Report a Side Effect</a></li><li><a href="#footer">Medical Information</a></li><li><a href="#footer">Press Area</a></li><li><a href="#footer">Ethics and Compliance</a></li><li><a href="#footer">Recruitment Fraud Notice</a></li><li><a href="#footer">Contact</a></li></ul></div>
     </div>
