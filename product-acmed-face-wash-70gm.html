@@ -1191,6 +1191,13 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
   border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0;box-shadow:0 -30px 60px -24px rgba(0,0,0,.45)}
 /* What we do now uses the Beyond the Clinic layout: heading on the left, statement and stacked cards on the right */
 #wwd.dz{position:relative;z-index:2;background:#f8f5ef;overflow:clip}
+/* the divider runs the height of the content only and fades out at both ends, so it never touches the section's edge */
+#wwd .dz-h::after{display:none}
+#wwd .dz-grid{position:relative}
+#wwd .dz-grid::before{content:"";position:absolute;top:-10px;bottom:0;left:calc((100% - var(--dzg)) * .34 + var(--dzg) / 2);width:1px;
+  transform:scaleY(var(--dzv,1));transform-origin:50% 0%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(29,29,29,0),rgba(29,29,29,.12) 80px,rgba(29,29,29,.12) calc(100% - 160px),rgba(29,29,29,0))}
+@media (max-width:760px){#wwd .dz-grid::before{display:none}}
 /* Evidence First stays white, whatever the page background is doing around it */
 body #science{background:#fff!important}
 /* Film: rises over the held Who we are frame as a sheet with rounded top corners (the bottom stays square) */
