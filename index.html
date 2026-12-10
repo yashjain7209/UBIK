@@ -2118,6 +2118,12 @@ body #derm{position:relative;z-index:3;margin-top:-60vh;background:#f8f5ef!impor
     /* hold, then soften and hand over to the next section */
     /* no white wash: the pin releases and the cream section scrolls up, with What We Do rising right behind it */
     tl.to({}, {duration: .08}, flyEnd);
+
+    /* as the film sheet rises over the held frame, the statement lifts and fades away first, so the sheet's edge
+       never slices through a half-covered line of text */
+    const copy = $('#xwCopy');
+    if (copy) gsap.fromTo(copy, {opacity: 1, y: 0}, {opacity: 0, y: () => -innerHeight * .08, ease: 'power1.in', immediateRender: false,
+      scrollTrigger: {trigger: sec, start: () => pinST.end - HOLD() * .85, end: () => pinST.end - HOLD() * .38, scrub: .6, invalidateOnRefresh: true}});
   })();
 
   /* 04 What we do (immersive): text prism and image prism turn a quarter each step, the image prism a beat
