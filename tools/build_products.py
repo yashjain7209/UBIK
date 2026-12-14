@@ -25,34 +25,53 @@ P.sort(key=lambda p: p['n'].lower())
 data = json.dumps({'cats': C, 'prods': P}, ensure_ascii=False, separators=(',', ':'))
 nP, nC = len(P), len(C)
 
-hero_imgs = [c['img'] for c in C if c['id'] in ('anti-acne', 'hair-care', 'sun-protection')]
+CAT_IMG = {c['id']: c['img'] for c in C}
+# hero: three slides, each two category photos side by side
+SLIDES = [('360-block', '#e9d3bf', 'sun-protection'), ('acmed-facewash-tube', '#f1d5d9', 'anti-acne'), ('h-wash-shampoo-100ml-ethiall-remedies', '#cfd6c4', 'hair-care')]
+# concern cards: a packshot and a group (the tabs filter by group)
+PACK = {'anti-acne': 'acmed-facewash-tube', 'anti-ageing': 'liftage-serum', 'anti-allergic': 'billacare', 'anti-fungal': 'amonext-cream-ethinext-pharma',
+        'anti-perspirant': 'sweatnil-max', 'cleansers': 'epiclin-2', 'concealer': 'bb-lite-cream-ethiall-remedies', 'dry-skin': 'buttermax-cream',
+        'face-body-scrub': 'chocolite', 'facial-mask': 'akmasq', 'hair-care': 'h-wash-shampoo-100ml-ethiall-remedies', 'hair-nutraceuticals': 'hairvita',
+        'lip-care': 'lipz-1', 'baby-care': 'lipidz-baby-cream', 'skin-brightening-lightening': 'a2-lite', 'skin-nutraceuticals': 'cuticans-capsules-ethicare-remedies',
+        'special-range': 'acitinext-25mg-ethinext-pharma', 'steroids': 'clonext-cream', 'sun-protection': '360-block', 'trichoexito': 'trichoexito-hair-kit',
+        'vitiligo': 'vitinext-cream-ethinext-pharma'}
+HAIR = {'hair-care', 'hair-nutraceuticals', 'trichoexito'}
+TOP = max(C, key=lambda c: c['k'])['id']
 
-cat_btns = ''.join(f'<button type="button" class="pp-cat" data-cat="{c["id"]}"><span class="ph"><img src="{c["img"]}" alt="" loading="lazy" decoding="async"><span class="k">{c["k"]}</span></span><span class="n">{esc(c["n"])}</span></button>' for c in C)
+GO = '<svg viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg>'
+BACK = '<svg viewBox="0 0 8 12" aria-hidden="true"><path d="M6.5 1.5 2 6l4.5 4.5"/></svg>'
+def concern(c):
+    g = 'hair' if c['id'] in HAIR else 'skin'
+    badge = '<span class="bd">Most products</span>' if c['id'] == TOP else ''
+    return (f'<button type="button" class="pp-cat" data-cat="{c["id"]}" data-g="{g}">{badge}'
+            f'<span class="ph"><img src="assets/products/{PACK.get(c["id"], "")}.webp" alt="" loading="lazy" decoding="async"></span>'
+            f'<span class="tx"><span class="g">{"Hair" if g == "hair" else "Skin"}</span><span class="n">{esc(c["n"])}</span>'
+            f'<span class="k">{c["k"]} {"product" if c["k"] == 1 else "products"}</span></span><span class="go">{GO}</span></button>')
+cat_btns = ''.join(concern(c) for c in C)
+slides = ''.join(f'<div class="pp-sl{" on" if i == 0 else ""}"><span class="pk" style="background:{bg}"><img src="assets/products/{pk}.webp" alt="" decoding="async"></span><img src="{CAT_IMG[ph]}" alt="" {"fetchpriority=\"high\" " if i == 0 else ""}decoding="async"></div>' for i, (pk, bg, ph) in enumerate(SLIDES))
 chips = f'<button type="button" class="pp-chip" data-cat="all" aria-pressed="true">All <i>{nP}</i></button>' + ''.join(f'<button type="button" class="pp-chip" data-cat="{c["id"]}" aria-pressed="false">{esc(c["n"])} <i>{c["k"]}</i></button>' for c in C)
-mosaic = ''.join(f'<figure><img src="{u}" alt="" loading="eager" decoding="async"><figcaption>{esc(n)}</figcaption></figure>' for u, n in zip(hero_imgs, ['Anti Acne', 'Hair Care', 'Sun Protection']))
 arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 main = f'''<main id="top">
 <section class="pp-hero" aria-labelledby="ppTitle">
-  <div class="wrap">
-    <div>
-      <span class="pp-eyebrow"><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg>Our Products</span>
-      <h1 class="pp-h1" id="ppTitle">Care for every skin. <em>Every concern.</em></h1>
-      <p class="pp-lead">Dermatologist-trusted formulations for acne, pigmentation, hair, sun protection, baby care and more. Developed in India by UBIK and its group companies, and prescribed by skin specialists in 20+ countries.</p>
-      <label class="pp-search"><span style="position:absolute;left:-9999px">Search products</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="ppQ" type="search" placeholder="Search {nP} products, e.g. sunscreen, Benzonext" autocomplete="off"></label>
-      <ul class="pp-facts"><li><b>{nP}<i>+</i></b><span>Products</span></li><li><b>{nC}</b><span>Categories</span></li><li><b>5</b><span>Group companies</span></li></ul>
-    </div>
-    <div class="pp-mosaic" aria-hidden="true">{mosaic}</div>
+  <div class="pp-media" aria-hidden="true">{slides}</div>
+  <div class="pp-over">
+    <span class="pp-eyebrow">Our Products</span>
+    <h1 class="pp-h1" id="ppTitle">Care for every skin. <em>Every concern.</em></h1>
+    <p class="pp-lead">{nP} dermatologist-trusted products across {nC} categories.</p>
+    <form class="pp-search" role="search" onsubmit="return false"><label><span style="position:absolute;left:-9999px">Search products</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="ppQ" type="search" placeholder="Search products, e.g. sunscreen" autocomplete="off"></label><button type="submit" class="pp-sgo" id="ppGo" aria-label="Show results">{GO}</button></form>
   </div>
+  <div class="pp-ctl"><span class="pp-n" aria-live="polite"><b id="ppN">1</b>/{len(SLIDES)}</span><span class="pp-line"><i id="ppLine"></i></span><button type="button" class="pp-sa" id="ppSPrev" aria-label="Previous photo">{BACK}</button><button type="button" class="pp-sa" id="ppSNext" aria-label="Next photo">{GO}</button></div>
 </section>
 
 <section class="pp-sec" aria-labelledby="ppConcern">
   <div class="wrap">
     <div class="pp-head">
       <div><h2 class="pp-h2" id="ppConcern">Shop by <em>concern.</em></h2><p class="pp-sub">Pick a concern to see every product made for it.</p></div>
-      <div class="pp-arrows"><button type="button" id="ppPrev" aria-label="Previous categories"><svg viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Prev</button><button type="button" id="ppNext" aria-label="Next categories">Next<svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></div>
+      <div class="pp-tabs" role="group" aria-label="Show concerns for"><button type="button" data-g="all" aria-pressed="true">All</button><button type="button" data-g="skin" aria-pressed="false">Skin</button><button type="button" data-g="hair" aria-pressed="false">Hair</button></div>
     </div>
     <div class="pp-rail" id="ppRail">{cat_btns}</div>
+    <div class="pp-rfoot"><span class="pp-track" aria-hidden="true"><i id="ppTrack"></i></span><div class="pp-arrows"><button type="button" id="ppPrev" aria-label="Previous concerns">{BACK}</button><button type="button" id="ppNext" aria-label="Next concerns">{GO}</button></div></div>
   </div>
 </section>
 
@@ -78,6 +97,86 @@ main = f'''<main id="top">
   </div></div>
 </section>
 </main>
+'''
+
+HERO_CSS = r'''<style>
+/* ---------- Products page: photo hero and concern cards ---------- */
+.pp-hero{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1000px;padding:0;overflow:hidden;background:#1d1d1d;color:#fff}
+.pp-media,.pp-sl{position:absolute;inset:0}
+.pp-sl{display:grid;grid-template-columns:1fr 1fr;opacity:0;transition:opacity 1.1s ease}
+.pp-sl.on{opacity:1}
+.pp-sl img{width:100%;height:100%;object-fit:cover;display:block;min-width:0;transform:scale(1.06);transition:transform 7s ease-out}
+.pp-sl.on img{transform:scale(1)}
+.pp-sl .pk{display:grid;place-items:center;min-width:0;overflow:hidden}
+.pp-sl .pk img{width:auto;height:48%;max-width:56%;object-fit:contain;mix-blend-mode:multiply;transform:translateX(-30%) rotate(-8deg) scale(1.04)}
+.pp-sl.on .pk img{transform:translateX(-30%) rotate(-8deg) scale(1)}
+.pp-media::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 40% 42% at 50% 50%,rgba(14,8,10,.42),rgba(14,8,10,.16) 70%,rgba(14,8,10,0)),linear-gradient(180deg,rgba(14,8,10,.35),rgba(14,8,10,0) 22%,rgba(14,8,10,0) 70%,rgba(14,8,10,.4))}
+.pp-over{position:absolute;left:50%;top:52%;translate:-50% -50%;width:min(92%,980px);display:flex;flex-direction:column;align-items:center;text-align:center;z-index:2}
+.pp-hero .pp-eyebrow{color:rgba(255,255,255,.92);letter-spacing:.2em}
+.pp-hero .pp-h1{margin:16px 0 0;color:#fff;font-size:clamp(42px,5.6vw,96px);line-height:1;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.pp-hero .pp-h1 em{color:#fff;display:block}
+.pp-hero .pp-lead{margin:18px 0 0;color:rgba(255,255,255,.88);max-width:none}
+.pp-hero .pp-search{position:relative;display:flex;align-items:center;width:min(100%,540px);margin-top:clamp(26px,4vh,40px);height:60px;border-radius:999px;background:#fff;padding:0 7px 0 0;box-sizing:border-box;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+.pp-hero .pp-search label{flex:1;position:relative;height:100%}
+.pp-hero .pp-search input{height:100%;border:0;background:transparent;box-shadow:none!important;padding-left:52px}
+.pp-hero .pp-search label svg{position:absolute;left:20px;top:50%;transform:translateY(-50%);translate:none;margin:0;width:20px;height:20px;fill:none;stroke:#8a8a8a;stroke-width:2}
+.pp-hero .pp-search:focus-within{box-shadow:0 0 0 4px rgba(237,22,81,.35),0 10px 40px rgba(0,0,0,.2)}
+.pp-sgo{flex:0 0 46px;height:46px;border:0;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .3s ease,background-color .25s}
+.pp-sgo:hover{transform:translateX(2px);background:#c9103f}
+.pp-hero .pp-sgo svg{position:static;transform:none;translate:none;margin:0}
+.pp-sgo svg,.pp-sa svg,.pp-cat .go svg,.pp-arrows svg{width:8px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pp-ctl{position:absolute;left:50%;bottom:calc(clamp(24px,3vw,44px) + clamp(18px,3.5vh,32px));translate:-50% 0;z-index:2;display:flex;align-items:center;gap:16px;font-size:14px;font-weight:500;color:#fff}
+.pp-n b{font-weight:700}
+.pp-line{position:relative;width:clamp(80px,9vw,130px);height:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.pp-line i{position:absolute;left:0;top:0;bottom:0;width:0;background:#fff}
+.pp-sa{width:34px;height:34px;border:0;border-radius:50%;background:none;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background-color .25s}
+.pp-sa:hover{background:rgba(255,255,255,.18)}
+.pp-sa:focus-visible,.pp-sgo:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* concern cards */
+.pp-sec{position:relative;z-index:3;margin-top:calc(-1 * clamp(24px,3vw,44px));background:#fff;border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0;padding-top:clamp(48px,5vw,80px)}
+.pp-tabs{display:flex;gap:6px}
+.pp-tabs button{font:600 14px/1 var(--font,Manrope),sans-serif;color:var(--ink);background:none;border:0;padding:12px 20px;border-radius:999px;cursor:pointer;transition:background-color .25s}
+.pp-tabs button:hover{background:#f4f2ef}
+.pp-tabs button[aria-pressed="true"]{background:#ece7e0}
+.pp-rail{gap:16px;margin-right:0;padding-right:0}
+.pp-cat{position:relative;flex:0 0 calc((100% - 48px) / 4.2);min-height:clamp(380px,30vw,440px);background:#f4f2ef;border-radius:22px;padding:18px 20px 22px;transition:background-color .3s}
+.pp-cat[hidden]{display:none}
+.pp-cat:hover{background:#ede8e1}
+.pp-cat .bd{position:absolute;left:14px;top:14px;z-index:1;padding:7px 12px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;font-weight:700;line-height:1}
+.pp-cat .ph{flex:1;aspect-ratio:auto;background:none;border-radius:0;display:grid;place-items:center;padding:28px 6px 14px;overflow:visible}
+.pp-cat img{width:80%;max-width:230px;height:auto;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pp-cat:hover img{transform:translateY(-6px) scale(1.03)}
+.pp-cat .ph::after{display:none}
+.pp-cat.on{box-shadow:inset 0 0 0 2px var(--red)}
+.pp-cat .tx{display:flex;flex-direction:column;gap:4px;padding-right:52px}
+.pp-cat .g{font-size:13px;color:#8a8a8a}
+.pp-cat .n{margin:0;font-size:19px;font-weight:700;line-height:1.2;color:var(--ink)}
+.pp-cat .k{position:static;min-width:0;height:auto;padding:0;background:none;display:block;font-size:15px;font-weight:500;color:#6d6d6d}
+.pp-cat .go{position:absolute;right:20px;bottom:22px;width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:background-color .25s,transform .3s}
+.pp-cat:hover .go,.pp-cat.on .go{background:var(--red);transform:translateX(3px)}
+.pp-cat:hover .n,.pp-cat.on .n{color:var(--ink)}
+.pp-cat:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.pp-rfoot{margin-top:clamp(22px,2.6vw,34px);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.pp-track{position:relative;width:min(240px,40%);height:2px;background:#e4ded5;overflow:hidden}
+.pp-track i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);transition:transform .3s ease,width .3s ease}
+.pp-rfoot .pp-arrows{display:flex;gap:10px}
+.pp-rfoot .pp-arrows button{all:unset;box-sizing:border-box;width:46px;height:46px;border-radius:50%;border:1px solid #d9d3ca;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background-color .25s,border-color .25s,color .25s,opacity .25s}
+.pp-rfoot .pp-arrows button:hover:not([disabled]){background:var(--ink);border-color:var(--ink);color:#fff}
+.pp-rfoot .pp-arrows button[disabled]{opacity:.35;cursor:default}
+.pp-rfoot .pp-arrows button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (max-width:1100px){.pp-cat{flex-basis:calc((100% - 32px) / 2.6)}}
+@media (max-width:760px){
+  .pp-hero{min-height:560px}
+  .pp-sl{grid-template-columns:1fr}
+  .pp-sl .pk{display:none}
+  .pp-media::after{background:linear-gradient(180deg,rgba(14,8,10,.45),rgba(14,8,10,.35) 50%,rgba(14,8,10,.55))}
+  .pp-head{flex-direction:column;align-items:flex-start}
+  .pp-cat{flex-basis:72vw;min-height:350px}
+  .pp-rfoot .pp-arrows{display:flex}
+  .pp-tabs button{padding:10px 16px}
+}
+@media (prefers-reduced-motion:reduce){.pp-sl,.pp-sl img{transition:none}}
+</style>
 '''
 
 page_js = js_open(sh['expand']) + r'''  /* catalogue */
@@ -133,12 +232,33 @@ page_js = js_open(sh['expand']) + r'''  /* catalogue */
   if (CAT[start]) setCat(start, false); else render();
   addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)); if (CAT[h] && h !== cat) setCat(h, true); });
 
-  /* concern rail: Prev / Next step by a card */
-  const rail = $('#ppRail'), prev = $('#ppPrev'), next = $('#ppNext');
-  const upd = () => { prev.disabled = rail.scrollLeft < 4; next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4; };
-  const step = d => { const c = rail.querySelector('.pp-cat'); rail.scrollBy({left: d * (c.offsetWidth + 20) * 2, behavior: reduce ? 'auto' : 'smooth'}); };
+  /* concern rail: tabs show skin or hair concerns; arrows step by two cards; the line shows how far along you are */
+  const rail = $('#ppRail'), prev = $('#ppPrev'), next = $('#ppNext'), track = $('#ppTrack');
+  const upd = () => { const max = rail.scrollWidth - rail.clientWidth, f = Math.min(1, rail.clientWidth / rail.scrollWidth);
+    track.style.width = f * 100 + '%'; track.style.transform = 'translateX(' + (max > 0 ? rail.scrollLeft / max * (1 / f - 1) * 100 : 0) + '%)';
+    prev.disabled = rail.scrollLeft < 4; next.disabled = rail.scrollLeft >= max - 4; };
+  const step = d => { const c = rail.querySelector('.pp-cat:not([hidden])'); rail.scrollBy({left: d * (c.offsetWidth + 16) * 2, behavior: reduce ? 'auto' : 'smooth'}); };
   prev.addEventListener('click', () => step(-1)); next.addEventListener('click', () => step(1));
   rail.addEventListener('scroll', upd, {passive: true}); addEventListener('resize', upd); upd();
+  $$('.pp-tabs button').forEach(b => b.addEventListener('click', () => {
+    $$('.pp-tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    $$('.pp-cat').forEach(c => { c.hidden = b.dataset.g !== 'all' && c.dataset.g !== b.dataset.g; });
+    rail.scrollLeft = 0; upd(); }));
+
+  /* search: the round button (or Enter) jumps to the results */
+  $('#ppGo').addEventListener('click', () => go($('#catalogue'), -parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pp-hdr')) + 1));
+
+  /* hero photos: a new pair every 6 seconds; arrows step and restart the timer; pauses when off screen */
+  (() => {
+    const sl = $$('.pp-sl'), n = $('#ppN'), line = $('#ppLine'), hero = $('.pp-hero'); let i = 0, t = 0, vis = true;
+    const show = k => { i = (k + sl.length) % sl.length; sl.forEach((s, j) => s.classList.toggle('on', j === i)); n.textContent = i + 1; run(); };
+    const run = () => { clearTimeout(t); line.style.transition = 'none'; line.style.width = '0';
+      if (reduce || !vis || document.hidden) return; line.offsetWidth; line.style.transition = 'width 6s linear'; line.style.width = '100%';
+      t = setTimeout(() => show(i + 1), 6000); };
+    $('#ppSPrev').addEventListener('click', () => show(i - 1)); $('#ppSNext').addEventListener('click', () => show(i + 1));
+    new IntersectionObserver(e => { vis = e[0].isIntersecting; run(); }).observe(hero);
+    document.addEventListener('visibilitychange', run);
+  })();
 
   /* sticky filter bar: hairline once it sticks; keep its offset in step with the header height */
   const bar = $('#ppBar');
@@ -148,7 +268,7 @@ page_js = js_open(sh['expand']) + r'''  /* catalogue */
 
 ''' + JS_CLOSE
 
-out = assemble(sh, PP_CSS, 'Products | UBIK Solutions', 'Browse UBIK Solutions dermatology and cosmetology products by concern.', main,
+out = assemble(sh, PP_CSS + HERO_CSS, 'Products | UBIK Solutions', 'Browse UBIK Solutions dermatology and cosmetology products by concern.', main,
                '<script type="application/json" id="ppData">' + data.replace('</', '<\\/') + '</script>\n', page_js)
 open(os.path.join(repo, 'products.html'), 'w', encoding='utf-8').write(out)
 print('products.html', len(out), 'bytes;', nP, 'products,', nC, 'categories')
