@@ -1736,9 +1736,9 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
 @media (prefers-reduced-motion:reduce){.pp-card{animation:none}.pp-mosaic img,.pp-cat img{transition:none}}
 </style><style>
 /* ---------- Products page: hero (text panel left, photo right) and concern cards ---------- */
-.pp-hero{padding:calc(66px + clamp(12px,1.4vw,20px)) 0 0}
-.pp-hero .pp-hwrap{display:grid;align-items:stretch;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,20px);height:calc(100vh - 66px - clamp(24px,2.8vw,40px));height:calc(100svh - 66px - clamp(24px,2.8vw,40px));min-height:560px;max-height:860px}
-.pp-txt{position:relative;border-radius:clamp(18px,1.8vw,28px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(28px,4vw,64px) clamp(24px,4vw,64px) clamp(64px,7vw,96px);transition:background-color .9s ease}
+.pp-hero{padding:66px 0 0}
+.pp-hero .pp-hwrap{display:grid;align-items:stretch;grid-template-columns:1fr 1fr;gap:0;width:100%;max-width:none;margin:0;padding:0;height:calc(100vh - 66px);height:calc(100svh - 66px);min-height:560px;max-height:860px}
+.pp-txt{position:relative;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(28px,4vw,64px) clamp(24px,4vw,64px) clamp(64px,7vw,96px);transition:background-color .9s ease}
 .pp-hero .pp-eyebrow{color:var(--ink);letter-spacing:.14em;font-size:13px;transition:opacity .4s ease}
 .pp-hero .pp-h1{margin:18px 0 0;font-size:clamp(40px,4.4vw,80px);line-height:1.02}
 .pp-hero .pp-h1 em{display:block;color:var(--red)}
@@ -1761,7 +1761,7 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
 .pp-dot[aria-current="true"]::before{background:var(--ink)}
 .pp-dot[aria-current="true"]::after{opacity:1;transform:none}
 .pp-dot:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.pp-pic{position:relative;border-radius:clamp(18px,1.8vw,28px);overflow:hidden;background:#eee}
+.pp-pic{position:relative;border-radius:0;overflow:hidden;background:#eee}
 .pp-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity 1s ease,transform 6s ease-out}
 .pp-ph.on{opacity:1;transform:none}
 /* concern cards */
