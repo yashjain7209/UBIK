@@ -1764,6 +1764,10 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
 .pp-pic{position:relative;border-radius:0;overflow:hidden;background:#eee}
 .pp-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity 1s ease,transform 6s ease-out}
 .pp-ph.on{opacity:1;transform:none}
+/* parallax: the hero stays pinned while the Shop by concern panel slides up over it */
+.pp-stack{position:relative}
+.pp-hero{position:sticky;top:var(--pp-stick,0px);z-index:0}
+.pp-stack .pp-sec{z-index:3}
 /* concern cards */
 .pp-sec{position:relative;z-index:3;margin-top:calc(-1 * clamp(24px,3vw,44px));background:#fff;border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0;padding-top:clamp(48px,5vw,80px)}
 .pp-tabs{display:flex;gap:6px}
@@ -1806,7 +1810,7 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
   .pp-rfoot .pp-arrows{display:flex}
   .pp-tabs button{padding:10px 16px}
 }
-@media (prefers-reduced-motion:reduce){.pp-ph,.pp-txt{transition:none}}
+@media (prefers-reduced-motion:reduce){.pp-ph,.pp-txt{transition:none}.pp-hero{position:relative;top:auto}}
 </style>
 </head><body class="pp">
 <title>Products | UBIK Solutions</title>
@@ -1855,6 +1859,7 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
   </div></div>
 </header>
 <main id="top">
+<div class="pp-stack">
 <section class="pp-hero" aria-labelledby="ppTitle" data-slides='[{"id": "sun-protection", "n": "Sun protection", "bg": "#f1dccb", "k": 13}, {"id": "anti-acne", "n": "Acne care", "bg": "#f5dbe0", "k": 18}, {"id": "hair-care", "n": "Hair care", "bg": "#d9e1cf", "k": 18}]'>
   <div class="wrap pp-hwrap">
     <div class="pp-txt" id="ppTxt">
@@ -1879,6 +1884,8 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
     <div class="pp-rfoot"><span class="pp-track" aria-hidden="true"><i id="ppTrack"></i></span><div class="pp-arrows"><button type="button" id="ppPrev" aria-label="Previous concerns"><svg viewBox="0 0 8 12" aria-hidden="true"><path d="M6.5 1.5 2 6l4.5 4.5"/></svg></button><button type="button" id="ppNext" aria-label="Next concerns"><svg viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></button></div></div>
   </div>
 </section>
+
+</div>
 
 <section class="pp-cat-sec" id="catalogue" aria-labelledby="ppListTitle">
   <div class="pp-bar" id="ppBar"><div class="wrap">
@@ -2034,6 +2041,10 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
 
   /* search: the round button (or Enter) jumps to the results */
   $('#ppGo').addEventListener('click', () => go($('#catalogue'), -parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pp-hdr')) + 1));
+
+  /* parallax: a hero taller than the screen pins once its foot is in view, so all of it is seen */
+  const stick = () => { const h = $('.pp-hero').offsetHeight; document.documentElement.style.setProperty('--pp-stick', Math.min(0, innerHeight - h) + 'px'); };
+  stick(); addEventListener('resize', stick);
 
   /* hero: the text stays; every 6 seconds the photo changes; dots jump; pauses off screen */
   (() => {

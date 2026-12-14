@@ -61,6 +61,7 @@ chips = f'<button type="button" class="pp-chip" data-cat="all" aria-pressed="tru
 arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 main = f'''<main id="top">
+<div class="pp-stack">
 <section class="pp-hero" aria-labelledby="ppTitle" data-slides='{slide_data}'>
   <div class="wrap pp-hwrap">
     <div class="pp-txt" id="ppTxt">
@@ -85,6 +86,8 @@ main = f'''<main id="top">
     <div class="pp-rfoot"><span class="pp-track" aria-hidden="true"><i id="ppTrack"></i></span><div class="pp-arrows"><button type="button" id="ppPrev" aria-label="Previous concerns">{BACK}</button><button type="button" id="ppNext" aria-label="Next concerns">{GO}</button></div></div>
   </div>
 </section>
+
+</div>
 
 <section class="pp-cat-sec" id="catalogue" aria-labelledby="ppListTitle">
   <div class="pp-bar" id="ppBar"><div class="wrap">
@@ -140,6 +143,10 @@ HERO_CSS = r'''<style>
 .pp-pic{position:relative;border-radius:0;overflow:hidden;background:#eee}
 .pp-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity 1s ease,transform 6s ease-out}
 .pp-ph.on{opacity:1;transform:none}
+/* parallax: the hero stays pinned while the Shop by concern panel slides up over it */
+.pp-stack{position:relative}
+.pp-hero{position:sticky;top:var(--pp-stick,0px);z-index:0}
+.pp-stack .pp-sec{z-index:3}
 /* concern cards */
 .pp-sec{position:relative;z-index:3;margin-top:calc(-1 * clamp(24px,3vw,44px));background:#fff;border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0;padding-top:clamp(48px,5vw,80px)}
 .pp-tabs{display:flex;gap:6px}
@@ -182,7 +189,7 @@ HERO_CSS = r'''<style>
   .pp-rfoot .pp-arrows{display:flex}
   .pp-tabs button{padding:10px 16px}
 }
-@media (prefers-reduced-motion:reduce){.pp-ph,.pp-txt{transition:none}}
+@media (prefers-reduced-motion:reduce){.pp-ph,.pp-txt{transition:none}.pp-hero{position:relative;top:auto}}
 </style>
 '''
 
@@ -254,6 +261,10 @@ page_js = js_open(sh['expand']) + r'''  /* catalogue */
 
   /* search: the round button (or Enter) jumps to the results */
   $('#ppGo').addEventListener('click', () => go($('#catalogue'), -parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pp-hdr')) + 1));
+
+  /* parallax: a hero taller than the screen pins once its foot is in view, so all of it is seen */
+  const stick = () => { const h = $('.pp-hero').offsetHeight; document.documentElement.style.setProperty('--pp-stick', Math.min(0, innerHeight - h) + 'px'); };
+  stick(); addEventListener('resize', stick);
 
   /* hero: the text stays; every 6 seconds the photo changes; dots jump; pauses off screen */
   (() => {
