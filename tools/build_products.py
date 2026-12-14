@@ -26,8 +26,6 @@ data = json.dumps({'cats': C, 'prods': P}, ensure_ascii=False, separators=(',', 
 nP, nC = len(P), len(C)
 
 CAT_IMG = {c['id']: c['img'] for c in C}
-# hero: three slides, each two category photos side by side
-SLIDES = [('sun-protection', 'Sun protection', '#f1dccb'), ('anti-acne', 'Acne care', '#f5dbe0'), ('hair-care', 'Hair care', '#d9e1cf')]
 # concern cards: a packshot and a group (the tabs filter by group)
 PACK = {'anti-acne': 'acmed-facewash-tube', 'anti-ageing': 'liftage-serum', 'anti-allergic': 'billacare', 'anti-fungal': 'amonext-cream-ethinext-pharma',
         'anti-perspirant': 'sweatnil-max', 'cleansers': 'epiclin-2', 'concealer': 'bb-lite-cream-ethiall-remedies', 'dry-skin': 'buttermax-cream',
@@ -53,29 +51,10 @@ POS = {'lip-care': '62% 50%', 'sun-protection': '55% 40%', 'baby-care': '45% 50%
 BYID = {c['id']: c for c in C}
 cat_btns = ''.join(concern(BYID[i]) for i in SHOW)
 CK = {c['id']: c['k'] for c in C}
-photos = ''.join(f'<img class="pp-ph{" on" if i == 0 else ""}" src="{CAT_IMG[cid]}" alt="" {"fetchpriority=\"high\" " if i == 0 else "loading=\"lazy\" "}decoding="async">' for i, (cid, _, _) in enumerate(SLIDES))
-slide_data = json.dumps([{'id': cid, 'n': n, 'bg': bg, 'k': CK[cid]} for cid, n, bg in SLIDES])
-dots = ''.join(f'<button type="button" class="pp-dot" aria-label="Show {n}"{" aria-current=\"true\"" if i == 0 else ""}></button>' for i, (_, n, _) in enumerate(SLIDES))
-c0 = SLIDES[0]
 chips = f'<button type="button" class="pp-chip" data-cat="all" aria-pressed="true">All <i>{nP}</i></button>' + ''.join(f'<button type="button" class="pp-chip" data-cat="{c["id"]}" aria-pressed="false">{esc(c["n"])} <i>{c["k"]}</i></button>' for c in C)
 arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 main = f'''<main id="top">
-<div class="pp-stack">
-<section class="pp-hero" aria-labelledby="ppTitle" data-slides='{slide_data}'>
-  <div class="wrap pp-hwrap">
-    <div class="pp-txt" id="ppTxt">
-      <span class="pp-eyebrow">Our Products</span>
-      <h1 class="pp-h1" id="ppTitle">Care for every skin. <em>Every concern.</em></h1>
-      <p class="pp-lead">{nP} dermatologist-trusted products across {nC} categories.</p>
-      <form class="pp-search" role="search" onsubmit="return false"><label><span style="position:absolute;left:-9999px">Search products</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="ppQ" type="search" placeholder="Search products, e.g. sunscreen" autocomplete="off"></label><button type="submit" class="pp-sgo" id="ppGo" aria-label="Show results">{GO}</button></form>
-      <a class="pp-shop" id="ppShop" href="#catalogue">Browse all products</a>
-      <div class="pp-dots" role="group" aria-label="Slides">{dots}</div>
-    </div>
-    <div class="pp-pic" aria-hidden="true">{photos}</div>
-  </div>
-</section>
-
 <section class="pp-sec" aria-labelledby="ppConcern">
   <div class="wrap">
     <div class="pp-head">
@@ -86,8 +65,6 @@ main = f'''<main id="top">
     <div class="pp-rfoot"><span class="pp-track" aria-hidden="true"><i id="ppTrack"></i></span><div class="pp-arrows"><button type="button" id="ppPrev" aria-label="Previous concerns">{BACK}</button><button type="button" id="ppNext" aria-label="Next concerns">{GO}</button></div></div>
   </div>
 </section>
-
-</div>
 
 <section class="pp-cat-sec" id="catalogue" aria-labelledby="ppListTitle">
   <div class="pp-bar" id="ppBar"><div class="wrap">
@@ -114,41 +91,10 @@ main = f'''<main id="top">
 '''
 
 HERO_CSS = r'''<style>
-/* ---------- Products page: hero (text panel left, photo right) and concern cards ---------- */
-.pp-hero{padding:66px 0 0}
-.pp-hero .pp-hwrap{display:grid;align-items:stretch;grid-template-columns:1fr 1fr;gap:0;width:100%;max-width:none;margin:0;padding:0;height:calc(100vh - 66px);height:calc(100svh - 66px);min-height:560px;max-height:860px}
-.pp-txt{position:relative;border-radius:0;background:#f1dccb;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(28px,4vw,64px) clamp(24px,4vw,64px) clamp(64px,7vw,96px);transition:background-color .9s ease}
-.pp-hero .pp-eyebrow{color:var(--ink);letter-spacing:.14em;font-size:13px;transition:opacity .4s ease}
-.pp-hero .pp-h1{margin:18px 0 0;font-size:clamp(40px,4.4vw,80px);line-height:1.02}
-.pp-hero .pp-h1 em{display:block;color:var(--red)}
-.pp-hero .pp-lead{margin:20px 0 0;color:#4a4a4a;max-width:40ch}
-.pp-hero .pp-search{position:relative;display:flex;align-items:center;width:min(100%,460px);margin-top:clamp(24px,3.4vh,36px);height:58px;border-radius:999px;background:#fff;padding:0 6px 0 0;box-sizing:border-box;max-width:none}
-.pp-hero .pp-search label{flex:1;position:relative;height:100%}
-.pp-hero .pp-search input{height:100%;border:0;background:transparent;box-shadow:none!important;padding-left:50px}
-.pp-hero .pp-search label svg{position:absolute;left:20px;top:50%;transform:translateY(-50%);margin:0;width:19px;height:19px;fill:none;stroke:#8a8a8a;stroke-width:2}
-.pp-hero .pp-search:focus-within{box-shadow:0 0 0 3px var(--ink)}
-.pp-sgo{flex:0 0 46px;height:46px;border:0;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .3s ease,background-color .25s}
-.pp-sgo:hover{transform:translateX(2px);background:#c9103f}
-.pp-hero .pp-sgo svg{position:static;transform:none;margin:0}
-.pp-sgo svg,.pp-cat .go svg,.pp-arrows svg{width:8px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.pp-shop{margin-top:14px;display:inline-flex;align-items:center;height:54px;padding:0 34px;border-radius:999px;background:var(--ink);color:#fff;font-size:16px;font-weight:600;text-decoration:none;transition:background-color .25s}
-.pp-shop:hover{background:var(--red)}
-.pp-dots{position:absolute;left:50%;bottom:calc(clamp(24px,3vw,44px) + clamp(16px,2vw,24px));translate:-50% 0;display:flex;align-items:center;gap:6px}
-.pp-dot{width:28px;height:28px;border:0;border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center;position:relative}
-.pp-dot::before{content:"";width:6px;height:6px;border-radius:50%;background:rgba(29,29,29,.4);transition:background-color .3s}
-.pp-dot::after{content:"";position:absolute;inset:3px;border-radius:50%;border:1.5px solid var(--ink);opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s}
-.pp-dot[aria-current="true"]::before{background:var(--ink)}
-.pp-dot[aria-current="true"]::after{opacity:1;transform:none}
-.pp-dot:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.pp-pic{position:relative;border-radius:0;overflow:hidden;background:#eee}
-.pp-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity 1s ease,transform 6s ease-out}
-.pp-ph.on{opacity:1;transform:none}
-/* parallax: the hero stays pinned while the Shop by concern panel slides up over it */
-.pp-stack{position:relative}
-.pp-hero{position:sticky;top:var(--pp-stick,0px);z-index:0}
-.pp-stack .pp-sec{z-index:3}
+/* ---------- Products page: concern cards ---------- */
+.pp-cat .go svg,.pp-arrows svg{width:8px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* concern cards */
-.pp-sec{position:relative;z-index:3;margin-top:calc(-1 * clamp(24px,3vw,44px));background:#fff;border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0;padding-top:clamp(48px,5vw,80px)}
+.pp-sec{position:relative;background:#fff;padding-top:calc(66px + clamp(40px,5vw,80px))}
 .pp-tabs{display:flex;gap:6px}
 .pp-tabs button{font:600 14px/1 var(--font,Manrope),sans-serif;color:var(--ink);background:none;border:0;padding:12px 20px;border-radius:999px;cursor:pointer;transition:background-color .25s}
 .pp-tabs button:hover{background:#f4f2ef}
@@ -181,15 +127,11 @@ HERO_CSS = r'''<style>
 .pp-rfoot .pp-arrows button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 @media (max-width:1100px){.pp-cat{flex-basis:calc((100% - 32px) / 2.6)}}
 @media (max-width:760px){
-  .pp-hero .pp-hwrap{grid-template-columns:1fr;grid-template-rows:40vh auto;height:auto;max-height:none;min-height:0}
-  .pp-txt{padding:40px 22px 72px}
-  .pp-pic{order:-1}
   .pp-head{flex-direction:column;align-items:flex-start}
   .pp-cat{flex-basis:72vw;min-height:350px}
   .pp-rfoot .pp-arrows{display:flex}
   .pp-tabs button{padding:10px 16px}
 }
-@media (prefers-reduced-motion:reduce){.pp-ph,.pp-txt{transition:none}.pp-hero{position:relative;top:auto}}
 </style>
 '''
 
@@ -197,7 +139,7 @@ page_js = js_open(sh['expand']) + r'''  /* catalogue */
   const D = JSON.parse(document.getElementById('ppData').textContent);
   const CAT = Object.fromEntries(D.cats.map(c => [c.id, c]));
   const grid = $('#ppGrid'), count = $('#ppCount'), title = $('#ppListTitle'), empty = $('#ppEmpty'), moreWrap = $('#ppMoreWrap'), moreT = $('#ppMoreT');
-  const q = $('#ppQ'), sortSel = $('#ppSort');
+  const q = $('#ppQ') || {value: '', addEventListener() {}}, sortSel = $('#ppSort');
   const STEP = 24; let cat = 'all', shown = STEP, list = [];
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   D.prods.forEach(p => { p.s = norm(p.n + ' ' + p.c.map(c => CAT[c].n).join(' ')); });
@@ -258,26 +200,6 @@ page_js = js_open(sh['expand']) + r'''  /* catalogue */
     $$('.pp-tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     $$('.pp-cat').forEach(c => { c.hidden = b.dataset.g !== 'all' && c.dataset.g !== b.dataset.g; });
     rail.scrollLeft = 0; upd(); }));
-
-  /* search: the round button (or Enter) jumps to the results */
-  $('#ppGo').addEventListener('click', () => go($('#catalogue'), -parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pp-hdr')) + 1));
-
-  /* parallax: a hero taller than the screen pins once its foot is in view, so all of it is seen */
-  const stick = () => { const h = $('.pp-hero').offsetHeight; document.documentElement.style.setProperty('--pp-stick', Math.min(0, innerHeight - h) + 'px'); };
-  stick(); addEventListener('resize', stick);
-
-  /* hero: the text stays; every 6 seconds the photo changes; dots jump; pauses off screen */
-  (() => {
-    const hero = $('.pp-hero'), S = JSON.parse(hero.dataset.slides), ph = $$('.pp-ph'), dots = $$('.pp-dot'), shop = $('#ppShop');
-    let i = 0, t = 0, vis = true;
-    const show = k => { i = (k + S.length) % S.length; const d = S[i];
-      ph.forEach((p, j) => p.classList.toggle('on', j === i)); dots.forEach((b, j) => b.setAttribute('aria-current', String(j === i))); run(); };
-    const run = () => { clearTimeout(t); if (!reduce && vis && !document.hidden) t = setTimeout(() => show(i + 1), 6000); };
-    dots.forEach((b, j) => b.addEventListener('click', () => show(j)));
-    shop.addEventListener('click', e => { e.preventDefault(); setCat('all', true); });
-    new IntersectionObserver(e => { vis = e[0].isIntersecting; run(); }).observe(hero);
-    document.addEventListener('visibilitychange', run); run();
-  })();
 
   /* sticky filter bar: hairline once it sticks; keep its offset in step with the header height */
   const bar = $('#ppBar');
