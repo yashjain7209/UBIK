@@ -44,10 +44,14 @@ def concern(c):
     g = 'hair' if c['id'] in HAIR else 'skin'
     badge = '<span class="bd">Most products</span>' if c['id'] == TOP else ''
     return (f'<button type="button" class="pp-cat" data-cat="{c["id"]}" data-g="{g}">{badge}'
-            f'<span class="ph"><img src="assets/products/{PACK.get(c["id"], "")}.webp" alt="" loading="lazy" decoding="async"></span>'
+            f'<span class="ph"><img src="assets/concerns/{c["id"]}.webp" alt="" loading="lazy" decoding="async" style="object-position:{POS.get(c["id"], "50% 50%")}"></span>'
             f'<span class="tx"><span class="g">{"Hair" if g == "hair" else "Skin"}</span><span class="n">{esc(c["n"])}</span>'
             f'<span class="k">{c["k"]} {"product" if c["k"] == 1 else "products"}</span></span><span class="go">{GO}</span></button>')
-cat_btns = ''.join(concern(c) for c in C)
+# the cards show the concerns that have a photo in assets/concerns, in this order; every category stays in the filter chips below
+SHOW = ['anti-acne', 'skin-brightening-lightening', 'anti-ageing', 'dry-skin', 'sun-protection', 'vitiligo', 'lip-care', 'hair-care', 'trichoexito', 'baby-care', 'special-range']
+POS = {'lip-care': '62% 50%', 'sun-protection': '55% 40%', 'baby-care': '45% 50%', 'hair-care': '45% 50%'}
+BYID = {c['id']: c for c in C}
+cat_btns = ''.join(concern(BYID[i]) for i in SHOW)
 CK = {c['id']: c['k'] for c in C}
 photos = ''.join(f'<img class="pp-ph{" on" if i == 0 else ""}" src="{CAT_IMG[cid]}" alt="" {"fetchpriority=\"high\" " if i == 0 else "loading=\"lazy\" "}decoding="async">' for i, (cid, _, _) in enumerate(SLIDES))
 slide_data = json.dumps([{'id': cid, 'n': n, 'bg': bg, 'k': CK[cid]} for cid, n, bg in SLIDES])
@@ -143,16 +147,16 @@ HERO_CSS = r'''<style>
 .pp-tabs button:hover{background:#f4f2ef}
 .pp-tabs button[aria-pressed="true"]{background:#ece7e0}
 .pp-rail{gap:16px;margin-right:0;padding-right:0}
-.pp-cat{position:relative;flex:0 0 calc((100% - 48px) / 4.2);min-height:clamp(380px,30vw,440px);background:#f4f2ef;border-radius:22px;padding:18px 20px 22px;transition:background-color .3s}
+.pp-cat{position:relative;flex:0 0 calc((100% - 48px) / 4.2);min-height:clamp(400px,32vw,470px);background:#f4f2ef;border-radius:22px;padding:8px 8px 22px;transition:background-color .3s}
 .pp-cat[hidden]{display:none}
 .pp-cat:hover{background:#ede8e1}
-.pp-cat .bd{position:absolute;left:14px;top:14px;z-index:1;padding:7px 12px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;font-weight:700;line-height:1}
-.pp-cat .ph{flex:1;aspect-ratio:auto;background:none;border-radius:0;display:grid;place-items:center;padding:28px 6px 14px;overflow:visible}
-.pp-cat img{width:80%;max-width:230px;height:auto;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.pp-cat:hover img{transform:translateY(-6px) scale(1.03)}
+.pp-cat .bd{position:absolute;left:20px;top:20px;z-index:1;padding:7px 12px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;font-weight:700;line-height:1}
+.pp-cat .ph{flex:1;aspect-ratio:auto;background:#e9e4dc;border-radius:16px;overflow:hidden;padding:0;margin-bottom:18px;display:block;position:relative}
+.pp-cat img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;mix-blend-mode:normal;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pp-cat:hover img{transform:scale(1.05)}
 .pp-cat .ph::after{display:none}
 .pp-cat.on{box-shadow:inset 0 0 0 2px var(--red)}
-.pp-cat .tx{display:flex;flex-direction:column;gap:4px;padding-right:52px}
+.pp-cat .tx{display:flex;flex-direction:column;gap:4px;padding:0 64px 0 12px}
 .pp-cat .g{font-size:13px;color:#8a8a8a}
 .pp-cat .n{margin:0;font-size:19px;font-weight:700;line-height:1.2;color:var(--ink)}
 .pp-cat .k{position:static;min-width:0;height:auto;padding:0;background:none;display:block;font-size:15px;font-weight:500;color:#6d6d6d}
