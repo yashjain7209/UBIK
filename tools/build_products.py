@@ -63,12 +63,12 @@ arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13
 main = f'''<main id="top">
 <section class="pp-hero" aria-labelledby="ppTitle" data-slides='{slide_data}'>
   <div class="wrap pp-hwrap">
-    <div class="pp-txt" id="ppTxt" style="background:{c0[2]}">
-      <span class="pp-eyebrow" id="ppEb">{esc(c0[1])} · {CK[c0[0]]} products</span>
+    <div class="pp-txt" id="ppTxt">
+      <span class="pp-eyebrow">Our Products</span>
       <h1 class="pp-h1" id="ppTitle">Care for every skin. <em>Every concern.</em></h1>
       <p class="pp-lead">{nP} dermatologist-trusted products across {nC} categories.</p>
       <form class="pp-search" role="search" onsubmit="return false"><label><span style="position:absolute;left:-9999px">Search products</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="ppQ" type="search" placeholder="Search products, e.g. sunscreen" autocomplete="off"></label><button type="submit" class="pp-sgo" id="ppGo" aria-label="Show results">{GO}</button></form>
-      <a class="pp-shop" id="ppShop" href="#{c0[0]}">Shop {esc(c0[1].lower())}</a>
+      <a class="pp-shop" id="ppShop" href="#catalogue">Browse all products</a>
       <div class="pp-dots" role="group" aria-label="Slides">{dots}</div>
     </div>
     <div class="pp-pic" aria-hidden="true">{photos}</div>
@@ -114,7 +114,7 @@ HERO_CSS = r'''<style>
 /* ---------- Products page: hero (text panel left, photo right) and concern cards ---------- */
 .pp-hero{padding:66px 0 0}
 .pp-hero .pp-hwrap{display:grid;align-items:stretch;grid-template-columns:1fr 1fr;gap:0;width:100%;max-width:none;margin:0;padding:0;height:calc(100vh - 66px);height:calc(100svh - 66px);min-height:560px;max-height:860px}
-.pp-txt{position:relative;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(28px,4vw,64px) clamp(24px,4vw,64px) clamp(64px,7vw,96px);transition:background-color .9s ease}
+.pp-txt{position:relative;border-radius:0;background:#f1dccb;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(28px,4vw,64px) clamp(24px,4vw,64px) clamp(64px,7vw,96px);transition:background-color .9s ease}
 .pp-hero .pp-eyebrow{color:var(--ink);letter-spacing:.14em;font-size:13px;transition:opacity .4s ease}
 .pp-hero .pp-h1{margin:18px 0 0;font-size:clamp(40px,4.4vw,80px);line-height:1.02}
 .pp-hero .pp-h1 em{display:block;color:var(--red)}
@@ -255,16 +255,15 @@ page_js = js_open(sh['expand']) + r'''  /* catalogue */
   /* search: the round button (or Enter) jumps to the results */
   $('#ppGo').addEventListener('click', () => go($('#catalogue'), -parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pp-hdr')) + 1));
 
-  /* hero: every 6 seconds the panel colour, photo, label and button move to the next concern; dots jump; pauses off screen */
+  /* hero: the text stays; every 6 seconds the photo changes; dots jump; pauses off screen */
   (() => {
-    const hero = $('.pp-hero'), S = JSON.parse(hero.dataset.slides), ph = $$('.pp-ph'), dots = $$('.pp-dot'), txt = $('#ppTxt'), eb = $('#ppEb'), shop = $('#ppShop');
+    const hero = $('.pp-hero'), S = JSON.parse(hero.dataset.slides), ph = $$('.pp-ph'), dots = $$('.pp-dot'), shop = $('#ppShop');
     let i = 0, t = 0, vis = true;
     const show = k => { i = (k + S.length) % S.length; const d = S[i];
-      ph.forEach((p, j) => p.classList.toggle('on', j === i)); dots.forEach((b, j) => b.setAttribute('aria-current', String(j === i)));
-      txt.style.backgroundColor = d.bg; eb.textContent = d.n + ' · ' + d.k + ' products'; shop.textContent = 'Shop ' + d.n.toLowerCase(); shop.href = '#' + d.id; run(); };
+      ph.forEach((p, j) => p.classList.toggle('on', j === i)); dots.forEach((b, j) => b.setAttribute('aria-current', String(j === i))); run(); };
     const run = () => { clearTimeout(t); if (!reduce && vis && !document.hidden) t = setTimeout(() => show(i + 1), 6000); };
     dots.forEach((b, j) => b.addEventListener('click', () => show(j)));
-    shop.addEventListener('click', e => { e.preventDefault(); setCat(S[i].id, true); });
+    shop.addEventListener('click', e => { e.preventDefault(); setCat('all', true); });
     new IntersectionObserver(e => { vis = e[0].isIntersecting; run(); }).observe(hero);
     document.addEventListener('visibilitychange', run); run();
   })();
