@@ -8,50 +8,50 @@ cats = json.load(open(cats_json))
 sh = load(repo)
 
 # ---------- catalogue ----------
-C, P, byurl = [], [], {}
-for i, c in enumerate(cats):
-    name = NAMES.get(c['slug'], c['name'])
-    C.append({'id': c['slug'], 'n': name, 'img': c['coverLocal']})
-    for p in c['products']:
-        if p['url'] in byurl:
-            if c['slug'] not in byurl[p['url']]['c']: byurl[p['url']]['c'].append(c['slug'])
-            continue
-        q = {'n': tcase(p['name']), 'img': p['imgLocal'], 'c': [c['slug']], 'buy': p.get('buy', '')}
-        slug = p['url'].rstrip('/').rsplit('/', 1)[-1]
-        if os.path.exists(os.path.join(repo, 'tools', 'products', slug + '.json')): q['u'] = 'product-' + slug + '.html'
-        byurl[p['url']] = q; P.append(q)
-for c in C: c['k'] = sum(1 for p in P if c['id'] in p['c'])
+# products, concerns, types and companies come from UBIK's product sheets (tools/import_sheets.py -> tools/products.json);
+# photos and Buy links from the old site's catalogue
+D0 = json.load(open(os.path.join(repo, 'tools', 'products.json')))
+UNIT_END = re.compile(r'\s*\d+(\.\d+)?\s*(gm|g|ml)$', re.I)
+def pname(p):
+    n = p['name'] if not p.get('not_in_sheet') else re.sub(r'\s*\(.*?\)', '', tcase(p['site_name']))
+    if len(p['packs']) > 1: n = UNIT_END.sub('', n)
+    return ' '.join(w[0].upper() + w[1:] if w[:1].islower() else w for w in n.split())
+P = []
+for p in D0['products']:
+    q = {'n': pname(p), 'img': p.get('img') or 'assets/products/coming-soon-7-scaled.webp', 'c': p['concerns'], 't': p['type'],
+         'd': p['div'] or '', 'pk': ' · '.join(p['packs']), 'buy': p.get('buy', '')}
+    if p['site'] and os.path.exists(os.path.join(repo, 'tools', 'products', p['site'] + '.json')): q['u'] = 'product-' + p['site'] + '.html'
+    P.append(q)
 P.sort(key=lambda p: p['n'].lower())
-data = json.dumps({'cats': C, 'prods': P}, ensure_ascii=False, separators=(',', ':'))
+def counted(items, key):
+    for it in items: it['k'] = sum(1 for p in P if (it['id'] in p[key] if key == 'c' else p[key] == it['id']))
+    return [it for it in items if it['k']]
+C = counted(D0['concerns'], 'c'); T = counted(D0['types'], 't'); V = counted(D0['divisions'], 'd')
+data = json.dumps({'cats': C, 'types': T, 'divs': V, 'prods': P}, ensure_ascii=False, separators=(',', ':'))
 nP, nC = len(P), len(C)
-
-CAT_IMG = {c['id']: c['img'] for c in C}
-# concern cards: a packshot and a group (the tabs filter by group)
-PACK = {'anti-acne': 'acmed-facewash-tube', 'anti-ageing': 'liftage-serum', 'anti-allergic': 'billacare', 'anti-fungal': 'amonext-cream-ethinext-pharma',
-        'anti-perspirant': 'sweatnil-max', 'cleansers': 'epiclin-2', 'concealer': 'bb-lite-cream-ethiall-remedies', 'dry-skin': 'buttermax-cream',
-        'face-body-scrub': 'chocolite', 'facial-mask': 'akmasq', 'hair-care': 'h-wash-shampoo-100ml-ethiall-remedies', 'hair-nutraceuticals': 'hairvita',
-        'lip-care': 'lipz-1', 'baby-care': 'lipidz-baby-cream', 'skin-brightening-lightening': 'a2-lite', 'skin-nutraceuticals': 'cuticans-capsules-ethicare-remedies',
-        'special-range': 'acitinext-25mg-ethinext-pharma', 'steroids': 'clonext-cream', 'sun-protection': '360-block', 'trichoexito': 'trichoexito-hair-kit',
-        'vitiligo': 'vitinext-cream-ethinext-pharma'}
-HAIR = {'hair-care', 'hair-nutraceuticals', 'trichoexito'}
-TOP = max(C, key=lambda c: c['k'])['id']
 
 GO = '<svg viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg>'
 BACK = '<svg viewBox="0 0 8 12" aria-hidden="true"><path d="M6.5 1.5 2 6l4.5 4.5"/></svg>'
-def concern(c):
-    g = 'hair' if c['id'] in HAIR else 'skin'
-    badge = '<span class="bd">Most products</span>' if c['id'] == TOP else ''
-    return (f'<button type="button" class="pp-cat" data-cat="{c["id"]}" data-g="{g}">{badge}'
-            f'<span class="ph"><img src="assets/concerns/{c["id"]}.webp" alt="" loading="lazy" decoding="async" style="object-position:{POS.get(c["id"], "50% 50%")}"></span>'
+BYID = {c['id']: c for c in C}
+TOP = max(C, key=lambda c: c['k'])['id']
+def concern(cid, img):
+    c = BYID[cid]; g = c['g']
+    badge = '<span class="bd">Most products</span>' if cid == TOP else ''
+    return (f'<button type="button" class="pp-cat" data-cat="{cid}" data-g="{g}">{badge}'
+            f'<span class="ph"><img src="assets/concerns/{img}.webp" alt="" loading="lazy" decoding="async" style="object-position:{POS.get(img, "50% 50%")}"></span>'
             f'<span class="tx"><span class="g">{"Hair" if g == "hair" else "Skin"}</span><span class="n">{esc(c["n"])}</span>'
             f'<span class="k">{c["k"]} {"product" if c["k"] == 1 else "products"}</span></span><span class="go">{GO}</span></button>')
-# the cards show the concerns that have a photo in assets/concerns, in this order; every category stays in the filter chips below
-SHOW = ['anti-acne', 'skin-brightening-lightening', 'anti-ageing', 'dry-skin', 'sun-protection', 'vitiligo', 'lip-care', 'hair-care', 'trichoexito', 'baby-care', 'special-range']
+# the cards show the concerns that have a photo (concern id -> photo in assets/concerns), in this order; every concern is in the chips below
+SHOW = [('anti-acne', 'anti-acne'), ('skin-brightening', 'skin-brightening-lightening'), ('anti-ageing', 'anti-ageing'), ('moisturisers', 'dry-skin'),
+        ('sun-protection', 'sun-protection'), ('vitiligo', 'vitiligo'), ('lip-care', 'lip-care'), ('hair-care', 'hair-care'), ('hair-growth', 'trichoexito'),
+        ('baby-care', 'baby-care'), ('special-range', 'special-range')]
 POS = {'lip-care': '62% 50%', 'sun-protection': '55% 40%', 'baby-care': '45% 50%', 'hair-care': '45% 50%'}
-BYID = {c['id']: c for c in C}
-cat_btns = ''.join(concern(BYID[i]) for i in SHOW)
-CK = {c['id']: c['k'] for c in C}
+cat_btns = ''.join(concern(i, img) for i, img in SHOW)
 chips = f'<button type="button" class="pp-chip" data-cat="all" aria-pressed="true">All <i>{nP}</i></button>' + ''.join(f'<button type="button" class="pp-chip" data-cat="{c["id"]}" aria-pressed="false">{esc(c["n"])} <i>{c["k"]}</i></button>' for c in C)
+def sel(id_, label, allname, items):
+    return (f'<label class="pp-sort pp-filt"><span style="position:absolute;left:-9999px">{label}</span><select id="{id_}"><option value="all">{allname}</option>'
+            + ''.join(f'<option value="{it["id"]}">{esc(it["n"])} ({it["k"]})</option>' for it in items) + '</select></label>')
+filters = sel('ppType', 'Filter by product type', 'All types', T) + sel('ppDiv', 'Filter by company', 'All companies', V)
 arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 main = f'''<main id="top">
@@ -68,13 +68,13 @@ main = f'''<main id="top">
 
 <section class="pp-cat-sec" id="catalogue" aria-labelledby="ppListTitle">
   <div class="pp-bar" id="ppBar"><div class="wrap">
-    <div class="pp-chips" id="ppChips" role="group" aria-label="Filter by category">{chips}</div>
-    <label class="pp-sort"><span style="position:absolute;left:-9999px">Sort products</span><select id="ppSort"><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label>
+    <div class="pp-chips" id="ppChips" role="group" aria-label="Filter by concern">{chips}</div>
+    <div class="pp-sels">{filters}<label class="pp-sort"><span style="position:absolute;left:-9999px">Sort products</span><select id="ppSort"><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label></div>
   </div></div>
   <div class="wrap">
     <div class="pp-meta"><h2 id="ppListTitle">All products</h2><p id="ppCount" role="status"></p></div>
     <div class="pp-grid" id="ppGrid"></div>
-    <div class="pp-empty" id="ppEmpty" hidden><b>No products match that search.</b>Try a product name, an ingredient or a concern like "acne".<br><br><button type="button" class="btn-brk" id="ppReset"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Show all products<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></div>
+    <div class="pp-empty" id="ppEmpty" hidden><b>No products match these filters.</b>Try another product type or company, or clear the filters.<br><br><button type="button" class="btn-brk" id="ppReset"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Show all products<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></div>
     <div class="pp-more" id="ppMoreWrap"><button type="button" class="btn-brk" id="ppMore"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg><span id="ppMoreT">Show more</span><svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></div>
     <p class="pp-note"><b>For healthcare professionals.</b> Product information on this page is intended for registered medical practitioners. Prescription products should be used only on the advice of a dermatologist. Where a product is available online, "Buy" takes you to My Derma Store.</p>
   </div>
@@ -117,6 +117,9 @@ HERO_CSS = r'''<style>
 .pp-cat:hover .go,.pp-cat.on .go{background:var(--red);transform:translateX(3px)}
 .pp-cat:hover .n,.pp-cat.on .n{color:var(--ink)}
 .pp-cat:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.pp-sels{display:flex;gap:8px;flex:none}
+.pp-filt select{width:158px;text-overflow:ellipsis}
+.pp-card .pk{display:block;margin-top:6px;font-size:13px;color:#8a8a8a}
 .pp-rfoot{margin-top:clamp(22px,2.6vw,34px);display:flex;align-items:center;justify-content:space-between;gap:24px}
 .pp-track{position:relative;width:min(240px,40%);height:2px;background:#e4ded5;overflow:hidden}
 .pp-track i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);transition:transform .3s ease,width .3s ease}
@@ -131,36 +134,44 @@ HERO_CSS = r'''<style>
   .pp-cat{flex-basis:72vw;min-height:350px}
   .pp-rfoot .pp-arrows{display:flex}
   .pp-tabs button{padding:10px 16px}
+  .pp-bar .wrap{flex-wrap:wrap}
+  .pp-chips{flex-basis:100%}
+  .pp-sels{width:100%}
+  .pp-filt{flex:1;min-width:0}
+  .pp-filt select{width:100%;max-width:none;color:var(--ink);padding:0 30px 0 14px;font-size:13px;text-overflow:ellipsis}
+  .pp-filt::after{right:14px}
+  .pp-card .pk{font-size:12px}
 }
 </style>
 '''
 
 page_js = js_open(sh['expand']) + r'''  /* catalogue */
   const D = JSON.parse(document.getElementById('ppData').textContent);
-  const CAT = Object.fromEntries(D.cats.map(c => [c.id, c]));
+  const CAT = Object.fromEntries(D.cats.map(c => [c.id, c])), TYP = Object.fromEntries(D.types.map(t => [t.id, t])), DIV = Object.fromEntries(D.divs.map(v => [v.id, v]));
   const grid = $('#ppGrid'), count = $('#ppCount'), title = $('#ppListTitle'), empty = $('#ppEmpty'), moreWrap = $('#ppMoreWrap'), moreT = $('#ppMoreT');
-  const q = $('#ppQ') || {value: '', addEventListener() {}}, sortSel = $('#ppSort');
+  const q = $('#ppQ') || {value: '', addEventListener() {}}, sortSel = $('#ppSort'), typSel = $('#ppType'), divSel = $('#ppDiv');
   const STEP = 24; let cat = 'all', shown = STEP, list = [];
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  D.prods.forEach(p => { p.s = norm(p.n + ' ' + p.c.map(c => CAT[c].n).join(' ')); });
+  D.prods.forEach(p => { p.s = norm(p.n + ' ' + p.c.map(c => CAT[c].n).join(' ') + ' ' + TYP[p.t].n + ' ' + (p.d ? DIV[p.d].n : '')); });
   const esc = s => s.replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
   const ARW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const card = (p, i) => {
     const ct = CAT[cat !== 'all' && p.c.includes(cat) ? cat : p.c[0]].n, d = 'style="animation-delay:' + Math.min(i % STEP, 12) * 35 + 'ms"';
-    const inner = '<span class="ph"><img src="' + p.img + '" alt="' + esc(p.n) + '" loading="lazy" decoding="async"></span><span class="ct">' + esc(ct) + '</span><h3>' + esc(p.n) + '</h3>';
+    const inner = '<span class="ph"><img src="' + p.img + '" alt="' + esc(p.n) + '" loading="lazy" decoding="async"></span><span class="ct">' + esc(ct) + '</span><h3>' + esc(p.n) + '</h3>' + (p.pk ? '<span class="pk">' + esc(p.pk) + '</span>' : '');
     if (p.u) return '<a class="pp-card" href="' + p.u + '" ' + d + '>' + inner + '<span class="go">View product' + ARW + '</span></a>';
     return p.buy ? '<a class="pp-card" href="' + p.buy + '" target="_blank" rel="noopener" ' + d + '>' + inner + '<span class="go"><span class="gl">Buy on My Derma Store</span><span class="gs">Buy online</span>' + ARW + '</span></a>'
                  : '<div class="pp-card" ' + d + '>' + inner + '<span class="go rx">Available on prescription</span></div>';
   };
   const render = (keep) => {
     const t = norm(q.value.trim()), words = t.split(/\s+/).filter(Boolean);
-    list = D.prods.filter(p => (cat === 'all' || p.c.includes(cat)) && words.every(w => p.s.includes(w)));
+    list = D.prods.filter(p => (cat === 'all' || p.c.includes(cat)) && (typSel.value === 'all' || p.t === typSel.value) && (divSel.value === 'all' || p.d === divSel.value) && words.every(w => p.s.includes(w)));
     if (sortSel.value === 'za') list = list.slice().reverse();
     if (!keep) shown = STEP;
     const from = keep ? grid.children.length : 0;
     if (!keep) grid.innerHTML = '';
     grid.insertAdjacentHTML('beforeend', list.slice(from, shown).map((p, i) => card(p, from + i)).join(''));
-    const name = cat === 'all' ? 'All products' : CAT[cat].n;
+    const parts = [cat === 'all' ? '' : CAT[cat].n, typSel.value === 'all' ? '' : TYP[typSel.value].n, divSel.value === 'all' ? '' : DIV[divSel.value].n].filter(Boolean);
+    const name = parts.length ? parts.join(' · ') : 'All products';
     title.textContent = t ? 'Results for "' + q.value.trim() + '"' + (cat === 'all' ? '' : ' in ' + name) : name;
     count.textContent = list.length ? 'Showing ' + Math.min(shown, list.length) + ' of ' + list.length + (list.length === 1 ? ' product' : ' products') : '';
     empty.hidden = list.length > 0;
@@ -180,8 +191,8 @@ page_js = js_open(sh['expand']) + r'''  /* catalogue */
   $('#ppChips').addEventListener('click', e => { const b = e.target.closest('.pp-chip'); if (b) setCat(b.dataset.cat, true); });
   $('#ppRail').addEventListener('click', e => { const b = e.target.closest('.pp-cat'); if (b) setCat(b.dataset.cat === cat ? 'all' : b.dataset.cat, true); });
   $('#ppMore').addEventListener('click', () => { shown += STEP; render(true); });
-  $('#ppReset').addEventListener('click', () => { q.value = ''; setCat('all', false); });
-  sortSel.addEventListener('change', () => render());
+  $('#ppReset').addEventListener('click', () => { q.value = ''; typSel.value = 'all'; divSel.value = 'all'; setCat('all', false); });
+  [sortSel, typSel, divSel].forEach(el => el.addEventListener('change', () => render()));
   let tq = 0; q.addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(() => render(), 120); });
   q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go($('#catalogue'), -parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pp-hdr')) + 1); } });
   const start = decodeURIComponent(location.hash.slice(1));

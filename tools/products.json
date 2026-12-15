@@ -1,0 +1,3510 @@
+{
+ "concerns": [
+  {
+   "id": "anti-acne",
+   "n": "Anti-Acne",
+   "g": "skin"
+  },
+  {
+   "id": "skin-brightening",
+   "n": "Skin Brightening",
+   "g": "skin"
+  },
+  {
+   "id": "anti-ageing",
+   "n": "Anti-Ageing",
+   "g": "skin"
+  },
+  {
+   "id": "moisturisers",
+   "n": "Moisturisers",
+   "g": "skin"
+  },
+  {
+   "id": "sun-protection",
+   "n": "Sun Protection",
+   "g": "skin"
+  },
+  {
+   "id": "anti-fungal",
+   "n": "Anti-Fungal",
+   "g": "skin"
+  },
+  {
+   "id": "anti-allergic",
+   "n": "Anti-Allergic",
+   "g": "skin"
+  },
+  {
+   "id": "psoriasis",
+   "n": "Psoriasis",
+   "g": "skin"
+  },
+  {
+   "id": "vitiligo",
+   "n": "Vitiligo",
+   "g": "skin"
+  },
+  {
+   "id": "anti-microbial",
+   "n": "Anti-Microbial",
+   "g": "skin"
+  },
+  {
+   "id": "anti-scabies",
+   "n": "Anti-Scabies",
+   "g": "skin"
+  },
+  {
+   "id": "anti-perspirant",
+   "n": "Anti-Perspirant",
+   "g": "skin"
+  },
+  {
+   "id": "body-cleansers",
+   "n": "Body Cleansers",
+   "g": "skin"
+  },
+  {
+   "id": "lip-care",
+   "n": "Lip Care",
+   "g": "skin"
+  },
+  {
+   "id": "skin-supplements",
+   "n": "Skin Supplements",
+   "g": "skin"
+  },
+  {
+   "id": "hair-care",
+   "n": "Hair Care",
+   "g": "hair"
+  },
+  {
+   "id": "hair-growth",
+   "n": "Hair Growth",
+   "g": "hair"
+  },
+  {
+   "id": "hair-supplements",
+   "n": "Hair Supplements",
+   "g": "hair"
+  },
+  {
+   "id": "baby-care",
+   "n": "Baby Care",
+   "g": "skin"
+  },
+  {
+   "id": "special-range",
+   "n": "Special Range",
+   "g": "skin"
+  },
+  {
+   "id": "steroids",
+   "n": "Steroids",
+   "g": "skin"
+  }
+ ],
+ "types": [
+  {
+   "id": "cream",
+   "n": "Creams"
+  },
+  {
+   "id": "gel",
+   "n": "Gels"
+  },
+  {
+   "id": "lotion",
+   "n": "Lotions"
+  },
+  {
+   "id": "serum",
+   "n": "Serums"
+  },
+  {
+   "id": "face-wash",
+   "n": "Face washes"
+  },
+  {
+   "id": "cleanser",
+   "n": "Cleansers & body washes"
+  },
+  {
+   "id": "soap",
+   "n": "Soaps"
+  },
+  {
+   "id": "sunscreen",
+   "n": "Sunscreens"
+  },
+  {
+   "id": "shampoo",
+   "n": "Shampoos & conditioners"
+  },
+  {
+   "id": "hair-solution",
+   "n": "Solutions & oils"
+  },
+  {
+   "id": "mask",
+   "n": "Masks, scrubs & pads"
+  },
+  {
+   "id": "ointment",
+   "n": "Ointments"
+  },
+  {
+   "id": "tablet",
+   "n": "Tablets"
+  },
+  {
+   "id": "capsule",
+   "n": "Capsules"
+  },
+  {
+   "id": "kit",
+   "n": "Kits & powders"
+  },
+  {
+   "id": "other",
+   "n": "Sprays, roll-ons & more"
+  }
+ ],
+ "divisions": [
+  {
+   "id": "ethicare",
+   "n": "Ethicare Remedies"
+  },
+  {
+   "id": "ethinext",
+   "n": "Ethinext Pharma"
+  },
+  {
+   "id": "ethiall",
+   "n": "Ethiall Remedies"
+  },
+  {
+   "id": "pediethix",
+   "n": "PediEthix"
+  },
+  {
+   "id": "ubiexito",
+   "n": "UBIexito"
+  }
+ ],
+ "products": [
+  {
+   "id": "acmed-face-wash-70gm",
+   "name": "Acmed Face Wash 200gm",
+   "type": "face-wash",
+   "concerns": [
+    "anti-acne"
+   ],
+   "packs": [
+    "200g",
+    "70g"
+   ],
+   "div": "ethicare",
+   "site": "acmed-face-wash-70gm",
+   "img": "assets/products/acmed-facewash-tube.webp",
+   "buy": "https://mydermastore.in/products/details/acmed-face-wash-70gm-142",
+   "site_name": "ACMED OIL-CONTROL & ACNE CARE FACEWASH 70G & 200G"
+  },
+  {
+   "id": "acmed-plus-face-wash",
+   "name": "Acmed Plus Foaming Face Wash",
+   "type": "face-wash",
+   "concerns": [
+    "anti-acne"
+   ],
+   "packs": [
+    "150ml"
+   ],
+   "div": "ethicare",
+   "site": "acmed-plus-face-wash",
+   "img": "assets/products/acmed-plus-foaming-facewash.webp",
+   "buy": "https://www.mydermastore.in/products/details/acmed-plus-foaming-facewash-150-ml-756",
+   "site_name": "ACMED PLUS FOAMING FACE WASH 150 ML"
+  },
+  {
+   "id": "actreat-gel",
+   "name": "Actreat Gel",
+   "type": "gel",
+   "concerns": [
+    "anti-acne"
+   ],
+   "packs": [
+    "20g"
+   ],
+   "div": "ethinext",
+   "site": "actreat-gel",
+   "img": "assets/products/actreat.webp",
+   "buy": "https://mydermastore.in/products/details/actreat-gel-123",
+   "site_name": "ACTREAT GEL (20G)"
+  },
+  {
+   "id": "av-next-500mg",
+   "name": "Av Next 500mg Tablets",
+   "type": "tablet",
+   "concerns": [
+    "anti-acne"
+   ],
+   "packs": [
+    "3 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "av-next-500mg",
+   "img": "assets/products/av-next-500mg-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/av-next-500mg-227",
+   "site_name": "AVNEXT 500 TABLETS"
+  },
+  {
+   "id": "benzonext-2-5-gel",
+   "name": "Benzonext 2.5 % gel",
+   "type": "gel",
+   "concerns": [
+    "anti-acne"
+   ],
+   "packs": [
+    "20g"
+   ],
+   "div": "ethinext",
+   "site": "benzonext-2-5-gel",
+   "img": "assets/products/benzonext-2-5-gel-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/benzonext-2-5-gel-187",
+   "site_name": "BENZONEXT 2.5 GEL (20G)"
+  },
+  {
+   "id": "benzonext-5-gel",
+   "name": "Benzonext 5 % gel",
+   "type": "gel",
+   "concerns": [
+    "anti-acne"
+   ],
+   "packs": [
+    "20g"
+   ],
+   "div": "ethinext",
+   "site": "benzonext-5-gel",
+   "img": "assets/products/benzonext-5-gel-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/benzonext-5-gel-228",
+   "site_name": "BENZONEXT 5 GEL (20G)"
+  },
+  {
+   "id": "benzonext-c-gel",
+   "name": "Benzonext C Gel",
+   "type": "gel",
+   "concerns": [
+    "anti-acne"
+   ],
+   "packs": [
+    "20g"
+   ],
+   "div": "ethinext",
+   "site": "benzonext-c-gel",
+   "img": "assets/products/benzonext-c-gel-ubik-solutions-pvt-ltd.webp",
+   "buy": "https://mydermastore.in/products/details/benzonext-c-gel-734",
+   "site_name": "BENZONEXT C GEL (20G)"
+  },
+  {
+   "id": "benzonext-facewash",
+   "name": "Benzonext Gel Facewash",
+   "type": "face-wash",
+   "concerns": [
+    "anti-acne"
+   ],
+   "packs": [
+    "125ml"
+   ],
+   "div": "ethinext",
+   "site": "benzonext-facewash",
+   "img": "assets/products/benzonext-facewash.webp",
+   "buy": "https://www.mydermastore.in/products/details/benzonext-face-wash-125-ml-766",
+   "site_name": "BENZONEXT FACEWASH (125ML)"
+  },
+  {
+   "id": "ethidox-lb-capsules",
+   "name": "Ethidox LB Capsule",
+   "type": "capsule",
+   "concerns": [
+    "anti-acne"
+   ],
+   "packs": [
+    "10 Capsules"
+   ],
+   "div": "ethicare",
+   "site": "ethidox-lb-capsules",
+   "img": "assets/products/ethidox-lb-capsules-ethicare-remedies.webp",
+   "buy": "https://mydermastore.in/products/details/ethidox-lb-capsules-272",
+   "site_name": "ETHIDOX-LB CAPSULE"
+  },
+  {
+   "id": "ethitret-10-capsules",
+   "name": "Ethitret Capsule 10mg",
+   "type": "capsule",
+   "concerns": [
+    "anti-acne"
+   ],
+   "packs": [
+    "10 Capsules"
+   ],
+   "div": "ethinext",
+   "site": "ethitret-10-capsules",
+   "img": "assets/products/ethitret-10-20-30.webp",
+   "buy": "https://www.mydermastore.in/products/details/ethitret-capsules-10mg-229",
+   "site_name": "ETHITRET 10/20/30MG CAPSULES"
+  },
+  {
+   "id": "o-wash-face-wash",
+   "name": "O wash Face Wash",
+   "type": "face-wash",
+   "concerns": [
+    "anti-acne"
+   ],
+   "packs": [
+    "150ml"
+   ],
+   "div": "ethiall",
+   "site": "o-wash-face-wash",
+   "img": "assets/products/owash.webp",
+   "buy": "https://mydermastore.in/products/details/o-wash-face-wash-230",
+   "site_name": "O WASH (150ML)"
+  },
+  {
+   "id": "saligly-body-back-acne-spray",
+   "name": "Saligly Back & Body Acne Spray",
+   "type": "hair-solution",
+   "concerns": [
+    "anti-acne"
+   ],
+   "packs": [
+    "60ml"
+   ],
+   "div": "ethiall",
+   "site": "saligly-body-back-acne-spray",
+   "img": "assets/products/saligly-spray.webp",
+   "buy": "https://www.mydermastore.in/products/details/saligly-acne-spray-60-ml-765",
+   "site_name": "SALIGLY ACNE SPRAY (60ML)"
+  },
+  {
+   "id": "saligly-pads",
+   "name": "Saligly Pads",
+   "type": "mask",
+   "concerns": [
+    "anti-acne"
+   ],
+   "packs": [
+    "60 pcs"
+   ],
+   "div": "ethiall",
+   "site": "saligly-pads",
+   "img": "assets/products/saligly-1.webp",
+   "buy": "https://www.mydermastore.in/products/details/saligly-pads-750",
+   "site_name": "SALIGLY PADS (15N & 60N)"
+  },
+  {
+   "id": "sebogel-skin-gel",
+   "name": "Sebogel Skin Gel",
+   "type": "gel",
+   "concerns": [
+    "anti-acne"
+   ],
+   "packs": [
+    "30g"
+   ],
+   "div": "ethicare",
+   "site": "sebogel-skin-gel",
+   "img": "assets/products/sebogel.webp",
+   "buy": "https://mydermastore.in/products/details/sebogel-skin-gel-121",
+   "site_name": "SEBOGEL (30G)"
+  },
+  {
+   "id": "sebollic-salicylic-acid-serum",
+   "name": "Sebollic Salicylic Acid Serum",
+   "type": "serum",
+   "concerns": [
+    "anti-acne"
+   ],
+   "packs": [
+    "20ml"
+   ],
+   "div": "ethicare",
+   "site": "sebollic-salicylic-acid-serum",
+   "img": "assets/products/sebollic-serum.webp",
+   "buy": "https://mydermastore.in/products/details/sebollic-serum-20-ml-329",
+   "site_name": "SEBOLLIC SERUM (20ML)"
+  },
+  {
+   "id": "sebonia-serum",
+   "name": "Sebonia Serum",
+   "type": "serum",
+   "concerns": [
+    "anti-acne"
+   ],
+   "packs": [
+    "20ml"
+   ],
+   "div": "ethicare",
+   "site": "sebonia-serum",
+   "img": "assets/products/sebonia-serum.webp",
+   "buy": "https://mydermastore.in/products/details/sebonia-serum-296",
+   "site_name": "SEBONIA SERUM (20ML)"
+  },
+  {
+   "id": "sefpil-cream",
+   "name": "Sefpil Cream",
+   "type": "cream",
+   "concerns": [
+    "anti-acne"
+   ],
+   "packs": [
+    "30g"
+   ],
+   "div": "ethicare",
+   "site": "sefpil-cream",
+   "img": "assets/products/sefpil-cream-ubik-solutions-pvt-ltd.webp",
+   "buy": "https://mydermastore.in/products/details/sefpil-cream-122",
+   "site_name": "SEFPIL CREAM (30G)"
+  },
+  {
+   "id": "aczee-serum",
+   "name": "Aczee Serum",
+   "type": "serum",
+   "concerns": [
+    "anti-acne",
+    "skin-brightening"
+   ],
+   "packs": [
+    "30ml"
+   ],
+   "div": "ethicare",
+   "site": "aczee-serum",
+   "img": "assets/products/aczee-serum-1.webp",
+   "buy": "https://www.mydermastore.in/products/details/aczee-serum-754",
+   "site_name": "ACZEE SERUM (30ML)"
+  },
+  {
+   "id": "akmasq",
+   "name": "Akmasq",
+   "type": "mask",
+   "concerns": [
+    "anti-acne",
+    "skin-brightening"
+   ],
+   "packs": [
+    "100g"
+   ],
+   "div": "ethicare",
+   "site": "akmasq",
+   "img": "assets/products/akmasq.webp",
+   "buy": "https://mydermastore.in/products/details/akmasq-165",
+   "site_name": "AKMASQ (100G)"
+  },
+  {
+   "id": "cutishine-face-wash",
+   "name": "Cutishine Face Wash",
+   "type": "face-wash",
+   "concerns": [
+    "anti-acne",
+    "skin-brightening"
+   ],
+   "packs": [
+    "70g"
+   ],
+   "div": "ethinext",
+   "site": "cutishine-face-wash",
+   "img": "assets/products/cutishine-face-wash.webp",
+   "buy": "https://mydermastore.in/products/details/cutishine-face-wash-151",
+   "site_name": "CUTISHINE FACEWASH (70G)"
+  },
+  {
+   "id": "saligly-peeling-solution",
+   "name": "Saligly Peeling Solution",
+   "type": "hair-solution",
+   "concerns": [
+    "anti-acne",
+    "skin-brightening"
+   ],
+   "packs": [
+    "30ml"
+   ],
+   "div": "ethiall",
+   "site": "saligly-peeling-solution",
+   "img": "assets/products/saligly-peeling-solution-2.webp",
+   "buy": "https://mydermastore.in/products/details/saligly-peeling-solution-30-ml-327",
+   "site_name": "SALIGLY PEELING SOLUTION (30ML)"
+  },
+  {
+   "id": "instafil-gel",
+   "name": "Instafil Cream",
+   "type": "cream",
+   "concerns": [
+    "anti-ageing"
+   ],
+   "packs": [
+    "30g"
+   ],
+   "div": "ethiall",
+   "site": "instafil-gel",
+   "img": "assets/products/instafil.webp",
+   "buy": "https://mydermastore.in/products/details/instafil-gel-170",
+   "site_name": "INSTAFIL GEL (30G)"
+  },
+  {
+   "id": "liftage-serum",
+   "name": "Liftage Anti Aging Serum",
+   "type": "serum",
+   "concerns": [
+    "anti-ageing"
+   ],
+   "packs": [
+    "30ml"
+   ],
+   "div": "ethicare",
+   "site": "liftage-serum",
+   "img": "assets/products/liftage-serum.webp",
+   "buy": "https://mydermastore.in/products/details/liftage-serum-224",
+   "site_name": "LIFTAGE SERUM (30ML)"
+  },
+  {
+   "id": "liftage-daily-collagen-beauty-shot",
+   "name": "Liftage Shot",
+   "type": "other",
+   "concerns": [
+    "anti-ageing"
+   ],
+   "packs": [
+    "50ml"
+   ],
+   "div": "ethiall",
+   "site": "liftage-daily-collagen-beauty-shot",
+   "img": "assets/products/liftage-shots.webp",
+   "buy": "https://mydermastore.in/products/details/liftage-daily-collagen-beauty-shot-234",
+   "site_name": "LIFTAGE COLLAGEN SHOTS (12*50ML)"
+  },
+  {
+   "id": "reti-k-cream",
+   "name": "Reti K Cream",
+   "type": "cream",
+   "concerns": [
+    "anti-ageing"
+   ],
+   "packs": [
+    "30g"
+   ],
+   "div": "ethiall",
+   "site": "reti-k-cream",
+   "img": "assets/products/retik.webp",
+   "buy": "https://mydermastore.in/products/details/reti-k-cream-169",
+   "site_name": "RetiK Cream"
+  },
+  {
+   "id": "billacare-m-tablets",
+   "name": "Billacare M Tablets",
+   "type": "tablet",
+   "concerns": [
+    "anti-allergic"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethicare",
+   "site": "billacare-m-tablets",
+   "img": "assets/products/billacare-m.webp",
+   "buy": "",
+   "site_name": "BILLACARE M TABLETS"
+  },
+  {
+   "id": "billacare-20-tablets",
+   "name": "Billacare-20mg Tablet",
+   "type": "tablet",
+   "concerns": [
+    "anti-allergic"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethicare",
+   "site": "billacare-20-tablets",
+   "img": "assets/products/billacare.webp",
+   "buy": "https://mydermastore.in/products/details/billacare-20-tablets-190",
+   "site_name": "BILLACARE-20 & 40 TABLETS"
+  },
+  {
+   "id": "ethizine-10-tablets",
+   "name": "Ethizine Tablets 10",
+   "type": "tablet",
+   "concerns": [
+    "anti-allergic"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "ethizine-10-tablets",
+   "img": "assets/products/ethizine-10.webp",
+   "buy": "https://mydermastore.in/products/details/ethizine-10-tablets-233",
+   "site_name": "ETHIZINE 10 TABLETS"
+  },
+  {
+   "id": "ethizine-2-5-tablets",
+   "name": "Ethizine Tablets 2.5",
+   "type": "tablet",
+   "concerns": [
+    "anti-allergic"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "ethizine-2-5-tablets",
+   "img": "assets/products/ethizine-2-5-tablets-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/ethizine-2-5-tablets-232",
+   "site_name": "ETHIZINE 2.5 TABLETS"
+  },
+  {
+   "id": "ethizine-5-tablets",
+   "name": "Ethizine Tablets 5",
+   "type": "tablet",
+   "concerns": [
+    "anti-allergic"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "ethizine-5-tablets",
+   "img": "assets/products/ethizine-5-1.webp",
+   "buy": "https://mydermastore.in/products/details/ethizine-5-tablets-189",
+   "site_name": "Ethizine 5 Tablets"
+  },
+  {
+   "id": "m-zine-tablets",
+   "name": "M-Zine Tablets",
+   "type": "tablet",
+   "concerns": [
+    "anti-allergic"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "m-zine-tablets",
+   "img": "assets/products/m-zine-tablets-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/m-zine-tablets-236",
+   "site_name": "M ZINE TABLETS"
+  },
+  {
+   "id": "amonext-cream",
+   "name": "Amonext Cream 30g",
+   "type": "cream",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "30g",
+    "50g"
+   ],
+   "div": "ethinext",
+   "site": "amonext-cream",
+   "img": "assets/products/amonext-cream-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/amonext-cream-201",
+   "site_name": "AMONEXT CREAM (30G & 50G)"
+  },
+  {
+   "id": "f-next-powder-75g",
+   "name": "F Next Powder",
+   "type": "kit",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "75g"
+   ],
+   "div": "ethinext",
+   "site": "f-next-powder-75g",
+   "img": "assets/products/fnext.webp",
+   "buy": "https://www.mydermastore.in/products/details/f-next-powder-202",
+   "site_name": "F NEXT POWDER (75G)"
+  },
+  {
+   "id": "itranext-100mg-capsules",
+   "name": "Itranext Capsule 100mg",
+   "type": "capsule",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "10 Capsules"
+   ],
+   "div": "ethinext",
+   "site": "itranext-100mg-capsules",
+   "img": "assets/products/itranext-100mg-capsules-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/itranext-100mg-capsules-206",
+   "site_name": "ITRANEXT CAPSULES"
+  },
+  {
+   "id": "itranext-sb-130-capsule",
+   "name": "Itranext SB Capsule",
+   "type": "capsule",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "1*10"
+   ],
+   "div": "ethinext",
+   "site": "itranext-sb-130-capsule",
+   "img": "assets/products/itranext-sb-130.webp",
+   "buy": "https://www.mydermastore.in/products/details/itranext-sb-130-capsules-10-capsules-x-1-strip-764",
+   "site_name": "ITRANEXT SB 130 CAPSULES"
+  },
+  {
+   "id": "itraplus-200mg-capsules",
+   "name": "Itraplus Capsule 200mg",
+   "type": "capsule",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "10 Capsules"
+   ],
+   "div": "ethinext",
+   "site": "itraplus-200mg-capsules",
+   "img": "assets/products/itraplus-200mg-capsules-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/itraplus-200mg-capsules-237",
+   "site_name": "ITRAPLUS 200 CAPSULES"
+  },
+  {
+   "id": "itrard-100mg-capsules",
+   "name": "ItraRD Capsule 100mg",
+   "type": "capsule",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "10 Capsules"
+   ],
+   "div": "ethinext",
+   "site": "itrard-100mg-capsules",
+   "img": "assets/products/itrard-100.webp",
+   "buy": "https://mydermastore.in/products/details/itrard-100mg-capsules-293",
+   "site_name": "ITRA RD 100 CAPSULES"
+  },
+  {
+   "id": "itrard-200mg-capsules",
+   "name": "ItraRD Capsule 200mg",
+   "type": "capsule",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "10 Capsules"
+   ],
+   "div": "ethinext",
+   "site": "itrard-200mg-capsules",
+   "img": "assets/products/itrard-200.webp",
+   "buy": "https://mydermastore.in/products/details/itrard-200mg-capsules-205",
+   "site_name": "ITRA RD 200 CAPSULES"
+  },
+  {
+   "id": "ketonext-af-lotion",
+   "name": "Ketonext AF Lotion",
+   "type": "lotion",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "60ml"
+   ],
+   "div": "ethinext",
+   "site": "ketonext-af-lotion",
+   "img": "assets/products/ketonext-af-lotion-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/ketonext-af-lotion-278",
+   "site_name": "KETONEXT AF LOTION (60ML)"
+  },
+  {
+   "id": "ketonext-cream-100gm",
+   "name": "Ketonext Cream 100gm",
+   "type": "cream",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "100g"
+   ],
+   "div": "ethinext",
+   "site": "ketonext-cream-100gm",
+   "img": "assets/products/ketonext-cream-100gm-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/ketonext-cream-100gm-238",
+   "site_name": "KETONEXT CREAM (100G)"
+  },
+  {
+   "id": "ketonext-cream-30gm",
+   "name": "Ketonext Cream 30gm",
+   "type": "cream",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "30g"
+   ],
+   "div": "ethinext",
+   "site": "ketonext-cream-30gm",
+   "img": "assets/products/ketonext-cream-30gm-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/ketonext-cream-30gm-239",
+   "site_name": "KETONEXT CREAM (30G)"
+  },
+  {
+   "id": "ketonext-ct-shampoo",
+   "name": "Ketonext CT Shampoo",
+   "type": "shampoo",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "60ml"
+   ],
+   "div": "ethinext",
+   "site": "ketonext-ct-shampoo",
+   "img": "assets/products/ketonext-ct-1.webp",
+   "buy": "https://mydermastore.in/products/details/ketonext-ct-shampoo-242",
+   "site_name": "KETONEXT CT SHAMPOO (60ML)"
+  },
+  {
+   "id": "ketonext-shampoo",
+   "name": "Ketonext Shampoo",
+   "type": "shampoo",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "60ml"
+   ],
+   "div": "ethinext",
+   "site": "ketonext-shampoo",
+   "img": "assets/products/ketonext-shampoo.webp",
+   "buy": "https://mydermastore.in/products/details/ketonext-shampoo-243",
+   "site_name": "KETONEXT SHAMPOO (60ML)"
+  },
+  {
+   "id": "ketonext-soap",
+   "name": "Ketonext Soap",
+   "type": "soap",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "75g"
+   ],
+   "div": "ethinext",
+   "site": "ketonext-soap",
+   "img": "assets/products/ketonext-soap-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/ketonext-soap-279",
+   "site_name": "KETONEXT SOAP (75G)"
+  },
+  {
+   "id": "ketonext-s-shampoo",
+   "name": "Ketonext-S Shampoo",
+   "type": "shampoo",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "60ml"
+   ],
+   "div": "ethinext",
+   "site": "ketonext-s-shampoo",
+   "img": "assets/products/ketonext-s.webp",
+   "buy": "https://www.mydermastore.in/products/details/ketonext-s-shampoo-60-ml-782",
+   "site_name": "KETONEXT S SHAMPOO"
+  },
+  {
+   "id": "lulinext-cream-30gm",
+   "name": "Lulinext Cream 30gm",
+   "type": "cream",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "30g",
+    "50g"
+   ],
+   "div": "ethinext",
+   "site": "lulinext-cream-30gm",
+   "img": "assets/products/lulinext.webp",
+   "buy": "https://mydermastore.in/products/details/lulinext-cream-30gm-240",
+   "site_name": "LULINEXT CREAM (30G & 50G)"
+  },
+  {
+   "id": "lulinext-lotion-spray",
+   "name": "Lulinext Lotion Spray",
+   "type": "other",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "20ml"
+   ],
+   "div": "ethinext",
+   "site": "lulinext-lotion-spray",
+   "img": "assets/products/lulinext-spray.webp",
+   "buy": "https://mydermastore.in/products/details/lulinext-lotion-spray-241",
+   "site_name": "LULINEXT LOTION SPRAY (20ML)"
+  },
+  {
+   "id": "new-53",
+   "name": "Lulinext Pro Cream",
+   "type": "cream",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "30g"
+   ],
+   "div": "ethinext",
+   "site": null
+  },
+  {
+   "id": "lulinext-sl-cream",
+   "name": "Lulinext SL Cream",
+   "type": "cream",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "30g"
+   ],
+   "div": "ethinext",
+   "site": "lulinext-sl-cream",
+   "img": "assets/products/lulinext-sl-cream-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/lulinext-sl-cream-299",
+   "site_name": "LULINEXT SL (30G)"
+  },
+  {
+   "id": "selenext-wash",
+   "name": "Selenext Wash",
+   "type": "cleanser",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "120ml"
+   ],
+   "div": "ethinext",
+   "site": "selenext-wash",
+   "img": "assets/products/selenext-wash-120-ml-ubik-solutions-pvt-ltd.webp",
+   "buy": "https://mydermastore.in/products/details/selenext-wash-120-ml-332",
+   "site_name": "SELENEXT WASH (120ML)"
+  },
+  {
+   "id": "terbinext-cream",
+   "name": "Terbinext cream",
+   "type": "cream",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "30g"
+   ],
+   "div": "ethinext",
+   "site": "terbinext-cream",
+   "img": "assets/products/terbinext-cream.webp",
+   "buy": "https://mydermastore.in/products/details/terbinext-cream-295",
+   "site_name": "Terbinext Cream"
+  },
+  {
+   "id": "terbinext-tablets-250mg",
+   "name": "Terbinext Tablets 250mg",
+   "type": "tablet",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "7 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "terbinext-tablets-250mg",
+   "img": "assets/products/terbinext-250.webp",
+   "buy": "https://mydermastore.in/products/details/terbinext-tablets-250mg-203",
+   "site_name": "TERBINEXT 250 TABLETS"
+  },
+  {
+   "id": "terbinext-tablets-500mg",
+   "name": "Terbinext Tablets 500mg",
+   "type": "tablet",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "7 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "terbinext-tablets-500mg",
+   "img": "assets/products/terbinext-500.webp",
+   "buy": "https://mydermastore.in/products/details/terbinext-tablets-500mg-289",
+   "site_name": "TERBINEXT 500 TABLETS"
+  },
+  {
+   "id": "new-59",
+   "name": "Ubizole Cream",
+   "type": "cream",
+   "concerns": [
+    "anti-fungal"
+   ],
+   "packs": [
+    "100g"
+   ],
+   "div": null,
+   "site": null
+  },
+  {
+   "id": "desonext-lotion",
+   "name": "Desonext Lotion",
+   "type": "lotion",
+   "concerns": [
+    "anti-fungal",
+    "psoriasis"
+   ],
+   "packs": [
+    "30ml"
+   ],
+   "div": "ethinext",
+   "site": "desonext-lotion",
+   "img": "assets/products/desonext-1.webp",
+   "buy": "https://www.mydermastore.in/products/details/desonext-lotion-30ml-759",
+   "site_name": "DESONEXT LOTION (30ML)"
+  },
+  {
+   "id": "bintreat-cream",
+   "name": "Bintreat Cream",
+   "type": "cream",
+   "concerns": [
+    "anti-microbial"
+   ],
+   "packs": [
+    "10g"
+   ],
+   "div": "ethinext",
+   "site": "bintreat-cream",
+   "img": "assets/products/bintreat-cream-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/bintreat-cream-195",
+   "site_name": "BINTREAT CREAM (10G)"
+  },
+  {
+   "id": "mupinext-cream",
+   "name": "Mupinext Ointment",
+   "type": "ointment",
+   "concerns": [
+    "anti-microbial"
+   ],
+   "packs": [
+    "5g"
+   ],
+   "div": "ethinext",
+   "site": "mupinext-cream",
+   "img": "assets/products/mupinext-1.webp",
+   "buy": "https://mydermastore.in/products/details/mupinext-cream-294",
+   "site_name": "MUPINEXT OINTMENT (5G)"
+  },
+  {
+   "id": "sweatnil-max",
+   "name": "Sweatnil Max Roll On",
+   "type": "other",
+   "concerns": [
+    "anti-perspirant"
+   ],
+   "packs": [
+    "50ml"
+   ],
+   "div": "ethinext",
+   "site": "sweatnil-max",
+   "img": "assets/products/sweatnil-max.webp",
+   "buy": "https://www.mydermastore.in/products/details/sweatnil-max-roll-on-50ml-769",
+   "site_name": "SWEATNIL MAX (50ML)"
+  },
+  {
+   "id": "sweatnil-gel",
+   "name": "Sweatnil Skin Lightening Roll On",
+   "type": "other",
+   "concerns": [
+    "anti-perspirant"
+   ],
+   "packs": [
+    "50ml"
+   ],
+   "div": "ethinext",
+   "site": "sweatnil-gel",
+   "img": "assets/products/sweatnil-1.webp",
+   "buy": "https://www.mydermastore.in/products/details/sweatnil-roll-on-747",
+   "site_name": "SWEATNIL ROLL ON (50ML)"
+  },
+  {
+   "id": "iv-scab-12-tablets",
+   "name": "IV SCAB 12 Tablets",
+   "type": "tablet",
+   "concerns": [
+    "anti-scabies"
+   ],
+   "packs": [
+    "3 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "iv-scab-12-tablets",
+   "img": "assets/products/iv-scab-12-tablets-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/iv-scab-12-tablets-245",
+   "site_name": "IV SCAB 12 TABLETS"
+  },
+  {
+   "id": "noscab-lotion",
+   "name": "Noscab Lotion",
+   "type": "lotion",
+   "concerns": [
+    "anti-scabies"
+   ],
+   "packs": [
+    "50ml"
+   ],
+   "div": "ethinext",
+   "site": "noscab-lotion",
+   "img": "assets/products/noscab.webp",
+   "buy": "https://mydermastore.in/products/details/noscab-lotion-247",
+   "site_name": "NOSCAB LOTION (50ML)"
+  },
+  {
+   "id": "noscab-soap",
+   "name": "Noscab Soap",
+   "type": "soap",
+   "concerns": [
+    "anti-scabies"
+   ],
+   "packs": [
+    "75g"
+   ],
+   "div": "ethinext",
+   "site": "noscab-soap",
+   "img": "assets/products/noscab-soap-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/noscab-soap-248",
+   "site_name": "NOSCAB SOAP (75G)"
+  },
+  {
+   "id": "epiclin-lotion",
+   "name": "Epiclin Lotion",
+   "type": "cleanser",
+   "concerns": [
+    "body-cleansers"
+   ],
+   "packs": [
+    "150ml"
+   ],
+   "div": "ethinext",
+   "site": "epiclin-lotion",
+   "img": "assets/products/epiclin-2.webp",
+   "buy": "https://mydermastore.in/products/details/epiclin-lotion-147",
+   "site_name": "EPICLIN CLEANSING LOTION (150ML)"
+  },
+  {
+   "id": "epiplus-lotion-100ml",
+   "name": "Epiplus Lotion",
+   "type": "cleanser",
+   "concerns": [
+    "body-cleansers"
+   ],
+   "packs": [
+    "100ml"
+   ],
+   "div": "ethinext",
+   "site": "epiplus-lotion-100ml",
+   "img": "assets/products/epiplus-lotion-100ml.webp",
+   "buy": "https://www.mydermastore.in/products/details/epiplus-lotion-148",
+   "site_name": "EPIPLUS LOTION (100ML)"
+  },
+  {
+   "id": "nutraclin-cleanser",
+   "name": "Nutraclin Cleanser",
+   "type": "cleanser",
+   "concerns": [
+    "body-cleansers"
+   ],
+   "packs": [
+    "300ml"
+   ],
+   "div": "ethicare",
+   "site": "nutraclin-cleanser",
+   "img": "assets/products/nutraclin.webp",
+   "buy": "https://mydermastore.in/products/details/nutraclin-cleanser-143",
+   "site_name": "NUTRACLIN CLEANSER (250ML)"
+  },
+  {
+   "id": "ospis-soap",
+   "name": "Ospis Soap",
+   "type": "soap",
+   "concerns": [
+    "body-cleansers"
+   ],
+   "packs": [
+    "100g"
+   ],
+   "div": "ethicare",
+   "site": "ospis-soap",
+   "img": "assets/products/ospis.webp",
+   "buy": "https://mydermastore.in/products/details/ospis-soap-144",
+   "site_name": "OSPIS SOAP (100G)"
+  },
+  {
+   "id": "vizigly-pluse-soap",
+   "name": "Vizigly Plus Soap",
+   "type": "soap",
+   "concerns": [
+    "body-cleansers"
+   ],
+   "packs": [
+    "100g"
+   ],
+   "div": "ethicare",
+   "site": "vizigly-pluse-soap",
+   "img": "assets/products/vizigly-plus.webp",
+   "buy": "https://www.mydermastore.in/products/details/vizigly-plus-soap-146",
+   "site_name": "VIZIGLY PLUS SOAP (100G)"
+  },
+  {
+   "id": "vizigly-soap",
+   "name": "Vizigly Soap",
+   "type": "soap",
+   "concerns": [
+    "body-cleansers"
+   ],
+   "packs": [
+    "75g"
+   ],
+   "div": "ethicare",
+   "site": "vizigly-soap",
+   "img": "assets/products/vizigly.webp",
+   "buy": "https://mydermastore.in/products/details/vizigly-plus-soap-146",
+   "site_name": "VIZIGLY SOAP (75G)"
+  },
+  {
+   "id": "chocolite-scrub",
+   "name": "Chocolite scrub",
+   "type": "mask",
+   "concerns": [
+    "body-cleansers"
+   ],
+   "packs": [
+    "100ml"
+   ],
+   "div": "ethiall",
+   "site": "chocolite-scrub",
+   "img": "assets/products/chocolite.webp",
+   "buy": "https://mydermastore.in/products/details/chocolite-scrub-125",
+   "site_name": "CHOCOLITE SCRUB (100ML)"
+  },
+  {
+   "id": "halixir-hair-oil",
+   "name": "Halixir Hair Oil",
+   "type": "hair-solution",
+   "concerns": [
+    "hair-care"
+   ],
+   "packs": [
+    "100ml"
+   ],
+   "div": "ethicare",
+   "site": "halixir-hair-oil",
+   "img": "assets/products/halixir-hair-oil-2-e1706674498464.webp",
+   "buy": "https://mydermastore.in/products/details/halixir-hair-oil-128",
+   "site_name": "HALIXIR HAIR OIL (100ML)"
+  },
+  {
+   "id": "seren-conditioner",
+   "name": "Seren Conditioner",
+   "type": "shampoo",
+   "concerns": [
+    "hair-care"
+   ],
+   "packs": [
+    "100ml"
+   ],
+   "div": "ethicare",
+   "site": "seren-conditioner",
+   "img": "assets/products/seren-conditioner.webp",
+   "buy": "https://mydermastore.in/products/details/seren-conditioner-129",
+   "site_name": "SEREN CONDITIONER (100ML)"
+  },
+  {
+   "id": "seren-shampoo-100ml",
+   "name": "Seren Shampoo 100ml",
+   "type": "shampoo",
+   "concerns": [
+    "hair-care"
+   ],
+   "packs": [
+    "100ml",
+    "200ml"
+   ],
+   "div": "ethicare",
+   "site": "seren-shampoo-100ml",
+   "img": "assets/products/seren-shampoo.webp",
+   "buy": "https://mydermastore.in/products/details/seren-shampoo-100ml-130",
+   "site_name": "SEREN SHAMPOO (100 & 200ML)"
+  },
+  {
+   "id": "new-79",
+   "name": "TrichoExito hair color shampoo-200ml",
+   "type": "shampoo",
+   "concerns": [
+    "hair-care"
+   ],
+   "packs": [
+    "200ml"
+   ],
+   "div": "ubiexito",
+   "site": null
+  },
+  {
+   "id": "trichoexito-hair-mask",
+   "name": "TrichoExito Hair Mask",
+   "type": "mask",
+   "concerns": [
+    "hair-care"
+   ],
+   "packs": [
+    "200g"
+   ],
+   "div": "ubiexito",
+   "site": "trichoexito-hair-mask",
+   "img": "assets/products/trichoexito-hair-mask.webp",
+   "buy": "",
+   "site_name": "TrichoExito Hair Mask"
+  },
+  {
+   "id": "trichoexito-nourishing-conditioner",
+   "name": "TrichoExito Nourishing Conditioner",
+   "type": "shampoo",
+   "concerns": [
+    "hair-care"
+   ],
+   "packs": [
+    "150ml"
+   ],
+   "div": "ubiexito",
+   "site": "trichoexito-nourishing-conditioner",
+   "img": "assets/products/trichoexito-nourishing-conditioner.webp",
+   "buy": "",
+   "site_name": "TrichoExito Nourishing Conditioner"
+  },
+  {
+   "id": "trichoexito-nourishing-shampoo",
+   "name": "TrichoExito Nourishing Shampoo",
+   "type": "shampoo",
+   "concerns": [
+    "hair-care"
+   ],
+   "packs": [
+    "250ml"
+   ],
+   "div": "ubiexito",
+   "site": "trichoexito-nourishing-shampoo",
+   "img": "assets/products/trichoexito-nourishing-shampoo.webp",
+   "buy": "",
+   "site_name": "TrichoExito Nourishing Shampoo"
+  },
+  {
+   "id": "trichoexito-repair-keratin-serum",
+   "name": "TrichoExito Repair Keratin Serum",
+   "type": "serum",
+   "concerns": [
+    "hair-care"
+   ],
+   "packs": [
+    "50ml"
+   ],
+   "div": "ubiexito",
+   "site": "trichoexito-repair-keratin-serum",
+   "img": "assets/products/trichoexito-repair-keratin-serum.webp",
+   "buy": "",
+   "site_name": "TrichoExito Repair Keratin Serum"
+  },
+  {
+   "id": "tricholys-intensive-grey-hair-serum",
+   "name": "Tricholys Intensive Grey Hair Serum",
+   "type": "serum",
+   "concerns": [
+    "hair-care"
+   ],
+   "packs": [
+    "30ml"
+   ],
+   "div": "ethicare",
+   "site": "tricholys-intensive-grey-hair-serum",
+   "img": "assets/products/tricholys-serum-1.webp",
+   "buy": "https://mydermastore.in/products/details/tricholys-intensive-hair-serum-30-ml-330",
+   "site_name": "TRICHOLYS INTENSIVE GREY HAIR SERUM (30ML)"
+  },
+  {
+   "id": "tricholys-tablets",
+   "name": "Tricholys Tablets",
+   "type": "tablet",
+   "concerns": [
+    "hair-care"
+   ],
+   "packs": [
+    "30 Tablets"
+   ],
+   "div": "ethicare",
+   "site": "tricholys-tablets",
+   "img": "assets/products/tricholys-tablets-ubik-solutions-pvt-ltd-1.webp",
+   "buy": "https://mydermastore.in/products/details/tricholys-tablets-735",
+   "site_name": "TRICHOLYS TABLETS"
+  },
+  {
+   "id": "trichospire-shampoo",
+   "name": "Trichospire Hair Growth Shampoo 100ml",
+   "type": "shampoo",
+   "concerns": [
+    "hair-care"
+   ],
+   "packs": [
+    "100ml",
+    "200ml"
+   ],
+   "div": "ethiall",
+   "site": "trichospire-shampoo",
+   "img": "assets/products/trichospire-shampoo.webp",
+   "buy": "https://www.mydermastore.in/products/details/trichospire-hair-shampoo-200ml-768",
+   "site_name": "TRICHOSPIRE SHAMPOO (100ML/200ML)"
+  },
+  {
+   "id": "trichospire-hair-mask",
+   "name": "Trichospire Hair Mask",
+   "type": "mask",
+   "concerns": [
+    "hair-care"
+   ],
+   "packs": [
+    "200g"
+   ],
+   "div": "ethiall",
+   "site": "trichospire-hair-mask",
+   "img": "assets/products/trichospire-deep-conditioning-hair-mask-200-gm-ubik-solutions-pvt-ltd.webp",
+   "buy": "https://mydermastore.in/products/details/trichospire-hair-mask-200-gm-328",
+   "site_name": "TRICHOSPIRE HAIR MASK (200G)"
+  },
+  {
+   "id": "trichoz-serum-100ml",
+   "name": "Trichoz Serum 100ml",
+   "type": "serum",
+   "concerns": [
+    "hair-care"
+   ],
+   "packs": [
+    "100ml"
+   ],
+   "div": "ethicare",
+   "site": "trichoz-serum-100ml",
+   "img": "assets/products/trichoz-serum-100ml-ethicare-remedies.webp",
+   "buy": "https://mydermastore.in/products/details/trichoz-serum-100ml-220",
+   "site_name": "TRICHOZ INTENSIVE HAIR CARE SERUM (100ML)"
+  },
+  {
+   "id": "trichoz-serum-50ml",
+   "name": "Trichoz Serum 50ml",
+   "type": "serum",
+   "concerns": [
+    "hair-care"
+   ],
+   "packs": [
+    "50ml"
+   ],
+   "div": "ethicare",
+   "site": "trichoz-serum-50ml",
+   "img": "assets/products/trichoz-serum-50ml-ethicare-remedies.webp",
+   "buy": "https://mydermastore.in/products/details/trichoz-serum-50ml-131",
+   "site_name": "TRICHOZ INTENSIVE HAIR CARE SERUM (50ML)"
+  },
+  {
+   "id": "new-91",
+   "name": "Trichoz Serum Blue",
+   "type": "serum",
+   "concerns": [
+    "hair-care"
+   ],
+   "packs": [
+    "50ml"
+   ],
+   "div": "ethicare",
+   "site": null
+  },
+  {
+   "id": "d-ride-tablets",
+   "name": "D RIDE Tablets",
+   "type": "tablet",
+   "concerns": [
+    "hair-growth"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "d-ride-tablets",
+   "img": "assets/products/d-ride-tablets-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/d-ride-tablets-268",
+   "site_name": "D RIDE TABLETS"
+  },
+  {
+   "id": "foligain-hair-lotion",
+   "name": "Foligain Hair Lotion",
+   "type": "hair-solution",
+   "concerns": [
+    "hair-growth"
+   ],
+   "packs": [
+    "100ml"
+   ],
+   "div": "ethicare",
+   "site": "foligain-hair-lotion",
+   "img": "assets/products/foligain.webp",
+   "buy": "https://mydermastore.in/products/details/foligain-hair-lotion-127",
+   "site_name": "FOLIGAIN HAIR LOTION (100ML)"
+  },
+  {
+   "id": "h-wash-shampoo-100ml",
+   "name": "H wash Shampoo",
+   "type": "shampoo",
+   "concerns": [
+    "hair-growth"
+   ],
+   "packs": [
+    "100ml",
+    "200ml"
+   ],
+   "div": "ethiall",
+   "site": "h-wash-shampoo-100ml",
+   "img": "assets/products/h-wash-shampoo-100ml-ethiall-remedies.webp",
+   "buy": "https://mydermastore.in/products/details/h-wash-shampoo-100ml-137",
+   "site_name": "H WASH SHAMPOO (100ML & 200ML)"
+  },
+  {
+   "id": "new-96",
+   "name": "Minosilk 1.25 Tablets",
+   "type": "tablet",
+   "concerns": [
+    "hair-growth"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethinext",
+   "site": null
+  },
+  {
+   "id": "minosilk-2-5-tablet",
+   "name": "Minosilk 2.5mg Tablets",
+   "type": "tablet",
+   "concerns": [
+    "hair-growth"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "minosilk-2-5-tablet",
+   "img": "assets/products/minosilk-2-5-tablets-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/minosilk-2-5-tablet-10-tabs-x-1-strip-326",
+   "site_name": "MINOSILK 2.5 TABLET"
+  },
+  {
+   "id": "minosilk-5",
+   "name": "Minosilk 5% Solution",
+   "type": "hair-solution",
+   "concerns": [
+    "hair-growth"
+   ],
+   "packs": [
+    "60ml"
+   ],
+   "div": "ethinext",
+   "site": "minosilk-5",
+   "img": "assets/products/minosilk-5-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/minosilk-5-280",
+   "site_name": "MINOSILK 5 (60ML)"
+  },
+  {
+   "id": "minosilk-cafy",
+   "name": "Minosilk Cafy Solution",
+   "type": "hair-solution",
+   "concerns": [
+    "hair-growth"
+   ],
+   "packs": [
+    "60ml"
+   ],
+   "div": "ethinext",
+   "site": "minosilk-cafy",
+   "img": "assets/products/untitled-design-2024-02-09t094931-252.webp",
+   "buy": "https://mydermastore.in/products/details/minosilk-cafy-297",
+   "site_name": "MINOSILK CAFY (60ML)"
+  },
+  {
+   "id": "minosilk-f-solution",
+   "name": "Minosilk F 10 Solution 60ml",
+   "type": "hair-solution",
+   "concerns": [
+    "hair-growth"
+   ],
+   "packs": [
+    "60ml"
+   ],
+   "div": "ethinext",
+   "site": "minosilk-f-solution",
+   "img": "assets/products/untitled-design-12.webp",
+   "buy": "https://mydermastore.in/products/details/minosilk-f-solution-252",
+   "site_name": "MINOSILK F Minoxidil 5% & 10% Solution (60ML)"
+  },
+  {
+   "id": "trichoexito-minoxidil-topical-solution",
+   "name": "TrichoExito Minoxidil Solution 10%",
+   "type": "hair-solution",
+   "concerns": [
+    "hair-growth"
+   ],
+   "packs": [
+    "60ml"
+   ],
+   "div": "ubiexito",
+   "site": "trichoexito-minoxidil-topical-solution",
+   "img": "assets/products/trichoexito-minoxidil-topical-solution.webp",
+   "buy": "",
+   "site_name": "TrichoExito Minoxidil Topical Solution"
+  },
+  {
+   "id": "trichospire-serum",
+   "name": "Trichospire Hair Growth Serum 30ml",
+   "type": "serum",
+   "concerns": [
+    "hair-growth"
+   ],
+   "packs": [
+    "30ml",
+    "60ml"
+   ],
+   "div": "ethiall",
+   "site": "trichospire-serum",
+   "img": "assets/products/trichospire-serum-ethiall-remedies.webp",
+   "buy": "https://mydermastore.in/products/details/trichospire-serum-302",
+   "site_name": "TRICHOSPIRE HAIR GROWTH SERUM (30ML & 60ML)"
+  },
+  {
+   "id": "tricho-5-capsules",
+   "name": "Tricho 5 capsule",
+   "type": "capsule",
+   "concerns": [
+    "hair-supplements"
+   ],
+   "packs": [
+    "30 Capsule"
+   ],
+   "div": "ethinext",
+   "site": "tricho-5-capsules",
+   "img": "assets/products/tricho-5-capsules-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/tricho-5-capsules-135",
+   "site_name": "TRICHO 5 CAPSULE"
+  },
+  {
+   "id": "trichoexito-hair-kit",
+   "name": "TrichoExito Hair Kit",
+   "type": "kit",
+   "concerns": [
+    "hair-supplements"
+   ],
+   "packs": [
+    "1 kit"
+   ],
+   "div": "ubiexito",
+   "site": "trichoexito-hair-kit",
+   "img": "assets/products/trichoexito-hair-kit.webp",
+   "buy": "",
+   "site_name": "TrichoExito Hair Kit"
+  },
+  {
+   "id": "trichospire-f-hair-kit",
+   "name": "Trichospire F Hair Kit",
+   "type": "kit",
+   "concerns": [
+    "hair-supplements"
+   ],
+   "packs": [
+    "1 kit"
+   ],
+   "div": "ethiall",
+   "site": "trichospire-f-hair-kit",
+   "img": "assets/products/trichospire-f-hair-kit-ethiall-remedies.webp",
+   "buy": "https://mydermastore.in/products/details/trichospire-f-hair-kit-290",
+   "site_name": "Trichospire F Hair Kit"
+  },
+  {
+   "id": "trichospire-hair-kit",
+   "name": "Trichospire Hair Kit",
+   "type": "kit",
+   "concerns": [
+    "hair-supplements"
+   ],
+   "packs": [
+    "1 kit"
+   ],
+   "div": "ethiall",
+   "site": "trichospire-hair-kit",
+   "img": "assets/products/trichospire-hair-kit-ethiall-remedies.webp",
+   "buy": "https://mydermastore.in/products/details/trichospire-hair-kit-138",
+   "site_name": "TRICHOSPIRE HAIR KIT"
+  },
+  {
+   "id": "trichospire-m-hair-kit",
+   "name": "Trichospire M Hair Kit",
+   "type": "kit",
+   "concerns": [
+    "hair-supplements"
+   ],
+   "packs": [
+    "1 kit"
+   ],
+   "div": "ethiall",
+   "site": "trichospire-m-hair-kit",
+   "img": "assets/products/trichospire-m-hair-kit-ethiall-remedies.webp",
+   "buy": "https://mydermastore.in/products/details/trichospire-m-hair-kit-291",
+   "site_name": "Trichospire M Hair Kit"
+  },
+  {
+   "id": "trichoz-plus-tablets",
+   "name": "Trichoz Plus Tablet",
+   "type": "tablet",
+   "concerns": [
+    "hair-supplements"
+   ],
+   "packs": [
+    "30 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "trichoz-plus-tablets",
+   "img": "assets/products/trichoz-plus-tablets-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/trichoz-plus-tablets-171",
+   "site_name": "TRICHOZ PLUS TABLETS"
+  },
+  {
+   "id": "yorgain-protein-powder-400g",
+   "name": "YorGain Protein Powder",
+   "type": "kit",
+   "concerns": [
+    "hair-supplements"
+   ],
+   "packs": [
+    "400g",
+    "1kg"
+   ],
+   "div": "ethiall",
+   "site": "yorgain-protein-powder-400g",
+   "img": "assets/products/yorgain-protien-powder.webp",
+   "buy": "https://www.mydermastore.in/products/details/yorgain-protein-powder-400-grams-758?srsltid=AfmBOor2RU-IWTOXLnIGlMAVpNCveTDxIhAclKK25EiZBaWaA2ZqDdRH",
+   "site_name": "YORGAIN PROTEIN POWDER (400G & 1KG)"
+  },
+  {
+   "id": "hairvita-plus-tablets",
+   "name": "Hairvita Plus Tablets",
+   "type": "tablet",
+   "concerns": [
+    "hair-supplements"
+   ],
+   "packs": [
+    "30 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "hairvita-plus-tablets",
+   "img": "assets/products/hairvita-plus.webp",
+   "buy": "https://mydermastore.in/products/details/hairvita-plus-tablets-134",
+   "site_name": "HAIRVITA PLUS TABLTES"
+  },
+  {
+   "id": "hairvita-tablets",
+   "name": "Hairvita Tablets",
+   "type": "tablet",
+   "concerns": [
+    "hair-supplements"
+   ],
+   "packs": [
+    "30 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "hairvita-tablets",
+   "img": "assets/products/hairvita.webp",
+   "buy": "https://mydermastore.in/products/details/hairvita-tablets-133",
+   "site_name": "HAIRVITA TABLETS"
+  },
+  {
+   "id": "lipz-lip-moisturiser",
+   "name": "Lipz Lip Moisturiser",
+   "type": "other",
+   "concerns": [
+    "lip-care"
+   ],
+   "packs": [
+    "9gm"
+   ],
+   "div": "ethicare",
+   "site": "lipz-lip-moisturiser",
+   "img": "assets/products/lipz-1.webp",
+   "buy": "https://mydermastore.in/products/details/lipz-lip-moisturiser-168",
+   "site_name": "LIPZ LIP MOISTURIZER (9G)"
+  },
+  {
+   "id": "lipzlite-lightening-cream",
+   "name": "Lipzlite Lightening Cream",
+   "type": "cream",
+   "concerns": [
+    "lip-care"
+   ],
+   "packs": [
+    "15g"
+   ],
+   "div": "ethicare",
+   "site": "lipzlite-lightening-cream",
+   "img": "assets/products/lipzlite-cream-scaled.webp",
+   "buy": "https://mydermastore.in/products/details/lipzlite-lightening-cream-178",
+   "site_name": "LIPZLITE CREAM (15G)"
+  },
+  {
+   "id": "nappicalm-diaper-rash-cream",
+   "name": "NappiCalm Diaper Rash Cream",
+   "type": "cream",
+   "concerns": [
+    "baby-care"
+   ],
+   "packs": [
+    "100g"
+   ],
+   "div": "pediethix",
+   "site": "nappicalm-diaper-rash-cream",
+   "img": "assets/products/nappicalm.webp",
+   "buy": "",
+   "site_name": "NAPPICALM DIAPER RASH CREAM"
+  },
+  {
+   "id": "olebest-baby-massage-oil",
+   "name": "Olebest Baby Massage Oil",
+   "type": "hair-solution",
+   "concerns": [
+    "baby-care"
+   ],
+   "packs": [
+    "100ml"
+   ],
+   "div": "pediethix",
+   "site": "olebest-baby-massage-oil",
+   "img": "assets/products/olebest-massage-oil.webp",
+   "buy": "https://mydermastore.in/products/details/olebest-baby-massage-oil-282",
+   "site_name": "OLEBEST BABY MASSAGE OIL (100ML)"
+  },
+  {
+   "id": "olebest-baby-shampoo",
+   "name": "Olebest Baby Shampoo",
+   "type": "shampoo",
+   "concerns": [
+    "baby-care"
+   ],
+   "packs": [
+    "100ml"
+   ],
+   "div": "pediethix",
+   "site": "olebest-baby-shampoo",
+   "img": "assets/products/olebest-shampoo.webp",
+   "buy": "https://www.mydermastore.in/products/details/olebest-shampoo-100-ml-771",
+   "site_name": "OLEBEST BABY SHAMPOO"
+  },
+  {
+   "id": "olebest-baby-body-wash",
+   "name": "Olebest Body Wash",
+   "type": "cleanser",
+   "concerns": [
+    "baby-care"
+   ],
+   "packs": [
+    "220ml"
+   ],
+   "div": "pediethix",
+   "site": "olebest-baby-body-wash",
+   "img": "assets/products/olebest-baby-body-wash-1.webp",
+   "buy": "https://www.mydermastore.in/products/details/olebest-baby-body-wash-220-ml-777",
+   "site_name": "OLEBEST BABY BODY WASH"
+  },
+  {
+   "id": "olebest-bubble-bath-wash",
+   "name": "Olebest Bubble Bath Wash",
+   "type": "cleanser",
+   "concerns": [
+    "baby-care"
+   ],
+   "packs": [
+    "150ml"
+   ],
+   "div": "pediethix",
+   "site": "olebest-bubble-bath-wash",
+   "img": "assets/products/olebest-bubble-bath-wash.webp",
+   "buy": "https://www.mydermastore.in/products/details/olebest-bubble-bath-wash-150ml-792",
+   "site_name": "OLEBEST BUBBLE BATH WASH (150 ML)"
+  },
+  {
+   "id": "olebest-soap",
+   "name": "Olebest Soap",
+   "type": "soap",
+   "concerns": [
+    "baby-care"
+   ],
+   "packs": [
+    "75g"
+   ],
+   "div": "pediethix",
+   "site": "olebest-soap",
+   "img": "assets/products/olebest-soap-1.webp",
+   "buy": "https://mydermastore.in/products/details/olebest-soap-284",
+   "site_name": "OLEBEST BABY CLEANSING BAR (75G)"
+  },
+  {
+   "id": "olebest-syrup",
+   "name": "Olebest Syrup",
+   "type": "other",
+   "concerns": [
+    "baby-care"
+   ],
+   "packs": [
+    "60ml"
+   ],
+   "div": "pediethix",
+   "site": "olebest-syrup",
+   "img": "assets/products/olebest-syrup.webp",
+   "buy": "https://www.mydermastore.in/products/details/olebest-syrup-60-ml-783",
+   "site_name": "OLEBEST SYRUP"
+  },
+  {
+   "id": "olebest-h-cream",
+   "name": "Olebest-H Cream",
+   "type": "cream",
+   "concerns": [
+    "baby-care"
+   ],
+   "packs": [
+    "15g"
+   ],
+   "div": "pediethix",
+   "site": "olebest-h-cream",
+   "img": "assets/products/olebest-h.webp",
+   "buy": "https://www.mydermastore.in/products/details/olebest-h-cream-15-gm-781",
+   "site_name": "OLEBEST H CREAM"
+  },
+  {
+   "id": "acitinext-25mg",
+   "name": "Acitinext - 25 Capsule",
+   "type": "capsule",
+   "concerns": [
+    "psoriasis"
+   ],
+   "packs": [
+    "10 Capsules"
+   ],
+   "div": "ethinext",
+   "site": "acitinext-25mg",
+   "img": "assets/products/acitinext-25mg-ethinext-pharma.webp",
+   "buy": "https://www.mydermastore.in/products/details/acitinext-25-333",
+   "site_name": "Acitinext 25mg capsules"
+  },
+  {
+   "id": "ethinib-tablets",
+   "name": "Ethinib Tablets",
+   "type": "tablet",
+   "concerns": [
+    "psoriasis"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "ethinib-tablets",
+   "img": "assets/products/ethinib-tablets-ubik-solutions-pvt-ltd.webp",
+   "buy": "https://mydermastore.in/products/details/ethinib-tablets-733",
+   "site_name": "ETHINIB TABLETS"
+  },
+  {
+   "id": "new-128",
+   "name": "Ethinib XR Tablets",
+   "type": "tablet",
+   "concerns": [
+    "psoriasis"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethinext",
+   "site": null
+  },
+  {
+   "id": "ethitar-soap",
+   "name": "Ethitar Soap",
+   "type": "soap",
+   "concerns": [
+    "psoriasis"
+   ],
+   "packs": [
+    "75g"
+   ],
+   "div": "ethinext",
+   "site": "ethitar-soap",
+   "img": "assets/products/ethitar-1.webp",
+   "buy": "https://mydermastore.in/products/details/ethitar-soap-249",
+   "site_name": "ETHITAR SOAP (75G)"
+  },
+  {
+   "id": "psoranext-50mg-capsules",
+   "name": "Psoranext 50mg Capsule",
+   "type": "capsule",
+   "concerns": [
+    "psoriasis"
+   ],
+   "packs": [
+    "10 Capsules"
+   ],
+   "div": "ethinext",
+   "site": "psoranext-50mg-capsules",
+   "img": "assets/products/psoranext-50mg-capsules-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/psoranext-50mg-capsules-6-caps-x-1-strip-318",
+   "site_name": "Psoranext 50mg Capsules"
+  },
+  {
+   "id": "psoranext-tac-ointment",
+   "name": "Psoranext Tac Ointment",
+   "type": "ointment",
+   "concerns": [
+    "psoriasis"
+   ],
+   "packs": [
+    "10g"
+   ],
+   "div": "ethinext",
+   "site": "psoranext-tac-ointment",
+   "img": "assets/products/psoranext-tac.webp",
+   "buy": "https://www.mydermastore.in/products/details/psoranext-tac-ointment-10-gm-784",
+   "site_name": "PSORANEXT TAC OINTMENT"
+  },
+  {
+   "id": "psoronext-c-ointment",
+   "name": "Psoronext C Ointment",
+   "type": "ointment",
+   "concerns": [
+    "psoriasis"
+   ],
+   "packs": [
+    "15g"
+   ],
+   "div": "ethinext",
+   "site": "psoronext-c-ointment",
+   "img": "assets/products/psoronext-c-ointment-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/psoronext-c-ointment-251",
+   "site_name": "PSORANEXT C OINTMENT (15G)"
+  },
+  {
+   "id": "a2lite-cream-20-grams",
+   "name": "A2Lite Cream",
+   "type": "cream",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "20g"
+   ],
+   "div": "ethicare",
+   "site": "a2lite-cream-20-grams",
+   "img": "assets/products/a2-lite.webp",
+   "buy": "https://mydermastore.in/products/details/a2lite-cream-20-grams-215",
+   "site_name": "A2LITE CREAM (20G)"
+  },
+  {
+   "id": "bb-lite-cream",
+   "name": "BB Lite cream",
+   "type": "cream",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "50g"
+   ],
+   "div": "ethiall",
+   "site": "bb-lite-cream",
+   "img": "assets/products/bb-lite-cream-ethiall-remedies.webp",
+   "buy": "https://mydermastore.in/products/details/bb-lite-cream-113",
+   "site_name": "BBLITE CREAM (50ML)"
+  },
+  {
+   "id": "cuticans-cream",
+   "name": "Cuticans Cream",
+   "type": "cream",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "100g"
+   ],
+   "div": "ethicare",
+   "site": "cuticans-cream",
+   "img": "assets/products/cuticans-cream.webp",
+   "buy": "https://mydermastore.in/products/details/cuticans-cream-303",
+   "site_name": "CUTICANS CREAM (100G)"
+  },
+  {
+   "id": "epishine-face-wash-200ml",
+   "name": "Epishine Face Wash 200ml",
+   "type": "face-wash",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "200g"
+   ],
+   "div": "ethiall",
+   "site": "epishine-face-wash-200ml",
+   "img": "assets/products/epishine-face-wash-200ml-ethiall-remedies.webp",
+   "buy": "https://mydermastore.in/products/details/epishine-face-wash-200ml-271",
+   "site_name": "EPISHINE FACEWASH (200ML)"
+  },
+  {
+   "id": "epishine-face-wash-70ml",
+   "name": "Epishine Face Wash 70g",
+   "type": "face-wash",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "70g"
+   ],
+   "div": "ethiall",
+   "site": "epishine-face-wash-70ml",
+   "img": "assets/products/epishine-face-wash-70ml-ethiall-remedies.webp",
+   "buy": "https://mydermastore.in/products/details/epishine-face-wash-70ml-153",
+   "site_name": "EPISHINE FACEWASH (70ML)"
+  },
+  {
+   "id": "epishine-plus-serum",
+   "name": "Epishine Plus Serum",
+   "type": "serum",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "30ml"
+   ],
+   "div": "ethiall",
+   "site": "epishine-plus-serum",
+   "img": "assets/products/epishine-box-combo.webp",
+   "buy": "https://mydermastore.in/products/details/epishine-plus-serum-184",
+   "site_name": "EPISHINE PLUS SERUM (30ML)"
+  },
+  {
+   "id": "ethiglo-body-wash",
+   "name": "Ethiglo Body Wash",
+   "type": "cleanser",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "180ml"
+   ],
+   "div": "ethinext",
+   "site": "ethiglo-body-wash",
+   "img": "assets/products/ethiglo-body-wash.webp",
+   "buy": "https://www.mydermastore.in/products/details/ethiglo-body-wash-180ml-787",
+   "site_name": "ETHIGLO BODY WASH (180 ML)"
+  },
+  {
+   "id": "ethiglo-et-effervescent-tablets",
+   "name": "Ethiglo ET Effervercent Tablets",
+   "type": "tablet",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "15 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "ethiglo-et-effervescent-tablets",
+   "img": "assets/products/ethiglo-et.webp",
+   "buy": "https://mydermastore.in/products/details/ethiglo-et-effervescent-tablets-263",
+   "site_name": "ETHIGLO ET EFFERVESCENT TABLETS (15 TABLETS)"
+  },
+  {
+   "id": "ethiglo-face-wash-70gm",
+   "name": "Ethiglo Face Wash 200gm",
+   "type": "face-wash",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "200g",
+    "70g"
+   ],
+   "div": "ethinext",
+   "site": "ethiglo-face-wash-70gm",
+   "img": "assets/products/ethiglo-facewash-3.webp",
+   "buy": "https://mydermastore.in/products/details/ethiglo-face-wash-70gm-152",
+   "site_name": "ETHIGLO SKIN WHITENING FACEWASH (70G & 200G)"
+  },
+  {
+   "id": "ethiglo-injection",
+   "name": "Ethiglo Injection",
+   "type": "other",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [],
+   "div": "ethinext",
+   "site": "ethiglo-injection",
+   "img": "assets/products/ethiglo-injection-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/ethiglo-injection-253",
+   "site_name": "Ethiglo Injection"
+  },
+  {
+   "id": "ethiglo-plus-face-wash",
+   "name": "Ethiglo Plus Foaming Face Wash",
+   "type": "face-wash",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "150ml"
+   ],
+   "div": "ethinext",
+   "site": "ethiglo-plus-face-wash",
+   "img": "assets/products/ethiglo-plus-foaming-facewash.webp",
+   "buy": "https://www.mydermastore.in/products/details/ethiglo-plus-foaming-facewash-150-ml-755",
+   "site_name": "ETHIGLO PLUS FOAMING FACE WASH (150ML)"
+  },
+  {
+   "id": "ethiglo-sheet-mask",
+   "name": "Ethiglo Sheet Mask",
+   "type": "mask",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "1 unit"
+   ],
+   "div": "ethinext",
+   "site": "ethiglo-sheet-mask",
+   "img": "assets/products/ethiglo-sheet-mask.webp",
+   "buy": "https://www.mydermastore.in/products/details/ethiglo-sheet-mask-25gm-790",
+   "site_name": "ETHIGLO SHEET MASK"
+  },
+  {
+   "id": "ethiglo-body-lotion",
+   "name": "Ethiglo Skin Brightening Body Lotion",
+   "type": "lotion",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "100ml"
+   ],
+   "div": "ethinext",
+   "site": "ethiglo-body-lotion",
+   "img": "assets/products/ethiglo-lotion.webp",
+   "buy": "https://www.mydermastore.in/products/details/ethiglo-body-lotion-100ml-788",
+   "site_name": "ETHIGLO BODY LOTION (100 ML)"
+  },
+  {
+   "id": "ethiglo-serum",
+   "name": "Ethiglo Skin Lightening & Brightening Serum",
+   "type": "serum",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "30ml"
+   ],
+   "div": "ethinext",
+   "site": "ethiglo-serum",
+   "img": "assets/products/ethiglo-serum.webp",
+   "buy": "https://mydermastore.in/products/details/ethiglo-serum-223",
+   "site_name": "ETHIGLO SERUM (30ML)"
+  },
+  {
+   "id": "ethiglo-soap",
+   "name": "Ethiglo Soap",
+   "type": "soap",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "75g"
+   ],
+   "div": "ethinext",
+   "site": "ethiglo-soap",
+   "img": "assets/products/ethiglo-soap.webp",
+   "buy": "https://mydermastore.in/products/details/ethiglo-soap-149",
+   "site_name": "ETHIGLO SOAP (75G)"
+  },
+  {
+   "id": "facemed-gel",
+   "name": "Facemed Gel",
+   "type": "gel",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "15g"
+   ],
+   "div": "ethiall",
+   "site": "facemed-gel",
+   "img": "assets/products/facemed-gel-ethicare-remedies.webp",
+   "buy": "https://mydermastore.in/products/details/facemed-gel-185",
+   "site_name": "FACEMED GEL (20G)"
+  },
+  {
+   "id": "glomed-c-face-wash",
+   "name": "Glomed C Face Wash",
+   "type": "face-wash",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "20g"
+   ],
+   "div": "ethicare",
+   "site": "glomed-c-face-wash",
+   "img": "assets/products/6.webp",
+   "buy": "https://mydermastore.in/products/details/glomed-c-face-wash-166",
+   "site_name": "GLOMED C FACE WASH (70ML)"
+  },
+  {
+   "id": "glutafine-face-wash-70g",
+   "name": "Glutafine face wash 200gm",
+   "type": "face-wash",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "200g",
+    "70g"
+   ],
+   "div": "ethicare",
+   "site": "glutafine-face-wash-70g",
+   "img": "assets/products/glutafine-scaled.webp",
+   "buy": "https://mydermastore.in/products/details/glutafine-face-wash-70g-167",
+   "site_name": "GLUTAFINE FACEWASH (70G & 200G)"
+  },
+  {
+   "id": "glutafine-soap",
+   "name": "Glutafine Soap",
+   "type": "soap",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "75g"
+   ],
+   "div": "ethicare",
+   "site": "glutafine-soap",
+   "img": "assets/products/glutafine-soap-ethicare-remedies.webp",
+   "buy": "https://mydermastore.in/products/details/glutafine-soap-173",
+   "site_name": "GLUTAFINE SOAP (75G)"
+  },
+  {
+   "id": "kozilite-h-cream",
+   "name": "Kozilite H Cream",
+   "type": "cream",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "20g"
+   ],
+   "div": "ethicare",
+   "site": "kozilite-h-cream",
+   "img": "assets/products/kozilite-h-cream.webp",
+   "buy": "https://mydermastore.in/products/details/kozilite-h-cream-174",
+   "site_name": "KOZILITE H CREAM (20G)"
+  },
+  {
+   "id": "kozilite-h-serum",
+   "name": "Kozilite H Serum",
+   "type": "serum",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "30ml"
+   ],
+   "div": "ethicare",
+   "site": "kozilite-h-serum",
+   "img": "assets/products/kozilite-h-1.webp",
+   "buy": "https://www.mydermastore.in/products/details/kozilite-h-serum-30-ml-751",
+   "site_name": "KOZILITE H SERUM (30ML)"
+  },
+  {
+   "id": "kozilite-lotion-100gm",
+   "name": "Kozilite lotion 100gm",
+   "type": "lotion",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "100g",
+    "50g"
+   ],
+   "div": "ethicare",
+   "site": "kozilite-lotion-100gm",
+   "img": "assets/products/kozilite-lotion-100gm-ethicare-remedies.webp",
+   "buy": "https://mydermastore.in/products/details/kozilite-lotion-100gm-218",
+   "site_name": "KOZILITE LOTION (50G & 100G)"
+  },
+  {
+   "id": "kozimax-cream-15gm",
+   "name": "Kozimax Cream 15gm",
+   "type": "cream",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "15g",
+    "9gm"
+   ],
+   "div": "ethicare",
+   "site": "kozimax-cream-15gm",
+   "img": "assets/products/kozimax-cream.webp",
+   "buy": "https://mydermastore.in/products/details/kozimax-cream-15gm-217",
+   "site_name": "KOZIMAX CREAM (9G & 15G)"
+  },
+  {
+   "id": "triolite-cream",
+   "name": "Triolite Cream",
+   "type": "cream",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "15g"
+   ],
+   "div": "ethinext",
+   "site": "triolite-cream",
+   "img": "assets/products/triolite-cream.webp",
+   "buy": "https://mydermastore.in/products/details/triolite-cream-254",
+   "site_name": "TRIOLITE CREAM (15G)"
+  },
+  {
+   "id": "triolite-forte",
+   "name": "Triolite Forte",
+   "type": "tablet",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "triolite-forte",
+   "img": "assets/products/triolite-forte.webp",
+   "buy": "https://www.mydermastore.in/products/details/triolite-forte-tablets-10-tabs-x-1-strip-744",
+   "site_name": "TRIOLITE FORTE TABLETS"
+  },
+  {
+   "id": "triolite-tablets",
+   "name": "Triolite Tablet SR 250",
+   "type": "tablet",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "triolite-tablets",
+   "img": "assets/products/untitled-1000-x-1000-px.webp",
+   "buy": "https://mydermastore.in/products/details/triolite-tablets-255",
+   "site_name": "TRIOLITE 250 TABLETS"
+  },
+  {
+   "id": "triolite-500-tablets",
+   "name": "Triolite Tablet SR 500",
+   "type": "tablet",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "triolite-500-tablets",
+   "img": "assets/products/triolite-500-e1713871780732.webp",
+   "buy": "https://www.mydermastore.in/products/details/triolite-500-tablets-10-tabs-x-1-strip-748",
+   "site_name": "TRIOLITE 500 TABLETS"
+  },
+  {
+   "id": "triolite-tx-serum",
+   "name": "Triolite TX Serum",
+   "type": "serum",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "30ml"
+   ],
+   "div": "ethinext",
+   "site": "triolite-tx-serum",
+   "img": "assets/products/triolite-tx-2.webp",
+   "buy": "https://www.mydermastore.in/products/details/triolite-tx-serum-30ml-752",
+   "site_name": "TRIOLITE TX SERUM"
+  },
+  {
+   "id": "ethiglo-moisturizer",
+   "name": "Ethiglo Moisturizer",
+   "type": "cream",
+   "concerns": [
+    "skin-brightening",
+    "moisturisers"
+   ],
+   "packs": [
+    "50g"
+   ],
+   "div": "ethinext",
+   "site": "ethiglo-moisturizer",
+   "img": "assets/products/ethiglo-moisturizer.webp",
+   "buy": "https://www.mydermastore.in/products/details/ethiglo-moisturizing-cream-50gm-789",
+   "site_name": "ETHIGLO MOISTURIZER (50 ML)"
+  },
+  {
+   "id": "cuticans-capsules",
+   "name": "Cuticans Capsule",
+   "type": "capsule",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "10 Capsules"
+   ],
+   "div": "ethicare",
+   "site": "cuticans-capsules",
+   "img": "assets/products/cuticans-capsules-ethicare-remedies.webp",
+   "buy": "https://mydermastore.in/products/details/cuticans-capsules-267",
+   "site_name": "Cuticans Capsules"
+  },
+  {
+   "id": "cutishine-tablets",
+   "name": "Cutishine Tablets",
+   "type": "tablet",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "cutishine-tablets",
+   "img": "assets/products/cutishine-tab.webp",
+   "buy": "https://mydermastore.in/products/details/cutishine-tablets-179",
+   "site_name": "CUTISHINE TABLETS"
+  },
+  {
+   "id": "ethiglo-plus-tablets",
+   "name": "Ethiglo Plus Tablets",
+   "type": "tablet",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "30+30 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "ethiglo-plus-tablets",
+   "img": "assets/products/ethiglo-plus-tab.webp",
+   "buy": "https://mydermastore.in/products/details/ethiglo-plus-tablets-257",
+   "site_name": "ETHIGLO PLUS TABLETS"
+  },
+  {
+   "id": "ethiglo-spray",
+   "name": "Ethiglo spray",
+   "type": "other",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "50ml"
+   ],
+   "div": "ethinext",
+   "site": "ethiglo-spray",
+   "img": "assets/products/ethiglo-spray-box-1-removebg-preview.webp",
+   "buy": "https://mydermastore.in/products/details/ethiglo-spray-180",
+   "site_name": "ETHIGLO INTRA ORAL SPRAY (50ML)"
+  },
+  {
+   "id": "ethiglo-tablets",
+   "name": "Ethiglo Tablets",
+   "type": "tablet",
+   "concerns": [
+    "skin-brightening"
+   ],
+   "packs": [
+    "30 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "ethiglo-tablets",
+   "img": "assets/products/ethiglo-tab.webp",
+   "buy": "https://mydermastore.in/products/details/ethiglo-tablets-181",
+   "site_name": "ETHIGLO TABLETS"
+  },
+  {
+   "id": "epi-1000-tablets",
+   "name": "EPI 1000 Tablets",
+   "type": "tablet",
+   "concerns": [
+    "skin-supplements"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "epi-1000-tablets",
+   "img": "assets/products/epi-1000-tablets-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/epi-1000-tablets-256",
+   "site_name": "EPI 1000 TABLETS"
+  },
+  {
+   "id": "epieff-effervescent-tablets",
+   "name": "Epieff Efferverscent Tablets",
+   "type": "tablet",
+   "concerns": [
+    "skin-supplements"
+   ],
+   "packs": [
+    "20 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "epieff-effervescent-tablets",
+   "img": "assets/products/epieff-effervescent-tablets-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/epieff-effervescent-tablets-258",
+   "site_name": "EPI EFF EFFERVERSCENT TABLETS (15 TABLETS)"
+  },
+  {
+   "id": "epieff-z-effervescent-tablets",
+   "name": "Epieff-Z Efferverscent Tablets",
+   "type": "tablet",
+   "concerns": [
+    "skin-supplements"
+   ],
+   "packs": [
+    "20 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "epieff-z-effervescent-tablets",
+   "img": "assets/products/epieff-z-effervescent-tablets-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/epieff-z-effervescent-tablets-270",
+   "site_name": "EpiEff Z Effervescent Tablets"
+  },
+  {
+   "id": "resi-v-d3-chewable-tab",
+   "name": "Resi V D3 Chewable Tablets",
+   "type": "tablet",
+   "concerns": [
+    "skin-supplements"
+   ],
+   "packs": [
+    "4 Tablets"
+   ],
+   "div": "ethicare",
+   "site": "resi-v-d3-chewable-tab",
+   "img": "assets/products/resi-v-d3-chewable-tab-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/resi-v-d3-chewable-tab-287",
+   "site_name": "RESI VD3 TABLETS"
+  },
+  {
+   "id": "vitabiz-m-tab",
+   "name": "Vitabiz-M Tablets",
+   "type": "tablet",
+   "concerns": [
+    "skin-supplements"
+   ],
+   "packs": [
+    "15 Tablets"
+   ],
+   "div": "ethicare",
+   "site": "vitabiz-m-tab",
+   "img": "assets/products/vitabiz-m-tablets-ethicare-remedies.webp",
+   "buy": "https://mydermastore.in/products/details/vitabiz-m-tablets-292",
+   "site_name": "Vitabiz M Tab"
+  },
+  {
+   "id": "buttermax-cream",
+   "name": "Buttermax cream",
+   "type": "cream",
+   "concerns": [
+    "moisturisers"
+   ],
+   "packs": [
+    "200g"
+   ],
+   "div": "ethiall",
+   "site": "buttermax-cream",
+   "img": "assets/products/buttermax-cream.webp",
+   "buy": "https://mydermastore.in/products/details/buttermax-cream-164",
+   "site_name": "BUTTERMAX CREAM (200G)"
+  },
+  {
+   "id": "cetylex-cream",
+   "name": "Cetylex Cream",
+   "type": "cream",
+   "concerns": [
+    "moisturisers"
+   ],
+   "packs": [
+    "50g"
+   ],
+   "div": "ethinext",
+   "site": "cetylex-cream",
+   "img": "assets/products/cetylex-cream.webp",
+   "buy": "https://mydermastore.in/products/details/cetylex-cream-305",
+   "site_name": "CETYLEX CREAM (50G)"
+  },
+  {
+   "id": "d-wash-face-wash",
+   "name": "D wash Face Wash",
+   "type": "face-wash",
+   "concerns": [
+    "moisturisers"
+   ],
+   "packs": [
+    "70g"
+   ],
+   "div": "ethiall",
+   "site": "d-wash-face-wash",
+   "img": "assets/products/d-wash-face-wash-ethiall-remedies.webp",
+   "buy": "https://mydermastore.in/products/details/d-wash-face-wash-150",
+   "site_name": "D WASH FACE WASH"
+  },
+  {
+   "id": "fytocera-cream",
+   "name": "Fytocera Cream",
+   "type": "cream",
+   "concerns": [
+    "moisturisers"
+   ],
+   "packs": [
+    "50g"
+   ],
+   "div": "ethiall",
+   "site": "fytocera-cream",
+   "img": "assets/products/fytocera-cream.webp",
+   "buy": "https://www.mydermastore.in/products/details/fytocera-cream-307",
+   "site_name": "FYTOCERA CREAM (50G)"
+  },
+  {
+   "id": "gnext-cream",
+   "name": "G next Cream",
+   "type": "cream",
+   "concerns": [
+    "moisturisers"
+   ],
+   "packs": [
+    "100g"
+   ],
+   "div": "ethinext",
+   "site": "gnext-cream",
+   "img": "assets/products/gnext-200g.webp",
+   "buy": "https://www.mydermastore.in/products/details/g-next-cream-162",
+   "site_name": "GNEXT CREAM (100G)"
+  },
+  {
+   "id": "hyalu-serum",
+   "name": "Hyalu Hyaluronic Acid Serum",
+   "type": "serum",
+   "concerns": [
+    "moisturisers"
+   ],
+   "packs": [
+    "30ml"
+   ],
+   "div": "ethicare",
+   "site": "hyalu-serum",
+   "img": "assets/products/hyalu-serum-box.webp",
+   "buy": "https://mydermastore.in/products/details/hyalu-serum-221",
+   "site_name": "HYALU SERUM (30ML)"
+  },
+  {
+   "id": "hyalugel",
+   "name": "Hyalugel",
+   "type": "gel",
+   "concerns": [
+    "moisturisers"
+   ],
+   "packs": [
+    "30g"
+   ],
+   "div": "ethicare",
+   "site": "hyalugel",
+   "img": "assets/products/hyalu-gel-plus-2.webp",
+   "buy": "https://mydermastore.in/products/details/hyalugel-154",
+   "site_name": "HYALU GEL (30G/400G)"
+  },
+  {
+   "id": "hyalugel-plus-gel",
+   "name": "Hyalugel Plus Gel",
+   "type": "gel",
+   "concerns": [
+    "moisturisers"
+   ],
+   "packs": [
+    "30g"
+   ],
+   "div": "ethicare",
+   "site": "hyalugel-plus-gel",
+   "img": "assets/products/hyalu-gel-plus-1.webp",
+   "buy": "https://mydermastore.in/products/details/hyalugel-plus-gel-155",
+   "site_name": "HYALU GEL PLUS (30G)"
+  },
+  {
+   "id": "hydrofil-cream-100gm",
+   "name": "Hydrofil Cream 100gm",
+   "type": "cream",
+   "concerns": [
+    "moisturisers"
+   ],
+   "packs": [
+    "100g",
+    "200g",
+    "500g"
+   ],
+   "div": "ethicare",
+   "site": "hydrofil-cream-100gm",
+   "img": "assets/products/hydrofil-cream.webp",
+   "buy": "https://mydermastore.in/products/details/hydrofil-cream-100gm-156",
+   "site_name": "HYDROFIL CREAM (100G, 200G & 500G)"
+  },
+  {
+   "id": "hydrofil-lotion-100ml",
+   "name": "Hydrofil lotion 100ml",
+   "type": "lotion",
+   "concerns": [
+    "moisturisers"
+   ],
+   "packs": [
+    "100ml",
+    "400ml"
+   ],
+   "div": "ethicare",
+   "site": "hydrofil-lotion-100ml",
+   "img": "assets/products/hydrofil-lotion.webp",
+   "buy": "https://mydermastore.in/products/details/hydrofil-lotion-100ml-157",
+   "site_name": "HYDROFIL LOTION (100ML & 400ML)"
+  },
+  {
+   "id": "hydromax-cream-100gm",
+   "name": "Hydromax Cream 200gm",
+   "type": "cream",
+   "concerns": [
+    "moisturisers"
+   ],
+   "packs": [
+    "200g",
+    "90g"
+   ],
+   "div": "ethicare",
+   "site": "hydromax-cream-100gm",
+   "img": "assets/products/hydromax-cream.webp",
+   "buy": "https://mydermastore.in/products/details/hydromax-cream-100gm-158",
+   "site_name": "HYDROMAX CREAM (90G & 200G)"
+  },
+  {
+   "id": "hydromax-ct-cream",
+   "name": "Hydromax CT Cream",
+   "type": "cream",
+   "concerns": [
+    "moisturisers"
+   ],
+   "packs": [
+    "90g"
+   ],
+   "div": "ethicare",
+   "site": "hydromax-ct-cream",
+   "img": "assets/products/hydromax-ct.webp",
+   "buy": "https://mydermastore.in/products/details/hydromax-ct-cream-159",
+   "site_name": "HYDROMAX CT CREAM (90G)"
+  },
+  {
+   "id": "hydromax-lotion",
+   "name": "Hydromax lotion",
+   "type": "lotion",
+   "concerns": [
+    "moisturisers"
+   ],
+   "packs": [
+    "100ml"
+   ],
+   "div": "ethicare",
+   "site": "hydromax-lotion",
+   "img": "assets/products/hydromax-lotion.webp",
+   "buy": "https://mydermastore.in/products/details/hydromax-lotion-160",
+   "site_name": "HYDROMAX LOTION (100ML)"
+  },
+  {
+   "id": "lipidz-moisturizing-baby-cream",
+   "name": "Lipidz Baby Moisturizing Cream",
+   "type": "cream",
+   "concerns": [
+    "moisturisers"
+   ],
+   "packs": [
+    "100g"
+   ],
+   "div": "pediethix",
+   "site": "lipidz-moisturizing-baby-cream",
+   "img": "assets/products/lipidz-baby-cream.webp",
+   "buy": "https://www.mydermastore.in/products/details/lipidz-moisturizing-baby-cream-772",
+   "site_name": "LIPIDZ BABY MOISTURIZING CREAM (100G)"
+  },
+  {
+   "id": "lipidz-baby-moisturizing-lotion",
+   "name": "Lipidz Baby Moisturizing Lotion",
+   "type": "lotion",
+   "concerns": [
+    "moisturisers"
+   ],
+   "packs": [
+    "220ml"
+   ],
+   "div": "pediethix",
+   "site": "lipidz-baby-moisturizing-lotion",
+   "img": "assets/products/lipidz-lotion.webp",
+   "buy": "https://www.mydermastore.in/products/details/lipidz-baby-moisturizing-lotion-220-ml-778",
+   "site_name": "LIPIDZ BABY MOISTURIZING LOTION"
+  },
+  {
+   "id": "lipidz-cream",
+   "name": "Lipidz Cream 100g",
+   "type": "cream",
+   "concerns": [
+    "moisturisers"
+   ],
+   "packs": [
+    "100g",
+    "50g"
+   ],
+   "div": "ethicare",
+   "site": "lipidz-cream",
+   "img": "assets/products/lipidz-cream.webp",
+   "buy": "https://mydermastore.in/products/details/lipidz-cream-50gm-313",
+   "site_name": "LIPIDZ LIPID REPLENISHING CREAM (50G & 100G)"
+  },
+  {
+   "id": "caladew-lotion",
+   "name": "Caladew Lotion",
+   "type": "lotion",
+   "concerns": [
+    "special-range"
+   ],
+   "packs": [
+    "75ml"
+   ],
+   "div": "ethicare",
+   "site": "caladew-lotion",
+   "img": "assets/products/caladew-lotion-ethicare-remedies.webp",
+   "buy": "https://mydermastore.in/products/details/caladew-lotion-112",
+   "site_name": "Caladew Lotion"
+  },
+  {
+   "id": "ethifex-180-tablets",
+   "name": "Ethifex- 180mg Tablets",
+   "type": "tablet",
+   "concerns": [
+    "special-range"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethicare",
+   "site": "ethifex-180-tablets",
+   "img": "assets/products/ethifex-180-tablets-ethicare-remedies.webp",
+   "buy": "https://mydermastore.in/products/details/ethifex-180-tablets-235",
+   "site_name": "ETHIFEX-180 TABLETS"
+  },
+  {
+   "id": "ethitrex-7-5mg-tablets",
+   "name": "Ethitrex 7.5mg Tablets",
+   "type": "tablet",
+   "concerns": [
+    "special-range"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethicare",
+   "site": "ethitrex-7-5mg-tablets",
+   "img": "assets/products/ethitrex-7-5mg-tablets-ethicare-remedies.webp",
+   "buy": "https://mydermastore.in/products/details/ethitrex-7-5mg-tablets-275",
+   "site_name": "ETHITREX 7.5 TABLETS"
+  },
+  {
+   "id": "prilido-cream-5g",
+   "name": "Prilido Cream",
+   "type": "cream",
+   "concerns": [
+    "special-range"
+   ],
+   "packs": [
+    "5g"
+   ],
+   "div": "ethinext",
+   "site": "prilido-cream-5g",
+   "img": "assets/products/prilido-cream-5g.webp",
+   "buy": "",
+   "site_name": "PRILIDO CREAM (5G)"
+  },
+  {
+   "id": "roxinext-150-tablets",
+   "name": "ROXINEXT-150 Tablet",
+   "type": "tablet",
+   "concerns": [
+    "special-range"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "roxinext-150-tablets",
+   "img": "assets/products/roxinext-150-tablets-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/roxinext-150-tablets-199",
+   "site_name": "ROXINEXT TABLETS"
+  },
+  {
+   "id": "salipaint-lotion",
+   "name": "Salipaint lotion",
+   "type": "lotion",
+   "concerns": [
+    "special-range"
+   ],
+   "packs": [
+    "15ml"
+   ],
+   "div": "ethinext",
+   "site": "salipaint-lotion",
+   "img": "assets/products/salipaint-lotion-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/salipaint-lotion-250",
+   "site_name": "SALIPAINT LOTION (15ML)"
+  },
+  {
+   "id": "clonext-cream",
+   "name": "Clonext Cream 30gm",
+   "type": "cream",
+   "concerns": [
+    "steroids"
+   ],
+   "packs": [
+    "30g"
+   ],
+   "div": "ethinext",
+   "site": "clonext-cream",
+   "img": "assets/products/clonext-cream.webp",
+   "buy": "https://www.mydermastore.in/products/details/clonext-cream-30gm-321",
+   "site_name": "CLONEXT CREAM (30G)"
+  },
+  {
+   "id": "clonext-s-lotion-30ml",
+   "name": "Clonext S Lotion",
+   "type": "lotion",
+   "concerns": [
+    "steroids"
+   ],
+   "packs": [
+    "30ml"
+   ],
+   "div": "ethinext",
+   "site": "clonext-s-lotion-30ml",
+   "img": "assets/products/clonext-s-lotion.webp",
+   "buy": "https://www.mydermastore.in/products/details/clonext-s-lotion-322",
+   "site_name": "CLONEXT S LOTION (30ML)"
+  },
+  {
+   "id": "clonext-s-ointment",
+   "name": "Clonext S Ointment 20gm",
+   "type": "ointment",
+   "concerns": [
+    "steroids"
+   ],
+   "packs": [
+    "20g",
+    "45g"
+   ],
+   "div": "ethinext",
+   "site": "clonext-s-ointment",
+   "img": "assets/products/clonext-s-ointment-20g-45g.webp",
+   "buy": "https://www.mydermastore.in/products/details/clonext-s-ointment-45gm-324",
+   "site_name": "CLONEXT S OINTMENT (20G & 45G)"
+  },
+  {
+   "id": "ethimom-cream-30g",
+   "name": "Ethimom Cream 30gm",
+   "type": "cream",
+   "concerns": [
+    "steroids"
+   ],
+   "packs": [
+    "30g"
+   ],
+   "div": "ethinext",
+   "site": "ethimom-cream-30g",
+   "img": "assets/products/ethimom-cream.webp",
+   "buy": "https://www.mydermastore.in/products/details/ethimom-cream-30gm-320",
+   "site_name": "ETHIMOM CREAM"
+  },
+  {
+   "id": "ethimom-lotion-30ml",
+   "name": "Ethimom Lotion 30ml",
+   "type": "lotion",
+   "concerns": [
+    "steroids"
+   ],
+   "packs": [
+    "30ml"
+   ],
+   "div": "ethinext",
+   "site": "ethimom-lotion-30ml",
+   "img": "assets/products/ethimom-lotion-30ml.webp",
+   "buy": "https://www.mydermastore.in/products/details/ethimom-lotion-30ml-325",
+   "site_name": "ETHIMOM LOTION"
+  },
+  {
+   "id": "360-block-sunscreen-gel",
+   "name": "360 Block Sunscreen Gel",
+   "type": "sunscreen",
+   "concerns": [
+    "sun-protection"
+   ],
+   "packs": [
+    "50g"
+   ],
+   "div": "ethicare",
+   "site": "360-block-sunscreen-gel",
+   "img": "assets/products/360-block.webp",
+   "buy": "https://mydermastore.in/products/details/360-block-sunscreen-gel-114",
+   "site_name": "360 Block Sunscreen Gel (50G)"
+  },
+  {
+   "id": "ac-screen-sunscreen",
+   "name": "AC Screen Sunscreen",
+   "type": "sunscreen",
+   "concerns": [
+    "sun-protection"
+   ],
+   "packs": [
+    "50g"
+   ],
+   "div": "ethiall",
+   "site": "ac-screen-sunscreen",
+   "img": "assets/products/3.webp",
+   "buy": "https://mydermastore.in/products/details/ac-screen-sunscreen-118",
+   "site_name": "AC Screen Sunscreen (50ML)"
+  },
+  {
+   "id": "coming-soon",
+   "name": "AC Sheer Sunscreen",
+   "type": "sunscreen",
+   "concerns": [
+    "sun-protection"
+   ],
+   "packs": [
+    "50g"
+   ],
+   "div": "ethiall",
+   "site": "coming-soon",
+   "img": "assets/products/ac-sheer.webp",
+   "buy": "https://www.mydermastore.in/products/details/ac-sheer-sunscreen-gel-762",
+   "site_name": "AC SHEER SUNSCREEN (50ML)"
+  },
+  {
+   "id": "new-212",
+   "name": "Caromax Capsules",
+   "type": "capsule",
+   "concerns": [
+    "sun-protection"
+   ],
+   "packs": [
+    "10 Capsules"
+   ],
+   "div": "ethinext",
+   "site": null
+  },
+  {
+   "id": "ethisun-sunscreen-cream",
+   "name": "Ethisun Sunscreen cream 100g",
+   "type": "sunscreen",
+   "concerns": [
+    "sun-protection"
+   ],
+   "packs": [
+    "100g",
+    "200g"
+   ],
+   "div": "ethinext",
+   "site": "ethisun-sunscreen-cream",
+   "img": "assets/products/5.webp",
+   "buy": "https://mydermastore.in/products/details/ethisun-sunscreen-200-gm-331",
+   "site_name": "ETHISUN SUNSCREEN (100G & 200G)"
+  },
+  {
+   "id": "hydrasun-moisturising-sunscreen-cream-50gm",
+   "name": "Hydrasun Moisturising Sunscreen Cream 100g",
+   "type": "sunscreen",
+   "concerns": [
+    "sun-protection"
+   ],
+   "packs": [
+    "100g",
+    "30g",
+    "50g"
+   ],
+   "div": "ethinext",
+   "site": "hydrasun-moisturising-sunscreen-cream-50gm",
+   "img": "assets/products/hydrasun.webp",
+   "buy": "https://mydermastore.in/products/details/hydrasun-moisturising-sunscreen-cream-50gm-312",
+   "site_name": "HYDRASUN MOISTURIZING SUNSCREEN (30G/50G/100G)"
+  },
+  {
+   "id": "o-screen-gold-tablets",
+   "name": "O screen Gold Tablet",
+   "type": "tablet",
+   "concerns": [
+    "sun-protection"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "o-screen-gold-tablets",
+   "img": "assets/products/o-screen-gold-tablets-ethicare-remedies.webp",
+   "buy": "https://mydermastore.in/products/details/o-screen-gold-tablets-183",
+   "site_name": "O SCREEN GOLD TABLETS"
+  },
+  {
+   "id": "o-screen-tablets",
+   "name": "O screen Tablet",
+   "type": "tablet",
+   "concerns": [
+    "sun-protection"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "o-screen-tablets",
+   "img": "assets/products/o-screen-tablets-ubik-solutions-pvt-ltd.webp",
+   "buy": "https://mydermastore.in/products/details/o-screen-tablets-172",
+   "site_name": "O SCREEN TABLETS"
+  },
+  {
+   "id": "uvmed-tinted-sunscreen-gel",
+   "name": "Uvmed Sunscreen",
+   "type": "sunscreen",
+   "concerns": [
+    "sun-protection"
+   ],
+   "packs": [
+    "50g"
+   ],
+   "div": "ethicare",
+   "site": "uvmed-tinted-sunscreen-gel",
+   "img": "assets/products/9.webp",
+   "buy": "https://mydermastore.in/products/details/uvmed-tinted-sunscreen-gel-116",
+   "site_name": "UV MED SUNSCREEN (50ML)"
+  },
+  {
+   "id": "z-block-kids-sunscreen",
+   "name": "Z Block Kids Sunscreen",
+   "type": "sunscreen",
+   "concerns": [
+    "sun-protection"
+   ],
+   "packs": [
+    "50g"
+   ],
+   "div": "ethicare",
+   "site": "z-block-kids-sunscreen",
+   "img": "assets/products/z-block-kids-sunscreen.webp",
+   "buy": "https://www.mydermastore.in/products/details/z-block-kids-sunscreen-50-gram-773",
+   "site_name": "Z BLOCK KIDS SUNSCREEN (50G)"
+  },
+  {
+   "id": "z-block-sunscreen-gel",
+   "name": "Z Block Sunscreen Gel",
+   "type": "sunscreen",
+   "concerns": [
+    "sun-protection"
+   ],
+   "packs": [
+    "50g"
+   ],
+   "div": "ethicare",
+   "site": "z-block-sunscreen-gel",
+   "img": "assets/products/z-block.webp",
+   "buy": "https://mydermastore.in/products/details/z-block-sunscreen-gel-117",
+   "site_name": "Z BLOCK SUNSCREEN (50ML)"
+  },
+  {
+   "id": "z-stick",
+   "name": "Z Stick Sunscreen Stick",
+   "type": "sunscreen",
+   "concerns": [
+    "sun-protection"
+   ],
+   "packs": [
+    "20g"
+   ],
+   "div": "ethiall",
+   "site": "z-stick",
+   "img": "assets/products/untitled-design-4.webp",
+   "buy": "https://www.mydermastore.in/products/details/z-stick-sunscreen-stick-20-gm-749",
+   "site_name": "Z STICK SUNSCREEN STICK (20G)"
+  },
+  {
+   "id": "vitinext-cream",
+   "name": "Vitinext Cream",
+   "type": "cream",
+   "concerns": [
+    "vitiligo"
+   ],
+   "packs": [
+    "30g"
+   ],
+   "div": "ethinext",
+   "site": "vitinext-cream",
+   "img": "assets/products/vitinext-cream-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/vitinext-cream-259",
+   "site_name": "VITINEXT CREAM (30G)"
+  },
+  {
+   "id": "vitinext-lotion",
+   "name": "Vitinext Lotion",
+   "type": "lotion",
+   "concerns": [
+    "vitiligo"
+   ],
+   "packs": [
+    "60ml"
+   ],
+   "div": "ethinext",
+   "site": "vitinext-lotion",
+   "img": "assets/products/vitinext-lotion-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/vitinext-lotion-260",
+   "site_name": "VITINEXT LOTION (60ML)"
+  },
+  {
+   "id": "vitinext-plus-tablets",
+   "name": "Vitinext Plus Tablets",
+   "type": "tablet",
+   "concerns": [
+    "vitiligo"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "vitinext-plus-tablets",
+   "img": "assets/products/vitinext-plus-tablets-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/vitinext-plus-tablets-261",
+   "site_name": "VITINEXT PLUS TABLETS (10 TABLETS)"
+  },
+  {
+   "id": "vitinext-tablets",
+   "name": "Vitinext Tablets",
+   "type": "tablet",
+   "concerns": [
+    "vitiligo"
+   ],
+   "packs": [
+    "10 Tablets"
+   ],
+   "div": "ethinext",
+   "site": "vitinext-tablets",
+   "img": "assets/products/vitinext-tablets-ethinext-pharma.webp",
+   "buy": "https://mydermastore.in/products/details/vitinext-tablets-262",
+   "site_name": "VITINEXT TABLETS (10 TABLETS)"
+  },
+  {
+   "id": "benzonext-10-gel",
+   "name": "BENZONEXT 10 GEL (20G)",
+   "type": "gel",
+   "concerns": [
+    "anti-acne"
+   ],
+   "packs": [],
+   "div": "ethinext",
+   "site": "benzonext-10-gel",
+   "img": "assets/products/benzonext-10.webp",
+   "buy": "https://www.mydermastore.in/products/details/benzonext-10-gel-745",
+   "site_name": "BENZONEXT 10 GEL (20G)",
+   "not_in_sheet": true
+  },
+  {
+   "id": "ethiglo-sunscreen",
+   "name": "ETHIGLO SUNSCREEN",
+   "type": "sunscreen",
+   "concerns": [
+    "sun-protection"
+   ],
+   "packs": [],
+   "div": "ethinext",
+   "site": "ethiglo-sunscreen",
+   "img": "assets/products/coming-soon-7-scaled.webp",
+   "buy": "",
+   "site_name": "ETHIGLO SUNSCREEN",
+   "not_in_sheet": true
+  },
+  {
+   "id": "hydrasun-spf-50",
+   "name": "HYDRASUN SPF 50+",
+   "type": "sunscreen",
+   "concerns": [
+    "sun-protection"
+   ],
+   "packs": [],
+   "div": "ethinext",
+   "site": "hydrasun-spf-50",
+   "img": "assets/products/coming-soon-7-scaled.webp",
+   "buy": "",
+   "site_name": "HYDRASUN SPF 50+",
+   "not_in_sheet": true
+  },
+  {
+   "id": "finasilk-scalp-solution",
+   "name": "FINASILK SCALP SOLUTION",
+   "type": "hair-solution",
+   "concerns": [
+    "hair-growth"
+   ],
+   "packs": [],
+   "div": null,
+   "site": "finasilk-scalp-solution",
+   "img": "assets/products/coming-soon-7-scaled.webp",
+   "buy": "",
+   "site_name": "FINASILK SCALP SOLUTION",
+   "not_in_sheet": true
+  },
+  {
+   "id": "trichospire-plus-hair-kit",
+   "name": "TRICHOSPIRE PLUS HAIR KIT",
+   "type": "kit",
+   "concerns": [
+    "hair-supplements"
+   ],
+   "packs": [],
+   "div": "ethiall",
+   "site": "trichospire-plus-hair-kit",
+   "img": "assets/products/trichospire-plus.webp",
+   "buy": "https://www.mydermastore.in/products/details/trichospire-plus-hair-kit-779",
+   "site_name": "TRICHOSPIRE PLUS HAIR KIT",
+   "not_in_sheet": true
+  }
+ ]
+}
