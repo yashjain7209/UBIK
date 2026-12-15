@@ -222,5 +222,9 @@ page_js = js_open(sh['expand']) + r'''  /* catalogue */
 
 out = assemble(sh, PP_CSS + HERO_CSS, 'Products | UBIK Solutions', 'Browse UBIK Solutions dermatology and cosmetology products by concern.', main,
                '<script type="application/json" id="ppData">' + data.replace('</', '<\\/') + '</script>\n', page_js)
-open(os.path.join(repo, 'products.html'), 'w', encoding='utf-8').write(out)
+# products.html has since been refined by hand (company section, search, logos, spacing, mobile pass), so this
+# build no longer reproduces it. Write to a side file unless --overwrite is passed, so a rebuild can't wipe that work.
+dest = 'products.html' if '--overwrite' in sys.argv else 'products.generated.html'
+open(os.path.join(repo, dest), 'w', encoding='utf-8').write(out)
+print('wrote', dest)
 print('products.html', len(out), 'bytes;', nP, 'products,', nC, 'categories')

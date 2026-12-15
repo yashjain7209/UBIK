@@ -1590,7 +1590,7 @@ body #science{background:#fff!important}
 /* footer: BEYOND sits flush on the bottom edge */
 #footer{padding-bottom:0!important}
 #footer .ftr-mark{margin-bottom:-.025em}
-#footer .ftr-mark{font-weight:200;letter-spacing:-.02em}
+#footer .ftr-mark{font-weight:700;letter-spacing:-.03em}
 @media (max-width:700px){#footer .ftr-mark{margin-bottom:0;padding-bottom:6px!important}}
 /* company cards: one calm, synced fade; no hover flashes while the page is scrolling */
 #brands .cx,#brands .cx h3,#brands .cx-go{transition:background-color .5s cubic-bezier(.4,0,.2,1),color .5s cubic-bezier(.4,0,.2,1),box-shadow .5s ease}
@@ -1660,8 +1660,8 @@ body.pp{background:#fff}
 .pp-cat:focus-visible .ph{outline:3px solid var(--red);outline-offset:3px}
 /* catalogue */
 .pp-cat-sec{padding-top:0;margin-top:clamp(24px,3vw,40px)}
-.pp-bar{position:sticky;top:var(--pp-hdr);z-index:20;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
-.pp-bar.stuck{border-bottom-color:#ececec}
+.pp-bar{position:relative;z-index:20;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.pp-bar.stuck{border-bottom-color:transparent}
 .pp-bar .wrap{display:flex;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
 .pp-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent);padding-right:40px}
 .pp-chips::-webkit-scrollbar{display:none}
@@ -1743,7 +1743,7 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
 .pp-tabs button{font:600 14px/1 var(--font,Manrope),sans-serif;color:var(--ink);background:none;border:0;padding:12px 20px;border-radius:999px;cursor:pointer;transition:background-color .25s}
 .pp-tabs button:hover{background:#f4f2ef}
 .pp-tabs button[aria-pressed="true"]{background:#ece7e0}
-.pp-rail{gap:16px;margin-right:0;padding-right:0}
+.pp-rail{gap:16px;margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);scroll-padding-inline:calc(50vw - 50%)}
 .pp-cat{position:relative;flex:0 0 calc((100% - 48px) / 4.2);min-height:clamp(400px,32vw,470px);background:#f4f2ef;border-radius:22px;padding:8px 8px 22px;transition:background-color .3s}
 .pp-cat[hidden]{display:none}
 .pp-cat:hover{background:#ede8e1}
@@ -1762,7 +1762,41 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
 .pp-cat:hover .n,.pp-cat.on .n{color:var(--ink)}
 .pp-cat:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .pp-sels{display:flex;gap:8px;flex:none}
+.pp-sels{order:-1}
+.pp-chips .pp-chip{padding:6px 8px 6px 12px;font-size:13px;gap:6px}
+.pp-chips .pp-chip i{font-size:11px}
+.pp-bar .wrap{flex-wrap:wrap;row-gap:12px}
+.pp-chips{flex-basis:100%;padding-top:12px}
+@media (min-width:761px){.pp-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:6px;overflow:visible;-webkit-mask-image:none;mask-image:none;padding-right:0}.pp-chips .pp-chip{display:flex;justify-content:space-between;box-sizing:border-box;min-width:0}}
+.pp-sels .pp-sort select{background:#f4f2ef;border-color:#f4f2ef;font-weight:600}
+.pp-sels .pp-sort select:hover{background:#ece7e0;border-color:#ece7e0}
 .pp-filt select{width:158px;text-overflow:ellipsis}
+.pp-sels .pp-ic{position:absolute;left:15px;top:50%;width:15px;height:15px;transform:translateY(-50%);fill:none;stroke:#6d6d6d;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;z-index:1}
+.pp-sels .pp-sort select{padding-left:39px}
+.pp-sels .pp-filt select{width:180px}
+.pp-co-sec{padding-top:0}
+.pp-co-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.pp-co{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:18px;padding:20px;min-height:230px;background:#f4f2ef;cursor:pointer;transition:background-color .25s}
+.pp-co:hover{background:#ece7e0}
+.pp-co:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.pp-co .lg{flex:none;height:136px;display:grid;place-items:center;background:#fff;padding:16px;text-align:center}
+.pp-co .lg img{max-height:56px;max-width:85%;width:auto;height:auto;object-fit:contain}
+.pp-co .wm{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+.pp-co .n{font-size:17px;font-weight:700;color:var(--ink);line-height:1.2;padding-right:52px}
+.pp-co .k{display:block;margin-top:4px;font-size:14px;font-weight:500;color:#6d6d6d}
+.pp-co .go{position:absolute;right:20px;bottom:20px;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:background-color .25s,transform .3s}
+.pp-co .go svg{width:8px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8}
+.pp-co:hover .go{background:var(--red);transform:translateX(3px)}
+@media (max-width:1100px){.pp-co-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.pp-co .lg{height:96px}.pp-co-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pp-co{padding:14px;min-height:190px}.pp-co .go{right:14px;bottom:14px;width:32px;height:32px}.pp-co .n{font-size:15px;padding-right:40px}}
+.pp-search{order:-1;margin:0 0 0 auto;max-width:none;align-self:center;position:relative;flex:0 1 280px;min-width:180px}
+.pp-sels{align-self:center}
+.pp-bar .pp-sels .pp-sort select,.pp-bar .pp-search input{height:44px}
+.pp-search svg{position:absolute;left:15px;top:50%;width:15px;height:15px;transform:translateY(-50%);color:#6d6d6d;pointer-events:none}
+.pp-search input{width:100%;height:40px;box-sizing:border-box;border-radius:999px;border:1px solid #f4f2ef;background:#f4f2ef;padding:0 16px 0 40px;font:500 14px var(--font,Manrope),sans-serif;color:var(--ink);transition:background-color .25s,border-color .25s}
+.pp-search input::placeholder{color:#8a8a8a}
+.pp-search input:hover{background:#ece7e0;border-color:#ece7e0}
+.pp-search input:focus{outline:none;background:#fff;border-color:var(--ink)}
 .pp-card .pk{display:block;margin-top:6px;font-size:13px;color:#8a8a8a}
 .pp-rfoot{margin-top:clamp(22px,2.6vw,34px);display:flex;align-items:center;justify-content:space-between;gap:24px}
 .pp-track{position:relative;width:min(240px,40%);height:2px;background:#e4ded5;overflow:hidden}
@@ -1782,9 +1816,108 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
   .pp-chips{flex-basis:100%}
   .pp-sels{width:100%}
   .pp-filt{flex:1;min-width:0}
+  .pp-search{flex:1 1 100%;margin-left:0}
   .pp-filt select{width:100%;max-width:none;color:var(--ink);padding:0 30px 0 14px;font-size:13px;text-overflow:ellipsis}
   .pp-filt::after{right:14px}
+  .pp-sels .pp-filt select{width:100%;padding-left:34px}
+  .pp-sels .pp-ic{left:12px;width:14px;height:14px}
+  .pp-sels .pp-sort:not(.pp-filt) select{padding:0}
+  .pp-sels .pp-sort:not(.pp-filt) .pp-ic{left:50%;transform:translate(-50%,-50%)}
+  .pp-sels .pp-sort:not(.pp-filt)::after{display:none}
   .pp-card .pk{font-size:12px}
+}
+/* ---------- Products page: one spacing rhythm and one corner system ----------
+   cards 22px with 16px inner media (18/12 on phones), pills fully round; sections 96px apart (56px on phones) */
+.pp{--pp-r:22px;--pp-r-in:16px;--pp-gap:clamp(56px,6.5vw,96px);--pp-edge:max(32px,calc((100vw - 1344px) / 2 + 32px))}
+@media (max-width:700px){.pp{--pp-r:18px;--pp-r-in:12px;--pp-edge:16px}}
+/* concern rail: first card lines up with the page edge, and snapping keeps it there */
+.pp-rail{padding-inline:var(--pp-edge);scroll-padding-inline:var(--pp-edge)}
+/* section rhythm */
+.pp-sec{padding-bottom:0}
+.pp-co-sec{padding-top:var(--pp-gap)}
+.pp-co-sec .pp-head{margin-bottom:clamp(24px,3vw,40px)}
+.pp-cat-sec{margin-top:var(--pp-gap)}
+.pp-meta{margin-top:clamp(28px,3vw,40px)}
+.pp-note{margin-top:var(--pp-gap)}
+.pp-cta{margin:var(--pp-gap) 0 var(--pp-gap)}
+/* corners: every card the same */
+.pp-cat,.pp-co,.pp-card{border-radius:var(--pp-r)}
+.pp-cat .ph,.pp-co .lg,.pp-card .ph{border-radius:var(--pp-r-in)}
+.pp-note{border-radius:var(--pp-r-in)}
+.pp-cta .box{border-radius:var(--pp-r)}
+/* CTA: the compass mark sits in the back layer, behind the copy and buttons */
+.pp-cta .box{isolation:isolate}
+.pp-cta .mk{z-index:0}
+.pp-cta .box > :not(.mk){position:relative;z-index:1}
+/* one card surface: the warm grey of the concern and company cards */
+.pp-card,.pp-note{background:#f4f2ef}
+.pp-card:hover{background:#ece7e0}
+/* inner padding: photo inset 8px, text inset 20px from the card edge, round arrow 20px from the corner */
+.pp-co,.pp-card{padding:8px 8px 20px}
+.pp-co{gap:18px}
+.pp-co > span:not(.lg):not(.go),.pp-card .ct,.pp-card h3,.pp-card .pk,.pp-card .go{padding-inline:12px}
+.pp-card .ct{margin-top:16px}
+.pp-co .go{width:42px;height:42px;right:20px;bottom:20px}
+.pp-cat .go{right:20px;bottom:20px}
+@media (max-width:700px){
+  .pp-co,.pp-card{padding:6px 6px 14px}
+  .pp-co > span:not(.lg):not(.go),.pp-card .ct,.pp-card h3,.pp-card .pk,.pp-card .go{padding-inline:8px}
+  .pp-card .ct{margin-top:12px}
+  .pp-co .go{width:34px;height:34px;right:14px;bottom:14px}
+  .pp-cat .go{right:16px;bottom:16px}
+}
+/* company cards: a swipeable rail on phones, first card on the page edge */
+@media (max-width:760px){
+  .pp-co-grid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(50% - 50vw);padding-inline:var(--pp-edge);scroll-padding-inline:var(--pp-edge);overscroll-behavior-x:contain}
+  .pp-co-grid::-webkit-scrollbar{display:none}
+  .pp-co-grid .pp-co{flex:0 0 58vw;scroll-snap-align:start}
+}
+
+/* concern chips: a wrapper so phones can show scroll arrows over the chip row */
+.pp-chipw{position:relative;flex-basis:100%;min-width:0}
+.pp-chnav{display:none}
+@media (max-width:760px){
+  .pp-chips{-webkit-mask-image:none;mask-image:none;padding-right:0;scroll-behavior:smooth}
+  .pp-chnav{all:unset;box-sizing:border-box;position:absolute;top:12px;bottom:0;z-index:2;width:56px;display:flex;align-items:center;cursor:pointer;color:var(--ink)}
+  .pp-chnav[hidden]{display:none}
+  .pp-chnav.prev{left:0;justify-content:flex-start;background:linear-gradient(90deg,#fff 55%,rgba(255,255,255,0))}
+  .pp-chnav.next{right:0;justify-content:flex-end;background:linear-gradient(270deg,#fff 55%,rgba(255,255,255,0))}
+  .pp-chnav svg{box-sizing:border-box;width:32px;height:32px;padding:10px 11px;border-radius:50%;background:#fff;border:1px solid #d9d3ca;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:background-color .25s,border-color .25s,color .25s}
+  .pp-chnav:active svg{background:var(--ink);border-color:var(--ink);color:#fff}
+  .pp-chnav:focus-visible svg{outline:3px solid var(--red);outline-offset:2px}
+}
+
+/* ---------- Products page: mobile and tablet pass ---------- */
+/* open menu fills the screen, so the page never shows under it */
+@media (max-width:1080px){.hdr.open{bottom:0;overflow-y:auto;overscroll-behavior:contain}.hdr.open .mob{max-height:none}}
+/* tablet: search gets its own full-width row under the dropdowns */
+@media (min-width:761px) and (max-width:1100px){.pp-bar .pp-search{flex:1 1 100%;margin-left:0}}
+@media (max-width:760px){
+  /* filter bar: two dropdowns on row 1, search and sort on row 2 */
+  .pp-bar .pp-sels{display:contents}
+  .pp-bar .pp-sels .pp-filt{order:-4;flex:1 1 calc(50% - 5px);min-width:0}
+  .pp-bar .pp-sels .pp-filt + .pp-filt{order:-3}
+  .pp-bar .pp-search{order:-2;flex:1 1 0;min-width:0;margin:0}
+  .pp-bar .pp-sels .pp-sort:not(.pp-filt){order:-1;flex:none}
+  .pp-bar .pp-chipw{order:0}
+  /* 16px text in form fields, so iPhones don't zoom the page when one is tapped */
+  .pp-bar .pp-sels .pp-filt select{font-size:16px;padding:0 28px 0 36px}
+  .pp-bar .pp-search input{font-size:16px}
+  .pp-bar .pp-sels .pp-sort:not(.pp-filt) select{font-size:16px}
+  #footer .fn-row input{font-size:16px!important}
+  .pp-bar .pp-sels .pp-filt::after{right:13px}
+  /* bigger tap targets */
+  .pp-chips .pp-chip{min-height:40px;box-sizing:border-box}
+  .pp-chnav{top:12px}
+  .pp-tabs button{padding:13px 18px}
+  #footer .ftr-sub .ftr-icons{gap:14px;margin-left:-10px}
+  #footer .ftr-sub .ftr-icons a{width:44px!important;height:44px!important;display:grid;place-items:center}
+  /* small labels stay readable */
+  .pp-card .ct{font-size:11px}
+  /* footer sign-up fits narrow phones */
+  .fn-row{padding:6px 6px 6px 18px!important;gap:10px!important}
+  .fn-row input{font-size:16px!important}
+  .fn-row button.fn-btn{--h:46px;padding:0 20px!important;font-size:14px!important}
 }
 </style>
 </head><body class="pp">
@@ -1845,17 +1978,25 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
   </div>
 </section>
 
+<section class="pp-sec pp-co-sec" aria-labelledby="ppCompany">
+  <div class="wrap">
+    <div class="pp-head"><div><h2 class="pp-h2" id="ppCompany">Shop by <em>company.</em></h2><p class="pp-sub">Pick a company to see every product it makes.</p></div></div>
+    <div class="pp-co-grid" id="ppCoGrid"><button type="button" class="pp-co" data-div="ethicare"><span class="lg"><img src="assets/companies/ethicare.png" alt="Ethicare Remedies logo" loading="lazy" decoding="async"></span><span><span class="n">Ethicare Remedies</span><span class="k">55 products</span></span><span class="go"><svg viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></span></button><button type="button" class="pp-co" data-div="ethinext"><span class="lg"><img src="assets/companies/ethinext.png" alt="Ethinext Pharma logo" loading="lazy" decoding="async"></span><span><span class="n">Ethinext Pharma</span><span class="k">105 products</span></span><span class="go"><svg viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></span></button><button type="button" class="pp-co" data-div="ethiall"><span class="lg"><img src="assets/companies/ethiall.png" alt="Ethiall Remedies logo" loading="lazy" decoding="async"></span><span><span class="n">Ethiall Remedies</span><span class="k">28 products</span></span><span class="go"><svg viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></span></button><button type="button" class="pp-co" data-div="pediethix"><span class="lg"><span class="wm">PediEthix</span></span><span><span class="n">PediEthix</span><span class="k">10 products</span></span><span class="go"><svg viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></span></button><button type="button" class="pp-co" data-div="ubiexito"><span class="lg"><span class="wm">UBIexito</span></span><span><span class="n">UBIexito</span><span class="k">7 products</span></span><span class="go"><svg viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></span></button></div>
+  </div>
+  <script>document.getElementById('ppCoGrid').addEventListener('click',function(e){var b=e.target.closest('.pp-co');if(!b)return;var s=document.getElementById('ppDiv');if(s){s.value=b.dataset.div;s.dispatchEvent(new Event('change',{bubbles:true}));}var c=document.getElementById('catalogue');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});});</script>
+</section>
+
 <section class="pp-cat-sec" id="catalogue" aria-labelledby="ppListTitle">
   <div class="pp-bar" id="ppBar"><div class="wrap">
-    <div class="pp-chips" id="ppChips" role="group" aria-label="Filter by concern"><button type="button" class="pp-chip" data-cat="all" aria-pressed="true">All <i>207</i></button><button type="button" class="pp-chip" data-cat="anti-acne" aria-pressed="false">Anti-Acne <i>22</i></button><button type="button" class="pp-chip" data-cat="skin-brightening" aria-pressed="false">Skin Brightening <i>38</i></button><button type="button" class="pp-chip" data-cat="anti-ageing" aria-pressed="false">Anti-Ageing <i>4</i></button><button type="button" class="pp-chip" data-cat="moisturisers" aria-pressed="false">Moisturisers <i>17</i></button><button type="button" class="pp-chip" data-cat="sun-protection" aria-pressed="false">Sun Protection <i>14</i></button><button type="button" class="pp-chip" data-cat="anti-fungal" aria-pressed="false">Anti-Fungal <i>24</i></button><button type="button" class="pp-chip" data-cat="anti-allergic" aria-pressed="false">Anti-Allergic <i>6</i></button><button type="button" class="pp-chip" data-cat="psoriasis" aria-pressed="false">Psoriasis <i>8</i></button><button type="button" class="pp-chip" data-cat="vitiligo" aria-pressed="false">Vitiligo <i>4</i></button><button type="button" class="pp-chip" data-cat="anti-microbial" aria-pressed="false">Anti-Microbial <i>2</i></button><button type="button" class="pp-chip" data-cat="anti-scabies" aria-pressed="false">Anti-Scabies <i>3</i></button><button type="button" class="pp-chip" data-cat="anti-perspirant" aria-pressed="false">Anti-Perspirant <i>2</i></button><button type="button" class="pp-chip" data-cat="body-cleansers" aria-pressed="false">Body Cleansers <i>7</i></button><button type="button" class="pp-chip" data-cat="lip-care" aria-pressed="false">Lip Care <i>2</i></button><button type="button" class="pp-chip" data-cat="skin-supplements" aria-pressed="false">Skin Supplements <i>5</i></button><button type="button" class="pp-chip" data-cat="hair-care" aria-pressed="false">Hair Care <i>15</i></button><button type="button" class="pp-chip" data-cat="hair-growth" aria-pressed="false">Hair Growth <i>11</i></button><button type="button" class="pp-chip" data-cat="hair-supplements" aria-pressed="false">Hair Supplements <i>10</i></button><button type="button" class="pp-chip" data-cat="baby-care" aria-pressed="false">Baby Care <i>8</i></button><button type="button" class="pp-chip" data-cat="special-range" aria-pressed="false">Special Range <i>6</i></button><button type="button" class="pp-chip" data-cat="steroids" aria-pressed="false">Steroids <i>5</i></button></div>
-    <div class="pp-sels"><label class="pp-sort pp-filt"><span style="position:absolute;left:-9999px">Filter by product type</span><select id="ppType"><option value="all">All types</option><option value="cream">Creams (35)</option><option value="gel">Gels (9)</option><option value="lotion">Lotions (13)</option><option value="serum">Serums (15)</option><option value="face-wash">Face washes (12)</option><option value="cleanser">Cleansers &amp; body washes (7)</option><option value="soap">Soaps (9)</option><option value="sunscreen">Sunscreens (11)</option><option value="shampoo">Shampoos &amp; conditioners (11)</option><option value="hair-solution">Solutions &amp; oils (10)</option><option value="mask">Masks, scrubs &amp; pads (6)</option><option value="ointment">Ointments (4)</option><option value="tablet">Tablets (38)</option><option value="capsule">Capsules (12)</option><option value="kit">Kits &amp; powders (7)</option><option value="other">Sprays, roll-ons &amp; more (8)</option></select></label><label class="pp-sort pp-filt"><span style="position:absolute;left:-9999px">Filter by company</span><select id="ppDiv"><option value="all">All companies</option><option value="ethicare">Ethicare Remedies (55)</option><option value="ethinext">Ethinext Pharma (105)</option><option value="ethiall">Ethiall Remedies (28)</option><option value="pediethix">PediEthix (10)</option><option value="ubiexito">UBIexito (7)</option></select></label><label class="pp-sort"><span style="position:absolute;left:-9999px">Sort products</span><select id="ppSort"><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label></div>
+    <div class="pp-chipw"><div class="pp-chips" id="ppChips" role="group" aria-label="Filter by concern"><button type="button" class="pp-chip" data-cat="all" aria-pressed="true">All <i>207</i></button><button type="button" class="pp-chip" data-cat="anti-acne" aria-pressed="false">Anti-Acne <i>22</i></button><button type="button" class="pp-chip" data-cat="skin-brightening" aria-pressed="false">Skin Brightening <i>38</i></button><button type="button" class="pp-chip" data-cat="anti-ageing" aria-pressed="false">Anti-Ageing <i>4</i></button><button type="button" class="pp-chip" data-cat="moisturisers" aria-pressed="false">Moisturisers <i>17</i></button><button type="button" class="pp-chip" data-cat="sun-protection" aria-pressed="false">Sun Protection <i>14</i></button><button type="button" class="pp-chip" data-cat="anti-fungal" aria-pressed="false">Anti-Fungal <i>24</i></button><button type="button" class="pp-chip" data-cat="anti-allergic" aria-pressed="false">Anti-Allergic <i>6</i></button><button type="button" class="pp-chip" data-cat="psoriasis" aria-pressed="false">Psoriasis <i>8</i></button><button type="button" class="pp-chip" data-cat="vitiligo" aria-pressed="false">Vitiligo <i>4</i></button><button type="button" class="pp-chip" data-cat="anti-microbial" aria-pressed="false">Anti-Microbial <i>2</i></button><button type="button" class="pp-chip" data-cat="anti-scabies" aria-pressed="false">Anti-Scabies <i>3</i></button><button type="button" class="pp-chip" data-cat="anti-perspirant" aria-pressed="false">Anti-Perspirant <i>2</i></button><button type="button" class="pp-chip" data-cat="body-cleansers" aria-pressed="false">Body Cleansers <i>7</i></button><button type="button" class="pp-chip" data-cat="lip-care" aria-pressed="false">Lip Care <i>2</i></button><button type="button" class="pp-chip" data-cat="skin-supplements" aria-pressed="false">Skin Supplements <i>5</i></button><button type="button" class="pp-chip" data-cat="hair-care" aria-pressed="false">Hair Care <i>15</i></button><button type="button" class="pp-chip" data-cat="hair-growth" aria-pressed="false">Hair Growth <i>11</i></button><button type="button" class="pp-chip" data-cat="hair-supplements" aria-pressed="false">Hair Supplements <i>10</i></button><button type="button" class="pp-chip" data-cat="baby-care" aria-pressed="false">Baby Care <i>8</i></button><button type="button" class="pp-chip" data-cat="special-range" aria-pressed="false">Special Range <i>6</i></button><button type="button" class="pp-chip" data-cat="steroids" aria-pressed="false">Steroids <i>5</i></button></div><button type="button" class="pp-chnav prev" id="ppChPrev" aria-label="Scroll concerns left" hidden><svg viewBox="0 0 8 12" aria-hidden="true"><path d="M6.5 1.5 2 6l4.5 4.5"/></svg></button><button type="button" class="pp-chnav next" id="ppChNext" aria-label="Scroll concerns right" hidden><svg viewBox="0 0 8 12" aria-hidden="true"><path d="M1.5 1.5 6 6l-4.5 4.5"/></svg></button></div>
+    <div class="pp-sels"><label class="pp-sort pp-filt"><span style="position:absolute;left:-9999px">Filter by product type</span><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg><select id="ppType"><option value="all">All types</option><option value="cream">Creams (35)</option><option value="gel">Gels (9)</option><option value="lotion">Lotions (13)</option><option value="serum">Serums (15)</option><option value="face-wash">Face washes (12)</option><option value="cleanser">Cleansers &amp; body washes (7)</option><option value="soap">Soaps (9)</option><option value="sunscreen">Sunscreens (11)</option><option value="shampoo">Shampoos &amp; conditioners (11)</option><option value="hair-solution">Solutions &amp; oils (10)</option><option value="mask">Masks, scrubs &amp; pads (6)</option><option value="ointment">Ointments (4)</option><option value="tablet">Tablets (38)</option><option value="capsule">Capsules (12)</option><option value="kit">Kits &amp; powders (7)</option><option value="other">Sprays, roll-ons &amp; more (8)</option></select></label><label class="pp-sort pp-filt"><span style="position:absolute;left:-9999px">Filter by company</span><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 14V3.5L8 2v12M8 6l5.5 1.5V14M1.5 14h13M4.5 6h1M4.5 9h1M4.5 12h1M10.5 9.5h1M10.5 12h1"/></svg><select id="ppDiv"><option value="all">All companies</option><option value="ethicare">Ethicare Remedies (55)</option><option value="ethinext">Ethinext Pharma (105)</option><option value="ethiall">Ethiall Remedies (28)</option><option value="pediethix">PediEthix (10)</option><option value="ubiexito">UBIexito (7)</option></select></label><label class="pp-sort"><span style="position:absolute;left:-9999px">Sort products</span><svg class="pp-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 13V3M2.5 5.5 5 3l2.5 2.5M11 3v10M8.5 10.5 11 13l2.5-2.5"/></svg><select id="ppSort"><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label></div>
+    <label class="pp-search"><span style="position:absolute;left:-9999px">Search products</span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="ppQ" type="search" placeholder="Search products" autocomplete="off"></label>
   </div></div>
   <div class="wrap">
     <div class="pp-meta"><h2 id="ppListTitle">All products</h2><p id="ppCount" role="status"></p></div>
     <div class="pp-grid" id="ppGrid"></div>
     <div class="pp-empty" id="ppEmpty" hidden><b>No products match these filters.</b>Try another product type or company, or clear the filters.<br><br><button type="button" class="btn-brk" id="ppReset"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Show all products<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></div>
     <div class="pp-more" id="ppMoreWrap"><button type="button" class="btn-brk" id="ppMore"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg><span id="ppMoreT">Show more</span><svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></div>
-    <p class="pp-note"><b>For healthcare professionals.</b> Product information on this page is intended for registered medical practitioners. Prescription products should be used only on the advice of a dermatologist. Where a product is available online, "Buy" takes you to My Derma Store.</p>
   </div>
 </section>
 
@@ -1974,6 +2115,13 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
     if (scroll) go($('#catalogue'), -parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pp-hdr')) + 1);
     try { history.replaceState(null, '', id === 'all' ? location.pathname : '#' + id); } catch (e) {}
   };
+  (() => {
+    const box = $('#ppChips'), cp = $('#ppChPrev'), cn = $('#ppChNext');
+    const upd = () => { const max = box.scrollWidth - box.clientWidth; cp.hidden = box.scrollLeft <= 4; cn.hidden = max <= 4 || box.scrollLeft >= max - 4; };
+    const step = d => box.scrollBy({left: d * box.clientWidth * 0.7, behavior: reduce ? 'auto' : 'smooth'});
+    cp.addEventListener('click', () => step(-1)); cn.addEventListener('click', () => step(1));
+    box.addEventListener('scroll', upd, {passive: true}); addEventListener('resize', upd); upd();
+  })();
   $('#ppChips').addEventListener('click', e => { const b = e.target.closest('.pp-chip'); if (b) setCat(b.dataset.cat, true); });
   $('#ppRail').addEventListener('click', e => { const b = e.target.closest('.pp-cat'); if (b) setCat(b.dataset.cat === cat ? 'all' : b.dataset.cat, true); });
   $('#ppMore').addEventListener('click', () => { shown += STEP; render(true); });
@@ -2037,3 +2185,7 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
 </script>
 
 </body></html>
+
+
+
+
