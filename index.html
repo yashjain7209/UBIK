@@ -1638,8 +1638,12 @@ body #science{background:#fff!important}
     var c0x = startR.left + startR.width / 2, c0y = startR.top + startR.height / 2;
     /* gentle cubic in-out on every channel, so the arrow glides rather than snaps */
     var p = cl((u - FLY0) / FLY_D), sm = function(x){ return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
-    var px = sm(p), py = sm(cl(p * 1.05)), ps = sm(p);
-    var cx = lerp(c0x, tg.cx, px), cy = lerp(c0y, tg.cy, py) - 26 * Math.sin(Math.PI * p);   /* a slight lift on the way */
+    var ps = sm(p), t = sm(p), a = 1 - t;
+    /* the path swings down under the heading, then rises straight up into the gap from below "un" */
+    var below = Math.max(tg.cy + tg.h, Math.min(tg.cy + Math.max(2.4 * tg.h, 90), window.innerHeight - tg.h));
+    var p1y = Math.max(c0y, below);
+    var cx = a*a*a*c0x + 3*a*a*t*c0x + 3*a*t*t*tg.cx + t*t*t*tg.cx;
+    var cy = a*a*a*c0y + 3*a*a*t*p1y + 3*a*t*t*below + t*t*t*tg.cy;
     /* the box is the caret's own size; the start size is a scale, so the browser only composites (no relayout per frame) */
     var sx = lerp(w0 / tg.w, 1, ps), sy = lerp(h0 / tg.h, 1, ps), w = tg.w, h = tg.h;
     var rot = -90 - 12 * Math.sin(Math.PI * p);   /* leans into the turn, then settles pointing up */
@@ -1647,7 +1651,7 @@ body #science{background:#fff!important}
     if (ov.style.width !== ws) ov.style.width = ws; if (ov.style.height !== hs) ov.style.height = hs;
     ov.style.transform = 'translate3d(' + (cx - w / 2).toFixed(2) + 'px,' + (cy - h / 2).toFixed(2) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
     if (p < 1) return false;
-    /* landed: swap to the real caret once the heading is fully shown, then "un" drops in above it */
+    /* landed: swap to the real caret once the heading is fully shown, then "un" rises in above it */
     var shown = +getComputedStyle(h1).opacity > .97;
     if (!shown && u < FLY0 + FLY_D + 1.6) return false;
     heading(['un-gap', 'un-caret', 'un-txt']);
@@ -3366,11 +3370,11 @@ set();addEventListener('load',set);addEventListener('resize',set);new ResizeObse
 </style>
 <style>
 /* Hero "un" insertion: the line first reads "An conventional"; the words part (un-gap), the compass arrow from the opening
-   lands in the gap as the pink caret (un-caret), and "un" drops in above it (un-txt). un-in does all three at once. */
+   lands in the gap as the pink caret (un-caret), and "un" rises in above it (un-txt). un-in does all three at once. */
 .xh-frame .xh-h1 .xh-un{width:0!important;margin:0!important;transition:width .6s cubic-bezier(.45,0,.2,1),margin .6s cubic-bezier(.45,0,.2,1)}
 .xh-frame .xh-h1 .xh-un-t,.xh-frame .xh-h1 .xh-caret{animation:none!important;opacity:0}
 .xh-frame .xh-h1 .xh-caret{transform:translateX(-50%) rotate(-90deg)}
-.xh-frame .xh-h1 .xh-un-t{transform:translate(-50%,-.35em);transition:opacity .45s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.xh-frame .xh-h1 .xh-un-t{transform:translate(-50%,.35em);transition:opacity .45s ease,transform .6s cubic-bezier(.22,1,.36,1)}
 .xh-frame .xh-h1.un-gap .xh-un,.xh-frame .xh-h1.un-in .xh-un{width:.7em!important;margin:0 .04em 0 .1em!important}
 .xh-frame .xh-h1.un-caret .xh-caret{opacity:1}
 .xh-frame .xh-h1.un-in .xh-caret{opacity:1;transition:opacity .35s ease .2s}
