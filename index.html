@@ -3248,10 +3248,20 @@ body #science{background:#fff!important}
 <script>
 /* Every direction starts here: the portrait starts as a small rounded card and grows to fill the section as you scroll in */
 (function(){
-  if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const bg = document.querySelector('.xo-bg'); if (!bg) return;
-  gsap.fromTo(bg, {clipPath: 'inset(12% 14% 12% 14% round 28px)'}, {clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
-    scrollTrigger: {trigger: '#xo', start: 'top 85%', end: 'top top', scrub: .5, refreshPriority: -10, invalidateOnRefresh: true}});
+  /* driven by where the section really is on screen at each scroll, not by positions measured once at load,
+     so it still opens fully if anything above it changes height later (fonts, images, the globe) */
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const xo = document.getElementById('xo'), bg = document.querySelector('.xo-bg'); if (!xo || !bg) return;
+  let cur = -1, raf = 0;
+  const read = () => { const s = innerHeight * .85, t = xo.getBoundingClientRect().top; return Math.min(1, Math.max(0, (s - t) / s)); };
+  const paint = p => { const a = (12 * (1 - p)).toFixed(3), b = (14 * (1 - p)).toFixed(3), r = (28 * (1 - p)).toFixed(2);
+    bg.style.clipPath = 'inset(' + a + '% ' + b + '% ' + a + '% ' + b + '% round ' + r + 'px)'; };
+  const step = () => { raf = 0; const tg = read(); cur = cur < 0 ? tg : cur + (tg - cur) * .2;
+    if (Math.abs(tg - cur) < .001) cur = tg; paint(cur); if (cur !== tg) raf = requestAnimationFrame(step); };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
+  addEventListener('scroll', kick, {passive: true}); addEventListener('resize', kick); addEventListener('load', kick);
+  if (window.ResizeObserver) new ResizeObserver(kick).observe(document.body);
+  kick();
 })();
 </script>
 <style>
