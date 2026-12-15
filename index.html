@@ -3551,4 +3551,46 @@ html.lenis-scrolling #brands .cx{pointer-events:none}
   go(); addEventListener('load', () => setTimeout(scan, 0));
 })();
 </script>
+<style>
+/* ===== Phone pass: spacing, alignment and navigation ===== */
+@media (max-width:760px){
+  /* hero copy keeps the same inner margin on the right as on the left, and sits at the bottom of the photo,
+     clear of the scroll cue (which takes the bottom 32-76px on the right) */
+  .xh-frame .xh-over{right:24px!important;top:auto!important;bottom:calc(96px + env(safe-area-inset-bottom,0px))!important;translate:none!important}
+}
+@media (max-width:700px){
+  /* What we do: the cards line up with the heading's edge instead of sitting indented inside invisible panels */
+  #wwd .dz-row{padding:0;margin-bottom:36px}
+  #wwd .dz-row:last-child{margin-bottom:0}
+  /* Skin Insights: heading, one scrolling row of filters, the cards, then Prev / Next under the cards */
+  #insights .wrap{display:flex;flex-direction:column}
+  #insights .rail-head{display:contents}
+  #insights .h2{order:1}
+  #insights .tabs{order:2;flex-wrap:nowrap;gap:24px;margin:20px calc(-1 * var(--gut-r)) 0 calc(-1 * var(--gut-l));padding:0 var(--gut-r) 2px var(--gut-l);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #insights .tabs::-webkit-scrollbar{display:none}
+  #insights .tabs button{flex:none;white-space:nowrap;padding-top:8px}
+  #insights .rail{order:3;margin-top:24px;align-items:flex-start;overflow-y:hidden;transition:height .35s cubic-bezier(.2,.7,.2,1)}
+  #insights .arrows{order:4;margin-top:12px;justify-content:space-between}
+  /* Made in India: less empty space above the country row */
+  #global{padding-top:64px!important}
+  /* Every direction starts here: both buttons the same width, stacked */
+  #xo .xo-acts{flex-direction:column;gap:14px;margin-top:32px}
+  #xo .xo-acts a{width:min(100%,264px);justify-content:center}
+}
+</style>
+<script>
+/* phones: the Skin Insights row takes the height of the card in view, so Prev / Next sit right under its content */
+(()=>{const mq=matchMedia('(max-width:700px)'), rail=document.getElementById('rail-ins'); if(!rail) return;
+  let t=0;
+  const fit=()=>{ if(!mq.matches){ rail.style.height=''; return; }
+    const cards=[...rail.querySelectorAll('.card')].filter(c=>c.offsetParent); if(!cards.length) return;
+    const x=rail.getBoundingClientRect().left; let best=cards[0], d=1e9;
+    cards.forEach(c=>{ const dd=Math.abs(c.getBoundingClientRect().left-x); if(dd<d){ d=dd; best=c; } });
+    rail.style.height=(best.offsetHeight+(parseFloat(getComputedStyle(rail).paddingBottom)||0))+'px'; };
+  rail.addEventListener('scroll',()=>{ clearTimeout(t); t=setTimeout(fit,90); },{passive:true});
+  addEventListener('resize',fit); addEventListener('load',fit); if(mq.addEventListener) mq.addEventListener('change',fit);
+  document.querySelectorAll('#insights .tabs button').forEach(b=>b.addEventListener('click',()=>setTimeout(fit,80)));
+  fit();
+})();
+</script>
 </body></html>
