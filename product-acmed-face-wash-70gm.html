@@ -1590,7 +1590,7 @@ body #science{background:#fff!important}
 /* footer: BEYOND sits flush on the bottom edge */
 #footer{padding-bottom:0!important}
 #footer .ftr-mark{margin-bottom:-.025em}
-#footer .ftr-mark{font-weight:200;letter-spacing:-.02em}
+#footer .ftr-mark{font-weight:500;letter-spacing:-.025em}
 @media (max-width:700px){#footer .ftr-mark{margin-bottom:0;padding-bottom:6px!important}}
 /* company cards: one calm, synced fade; no hover flashes while the page is scrolling */
 #brands .cx,#brands .cx h3,#brands .cx-go{transition:background-color .5s cubic-bezier(.4,0,.2,1),color .5s cubic-bezier(.4,0,.2,1),box-shadow .5s ease}
@@ -1773,6 +1773,12 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
 .pd-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
 .pd-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
 .pd-tabs::-webkit-scrollbar{display:none}
+.pd-tabwrap{display:flex;align-items:center;gap:6px;min-width:0;flex:0 1 auto}
+.pd-tarr{flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid #e4e4e4;background:#fff;color:var(--ink);cursor:pointer;transition:background-color .25s,border-color .25s,color .25s}
+.pd-tarr svg{width:auto;height:11px;fill:currentColor}
+.pd-tarr:hover:not(:disabled){border-color:var(--ink)}
+.pd-tarr:disabled{color:#c4c4c4;cursor:default}
+.pd-tarr:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .pd-tabs a{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:500;color:#5f5f5f;text-decoration:none;white-space:nowrap;transition:background-color .25s,color .25s}
 .pd-tabs a:hover{color:var(--ink);background:#f3f3f3}
 .pd-tabs a.on{color:#fff;background:var(--ink)}
@@ -1789,16 +1795,17 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
 .pd-ben li{display:flex;flex-direction:column;background:#f6f6f6;border-radius:20px;padding:clamp(22px,2vw,30px);transition:background-color .4s,box-shadow .4s}
 .pd-ben li:hover{background:#fff;box-shadow:0 0 0 1px #ececec,0 18px 40px rgba(29,29,29,.06)}
 .pd-ben .n{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--red)}
-.pd-ben h3{margin:0;padding-top:clamp(28px,3vw,44px);font-size:clamp(20px,1.6vw,24px);line-height:1.2;letter-spacing:-.02em;font-weight:600;color:var(--ink)}
+.pd-ben h3{margin:0;padding-top:clamp(28px,3vw,44px);font-size:clamp(17px,1.3vw,20px);line-height:1.2;letter-spacing:-.02em;font-weight:600;color:var(--ink)}
 .pd-ben p{margin:12px 0 0;font-size:15px;line-height:1.6;color:#6d6d6d}
 .pd-ing{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,88px);border-radius:28px;background:var(--ink);color:#fff;padding:clamp(32px,5vw,80px)}
 .pd-ing .mk{position:absolute;left:-70px;bottom:-90px;width:360px;height:360px;opacity:.06;fill:#fff;pointer-events:none}
 .pd-ing h2{margin:16px 0 0;font-size:clamp(32px,3.6vw,56px);line-height:1.04;letter-spacing:-.035em;font-weight:700}
 .pd-ing h2 em{font-style:normal;color:var(--red)}
+.pd-ing .hd .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(237,22,81,.14);color:var(--red)}
+.pd-ing .hd .ic svg{width:22px;height:22px}
 .pd-ing .hd p{margin:16px 0 0;font-size:16px;line-height:1.6;color:#bdbdbd;max-width:36ch}
 .pd-ing ol{margin:0;padding:0;list-style:none;counter-reset:ing}
-.pd-ing li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;padding:22px 0;border-top:1px solid rgba(255,255,255,.14);counter-increment:ing}
-.pd-ing li:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+.pd-ing li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;padding:22px 0;counter-increment:ing}
 .pd-ing li::before{content:counter(ing,decimal-leading-zero);grid-row:1/3;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--red);padding-top:8px}
 .pd-ing b{font-size:clamp(20px,1.8vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.25}
 .pd-ing li span{font-size:15px;line-height:1.6;color:#bdbdbd}
@@ -1806,7 +1813,7 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
 .pd-how.solo{grid-template-columns:minmax(0,1fr)}
 .pd-video{position:relative;display:block;aspect-ratio:4/3;border-radius:24px;overflow:hidden;text-decoration:none;color:var(--ink);
   background:radial-gradient(55% 60% at 70% 45%,#fff 0%,rgba(255,255,255,0) 70%),linear-gradient(150deg,#f7f4ef 0%,#efe9f3 100%)}
-.pd-video img{position:absolute;right:6%;top:8%;height:84%;width:auto;mix-blend-mode:multiply;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.pd-video img{position:absolute;right:6%;top:6%;height:60%;width:auto;mix-blend-mode:multiply;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
 .pd-video .play{position:absolute;left:clamp(24px,3vw,40px);top:clamp(24px,3vw,40px);display:grid;place-items:center;width:clamp(64px,6vw,84px);height:clamp(64px,6vw,84px);border-radius:50%;background:var(--red);color:#fff;box-shadow:0 0 0 0 rgba(237,22,81,.35);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
 .pd-video .play svg{width:30%;height:30%;margin-left:8%;fill:currentColor}
 .pd-video .cap{position:absolute;left:clamp(24px,3vw,40px);bottom:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:6px;max-width:50%}
@@ -1815,11 +1822,13 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
 .pd-video:hover img{transform:scale(1.04)}
 .pd-video:hover .play{transform:scale(1.06);box-shadow:0 0 0 12px rgba(237,22,81,.12)}
 .pd-video:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+/* the video card is a button: it opens the pop-up player, never a new tab */
+button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
 .pd-steps{margin:0;padding:0;list-style:none;counter-reset:st}
-.pd-steps li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:20px;padding-bottom:28px;counter-increment:st}
-.pd-steps li::before{content:counter(st);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--red);font-size:17px;font-weight:700;color:var(--red);background:#fff;position:relative;z-index:1}
-.pd-steps li:not(:last-child)::after{content:"";position:absolute;left:23.5px;top:48px;bottom:0;width:1px;background:#e4e4e4}
-.pd-steps p{margin:0;padding-top:11px;font-size:17px;line-height:1.6;color:#2f2f2f}
+.pd-steps li{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:18px;padding-bottom:28px;counter-increment:st}
+.pd-steps li::before{content:counter(st);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--red);font-size:14px;font-weight:700;color:var(--red);background:#fff;position:relative;z-index:1}
+.pd-steps li:not(:last-child)::after{content:"";position:absolute;left:17.5px;top:36px;bottom:0;width:1px;background:#e4e4e4}
+.pd-steps p{margin:0;padding-top:5px;font-size:17px;line-height:1.6;color:#2f2f2f}
 .pd-steps li:last-child{padding-bottom:0}
 .pd-rail{display:flex;gap:clamp(12px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;margin-right:calc(50% - 50vw);padding-right:max(32px,var(--gut-r))}
 .pd-rail::-webkit-scrollbar{display:none}
@@ -1849,7 +1858,8 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
   .pd-ben{grid-template-columns:minmax(0,1fr)}
   .pd-ben h3{padding-top:20px}
   .pd-video{aspect-ratio:1/1}
-  .pd-video .cap{max-width:56%}
+  .pd-video .cap{max-width:none;right:clamp(24px,3vw,40px)}
+  .pd-video img{height:56%}
   .pd-rail .pp-card{flex-basis:62vw}
   .pd-bb{display:flex;align-items:center;gap:12px;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;padding:10px 10px 10px 12px;border-radius:18px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 0 0 1px #ececec,0 16px 40px rgba(29,29,29,.14);transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
   .pd-bb.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
@@ -1864,6 +1874,67 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
 .pd-js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .pd-js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.pd-js .rv{opacity:1;transform:none;transition:none}.pd-stage img,.pd-video img,.pd-video .play{transition:none}}
+/* hero buttons: one height for both, side by side */
+.pd-acts{align-items:center}
+.pd-acts .btn-arrow,.pd-acts .btn-brk{--h:52px;height:var(--h);box-sizing:border-box;padding:0 28px}
+/* logo patterns: quieter, and always behind the content */
+.pd-ing{isolation:isolate}
+.pd-ing .mk{z-index:0;opacity:.012}
+.pd-ing > :not(.mk){position:relative;z-index:1}
+.pp-cta .box{isolation:isolate}
+.pp-cta .mk{z-index:0;opacity:.03}
+.pp-cta .box > :not(.mk){position:relative;z-index:1}
+/* phones: a smaller, calmer type scale */
+@media (max-width:700px){
+  .pd-crumbs ol{font-size:12px}
+  .pd-info .pp-eyebrow{font-size:12px}
+  .pd-h1{font-size:clamp(26px,7.4vw,32px);line-height:1.1;margin-top:12px}
+  .pd-lead{font-size:15px;line-height:1.6;margin-top:14px}
+  .pd-sizes{margin-top:18px}
+  .pd-sizes span{font-size:12px}
+  .pd-sizes b{height:32px;padding:0 12px;font-size:13px}
+  .pd-k{font-size:12px;margin-top:24px}
+  .pd-hl li{font-size:14px;gap:10px}
+  .pd-hl i{width:20px;height:20px}
+  .pd-hl i svg{width:12px;height:12px}
+  .pd-acts{margin-top:24px}
+  .pd-acts .btn-arrow{--h:48px;font-size:14px}
+  .pd-acts .btn-brk{--h:48px;font-size:12px}
+  .pd-fine{font-size:12px}
+  .pd-badge{font-size:12px;padding:7px 12px}
+  .pd-tabs a{font-size:13px}
+  .pd-sec{padding-top:44px}
+  .pd .pp-h2{font-size:clamp(24px,6.6vw,28px);line-height:1.12}
+  .pd-head{margin-bottom:20px}
+  .pd .pp-sub{font-size:14px}
+  .pd-ben li{padding:20px}
+  .pd-ben h3{font-size:17px;padding-top:14px}
+  .pd-ben p{font-size:14px;margin-top:8px}
+  .pd-ing{padding:28px 20px;border-radius:22px}
+  .pd-ing h2{font-size:clamp(24px,6.6vw,28px)}
+  .pd-ing .hd .ic{width:40px;height:40px}
+  .pd-ing .hd .ic svg{width:18px;height:18px}
+  .pd-ing .hd p{font-size:14px}
+  .pd-ing li{padding:16px 0;grid-template-columns:34px minmax(0,1fr)}
+  .pd-ing li::before{font-size:11px;padding-top:5px}
+  .pd-ing b{font-size:17px}
+  .pd-ing li span{font-size:14px}
+  .pd-video .play{width:56px;height:56px}
+  .pd-video .cap b{font-size:18px}
+  .pd-video .cap i{font-size:13px}
+  .pd-steps li{grid-template-columns:28px minmax(0,1fr);gap:12px;padding-bottom:20px}
+  .pd-steps li::before{width:28px;height:28px;font-size:12px}
+  .pd-steps li:not(:last-child)::after{left:13.5px;top:28px}
+  .pd-steps p{font-size:15px;padding-top:2px}
+  .pd-rail .pp-card h3{font-size:14px}
+  .pd-rail .pp-card .ct{font-size:11px}
+  .pd .pp-note{font-size:13px}
+  .pp-cta h2{font-size:clamp(24px,6.6vw,28px)}
+  .pp-cta p{font-size:14px}
+  .pp-cta .box{padding:28px 20px;border-radius:22px}
+  .pd-bb > div b{font-size:14px}
+  .pd-bb > div span{font-size:12px}
+}
 </style></head><body class="pp">
 <title>Acmed Face Wash | Anti Acne | UBIK Solutions</title>
 <meta name="description" content="A dermatologist-tested gentle cleanser designed for oily and acne-prone skin. Formulated with Salicylic Acid &amp; Tea Tree Oil, to prevent pimples, control excess oil, and maintain skin balance.">
@@ -1918,18 +1989,18 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
     <div class="pd-top">
       <figure class="pd-stage"><img src="assets/products/hd/acmed-facewash-tube.webp" alt="Acmed Oil-Control &amp; Acne Care Face Wash pack" width="800" height="1000" fetchpriority="high" decoding="async"><figcaption class="pd-badge"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Dermatologist tested</figcaption></figure>
       <div class="pd-info">
-        <a class="pp-eyebrow" href="products.html#anti-acne"><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg>Anti Acne</a>
+        <a class="pp-eyebrow" href="products.html#anti-acne"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.6" cy="6.4" r="1.1" fill="currentColor"/><circle cx="10.4" cy="7" r="1.1" fill="currentColor"/><circle cx="7.4" cy="10.6" r="1.1" fill="currentColor"/></svg>Anti Acne</a>
         <h1 class="pd-h1" id="pdTitle"><em>Acmed</em> Oil-Control &amp; Acne Care Face Wash</h1>
         <p class="pd-lead">A dermatologist-tested gentle cleanser designed for oily and acne-prone skin. Formulated with Salicylic Acid &amp; Tea Tree Oil, to prevent pimples, control excess oil, and maintain skin balance.</p>
         <div class="pd-sizes"><span>Pack sizes</span><b>70 g</b><b>200 g</b></div>
         <h2 class="pd-k">Product highlights</h2><ul class="pd-hl"><li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Ideal for oily, acne-prone skin, blackheads &amp; whiteheads</span></li><li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Controls excess oil</span></li><li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Non-irritating, mild surfactant base</span></li><li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Clinically tested for acne management</span></li><li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Gentle enough for everyday use</span></li></ul>
-        <div class="pd-acts" id="pdActs"><a class="btn-arrow" href="https://mydermastore.in/products/details/acmed-face-wash-70gm-142" target="_blank" rel="noopener"><span class="b">Buy on My Derma Store</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a><a class="btn-brk" href="#how"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>How to use<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div><p class="pd-fine">Opens My Derma Store, a UBIK group company, in a new tab.</p>
+        <div class="pd-acts" id="pdActs"><a class="btn-arrow" href="https://mydermastore.in/products/details/acmed-face-wash-70gm-142" target="_blank" rel="noopener"><span class="b">Buy on My Derma Store</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a><a class="btn-brk" href="#how"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>How to use<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div>
       </div>
     </div>
   </div>
 </section>
 <div class="pd-body">
-<div class="pd-nav" id="pdNav"><div class="wrap"><nav class="pd-tabs" id="pdTabs" aria-label="On this page"><a href="#benefits">Benefits</a><a href="#ingredients">Ingredients</a><a href="#how">How to use</a><a href="#more">More in Anti Acne</a></nav><div class="pd-mini"><img src="assets/products/acmed-facewash-tube.webp" alt="" width="40" height="40"><span>Acmed Face Wash</span><a class="btn-arrow" href="https://mydermastore.in/products/details/acmed-face-wash-70gm-142" target="_blank" rel="noopener" tabindex="-1"><span class="b">Buy</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div></div></div>
+<div class="pd-nav" id="pdNav"><div class="wrap"><div class="pd-tabwrap"><button type="button" class="pd-tarr" id="pdTL" aria-label="Scroll sections left" hidden><svg viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg></button><nav class="pd-tabs" id="pdTabs" aria-label="On this page"><a href="#benefits">Benefits</a><a href="#ingredients">Ingredients</a><a href="#how">How to use</a><a href="#more">More in Anti Acne</a></nav><button type="button" class="pd-tarr" id="pdTR" aria-label="Scroll sections right" hidden><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></div><script>(function(){var t=document.getElementById('pdTabs'),l=document.getElementById('pdTL'),r=document.getElementById('pdTR');function u(){var o=t.scrollWidth>t.clientWidth+2;l.hidden=r.hidden=!o;l.disabled=t.scrollLeft<=2;r.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-2}function go(d){t.scrollBy({left:d*Math.max(120,t.clientWidth*.7),behavior:'smooth'})}l.addEventListener('click',function(){go(-1)});r.addEventListener('click',function(){go(1)});t.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);if(window.ResizeObserver)new ResizeObserver(u).observe(t);u();setTimeout(u,400)})();</script><div class="pd-mini"><img src="assets/products/acmed-facewash-tube.webp" alt="" width="40" height="40"><span>Acmed Face Wash</span><a class="btn-arrow" href="https://mydermastore.in/products/details/acmed-face-wash-70gm-142" target="_blank" rel="noopener" tabindex="-1"><span class="b">Buy</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div></div></div>
 <section class="pd-sec" id="benefits" aria-labelledby="pdBen">
   <div class="wrap">
     <div class="pd-head"><h2 class="pp-h2" id="pdBen">What it does for <em>your skin.</em></h2></div>
@@ -1939,14 +2010,14 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
 <section class="pd-sec" id="ingredients" aria-labelledby="pdIng">
   <div class="wrap"><div class="pd-ing">
     <svg class="mk" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg>
-    <div class="hd"><span class="pp-eyebrow"><svg viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg>Formulation</span><h2 id="pdIng">Key <em>ingredients.</em></h2><p>What goes into Acmed Face Wash, and what each ingredient does for your skin.</p></div>
+    <div class="hd"><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 3c-6 0-9.5 3-9.5 7.5 0 1.2.3 2.1.8 2.8.7.5 1.6.7 2.7.7C11.5 14 13 9 13 3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 13.5L9.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><h2 id="pdIng">Key <em>ingredients.</em></h2><p>What goes into Acmed Face Wash, and what each ingredient does for your skin.</p></div>
     <ol><li class="rv"><b>Salicylic Acid</b><span>Exfoliates, unclogs pores, and prevents new pimples.</span></li><li class="rv"><b>Tea Tree Oil Globules</b><span>Antibacterial action against acne-causing bacteria.</span></li><li class="rv"><b>D-Panthenol</b><span>Reduces inflammation and supports skin repair.</span></li><li class="rv"><b>Aloe Vera Extract</b><span>Hydrates, soothes, and calms irritated skin.</span></li></ol>
   </div></div>
 </section>
 <section class="pd-sec" id="how" aria-labelledby="pdHow">
   <div class="wrap">
     <div class="pd-head"><h2 class="pp-h2" id="pdHow">How to <em>use.</em></h2></div>
-    <div class="pd-how"><a class="pd-video" href="https://www.youtube.com/watch?v=sfMhZ33TAVE" target="_blank" rel="noopener" aria-label="Watch how to use Acmed Face Wash on YouTube (opens in a new tab)"><img src="assets/products/hd/acmed-facewash-tube.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5z"/></svg></span><span class="cap"><b>Watch how to use it</b><i>Video on YouTube</i></span></a><ol class="pd-steps"><li class="rv"><p>Take little face wash on clean and dry palm and add little water.</p></li><li class="rv"><p>Rub both palms gently to work up lather.</p></li><li class="rv"><p>Now in a gentle circular motion massage on the face and neck.</p></li><li class="rv"><p>Rinse it with water and pat the face dry.</p></li><li class="rv"><p>For better results use twice or thrice daily or as directed by your doctor.</p></li></ol></div>
+    <div class="pd-how"><button type="button" class="pd-video" aria-label="Play the how to use Acmed Face Wash video" aria-haspopup="dialog" id="pdVidBtn"><img src="assets/products/hd/acmed-facewash-tube.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5z"/></svg></span><span class="cap"><b>Watch how to use it</b><i>Tap to play the video</i></span></button><dialog class="vid" id="pdVid" aria-label="How to use Acmed Face Wash video"><button type="button" class="x" id="pdVidX" aria-label="Close video">×</button><div style="position:relative;aspect-ratio:16/9;width:100%"><iframe id="pdVidF" title="How to use Acmed Face Wash" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div></dialog><script>(function(){var a=document.getElementById('pdVidBtn'),d=document.getElementById('pdVid'),f=document.getElementById('pdVidF'),x=document.getElementById('pdVidX');if(!a||!d||!d.showModal)return;a.addEventListener('click',function(e){e.preventDefault();f.src='https://www.youtube-nocookie.com/embed/sfMhZ33TAVE?autoplay=1&rel=0&playsinline=1';d.showModal()});function c(){d.close()}x.addEventListener('click',c);d.addEventListener('click',function(e){if(e.target===d)c()});d.addEventListener('close',function(){f.src='about:blank';a.focus()})})();</script><ol class="pd-steps"><li class="rv"><p>Take little face wash on clean and dry palm and add little water.</p></li><li class="rv"><p>Rub both palms gently to work up lather.</p></li><li class="rv"><p>Now in a gentle circular motion massage on the face and neck.</p></li><li class="rv"><p>Rinse it with water and pat the face dry.</p></li><li class="rv"><p>For better results use twice or thrice daily or as directed by your doctor.</p></li></ol></div>
   </div>
 </section>
 <section class="pd-sec" id="more" aria-labelledby="pdMore">
@@ -1960,12 +2031,11 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
   </div>
 </section>
 </div>
-<div class="wrap"><p class="pp-note"><b>For healthcare professionals.</b> Product information on this page is intended for registered medical practitioners. Use prescription products only on the advice of a dermatologist.</p></div>
 <section class="pp-cta" aria-labelledby="ppDoc">
   <div class="wrap"><div class="box">
     <svg class="mk" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg>
-    <div><h2 id="ppDoc">Prescribing UBIK? <em>We're beside you.</em></h2><p>Samples, product monographs, clinical updates and new launches for dermatologists, all in the Doctor Portal.</p></div>
-    <div class="acts"><a class="btn-arrow" href="index.html#derm"><span class="b">Join the Doctor Portal</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a><a class="btn-brk" href="products.html"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>All products<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div>
+    <div><h2 id="ppDoc">Looking for more? <em>Explore the full range.</em></h2><p>Browse every UBIK product by therapy area, from acne and pigmentation to hair, psoriasis and anti-ageing.</p></div>
+    <div class="acts"><a class="btn-brk" href="products.html"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>All products<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div>
   </div></div>
 </section>
 </main>
