@@ -657,7 +657,7 @@ html.logo-wait .hdr .logo{opacity:0}
 .xn.static .xn-stage{height:auto}.xn.static .xn-stat{position:static;opacity:1;transform:none;margin-bottom:56px}
 
 /* Outro */
-.xo{position:relative;overflow:hidden;background:var(--warm);border-top:1px solid var(--hair);padding-block:clamp(140px,20vw,280px)}
+.xo{position:relative;overflow:hidden;background:var(--warm);border-top:1px solid var(--hair);padding-block:clamp(96px,13vw,180px)}
 .xo-float img{position:absolute;object-fit:cover;will-change:transform}
 .xo-float .f1{left:4%;top:8%;width:clamp(110px,13vw,210px);aspect-ratio:4/5}
 .xo-float .f2{right:6%;top:6%;width:clamp(120px,15vw,240px);aspect-ratio:4/5}
@@ -3442,6 +3442,12 @@ setTimeout(()=>h.classList.add('un-in'),12000);})();
 @media (hover:none){#brands .cx-lg img{filter:none;opacity:1}}
 @media (max-width:1100px){#brands .cx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:700px){#brands .cx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#brands .cx-d{font-size:13px}}
+/* phones: the company cards become a swipeable carousel that runs to the screen edges, the next card peeking in */
+@media (max-width:700px){
+  #brands .cx-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(-1 * var(--gut-l)) calc(-1 * var(--gut-r));padding:4px var(--gut-r) 8px var(--gut-l);scroll-padding-inline:var(--gut-l)}
+  #brands .cx-grid::-webkit-scrollbar{display:none}
+  #brands .cx{flex:0 0 68%;scroll-snap-align:start}
+}
 </style>
 <style>
 /* footer BEYOND: a touch smaller on phones so the D never meets the rounded edge of the footer card */
@@ -3470,6 +3476,12 @@ setTimeout(()=>h.classList.add('un-in'),12000);})();
 @media (max-width:900px){#global .gx-split{grid-template-columns:minmax(0,1fr)}#global .globe{max-width:520px;margin:0 auto}}
 /* the heading starts near the flag row instead of centring against the taller globe */
 @media (min-width:901px){#global .gx-copy{align-self:start;padding-top:clamp(0px,1.5vw,24px)}}
+/* desktop balance: a smaller globe, centred in its column, and the copy centred against it */
+@media (min-width:901px){
+  #global .gx-split{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,4vw,72px)}
+  #global .gx-copy{align-self:center;padding-top:0}
+  #global .globe{max-width:clamp(400px,36vw,540px);margin:0 auto}
+}
 /* footer: BEYOND sits flush on the bottom edge */
 #footer{padding-bottom:0!important}
 #footer .ftr-mark{margin-bottom:-.025em}
@@ -3480,6 +3492,8 @@ setTimeout(()=>h.classList.add('un-in'),12000);})();
 html.lenis-scrolling #brands .cx{pointer-events:none}
 </style>
 <style>
+/* phones: the footer runs the full screen width, square-cornered, instead of sitting as an inset card */
+@media (max-width:700px){#footer.ftr,#footer{margin-left:0!important;margin-right:0!important;width:auto!important;max-width:none!important;left:auto!important;right:auto!important;border-radius:0!important}}
 /* header: room for the Products link on narrower laptops */
 @media (min-width:1081px) and (max-width:1240px){.hdr .main nav{gap:20px}.hdr .main .wrap{gap:24px}}
 /* floating header bar at the top: grow to fit the links and the Doctor Portal button (never past the screen edge);
