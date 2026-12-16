@@ -8,7 +8,7 @@ A single-page homepage for UBIK Solutions.
 - `index-classic.html`: the previous homepage, with the hero text left-aligned, kept for reference.
 - `index-center.html`: the previous homepage with the hero text centered, kept for comparison.
 - `products.html`: the product catalogue, with search and a filter for each concern.
-- `product-<name>.html`: a page for one product (for now, Acmed Face Wash as the template).
+- `product-<name>.html`: a page for each product (197 pages).
 - `assets/`: images, logos and videos the pages load.
 - `tools/`: the scripts that build the product pages and the feedback toolbar (see below).
 
@@ -25,23 +25,23 @@ The page loads the Manrope font from Google Fonts and GSAP, ScrollTrigger and Le
 In the repository, open Settings, then Pages, choose "Deploy from a branch", select `main` and `/ (root)`, and save. The site is then served at `https://<user>.github.io/<repo>/`.
 
 ## Products page and product pages
-Both are built from the homepage, so they share its header, footer, fonts and styles. After changing `index.html`, rebuild them:
+- `products.html` is the product catalogue. Its product list is the JSON in its `ppData` script, made from `tools/products.json` (UBIK's product sheets: concerns, types, companies, pack sizes) with photos and Buy links from the old site.
+- `product-<name>.html` is one product's page. All of them are built by one script:
 
 ```bash
-python3 -I tools/build_products.py . tools/catalogue.json
-python3 -I tools/build_product.py . tools/catalogue.json
+python3 -I tools/build_product.py .
 ```
 
-- `tools/catalogue.json` lists every product by category (name, image, My Derma Store link), taken from ubiksolution.com.
-- `tools/products/<name>.json` holds one product's page content: highlights, overview, benefits, key ingredients, how to use, video and buy link. Each file becomes `product-<name>.html`. On the Products page, that product's card then links to its page.
-- `tools/scrape_product.py` makes such a file from a saved copy of the product's page on the old site:
+- `tools/product_shell.html` is the shell every product page shares: the approved Acmed Face Wash page (head, styles, header, footer, scripts). To change the look of all product pages, change this file and rebuild.
+- `tools/products/<name>.json` holds one product's page content: name, pack sizes, highlights, lead, benefits, key ingredients, how to use and video. The wording comes from the product's page on ubiksolution.com. Each file becomes `product-<name>.html`, and that product's card on the Products page then links to it. A file with no content (the old page was empty) gets no page.
+- `tools/scrape_product.py` drafts such a file from a saved copy of the product's page on the old site; the draft needs a review (it has no `lead` and misses ingredients):
 
 ```bash
 python3 -I tools/scrape_product.py saved-page.html https://ubiksolution.com/product/<name>/ > tools/products/<name>.json
 ```
 
-- `tools/site_shell.py` holds the pieces both builders share.
 - A larger pack shot for a product page goes in `assets/products/hd/`, with the same file name as its card image.
+- `tools/build_products.py` and `tools/site_shell.py` are the original generator of `products.html`. The page has been refined by hand since, so do not run it over the current file.
 
 ## Agentation (feedback toolbar)
 `index.html`, `products.html` and the product pages load the [Agentation](https://www.npmjs.com/package/agentation) toolbar on computers with a mouse or trackpad, in three cases:

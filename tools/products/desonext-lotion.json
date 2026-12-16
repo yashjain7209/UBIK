@@ -1,0 +1,38 @@
+{
+  "slug": "desonext-lotion",
+  "source": "https://ubiksolution.com/product/desonext-lotion/",
+  "name": "Desonext Lotion",
+  "sizes": [
+    "30 ml"
+  ],
+  "highlights": [
+    "Anti-inflammatory",
+    "Anti-pruritic",
+    "Immunosuppressive"
+  ],
+  "lead": "Effective in treating severe dry skin conditions such as psoriasis, eczema, atopic dermatitis, and steroid-responsive dermatitis.",
+  "benefits": [
+    {
+      "t": "",
+      "d": "Contains Desonide – a corticosteroid that reduces inflammation by regulating gene expression."
+    },
+    {
+      "t": "",
+      "d": "Helps regulate the skin itch cycle."
+    },
+    {
+      "t": "",
+      "d": "Prevents itching, redness, and inflammation."
+    }
+  ],
+  "ingredients": [
+    {
+      "t": "Desonide 0.05%",
+      "d": ""
+    }
+  ],
+  "how": [
+    "As directed by the doctor."
+  ],
+  "video": ""
+}

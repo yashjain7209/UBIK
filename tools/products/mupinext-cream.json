@@ -1,0 +1,38 @@
+{
+  "slug": "mupinext-cream",
+  "source": "https://ubiksolution.com/product/mupinext-cream/",
+  "name": "Mupinext Ointment",
+  "sizes": [
+    "5 g"
+  ],
+  "highlights": [
+    "Spreads easily",
+    "Quick action on infection",
+    "Non-irritant"
+  ],
+  "lead": "Mupinext ointment is an antibiotic that treats bacterial skin infections.",
+  "benefits": [
+    {
+      "t": "",
+      "d": "It contains the antibiotic mupirocin, which prevents the growth of bacteria, particularly Staphylococcus."
+    },
+    {
+      "t": "",
+      "d": "It is effective against infections caused by both gram-positive and gram-negative bacteria."
+    },
+    {
+      "t": "",
+      "d": "It helps relieve swelling, redness, and inflammation during skin infections."
+    }
+  ],
+  "ingredients": [
+    {
+      "t": "Mupirocin 2%",
+      "d": ""
+    }
+  ],
+  "how": [
+    "Use as directed by the doctor."
+  ],
+  "video": ""
+}

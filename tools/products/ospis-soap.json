@@ -1,0 +1,48 @@
+{
+  "slug": "ospis-soap",
+  "source": "https://ubiksolution.com/product/ospis-soap/",
+  "name": "Ospis Soap",
+  "sizes": [
+    "100 g"
+  ],
+  "highlights": [
+    "Fights against bacterial infections",
+    "Leaves skin feeling fresh after every wash",
+    "Provides moisturizing benefits"
+  ],
+  "lead": "Ospis Soap is a gentle anti-bacterial cleanser designed to keep your skin clean and bacteria-free.",
+  "benefits": [
+    {
+      "t": "",
+      "d": "It produces a soft, creamy lather that is gentle on the skin."
+    },
+    {
+      "t": "",
+      "d": "Formulated with Chlorhexidine Gluconate, a trusted anti-bacterial agent, it helps combat bacterial infections effectively."
+    },
+    {
+      "t": "",
+      "d": "Enriched with aloe vera and silicone fluid, it not only cleanses but also moisturizes, leaving your skin soft, smooth, and refreshed."
+    }
+  ],
+  "ingredients": [
+    {
+      "t": "Aloe Vera",
+      "d": ""
+    },
+    {
+      "t": "Chlorhexidine Gluconate",
+      "d": ""
+    },
+    {
+      "t": "Silicone Fluid",
+      "d": ""
+    }
+  ],
+  "how": [
+    "Gently apply to wet skin.",
+    "Lather thoroughly.",
+    "Rinse off with water."
+  ],
+  "video": ""
+}
