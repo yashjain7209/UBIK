@@ -1940,7 +1940,25 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
   .pd-bb > div b{font-size:14px}
   .pd-bb > div span{font-size:12px}
 }
-</style></head><body class="pp">
+</style><style id="nav-dd-css">
+/* About menu in the header: hover or focus opens a small card with Company and Founder */
+.hdr .main nav .nav-dd{position:relative;display:flex;align-items:center}
+.hdr .main nav .nav-dd>a{display:inline-flex;align-items:center;gap:6px}
+.hdr .main nav .nav-dd>a .dd-c{width:9px;height:9px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.hdr .main nav .nav-dd:hover>a .dd-c,.hdr .main nav .nav-dd:focus-within>a .dd-c{transform:rotate(180deg)}
+.nav-dd-m{position:absolute;top:calc(100% + 16px);left:50%;z-index:60;min-width:200px;padding:8px;background:#fff;color:#1d1d1d;border:1px solid rgba(29,29,29,.07);border-radius:16px;box-shadow:0 22px 48px rgba(20,20,20,.14),0 2px 6px rgba(20,20,20,.05);opacity:0;visibility:hidden;transform:translate(-50%,8px) scale(.98);transform-origin:50% 0;transition:opacity .22s ease,transform .3s cubic-bezier(.2,.7,.2,1),visibility 0s linear .3s}
+.nav-dd-m::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
+.hdr .main nav .nav-dd:hover .nav-dd-m,.hdr .main nav .nav-dd:focus-within .nav-dd-m{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);transition:opacity .22s ease,transform .3s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.hdr .main nav .nav-dd-m a{display:flex;flex-direction:column;gap:2px;padding:11px 14px;border-radius:11px;color:#1d1d1d!important;background:none!important;font-size:15px;font-weight:700;white-space:nowrap;text-decoration:none;transition:background-color .2s ease,color .2s ease}
+.hdr .main nav .nav-dd-m a::after{display:none}
+.hdr .main nav .nav-dd-m a small{font-size:12.5px;font-weight:500;color:#7a7a7a}
+.hdr .main nav .nav-dd-m a:hover,.hdr .main nav .nav-dd-m a:focus-visible{background:rgba(237,22,81,.08)!important;color:#ED1651!important}
+.hdr .main nav .nav-dd-m a[aria-current="page"]{color:#ED1651!important}
+.mob .mob-sub{display:flex;gap:10px;padding:2px 0 14px;border-bottom:1px solid #333}
+.mob .mob-sub a{display:inline-block;padding:8px 14px;border:1px solid #444;border-radius:999px;font-size:15px;font-weight:600;color:#e6e6e6}
+.mob a.mob-top{border-bottom:0}
+</style>
+</head><body class="pp">
 <title>Ethinib Tablets | Psoriasis | UBIK Solutions</title>
 <meta name="description" content="This medication is composed of Tofacitinib 5mg, a potent JAK inhibitor used in the treatment of various autoimmune conditions.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Ethinib Tablets", "image": "assets/products/hd/ethinib-tablets-ubik-solutions-pvt-ltd.webp", "category": "Psoriasis", "description": "This medication is composed of Tofacitinib 5mg, a potent JAK inhibitor used in the treatment of various autoimmune conditions."}</script>
@@ -1976,14 +1994,14 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
   <div class="main"><div class="wrap">
     <a class="logo" href="index.html" aria-label="UBIK Solutions home"><img class="lt" src="assets/logo-white.svg" alt="UBIK Solutions"><img class="dk" src="assets/logo.svg" alt="UBIK Solutions"></a>
     <nav aria-label="Main">
-      <a href="about.html">About</a><a href="what-we-do.html">What We Do</a><a href="index.html#science">Science</a><a href="index.html#brands">Our Brands</a><a href="products.html" aria-current="page">Products</a>
+      <div class="nav-dd"><a href="about.html" aria-haspopup="true">About<svg class="dd-c" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a><div class="nav-dd-m" role="menu" aria-label="About"><a href="about.html" role="menuitem">Company<small>Who we are and what we believe</small></a><a href="founder.html" role="menuitem">Founder<small>The people behind UBIK</small></a></div></div><a href="what-we-do.html">What We Do</a><a href="index.html#science">Science</a><a href="index.html#brands">Our Brands</a><a href="products.html" aria-current="page">Products</a>
     </nav>
     <a class="glob-btn" href="index.html#global">UBIK Global</a>
     <a class="btn-arrow portal" href="#footer"><span class="b">Doctor Portal</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
   </div></div>
   <div class="mob" id="mob" hidden><div class="wrap">
-    <a href="about.html">About</a><a href="what-we-do.html">What We Do</a><a href="index.html#science">Science</a><a href="index.html#brands">Our Brands</a><a href="products.html" aria-current="page">Products</a><a href="#footer">Doctor Portal</a>
+    <a class="mob-top" href="about.html">About</a><div class="mob-sub"><a href="about.html">Company</a><a href="founder.html">Founder</a></div><a href="what-we-do.html">What We Do</a><a href="index.html#science">Science</a><a href="index.html#brands">Our Brands</a><a href="products.html" aria-current="page">Products</a><a href="#footer">Doctor Portal</a>
     <div class="small"><a href="#footer">Healthcare Professionals</a><a href="index.html#insights">Patients and Public</a><a href="#footer">Partners and Investors</a><a href="#footer">Careers</a></div>
   </div></div>
 </header>
