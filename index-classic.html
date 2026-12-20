@@ -1366,4 +1366,18 @@ html.logo-wait .hdr .logo{opacity:0}
 })();
 </script>
 
+<style id="mobfix">
+@media (max-width:1080px){.hdr.open .mob{height:calc(100dvh - var(--mt,68px));max-height:none;overflow:auto;overscroll-behavior:contain}}
+@media (max-width:900px){.cols ul{gap:0}.cols ul a{display:inline-block;padding:10px 0}.ftr-icons a{padding:9px!important;margin:-9px}.lg-links a{display:inline-block;padding:9px 0}}
+</style>
+<script id="mobfix-js">
+(()=>{const mob=document.getElementById('mob');if(!mob)return;const de=document.documentElement;
+const fit=()=>{if(!mob.hidden)mob.style.setProperty('--mt',Math.max(0,mob.getBoundingClientRect().top)+'px')};
+const sync=()=>{const open=!mob.hidden;const L=window.__lenis;
+if(open){fit();[120,250,400,700].forEach(d=>setTimeout(fit,d));L&&L.stop&&L.stop();de.style.overflow='hidden'}
+else{L&&L.start&&L.start();de.style.overflow=''}};
+new MutationObserver(sync).observe(mob,{attributes:true,attributeFilter:['hidden']});
+const h=document.querySelector('.hdr');h&&h.addEventListener('transitionend',fit);
+addEventListener('resize',fit);})();
+</script>
 </body></html>

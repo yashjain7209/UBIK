@@ -2073,14 +2073,14 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
 .ab-ring h2{margin:0 auto;max-width:13ch;font-size:clamp(38px,5.6vw,96px);line-height:.98;letter-spacing:-.045em;font-weight:700;color:var(--ink);text-wrap:balance}
 .ab-ring p{margin:clamp(22px,2.4vw,34px) auto 0;max-width:32ch;font-size:clamp(19px,1.6vw,26px);line-height:1.45;font-weight:500;color:var(--ink);text-wrap:pretty}
 .ab-orb{position:absolute;inset:0;z-index:1;pointer-events:none}
-.ab-orb .ph{position:absolute;margin:0;overflow:hidden;border-radius:10px;box-shadow:0 14px 30px rgba(29,29,29,.1);will-change:transform}
+.ab-orb .ph{position:absolute;margin:0;overflow:hidden;border-radius:clamp(8px,.9vw,14px);background:#eee;box-shadow:0 18px 40px rgba(29,29,29,.12);will-change:transform}
 .ab-orb .ph img{display:block;width:100%;height:100%;object-fit:cover}
-.ab-orb .o1{left:11%;top:9%;width:12.5vw;aspect-ratio:4/3}
-.ab-orb .o2{left:75%;top:7%;width:9.5vw;aspect-ratio:1}
-.ab-orb .o3{left:80%;top:40%;width:14vw;aspect-ratio:3/2}
-.ab-orb .o4{left:70%;top:68%;width:10vw;aspect-ratio:4/5}
-.ab-orb .o5{left:12%;top:70%;width:14vw;aspect-ratio:3/2}
-.ab-orb .o6{left:2.5%;top:38%;width:9.5vw;aspect-ratio:4/5}
+.ab-orb .o1{left:80%;top:12%;width:15.5vw;aspect-ratio:4/3}
+.ab-orb .o2{left:87.5%;top:43%;width:11vw;aspect-ratio:1}
+.ab-orb .o3{left:75%;top:70%;width:17vw;aspect-ratio:3/2}
+.ab-orb .o4{left:7%;top:13%;width:17vw;aspect-ratio:3/2}
+.ab-orb .o5{left:1.5%;top:40%;width:11vw;aspect-ratio:1}
+.ab-orb .o6{left:8.5%;top:67%;width:14.5vw;aspect-ratio:1}
 
 
 /* 5. the belief: dark, the mark turning behind, the words lighting up */
@@ -2144,7 +2144,7 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
 .st-dir.is-live .dir-intro{position:absolute;left:0;right:0;top:50%;margin:0 auto;transform:translateY(-50%)}
 .st-dir.is-live .dir-steps{grid-template-areas:"s";gap:0}
 .st-dir.is-live .dir-s{grid-area:s}
-@media (min-width:701px) and (max-width:1024px){.dir-steps{padding-right:44px}}
+@media (min-width:901px) and (max-width:1024px){.dir-steps{padding-right:44px}}
 
 /* 8. the ending: the hall opens from a card to the whole screen, and the last line rises over it */
 .ab-end{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;color:#fff;display:grid;place-items:center}
@@ -2167,8 +2167,8 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
   .ab-col .p6{left:55%;top:70%;width:40vw}
   .ab-col .p3,.ab-col .p5{display:none}
   
-  .ab-orb .o1{left:4%;top:5%;width:29vw}.ab-orb .o2{left:72%;top:4%;width:23vw}.ab-orb .o3{left:65%;top:82%;width:31vw}.ab-orb .o5{left:4%;top:84%;width:29vw}
-  .ab-orb .o4,.ab-orb .o6{display:none}
+  .ab-orb .o1{left:62%;top:13%;width:34vw}.ab-orb .o3{left:58%;top:73%;width:38vw}.ab-orb .o4{left:4%;top:15%;width:39vw}.ab-orb .o6{left:5%;top:70%;width:40vw}
+  .ab-orb .o2,.ab-orb .o5{display:none}
 }
 @media (max-width:700px){
   .ab-h1{max-width:none;font-size:clamp(22px,6.2vw,27px)}
@@ -2199,6 +2199,29 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
 #stTitle{line-height:1.36}
 @media (max-width:700px){.st{--fs-b:17px;--fs-s:clamp(22px,6.2vw,27px)}}
 
+
+/* mobile pass */
+@media (max-width:900px){
+  .ab-orb .o1{display:none}
+  .ab-orb .o2{display:block;left:62%;top:13%;width:34vw;aspect-ratio:4/3}
+  .ab-resp{padding-bottom:0}
+  .ab-resp + .ab-ch{padding-top:56px}
+  .st-dir .wrap{grid-template-columns:minmax(0,1fr);gap:28px;justify-items:center}
+  .dir-ph{max-width:min(100%,52svh);max-height:none}
+  .dir-steps{justify-self:center;width:min(100%,52svh);padding-right:0}
+  .dir-prog{display:none}
+}
+@media (min-width:701px) and (max-width:900px){
+  .ab-col .p6{top:auto;bottom:5%}
+  .ab-orb .o6{top:auto;bottom:5%}
+  .ab-rail-in{--rw:40vw;--rg:20px;--ro:calc(var(--rw)*.24)}
+}
+@media (max-width:700px){
+  .dir-ph{max-width:min(100%,46svh)}
+  .dir-steps{justify-self:stretch;width:auto}
+  .ab-film .nums span{min-height:2.6em}
+}
+@media (min-width:380px) and (max-width:700px){#abC3 .nb{white-space:nowrap}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
@@ -2226,10 +2249,10 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
 <section class="ab-ring" id="abRing" aria-labelledby="abQ">
   <div class="ab-orb" aria-hidden="true">
     <figure class="ph o1" data-d="1.3"><img src="assets/about/hd/c-squad-sm.webp" alt="" loading="lazy" decoding="async"></figure>
-    <figure class="ph o2" data-d="1.7"><img src="assets/dermatoscope.webp" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="ph o2" data-d="1.7"><img src="assets/about/hd/c-dance-sm.webp" alt="" loading="lazy" decoding="async"></figure>
     <figure class="ph o3" data-d="1"><img src="assets/about/hd/c-unveil-sm.webp" alt="" loading="lazy" decoding="async"></figure>
-    <figure class="ph o4" data-d="1.5"><img src="assets/about/hd/who-research-sm.webp" alt="" loading="lazy" decoding="async"></figure>
-    <figure class="ph o5" data-d=".9"><img src="assets/about/hd/c-night-sm.webp" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="ph o4" data-d="1.5"><img src="assets/about/hd/c-night-sm.webp" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="ph o5" data-d=".9"><img src="assets/about/hd/summit-hall-sq-sm.webp" alt="" loading="lazy" decoding="async"></figure>
     <figure class="ph o6" data-d="1.6"><img src="assets/about/hd/c-launch-sm.webp" alt="" loading="lazy" decoding="async"></figure>
   </div>
   <div class="wrap">
@@ -2249,7 +2272,7 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
 
 <section class="ab-ch ab-resp" id="abStage" aria-labelledby="abC3">
   <div class="wrap">
-    <h2 id="abC3" data-split="rise">Our responsibility extends <em>beyond products.</em></h2>
+    <h2 id="abC3" data-split="rise">Our <span class="nb">responsibility extends</span> <em>beyond products.</em></h2>
     <p data-split="ink">With a people-first approach and an ambition to build the world's most connected and complete dermatology and cosmetology ecosystem</p>
   </div>
   <div class="ab-rail" aria-label="Moments from UBIK">
@@ -2445,7 +2468,7 @@ addEventListener('DOMContentLoaded', () => {
   /* fade the whole group, not each photo: the photos' own opacity belongs to their arrival animation */
   out.fromTo(hero.querySelector('.ab-col'), {opacity: 1}, {opacity: 0, duration: .34}, .12);
   g.fromTo('#abFilm .media', {opacity: 0, y: 60}, {opacity: 1, y: 0, ease: 'none',
-    scrollTrigger: {trigger: film0, start: 'top 52%', end: 'top 12%', scrub: .8}});
+    scrollTrigger: {trigger: film0, start: innerWidth <= 900 ? 'top 80%' : 'top 52%', end: innerWidth <= 900 ? 'top 35%' : 'top 12%', scrub: .8}});
 
   /* 3. the team photo opens from a rounded card to the full screen; then the numbers rise over it */
   const film = document.getElementById('abFilm');
@@ -2457,7 +2480,8 @@ addEventListener('DOMContentLoaded', () => {
 
   /* 4. photos around the question drift at their own pace, so the ring seems to breathe */
   $$('.ab-orb > *').forEach(b => { const d = +b.dataset.d || 1;
-    g.fromTo(b, {y: 120 * d, rotate: (d - 1.3) * 8}, {y: -120 * d, rotate: 0, ease: 'none', scrollTrigger: {trigger: '#abRing', start: 'top bottom', end: 'bottom top', scrub: true}});
+    const amp = innerWidth <= 900 ? 60 : 120;
+    g.fromTo(b, {y: amp * d, rotate: (d - 1.3) * 8}, {y: -amp * d, rotate: 0, ease: 'none', scrollTrigger: {trigger: '#abRing', start: 'top bottom', end: 'bottom top', scrub: true}});
     g.from(b, {opacity: 0, scale: .6, duration: 1, ease: 'power3.out', scrollTrigger: {trigger: '#abRing', start: 'top 60%', once: true}}); });
 
   /* 5. the mark behind the belief turns as you read */
@@ -2484,8 +2508,10 @@ addEventListener('DOMContentLoaded', () => {
   if (stage) {
     const rail = stage.querySelector('.ab-rail-in'), cards = stage.querySelectorAll('.ab-rc');
     g.from(cards, {opacity: 0, y: 60, duration: 1, ease: 'power3.out', stagger: .08, scrollTrigger: {trigger: rail, start: 'top 88%', once: true}});
-    g.fromTo(rail, {x: () => innerWidth * (phone ? .55 : .06)}, {x: () => -innerWidth * (phone ? .55 : .06), ease: 'none',
-      scrollTrigger: {trigger: stage.querySelector('.ab-rail'), start: 'top bottom', end: 'bottom top', scrub: .8, invalidateOnRefresh: true}});
+    const small = () => innerWidth <= 900;
+    const span = () => { if (!small()) return innerWidth * .06; const n = cards.length, cw = cards[0].offsetWidth, gap = parseFloat(getComputedStyle(rail).columnGap) || 0; return Math.max(innerWidth * .06, (n * cw + (n - 1) * gap - innerWidth) / 2 + 16); };
+    g.fromTo(rail, {x: () => span()}, {x: () => -span(), ease: 'none',
+      scrollTrigger: {trigger: stage.querySelector('.ab-rail'), start: () => small() ? 'top 75%' : 'top bottom', end: () => small() ? 'bottom 35%' : 'bottom top', scrub: .8, invalidateOnRefresh: true}});
     g.fromTo(stage.querySelectorAll('.ab-rc img'), {xPercent: -4}, {xPercent: 4, ease: 'none',
       scrollTrigger: {trigger: stage.querySelector('.ab-rail'), start: 'top bottom', end: 'bottom top', scrub: .8}});
   }
@@ -2684,4 +2710,18 @@ addEventListener('DOMContentLoaded', () => {
 })();
 </script>
 
+<style id="mobfix">
+@media (max-width:1080px){.hdr.open .mob{height:calc(100dvh - var(--mt,68px));max-height:none;overflow:auto;overscroll-behavior:contain}}
+@media (max-width:900px){.cols ul{gap:0}.cols ul a{display:inline-block;padding:10px 0}.ftr-icons a{padding:9px!important;margin:-9px}.lg-links a{display:inline-block;padding:9px 0}}
+</style>
+<script id="mobfix-js">
+(()=>{const mob=document.getElementById('mob');if(!mob)return;const de=document.documentElement;
+const fit=()=>{if(!mob.hidden)mob.style.setProperty('--mt',Math.max(0,mob.getBoundingClientRect().top)+'px')};
+const sync=()=>{const open=!mob.hidden;const L=window.__lenis;
+if(open){fit();[120,250,400,700].forEach(d=>setTimeout(fit,d));L&&L.stop&&L.stop();de.style.overflow='hidden'}
+else{L&&L.start&&L.start();de.style.overflow=''}};
+new MutationObserver(sync).observe(mob,{attributes:true,attributeFilter:['hidden']});
+const h=document.querySelector('.hdr');h&&h.addEventListener('transitionend',fit);
+addEventListener('resize',fit);})();
+</script>
 </body></html>
