@@ -2022,7 +2022,7 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
 .ab-hero .wrap{position:relative;z-index:2;pointer-events:none}
 .ab-h1{margin:0 auto;max-width:19.2em;font-size:clamp(28px,3.2vw,58px);line-height:1.15;letter-spacing:-.035em;font-weight:600;color:var(--ink);text-wrap:balance}
 .ab-un{position:relative;display:inline-block;width:.62em;height:1em;vertical-align:baseline;margin:0 .02em 0 .06em}
-.ab-un-t{position:absolute;left:-1em;right:-1em;bottom:.72em;text-align:center;font-size:.8em;font-weight:700;letter-spacing:-.02em;line-height:1;color:var(--red)}
+.ab-un-t{position:absolute;left:-1em;right:-1em;bottom:.62em;text-align:center;font-size:1em;font-weight:inherit;letter-spacing:inherit;line-height:1;color:var(--red)}
 .ab-caret{position:absolute;left:50%;bottom:-.06em;width:.36em;height:.54em;margin-left:-.18em}
 .ab-caret svg{display:block;width:100%;height:100%;transform:rotate(-90deg);fill:var(--red);overflow:visible}
 .ab-col{position:absolute;inset:0;z-index:1;pointer-events:none}
@@ -2189,14 +2189,15 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
 /* one type scale for the whole page, taken from sizes already in use:
    heading = the "Our responsibility" heading, body = the "Our responsibility" body,
    statement = the hero line. Every section uses these three */
-.st{--fs-h:clamp(34px,4.6vw,78px);--fs-b:clamp(17px,1.35vw,21px);--fs-s:clamp(28px,3.2vw,58px)}
+.st{--fs-h:clamp(34px,4.6vw,78px);--fs-b:clamp(18px,1.5vw,23px);--fs-s:clamp(28px,3.2vw,58px)}
 .ab-ring h2,.ab-belief blockquote,.ab-ch h2,.dir-s .dh{font-size:var(--fs-h);line-height:1;letter-spacing:-.045em;font-weight:700}
 .ab-ring p,.ab-belief p,.ab-ch p,.dir-s p{font-size:var(--fs-b);line-height:1.65;letter-spacing:normal}
-.ab-ring p,.ab-ch p,.dir-s p{font-weight:400;color:#4a4a4a}
+.ab-ring p,.ab-ch p,.dir-s p{font-weight:500;color:#333}
 .ab-h1,.dir-intro,.ab-ch .build,#abEndP{font-size:var(--fs-s);line-height:1.15;letter-spacing:-.035em;font-weight:600}
 .dir-s p{max-width:36ch}
 #abEndP em{color:#fff}
-@media (max-width:700px){.st{--fs-b:16px;--fs-s:clamp(22px,6.2vw,27px)}}
+#stTitle{line-height:1.36}
+@media (max-width:700px){.st{--fs-b:17px;--fs-s:clamp(22px,6.2vw,27px)}}
 
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
@@ -2213,7 +2214,7 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
     <figure class="ph p6" data-d=".7"><img src="assets/about/hd/c-group-sm.webp" data-full="assets/about/hd/c-group.webp" alt="" decoding="async"></figure>
   </div>
   <div class="wrap">
-    <h1 class="ab-h1" id="stTitle" data-split="rise" aria-label="We are an unconventional pharmaceutical company advancing possibilities through innovation-led dermatology and cosmetology."><span aria-hidden="true">We are an <span class="ab-un" data-keep><span class="ab-un-t">un</span><span class="ab-caret"><svg viewBox="226 612 53 78"><path d="M252.747 640.065L228.224 612.329L235.864 612.329C242.971 612.329 249.733 615.394 254.418 620.739L278.659 648.395L271.231 648.395C264.161 648.395 257.43 645.362 252.747 640.065Z"/><path d="M271.227 649.598L278.848 649.598L253.232 680.812C248.545 686.522 241.547 689.832 234.159 689.832L226.563 689.832L252.147 658.628C256.834 652.912 263.836 649.598 271.227 649.598Z"/></svg></span></span>conventional pharmaceutical company advancing possibilities through innovation-led dermatology and cosmetology.</span></h1>
+    <h1 class="ab-h1" id="stTitle" data-split="rise" aria-label="We are an Unconventional pharmaceutical company advancing possibilities through innovation-led dermatology and cosmetology."><span aria-hidden="true">We are an <span class="ab-un" data-keep><span class="ab-un-t">Un</span><span class="ab-caret"><svg viewBox="226 612 53 78"><path d="M252.747 640.065L228.224 612.329L235.864 612.329C242.971 612.329 249.733 615.394 254.418 620.739L278.659 648.395L271.231 648.395C264.161 648.395 257.43 645.362 252.747 640.065Z"/><path d="M271.227 649.598L278.848 649.598L253.232 680.812C248.545 686.522 241.547 689.832 234.159 689.832L226.563 689.832L252.147 658.628C256.834 652.912 263.836 649.598 271.227 649.598Z"/></svg></span></span>conventional pharmaceutical company advancing possibilities through innovation-led dermatology and cosmetology.</span></h1>
   </div>
 </section>
 
@@ -2412,9 +2413,9 @@ addEventListener('DOMContentLoaded', () => {
   /* paragraphs: every word starts faint and inks in as the reading line passes it */
   $$('[data-split="ink"]').forEach(el => {
     const ws = split(el, false), dark = el.hasAttribute('data-dark');
-    const tl = g.timeline({scrollTrigger: {trigger: el, start: 'top 85%', end: 'bottom 52%', scrub: .6}});
+    const tl = g.timeline({scrollTrigger: {trigger: el, start: 'top 88%', end: 'bottom 68%', scrub: .6}});
     ws.forEach((w, i) => {
-      tl.fromTo(w, {opacity: dark ? .5 : .14}, {opacity: 1, duration: 1, ease: 'none'}, i * .32);
+      tl.fromTo(w, {opacity: dark ? .5 : .3}, {opacity: 1, duration: 1, ease: 'none'}, i * .32);
       if (w.closest('b')) tl.fromTo(w, {color: '#1d1d1d'}, {color: '#ED1651', duration: .8, ease: 'none'}, i * .32 + .4);
     });
   });
