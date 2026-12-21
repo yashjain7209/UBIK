@@ -2018,7 +2018,7 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
    and grows until it fills the screen, pushing the words out to the edges */
 .fd-hero{position:relative;background:#fff}
 .fd-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(40px,6vh,72px);padding:calc(74px + 60px) 0 80px;overflow:hidden}
-.fd-hero h1{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:var(--hg);width:100%;margin:0;--hg:clamp(14px,1.6vw,28px);font-size:clamp(40px,6vw,104px);line-height:.98;letter-spacing:-.05em;font-weight:700;color:var(--ink)}
+.fd-hero h1{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:var(--hg);width:100%;margin:0;--hg:clamp(14px,1.6vw,28px);font-size:clamp(40px,6vw,104px);line-height:1.1;letter-spacing:-.05em;font-weight:700;color:var(--ink)}
 .fd-hero h1 .hl,.fd-hero h1 .hr{display:block;white-space:nowrap;will-change:transform}
 .fd-hero h1 .hl{justify-self:end;text-align:right}
 .fd-hero h1 .hr{justify-self:start;align-self:end;text-align:left}
@@ -2027,7 +2027,7 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
 .fd-frame img.on{opacity:1}
 .fd-frame img:last-child{opacity:1}
 /* live: the stage holds still while the scroll drives it */
-.fd-hero.is-live{height:340vh;height:340svh}
+.fd-hero.is-live{height:220vh;height:220svh}
 .fd-hero.is-live .fd-stage{position:sticky;top:0;height:100vh;height:100svh;padding:0;display:block}
 .fd-hero.is-live h1{position:absolute;inset:0;align-content:center}
 .fd-hero.is-live .fd-frame{position:absolute;left:50%;top:50%;width:0;height:0;aspect-ratio:auto;transform:translate(-50%,-50%);contain:strict}
@@ -2096,7 +2096,7 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
   .fd{--fs-b:17px;--rad:18px}
   .fd-hero h1{grid-template-columns:minmax(0,1fr);row-gap:var(--hg);font-size:clamp(38px,11.4vw,56px);--hg:14px;text-align:center}
   .fd-hero h1 .hl,.fd-hero h1 .hr{justify-self:center;align-self:auto;text-align:center}
-  .fd-hero.is-live{height:280vh;height:280svh}
+  .fd-hero.is-live{height:200vh;height:200svh}
   .fd-stats li{padding-left:4px;padding-right:4px}
   .fd-stats span{font-size:13px}
   .fd-p .story p{font-size:16px}
@@ -2111,7 +2111,7 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
 .fd-pod h2{margin:0 auto;max-width:18ch;text-align:center;font-size:var(--fs-h);line-height:1.02;letter-spacing:-.045em;font-weight:700;color:var(--ink);text-wrap:balance}
 .pod-stage{--cw:min(38vw,560px);--gap:clamp(16px,2.4vw,40px);position:relative;margin-top:clamp(44px,5vw,80px);height:calc(var(--cw) * .75);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .pod-card{position:absolute;top:0;left:50%;width:var(--cw);aspect-ratio:4/3;margin:0;border-radius:var(--rad);overflow:hidden;background:#1d1d1d;color:#fff;
-  transform:translateX(calc(-50% + var(--o,0) * (var(--cw) + var(--gap))));transition:transform .75s cubic-bezier(.65,0,.35,1);will-change:transform}
+  transform:translateX(calc(-50% + var(--o,0) * (var(--cw) + var(--gap))));transition:transform .6s ease;will-change:transform}
 .pod-card.jump{transition:none}
 .pod-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .pod-card::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.26);pointer-events:none;transition:background-color .35s ease}
@@ -2126,7 +2126,7 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
 .pod-nav svg{height:20px;width:auto;fill:currentColor}
 .pod-nav .l svg{transform:scaleX(-1)}
 .pod-nav{display:flex;justify-content:center;gap:clamp(14px,1.4vw,22px);margin-top:clamp(32px,3.4vw,52px)}
-.pod-nav button{display:grid;place-items:center;width:clamp(56px,4.6vw,68px);aspect-ratio:1;border-radius:clamp(16px,1.4vw,22px);border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;transition:background-color .25s ease,border-color .25s ease,color .25s ease}
+.pod-nav button{display:grid;place-items:center;width:clamp(56px,4.6vw,68px);aspect-ratio:1;border-radius:clamp(16px,1.4vw,22px);border:1.5px solid var(--red);background:#fff;color:var(--ink);cursor:pointer;transition:background-color .25s ease,border-color .25s ease,color .25s ease}
 @media (hover:hover){.pod-nav button:hover{background:var(--red);border-color:var(--red);color:#fff}}
 @media (max-width:700px){
   .pod-stage{--cw:78vw;--gap:12px}
@@ -2238,10 +2238,13 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
 { /* podcast carousel: the active card sits in the middle, the others either side; it wraps round */
   const stage = document.getElementById('podStage');
   if (stage) {
+    /* a second set of the cards waits off-screen, so every new card slides in from the edge instead of jumping across */
+    const orig = [...stage.querySelectorAll('.pod-card')];
+    orig.forEach(c => { const k = c.cloneNode(true); k.dataset.clone = ''; stage.appendChild(k); });
     const cards = [...stage.querySelectorAll('.pod-card')], n = cards.length;
     let cur = 1;   /* open on the middle episode */
     const place = () => cards.forEach((c, i) => {
-      let o = ((i - cur) % n + n) % n; if (o > n / 2) o -= n;
+      let o = ((i - cur) % n + n) % n; if (o >= n / 2) o -= n;   /* offsets -3..2: the far ones sit off-screen */
       const prev = +(c.style.getPropertyValue('--o') || 0);
       c.classList.toggle('jump', Math.abs(o - prev) > 1);
       c.style.setProperty('--o', o);
@@ -2343,11 +2346,10 @@ addEventListener('DOMContentLoaded', () => {
   const st = {k: 0}, intro = {e: 0};
   /* on load the words rise in and the picture opens between them */
   g.to(intro, {e: 1, duration: 1.3, ease: 'power3.out', delay: .35, onUpdate: () => { if (st.k === 0) draw(0, intro.e); }});
-  g.timeline({scrollTrigger: {trigger: hero, start: 'top top', end: 'bottom bottom', scrub: .9, invalidateOnRefresh: true,
+  g.timeline({scrollTrigger: {trigger: hero, start: 'top top', end: 'bottom bottom', scrub: .5, invalidateOnRefresh: true,
       onRefresh: () => { measure(); draw(st.k, intro.e); }}})
-    .to({}, {duration: .08})
-    .to(st, {k: 1, duration: .8, ease: 'power2.inOut', onUpdate: () => draw(st.k, intro.e)})
-    .to({}, {duration: .12});
+    .to(st, {k: 1, duration: .9, ease: 'power2.inOut', onUpdate: () => draw(st.k, intro.e)})
+    .to({}, {duration: .1});
 
   /* headlines further down: words rise as they come into view */
   $$('[data-split="rise"]').forEach(el => {
