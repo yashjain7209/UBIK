@@ -2105,6 +2105,33 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
   .fd-facts li:nth-child(even){padding-left:14px;border-left:1px solid var(--hair)}
   .fd-end .acts a{width:100%}
 }
+
+/* 5. podcast: one large episode card in the middle, its neighbours peeking in at the edges */
+.fd-pod{padding:clamp(100px,10vw,170px) 0 clamp(90px,9vw,150px);overflow:hidden}
+.fd-pod h2{margin:0 auto;max-width:18ch;text-align:center;font-size:var(--fs-h);line-height:1.02;letter-spacing:-.045em;font-weight:700;color:var(--ink);text-wrap:balance}
+.pod-stage{--cw:min(38vw,560px);--gap:clamp(16px,2.4vw,40px);position:relative;margin-top:clamp(44px,5vw,80px);height:calc(var(--cw) * .75);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pod-card{position:absolute;top:0;left:50%;width:var(--cw);aspect-ratio:4/3;margin:0;border-radius:var(--rad);overflow:hidden;background:#1d1d1d;color:#fff;
+  transform:translateX(calc(-50% + var(--o,0) * (var(--cw) + var(--gap))));transition:transform .75s cubic-bezier(.65,0,.35,1);will-change:transform}
+.pod-card.jump{transition:none}
+.pod-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pod-card::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.26);pointer-events:none;transition:background-color .35s ease}
+@media (hover:hover){.pod-card.on:hover::after{background:rgba(0,0,0,.36)}}
+.pod-play{position:absolute;z-index:1;left:50%;top:50%;display:grid;place-items:center;width:clamp(52px,4.4vw,68px);aspect-ratio:1;border-radius:50%;border:0;padding:0;
+  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--ink);cursor:pointer;transform:translate(-50%,-50%);box-shadow:0 6px 20px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.2,.7,.2,1),background-color .25s ease,color .25s ease}
+.pod-play svg{display:block;width:46%;height:46%;fill:currentColor}
+@media (hover:hover){.pod-card.on:hover .pod-play,.pod-play:hover{transform:translate(-50%,-50%) scale(1.06);background:rgba(237,22,81,.82);color:#fff}}
+.pod-card:not(.on) .pod-play{pointer-events:none}
+.pod-yt{position:absolute;z-index:1;top:clamp(14px,1.6vw,22px);right:clamp(14px,1.6vw,22px);width:clamp(40px,3.4vw,50px);height:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35));pointer-events:none}
+.pod-play:focus-visible,.pod-nav button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.pod-nav svg{height:20px;width:auto;fill:currentColor}
+.pod-nav .l svg{transform:scaleX(-1)}
+.pod-nav{display:flex;justify-content:center;gap:clamp(14px,1.4vw,22px);margin-top:clamp(32px,3.4vw,52px)}
+.pod-nav button{display:grid;place-items:center;width:clamp(56px,4.6vw,68px);aspect-ratio:1;border-radius:clamp(16px,1.4vw,22px);border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;transition:background-color .25s ease,border-color .25s ease,color .25s ease}
+@media (hover:hover){.pod-nav button:hover{background:var(--red);border-color:var(--red);color:#fff}}
+@media (max-width:700px){
+  .pod-stage{--cw:78vw;--gap:12px}
+}
+@media (prefers-reduced-motion:reduce){.pod-card{transition:none}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
@@ -2182,6 +2209,59 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
     </div>
   </div>
 </section>
+
+<section class="fd-pod" id="podcast" aria-labelledby="fdPod">
+  <div class="wrap"><h2 id="fdPod" data-split="rise">Our founders, <em>on air.</em></h2></div>
+  <div class="pod-stage" id="podStage" aria-roledescription="carousel" aria-label="Podcast episodes">
+    <article class="pod-card" data-i="0" aria-roledescription="slide" aria-label="1 of 3">
+      <img src="assets/founder/pod-uncut-spf.webp" srcset="assets/founder/pod-uncut-spf-sm.webp 720w, assets/founder/pod-uncut-spf.webp 1200w" sizes="(max-width:700px) 84vw, 54vw" alt="UBIK Uncut podcast, The SPF Edition" width="1200" height="900" loading="lazy" decoding="async">
+      <svg class="pod-yt" viewBox="0 0 28 20" aria-hidden="true"><path fill="#FF0000" d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9Z"/><path fill="#fff" d="M11.2 14.3 18.5 10l-7.3-4.3Z"/></svg>
+      <button class="pod-play" type="button" aria-label="Play UBIK Uncut: The SPF Edition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 6.9v10.2a.8.8 0 0 0 1.2.68l8.3-5.1a.8.8 0 0 0 0-1.36l-8.3-5.1a.8.8 0 0 0-1.2.68Z"/></svg></button>
+    </article>
+    <article class="pod-card" data-i="1" aria-roledescription="slide" aria-label="2 of 3">
+      <img src="assets/founder/pod-offscript-ep8.webp" srcset="assets/founder/pod-offscript-ep8-sm.webp 720w, assets/founder/pod-offscript-ep8.webp 1200w" sizes="(max-width:700px) 84vw, 54vw" alt="Ilesh Khakhkhar on Off Script by Dr. Meghna Gupta, Episode 8" width="1200" height="900" loading="lazy" decoding="async">
+      <svg class="pod-yt" viewBox="0 0 28 20" aria-hidden="true"><path fill="#FF0000" d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9Z"/><path fill="#fff" d="M11.2 14.3 18.5 10l-7.3-4.3Z"/></svg>
+      <button class="pod-play" type="button" aria-label="Play Off Script: Episode 8 with Ilesh Khakhkhar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 6.9v10.2a.8.8 0 0 0 1.2.68l8.3-5.1a.8.8 0 0 0 0-1.36l-8.3-5.1a.8.8 0 0 0-1.2.68Z"/></svg></button>
+    </article>
+    <article class="pod-card" data-i="2" aria-roledescription="slide" aria-label="3 of 3">
+      <img src="assets/founder/pod-uncut-fees.webp" srcset="assets/founder/pod-uncut-fees-sm.webp 720w, assets/founder/pod-uncut-fees.webp 814w" sizes="(max-width:700px) 84vw, 54vw" alt="UBIK Uncut podcast episode" width="814" height="610" loading="lazy" decoding="async">
+      <svg class="pod-yt" viewBox="0 0 28 20" aria-hidden="true"><path fill="#FF0000" d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9Z"/><path fill="#fff" d="M11.2 14.3 18.5 10l-7.3-4.3Z"/></svg>
+      <button class="pod-play" type="button" aria-label="Play UBIK Uncut episode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 6.9v10.2a.8.8 0 0 0 1.2.68l8.3-5.1a.8.8 0 0 0 0-1.36l-8.3-5.1a.8.8 0 0 0-1.2.68Z"/></svg></button>
+    </article>
+  </div>
+  <div class="pod-nav">
+    <button type="button" class="l" id="podPrev" aria-label="Previous episode"><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button>
+    <button type="button" id="podNext" aria-label="Next episode"><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button>
+  </div>
+</section>
+<script>
+{ /* podcast carousel: the active card sits in the middle, the others either side; it wraps round */
+  const stage = document.getElementById('podStage');
+  if (stage) {
+    const cards = [...stage.querySelectorAll('.pod-card')], n = cards.length;
+    let cur = 1;   /* open on the middle episode */
+    const place = () => cards.forEach((c, i) => {
+      let o = ((i - cur) % n + n) % n; if (o > n / 2) o -= n;
+      const prev = +(c.style.getPropertyValue('--o') || 0);
+      c.classList.toggle('jump', Math.abs(o - prev) > 1);
+      c.style.setProperty('--o', o);
+      c.classList.toggle('on', o === 0);
+      c.setAttribute('aria-hidden', o === 0 ? 'false' : 'true');
+      c.querySelector('.pod-play').tabIndex = o === 0 ? 0 : -1;
+    });
+    const go = d => { cur = (cur + d + n) % n; place(); };
+    document.getElementById('podPrev').addEventListener('click', () => go(-1));
+    document.getElementById('podNext').addEventListener('click', () => go(1));
+    cards.forEach((c, i) => c.addEventListener('click', e => { if (!c.classList.contains('on')) { e.preventDefault(); cur = i; place(); } }));
+    stage.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
+    let x0 = null;
+    stage.addEventListener('pointerdown', e => { x0 = e.clientX; });
+    stage.addEventListener('pointerup', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) go(e.clientX < x0 ? 1 : -1); x0 = null; });
+    stage.addEventListener('pointercancel', () => { x0 = null; });
+    place();
+  }
+}
+</script>
 
 <section class="fd-end" id="fdEnd" aria-label="Leading UBIK forward">
   <span class="bg" id="fdEndBg" aria-hidden="true"></span>
