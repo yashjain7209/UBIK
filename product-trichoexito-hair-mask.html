@@ -1994,14 +1994,14 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
   <div class="main"><div class="wrap">
     <a class="logo" href="index.html" aria-label="UBIK Solutions home"><img class="lt" src="assets/logo-white.svg" alt="UBIK Solutions"><img class="dk" src="assets/logo.svg" alt="UBIK Solutions"></a>
     <nav aria-label="Main">
-      <div class="nav-dd"><a href="about.html" aria-haspopup="true">About<svg class="dd-c" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a><div class="nav-dd-m" role="menu" aria-label="About"><a href="about.html" role="menuitem">Company</a><a href="founder.html" role="menuitem">Founder</a></div></div><a href="what-we-do.html">What We Do</a><a href="index.html#science">Science</a><a href="index.html#brands">Our Brands</a><a href="products.html" aria-current="page">Products</a>
+      <div class="nav-dd"><a href="about.html" aria-haspopup="true">About<svg class="dd-c" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a><div class="nav-dd-m" role="menu" aria-label="About"><a href="founder.html" role="menuitem">Founder</a></div></div><a href="what-we-do.html">What We Do</a><a href="index.html#science">Science</a><a href="index.html#brands">Our Brands</a><a href="products.html" aria-current="page">Products</a>
     </nav>
     <a class="glob-btn" href="index.html#global">UBIK Global</a>
     <a class="btn-arrow portal" href="#footer"><span class="b">Doctor Portal</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
   </div></div>
   <div class="mob" id="mob" hidden><div class="wrap">
-    <a class="mob-top" href="about.html">About</a><div class="mob-sub"><a href="about.html">Company</a><a href="founder.html">Founder</a></div><a href="what-we-do.html">What We Do</a><a href="index.html#science">Science</a><a href="index.html#brands">Our Brands</a><a href="products.html" aria-current="page">Products</a><a href="#footer">Doctor Portal</a>
+    <a class="mob-top" href="about.html">About</a><div class="mob-sub"><a href="founder.html">Founder</a></div><a href="what-we-do.html">What We Do</a><a href="index.html#science">Science</a><a href="index.html#brands">Our Brands</a><a href="products.html" aria-current="page">Products</a><a href="#footer">Doctor Portal</a>
     <div class="small"><a href="#footer">Healthcare Professionals</a><a href="index.html#insights">Patients and Public</a><a href="#footer">Partners and Investors</a><a href="#footer">Careers</a></div>
   </div></div>
 </header>
@@ -2226,6 +2226,8 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
 .hdr .main nav .nav-dd:hover>a{color:var(--red)!important}
 .hdr.solid.on-dark:not(.open) .main nav .nav-dd:hover>a,.hdr.on-dark:not(.open) .main nav .nav-dd:hover>a{color:#fff!important}
 @media (prefers-reduced-motion:reduce){.hdr .main nav .nav-dd-m,.hdr .main nav .nav-dd-m a{transform:translate(-50%,0);translate:none;transition:opacity .2s ease,visibility 0s linear .2s!important}.hdr .main nav .nav-dd-m a{transform:none}}
+/* the About menu hangs from the left edge of the About chip */
+.hdr .main nav .nav-dd-m{left:-12px;min-width:150px;width:max-content;padding:5px;transform-origin:0 0;transform:translate(0,-6px) scale(.94,.88)}.hdr .main nav .nav-dd:hover .nav-dd-m,.hdr .main nav .nav-dd:focus-within .nav-dd-m{transform:none}@media (prefers-reduced-motion:reduce){.hdr .main nav .nav-dd-m{transform:none}}.hdr .main nav .nav-dd-m a{padding:8px 14px}
 </style>
 <script id="nav-bubble-js">
 (()=>{const nav=document.querySelector('.hdr .main nav');if(!nav)return;
