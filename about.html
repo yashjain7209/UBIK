@@ -2222,6 +2222,15 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
   .ab-film .nums span{min-height:2.6em}
 }
 @media (min-width:380px) and (max-width:700px){#abC3 .nb{white-space:nowrap}}
+/* brand philosophy / identity: image and copy sit together as one group */
+@media (min-width:901px){
+  .st-dir .wrap{--dimg:min(31vw,calc(100svh - 280px),460px);grid-template-columns:var(--dimg) minmax(0,1fr);gap:clamp(40px,4vw,72px)}
+  .dir-ph{width:var(--dimg);max-width:none;max-height:none;justify-self:start}
+  .dir-s p{max-width:none}
+}
+@media (min-width:901px) and (max-width:1200px){.st-dir .wrap{--dimg:min(28vw,calc(100svh - 280px))}}
+@media (min-width:901px) and (max-width:1366px){.dir-steps{padding-right:40px}}
+@media (min-width:1441px){.dir-steps{margin-right:-56px}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
@@ -2305,7 +2314,7 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
       </figure>
       <div class="dir-steps">
         <div class="dir-s dir-s1">
-          <h2 class="dh" id="stPhil">Our brand <em>philosophy</em></h2>
+          <h2 class="dh" id="stPhil">Our brand<br> <em>philosophy</em></h2>
           <p>Deliver value beyond expectations in every direction.</p>
         </div>
         <div class="dir-s dir-s2">
