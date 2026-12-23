@@ -2096,7 +2096,7 @@
   },
   {
    "id": "psoronext-c-ointment",
-   "name": "Psoronext C Ointment",
+   "name": "Psoranext C Ointment",
    "type": "ointment",
    "concerns": [
     "psoriasis"
@@ -2105,7 +2105,7 @@
     "15g"
    ],
    "div": "ethinext",
-   "site": "psoronext-c-ointment",
+   "site": "psoranext-c-ointment",
    "img": "assets/products/psoronext-c-ointment-ethinext-pharma.webp",
    "buy": "https://mydermastore.in/products/details/psoronext-c-ointment-251",
    "site_name": "PSORANEXT C OINTMENT (15G)"
@@ -2166,7 +2166,7 @@
     "skin-brightening"
    ],
    "packs": [
-    "200g"
+    "200 mL"
    ],
    "div": "ethiall",
    "site": "epishine-face-wash-200ml",

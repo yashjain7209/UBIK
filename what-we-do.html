@@ -2158,7 +2158,7 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
     <h3 class="rise">Challenges we help with</h3>
     <ul class="wd-say rise"><li>Clinic branding and marketing</li><li>Practice development</li><li>Staff training</li><li>Patient communication</li><li>Continuous professional learning</li><li>Practice management</li><li>Clinic technology and records</li><li>Private-label skincare products</li></ul>
     <h3 class="rise">Services and solutions</h3>
-    <ul class="wd-tiles c3 rise"><li><b><img class="lg-idoc-solutions" src="assets/companies/idoc-solutions.png" alt="iDoc Solutions" width="500" height="255" loading="lazy" decoding="async"></b><span>Clinic branding, marketing, design, content, videos and practice development</span></li><li><b><img class="lg-brandyou" src="assets/companies/brandyou.png" alt="BrandYou" width="900" height="145" loading="lazy" decoding="async"></b><span>Private-label skin and hair products under a dermatologist's own brand</span></li><li><b><img class="lg-vistaderm" src="assets/companies/vistaderm.png" alt="VistaDerm" width="480" height="214" loading="lazy" decoding="async"></b><span>Electronic health records and CRM for dermatologists</span></li><li><b><img class="lg-dermapreneur" src="assets/companies/dermapreneur.svg" alt="Dermapreneur" width="817" height="142" loading="lazy" decoding="async"></b><span>Workshops and programmes supporting dermatologists' professional and business growth</span></li><li><b><img class="lg-mydermastore" src="assets/companies/mydermastore.png" alt="My Derma Store" width="700" height="377" loading="lazy" decoding="async"></b><span>Online platform for dermatologist-recommended skincare and haircare products</span></li><li class="go"><a href="contact.html"><b>Grow your practice with us</b><span>Talk to <i class="nw">us<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></i></span></a></li></ul>
+    <ul class="wd-tiles c3 rise"><li><b><img class="lg-idoc-solutions" src="assets/companies/idoc-solutions.png" alt="iDoc Solutions" width="500" height="255" loading="lazy" decoding="async"></b><span>Clinic branding, marketing, design, content, videos and practice development</span></li><li><b><img class="lg-brandyou" src="assets/companies/brandyou.png" alt="BrandYou" width="900" height="145" loading="lazy" decoding="async"></b><span>Private-label skin and hair products under a dermatologist's own brand</span></li><li><b><img class="lg-dermapreneur" src="assets/companies/dermapreneur.svg" alt="Dermapreneur" width="817" height="142" loading="lazy" decoding="async"></b><span>Workshops and programmes supporting dermatologists' professional and business growth</span></li><li><b><img class="lg-mydermastore" src="assets/companies/mydermastore.png" alt="My Derma Store" width="700" height="377" loading="lazy" decoding="async"></b><span>Online platform for dermatologist-recommended skincare and haircare products</span></li><li class="go"><a href="contact.html"><b>Grow your practice with us</b><span>Talk to <i class="nw">us<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></i></span></a></li></ul>
   </div>
 </section>
 </main>
@@ -2404,11 +2404,13 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
 .wd-logos img{display:block;width:clamp(100px,9.4vw,150px);height:auto}
 @media (max-width:700px){.wd-logos{gap:16px 20px;flex-wrap:nowrap}.wd-logos img{width:auto;max-width:118px;min-width:0;flex:0 1 auto}}
 .wd-tiles b img{display:block;height:auto}
+/* service logos sit centred in one shared row height, sized to look equally heavy */
+.wd-tiles b:has(img){display:flex;align-items:center;height:64px}
 .wd-tiles .lg-idoc-solutions{width:112px}
-.wd-tiles .lg-brandyou{width:172px;margin-top:4px}
-.wd-tiles .lg-dermapreneur{width:min(260px,100%)}
-.wd-tiles .lg-vistaderm{width:116px}
-.wd-tiles .lg-mydermastore{width:124px}
+.wd-tiles .lg-brandyou{width:168px}
+.wd-tiles .lg-dermapreneur{width:min(208px,100%)}
+.wd-tiles .lg-mydermastore{width:114px}
+@media (min-width:701px){.wd-tiles.c3 .go{grid-column:span 2}}
 @media (max-width:1100px){.wd-say,.wd-tiles,.wd-tiles.c3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){
   .wd-tiles li:has(img){gap:16px}

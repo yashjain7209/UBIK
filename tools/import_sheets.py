@@ -31,7 +31,7 @@ SITE = {1:'acmed-face-wash-70gm',2:'acmed-face-wash-70gm',3:'acmed-plus-face-was
 110:'trichospire-m-hair-kit',111:'trichoz-plus-tablets',112:'yorgain-protein-powder-400g',113:'yorgain-protein-powder-400g',114:'hairvita-plus-tablets',
 115:'hairvita-tablets',116:'lipz-lip-moisturiser',117:'lipzlite-lightening-cream',118:'nappicalm-diaper-rash-cream',119:'olebest-baby-massage-oil',
 120:'olebest-baby-shampoo',121:'olebest-baby-body-wash',122:'olebest-bubble-bath-wash',123:'olebest-soap',124:'olebest-syrup',125:'olebest-h-cream',
-126:'acitinext-25mg',127:'ethinib-tablets',129:'ethitar-soap',130:'psoranext-50mg-capsules',131:'psoranext-tac-ointment',132:'psoronext-c-ointment',
+126:'acitinext-25mg',127:'ethinib-tablets',129:'ethitar-soap',130:'psoranext-50mg-capsules',131:'psoranext-tac-ointment',132:'psoranext-c-ointment',
 133:'a2lite-cream-20-grams',134:'bb-lite-cream',135:'cuticans-cream',136:'epishine-face-wash-200ml',137:'epishine-face-wash-70ml',138:'epishine-plus-serum',
 139:'ethiglo-body-wash',140:'ethiglo-et-effervescent-tablets',141:'ethiglo-face-wash-70gm',142:'ethiglo-face-wash-70gm',143:'ethiglo-injection',
 144:'ethiglo-plus-face-wash',145:'ethiglo-sheet-mask',146:'ethiglo-body-lotion',147:'ethiglo-serum',148:'ethiglo-soap',149:'facemed-gel',
