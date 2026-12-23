@@ -51,7 +51,7 @@ chips = f'<button type="button" class="pp-chip" data-cat="all" aria-pressed="tru
 def sel(id_, label, allname, items):
     return (f'<label class="pp-sort pp-filt"><span style="position:absolute;left:-9999px">{label}</span><select id="{id_}"><option value="all">{allname}</option>'
             + ''.join(f'<option value="{it["id"]}">{esc(it["n"])} ({it["k"]})</option>' for it in items) + '</select></label>')
-filters = sel('ppType', 'Filter by product type', 'All types', T) + sel('ppDiv', 'Filter by company', 'All companies', V)
+filters = sel('ppType', 'Filter by product type', 'All types', T) + sel('ppDiv', 'Filter by brand', 'All brands', V)
 arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 main = f'''<main id="top">
@@ -74,7 +74,7 @@ main = f'''<main id="top">
   <div class="wrap">
     <div class="pp-meta"><h2 id="ppListTitle">All products</h2><p id="ppCount" role="status"></p></div>
     <div class="pp-grid" id="ppGrid"></div>
-    <div class="pp-empty" id="ppEmpty" hidden><b>No products match these filters.</b>Try another product type or company, or clear the filters.<br><br><button type="button" class="btn-brk" id="ppReset"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Show all products<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></div>
+    <div class="pp-empty" id="ppEmpty" hidden><b>No products match these filters.</b>Try another product type or brand, or clear the filters.<br><br><button type="button" class="btn-brk" id="ppReset"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>Show all products<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></div>
     <div class="pp-more" id="ppMoreWrap"><button type="button" class="btn-brk" id="ppMore"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg><span id="ppMoreT">Show more</span><svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></button></div>
     <p class="pp-note"><b>For healthcare professionals.</b> Product information on this page is intended for registered medical practitioners. Prescription products should be used only on the advice of a dermatologist. Where a product is available online, "Buy" takes you to My Derma Store.</p>
   </div>
