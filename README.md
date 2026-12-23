@@ -8,6 +8,7 @@ A single-page homepage for UBIK Solutions.
 - `index-classic.html`: the previous homepage, with the hero text left-aligned, kept for reference.
 - `index-center.html`: the previous homepage with the hero text centered, kept for comparison.
 - `products.html`: the product catalogue, with search and a filter for each concern.
+- `careers.html`, `partners.html`, `global-presence.html`, `investors.html`, `news.html`: the company pages. Their text comes from the old website; photos and PDFs are in `assets/careers`, `assets/partners`, `assets/investors` and `assets/news`. Each news story has its own address, such as `news.html#diwali`.
 - `product-<name>.html`: a page for each product (197 pages).
 - `assets/`: images, logos and videos the pages load.
 - `tools/`: the scripts that build the product pages and the feedback toolbar (see below).
@@ -33,6 +34,7 @@ python3 -I tools/build_product.py .
 ```
 
 - `tools/product_shell.html` is the shell every product page shares: the approved Acmed Face Wash page (head, styles, header, footer, scripts). To change the look of all product pages, change this file and rebuild.
+- Before rebuilding: the client's corrections were made by hand in `products.html` and in 7 product pages (360 Block, Acitinext 25mg, Epishine Face Wash 70ml and 200ml, Ethinib, Ethitar Soap, Psoranext 50mg). Put them in `tools/products.json` and `tools/products/` first, or the rebuild undoes them.
 - `tools/products/<name>.json` holds one product's page content: name, pack sizes, highlights, lead, benefits, key ingredients, how to use and video. The wording comes from the product's page on ubiksolution.com. Each file becomes `product-<name>.html`, and that product's card on the Products page then links to it. A file with no content (the old page was empty) gets no page.
 - `tools/scrape_product.py` drafts such a file from a saved copy of the product's page on the old site; the draft needs a review (it has no `lead` and misses ingredients):
 
