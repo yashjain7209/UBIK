@@ -2001,8 +2001,9 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mob"><span></span><span></span><span></span></button>
   </div></div>
   <div class="mob" id="mob" hidden><div class="wrap">
-    <a class="mob-top" href="about.html">About</a><div class="mob-sub"><a href="founder.html">Founder</a></div><a href="what-we-do.html">What We Do</a><a href="index.html#science">Science</a><a href="index.html#brands">Our Brands</a><a href="products.html" aria-current="page">Products</a><a href="#footer">Doctor Portal</a>
-    <div class="small"><a href="#footer">Healthcare Professionals</a><a href="index.html#insights">Patients and Public</a><a href="partners.html">Partners</a><a href="investors.html">Investors</a><a href="careers.html">Careers</a></div>
+    <div class="mnu-b"><a href="about.html">About</a><a href="what-we-do.html">What We Do</a><a href="index.html#science">Science</a><a href="index.html#brands">Our Brands</a><a href="products.html" aria-current="page">Products</a></div>
+    <div class="mnu-m"><a href="founder.html">Founder</a><a href="careers.html">Careers</a><a href="partners.html">Partners</a><a href="investors.html">Investors</a><a href="global-presence.html">Global Presence</a><a href="news.html">News</a><a href="contact.html">Contact us</a></div>
+    <a class="btn-arrow mnu-p" href="#footer"><span class="b">Doctor Portal</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
   </div></div>
 </header>
 <main id="top" class="pd">
@@ -2261,5 +2262,35 @@ else{L&&L.start&&L.start();de.style.overflow=''}};
 new MutationObserver(sync).observe(mob,{attributes:true,attributeFilter:['hidden']});
 const h=document.querySelector('.hdr');h&&h.addEventListener('transitionend',fit);
 addEventListener('resize',fit);})();
+</script>
+<style id="mob-list">
+/* phone menu: a plain list */
+@media (max-width:1080px){
+  .hdr.open,.hdr.open.on-dark,.hdr.open .main,.hdr.open .top,.hdr.open.solid .main,.hdr.open.on-dark .main,.hdr.open .mob{background:#fff!important;color:var(--ink)!important;border-color:transparent!important;box-shadow:none}
+  .hdr.open .logo .lt{display:none!important}.hdr.open .logo .dk{display:block!important}
+  .hdr.open .menu-btn span{background:var(--ink)!important}
+  .hdr.open .mob{animation:mnuIn .25s ease both}
+  .mob .wrap{display:flex;flex-direction:column;gap:0;min-height:100%;box-sizing:border-box;padding-block:clamp(4px,2.4vh,24px) max(20px,env(safe-area-inset-bottom,0px));padding-inline:max(32px,var(--gut-l))}
+  .mob a{border:0;padding:0}
+  .mnu-b{display:flex;flex-direction:column}
+  .mob .mnu-b a{display:flex;align-items:center;min-height:clamp(45px,7.6vh,66px);font-size:clamp(22px,3.4vh,28px);line-height:1.1;letter-spacing:-.035em;font-weight:700;border-bottom:1px solid #e9e9e9}
+  .mnu-m{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;margin-top:clamp(6px,2.4vh,24px)}
+  .mob .mnu-m a{display:flex;align-items:center;min-height:44px;font-size:16px;font-weight:500;letter-spacing:-.01em;color:#4a4a4a;white-space:nowrap}
+  .mob a[aria-current]{color:var(--red)!important}
+  .mob .mnu-p{display:flex;align-items:center;justify-content:center;flex:none;height:52px;margin-top:auto;font-size:15px;font-weight:700;color:#fff}
+  .mob a:active{opacity:.7}
+  .mob a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+}
+@media (min-width:640px) and (max-width:1080px){.mnu-m{grid-template-columns:repeat(4,auto);justify-content:space-between}.mob .mnu-p{margin-top:36px;align-self:flex-start;padding:0 32px!important}}
+@keyframes mnuIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hdr.open .mob{animation:none!important}}
+</style>
+<script id="mob-list-js">
+(()=>{const m=document.getElementById('mob'),b=document.getElementById('menuBtn');if(!m||!b)return;
+const shut=()=>{if(!m.hidden)b.click()};
+/* a link to a place on this same page closes the menu first, then the page moves there */
+m.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')[0]==='#')shut()},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){shut();b.focus()}});
+matchMedia('(min-width:1081px)').addEventListener('change',e=>{if(e.matches)shut()})})();
 </script>
 </body></html>
