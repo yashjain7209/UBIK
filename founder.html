@@ -2630,4 +2630,13 @@ m.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribut
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){shut();b.focus()}});
 matchMedia('(min-width:1081px)').addEventListener('change',e=>{if(e.matches)shut()})})();
 </script>
+<style id="btn-size">
+/* one button size on every page */
+main :is(.btn-arrow,.btn-brk),main .pd-acts :is(.btn-arrow,.btn-brk),main .ct-visit .btn-arrow{--h:52px;height:var(--h);box-sizing:border-box}
+main .pd-mini .btn-arrow{--h:44px}
+main .pd-bb .btn-arrow{--h:46px}
+.pp-cta .acts :is(.btn-arrow,.btn-brk){min-width:236px;padding:0 22px}
+@media (min-width:1101px){.pp-cta .acts{flex-wrap:nowrap}}
+@media (max-width:700px){.pp-cta .acts{width:100%}.pp-cta .acts :is(.btn-arrow,.btn-brk){width:100%}}
+</style>
 </body></html>
