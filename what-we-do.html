@@ -2186,7 +2186,9 @@ document.querySelectorAll('[data-wc]').forEach(box=>{
   const tabs=[...box.parentElement.querySelectorAll('[role=tab]')],grps=[...box.querySelectorAll('.wc-grp')];box.classList.add('js');
   const open=(it,on)=>{it.classList.toggle('on',on);it.querySelector('h4 button').setAttribute('aria-expanded',on);it.querySelector('.fold').inert=!on};
   grps.forEach(g=>{const its=[...g.children];its.forEach((it,i)=>{open(it,i===0&&innerWidth>900);it.querySelector('h4 button').addEventListener('click',()=>{const was=it.classList.contains('on');
-    if(was&&innerWidth>900)return;its.forEach(o=>open(o,o===it&&!was));if(was)it.classList.add('last');})})});
+    if(was&&innerWidth>900)return;const b=it.querySelector('h4 button'),y=b.getBoundingClientRect().top;its.forEach(o=>open(o,o===it&&!was));if(was)it.classList.add('last');
+    /* phones: the item above closes at once, and the page follows so the tapped name keeps its place */
+    if(innerWidth<=900){const d=b.getBoundingClientRect().top-y;if(d){const L=window.__lenis;L?L.scrollTo(scrollY+d,{immediate:true,force:true}):scrollBy(0,d)}}})})});
   const pick=(i,f)=>{tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;grps[k].classList.toggle('on',k===i)});
     if(f)tabs[i].focus({preventScroll:true});const r=tabs[i].parentElement;r.scrollTo({left:tabs[i].offsetLeft-r.offsetLeft-20,behavior:'smooth'})};
   tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(i));t.addEventListener('keydown',e=>{const n=tabs.length,k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:n-1}[e.key];if(k===undefined)return;e.preventDefault();pick((k+n)%n,true)})});
@@ -2729,14 +2731,13 @@ main .pd-bb .btn-arrow{--h:46px}
   .wd-sec{padding-block:72px}
 }
 @media (min-width:701px) and (max-width:900px){.wd .pd-tabs .x{display:none}}
-@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){.ab-h1{font-size:clamp(38px,5.3vw,54px)!important}}
 </style>
 <style id="wc">
 /* each business is one chapter: photo banner, about, then its parts */
 .wc{--r:clamp(16px,1.6vw,24px);padding:28px 0 clamp(72px,8.4vw,136px);background:#fff;scroll-margin-top:calc(var(--pp-hdr,66px) + 63px)}
 .wc-top{position:relative;display:flex;align-items:flex-end;height:clamp(300px,31vw,440px);border-radius:var(--r);overflow:hidden;background:var(--ink);color:#fff;isolation:isolate}
 .wc-top img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
-.wc-top::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(22,14,17,.82),rgba(22,14,17,.5) 46%,rgba(22,14,17,.06) 82%)}
+.wc-top::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(22,14,17,.82),rgba(22,14,17,.6) 55%,rgba(22,14,17,.06) 85%)}
 .wc-top .tx{max-width:920px;padding:clamp(24px,3.6vw,56px)}
 .wc-top h2{margin:0;font-size:clamp(34px,4.6vw,68px);line-height:1.02;letter-spacing:-.045em;font-weight:700;text-wrap:balance}
 .wc-top p{margin:clamp(12px,1.3vw,18px) 0 0;max-width:42ch;font-size:clamp(17px,1.45vw,21px);line-height:1.45;font-weight:500;color:rgba(255,255,255,.92);text-wrap:pretty}
@@ -2787,6 +2788,7 @@ main .pd-bb .btn-arrow{--h:46px}
 @media (max-width:1100px){.wc-pts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){
   .wc{padding:16px 0 72px}
+  .wc-box.js .wc-it:not(.on) .fold{transition:none}
   .wc-top{height:clamp(300px,52vw,400px)}
   .wc-top::after{background:linear-gradient(0deg,rgba(22,14,17,.86),rgba(22,14,17,.42) 56%,rgba(22,14,17,.04))}
   .wc-it .ph{display:none}
@@ -2819,4 +2821,5 @@ main .pd-bb .btn-arrow{--h:46px}
 }
 #dermocosmetics .wc-top img{transform:scaleX(-1)}
 </style>
+<style id="dd-dark">/* About menu: its entries stay readable when the header sits over a dark section */.hdr.solid.on-dark:not(.open) .main nav .nav-dd-m a:is([aria-current="page"],:hover,:focus-visible){color:#ED1651!important}</style>
 </body></html>

@@ -3757,8 +3757,6 @@ main :is(.btn-arrow,.btn-brk),#xo :is(.btn-arrow,.btn-brk),.xh-btn.xh-btn{--h:52
 @media (min-width:701px) and (max-width:1100px){
   :root{--tb:clamp(64px,8.4vw,88px)}
   /* statement: words and photos sized for the taller screen */
-  .xw-h{font-size:clamp(36px,5vw,48px);max-width:18ch}
-  .xw-img.po{width:29vw}.xw-img.la{width:38vw}
   /* four businesses: heading on top, then an even two by two */
   #wwd.dz{padding-block:var(--tb)}
   #wwd .dz-grid{grid-template-columns:minmax(0,1fr);gap:clamp(32px,4.6vw,48px)}
@@ -3781,13 +3779,15 @@ main :is(.btn-arrow,.btn-brk),#xo :is(.btn-arrow,.btn-brk),.xh-btn.xh-btn{--h:52
   #brands .cx{grid-column:span 2}
   #brands .cx:nth-child(n+4){grid-column:span 3}
   #brands .cx:nth-child(n+4) .cx-lg{aspect-ratio:auto;height:clamp(150px,20vw,210px)}
-  #global{padding-block:var(--tb)!important}
+  #global{padding-block:calc(74px + 32px) var(--tb)!important}
   #global .gx-mk{margin-bottom:clamp(36px,5vw,52px)}
   #global .gx-chips{margin-top:0}
   #global .gx-copy .h2{font-size:clamp(42px,5.6vw,58px)}
   #footer .ftr-side{grid-column:1/-1}
   #footer .cols{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
+/* upright tablets: larger words, photos above and below them */
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){.xw-h{font-size:clamp(36px,5vw,48px);max-width:18ch}.xw-img.po{width:29vw;top:22%}.xw-img.la{width:38vw;top:80%}}
 </style>
 <style id="yt-box">
 /* videos play over the page */
@@ -3802,6 +3802,7 @@ dialog.ytb .x svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.2;fi
 dialog.ytb .x:hover{background:#ed1651;color:#fff}
 dialog.ytb .x:focus-visible{outline:3px solid #ed1651;outline-offset:3px}
 dialog.ytb[open]{animation:ytbIn .25s ease}
+html:has(#ytBox[open]){overflow:hidden}
 @keyframes ytbIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){dialog.ytb[open]{animation:none}}
 </style>
@@ -3817,4 +3818,5 @@ d.querySelector('.x').addEventListener('click',()=>d.close());
 d.addEventListener('click',e=>{if(e.target===d)d.close()});
 d.addEventListener('close',()=>{fr.replaceChildren();L()&&L().start()})})();
 </script>
+<style id="dd-dark">/* About menu: its entries stay readable when the header sits over a dark section */.hdr.solid.on-dark:not(.open) .main nav .nav-dd-m a:is([aria-current="page"],:hover,:focus-visible){color:#ED1651!important}</style>
 </body></html>

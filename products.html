@@ -1905,7 +1905,7 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
   /* 16px text in form fields, so iPhones don't zoom the page when one is tapped */
   .pp-bar .pp-sels .pp-filt select{font-size:16px;padding:0 28px 0 36px}
   .pp-bar .pp-search input{font-size:16px}
-  .pp-bar .pp-sels .pp-sort:not(.pp-filt) select{font-size:16px}
+  .pp-bar .wrap{gap:12px 10px}.pp-bar .pp-sels .pp-sort:not(.pp-filt) select{font-size:16px;width:44px;padding:0;color:transparent}
   #footer .fn-row input{font-size:16px!important}
   .pp-bar .pp-sels .pp-filt::after{right:13px}
   /* bigger tap targets */
@@ -2099,6 +2099,7 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
   const grid = $('#ppGrid'), count = $('#ppCount'), title = $('#ppListTitle'), empty = $('#ppEmpty'), moreWrap = $('#ppMoreWrap'), moreT = $('#ppMoreT');
   const q = $('#ppQ') || {value: '', addEventListener() {}}, sortSel = $('#ppSort'), typSel = $('#ppType'), divSel = $('#ppDiv');
   const STEP = 24; let cat = 'all', shown = STEP, list = [];
+  let drawn = ''; const state = () => [q.value, sortSel.value, typSel.value, divSel.value].join('|');
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   D.prods.forEach(p => { p.s = norm(p.n + ' ' + p.c.map(c => CAT[c].n).join(' ') + ' ' + TYP[p.t].n + ' ' + (p.d ? DIV[p.d].n : '')); });
   const esc = s => s.replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
@@ -2111,6 +2112,7 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
                  : '<div class="pp-card" ' + d + '>' + inner + '<span class="go rx">Available on prescription</span></div>';
   };
   const render = (keep) => {
+    drawn = state();
     const t = norm(q.value.trim()), words = t.split(/\s+/).filter(Boolean);
     list = D.prods.filter(p => (cat === 'all' || p.c.includes(cat)) && (typSel.value === 'all' || p.t === typSel.value) && (divSel.value === 'all' || p.d === divSel.value) && words.every(w => p.s.includes(w)));
     if (sortSel.value === 'za') list = list.slice().reverse();
@@ -2148,12 +2150,15 @@ html.lenis-scrolling .pp-card,html.lenis-scrolling .pp-cat{pointer-events:none}
   $('#ppMore').addEventListener('click', () => { shown += STEP; render(true); });
   $('#ppReset').addEventListener('click', () => { q.value = ''; typSel.value = 'all'; divSel.value = 'all'; setCat('all', false); });
   [sortSel, typSel, divSel].forEach(el => el.addEventListener('change', () => render()));
+  /* the address follows the chosen brand, and after Back the list matches what the menus show */
+  divSel.addEventListener('change', () => { if (cat === 'all') try { history.replaceState(null, '', divSel.value === 'all' ? location.pathname : '#' + divSel.value); } catch (e) {} });
+  addEventListener('pageshow', e => { if (!e.persisted && drawn !== state()) render(); });
   let tq = 0; q.addEventListener('input', () => { clearTimeout(tq); tq = setTimeout(() => render(), 120); });
   q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go($('#catalogue'), -parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pp-hdr')) + 1); } });
   const start = decodeURIComponent(location.hash.slice(1));
   /* arriving from a link such as #anti-acne, #ethinext or #all: choose it, then land on the list itself. Going back or
      reloading keeps the place the visitor was at, and nothing moves once they have started to scroll. */
-  const landList = smooth => { const hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pp-hdr')) || 66, off = hh + (innerWidth > 700 ? 48 : 24);
+  const landList = smooth => { const hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pp-hdr')) || 66, off = hh + (innerWidth > 1100 ? 48 : innerWidth > 700 ? 36 : 24);
     if (smooth) return go(title, -off);
     const y = Math.max(0, title.getBoundingClientRect().top + scrollY - off); window.__lenis ? window.__lenis.scrollTo(y, {immediate: true, force: true}) : scrollTo({top: y, behavior: 'instant'}); };
   if (DIV[start]) divSel.value = start;
@@ -2337,8 +2342,8 @@ main .pd-bb .btn-arrow{--h:46px}
   .wd-sec{padding-block:72px}
 }
 @media (min-width:701px) and (max-width:900px){.wd .pd-tabs .x{display:none}}
-@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){.ab-h1{font-size:clamp(38px,5.3vw,54px)!important}}
 </style>
+<style id="dd-dark">/* About menu: its entries stay readable when the header sits over a dark section */.hdr.solid.on-dark:not(.open) .main nav .nav-dd-m a:is([aria-current="page"],:hover,:focus-visible){color:#ED1651!important}</style>
 </body></html>
 
 

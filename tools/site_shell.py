@@ -64,6 +64,7 @@ PP_CSS = r'''<style>
 body.pp{background:#fff}
 .hdr .main nav a[aria-current="page"]{color:var(--red)!important;background:rgba(237,22,81,.09)}
 .hdr.solid.on-dark:not(.open) .main nav a[aria-current="page"]{color:#fff!important;background:rgba(255,255,255,.14)}
+.hdr.solid.on-dark:not(.open) .main nav .nav-dd-m a:is([aria-current="page"],:hover,:focus-visible){color:#ED1651!important}
 .pp main{display:block}
 @media (min-width:1081px) and (max-width:1240px){.hdr .main nav{gap:20px}.hdr .main .wrap{gap:24px}}
 .pp-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}

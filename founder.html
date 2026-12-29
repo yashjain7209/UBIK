@@ -2258,8 +2258,10 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
     document.getElementById('podNext').addEventListener('click', () => go(1));
     cards.forEach((c, i) => c.addEventListener('click', e => { if (!c.classList.contains('on')) { e.preventDefault(); cur = i; place(); } }));
     stage.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
-    let x0 = null;
-    stage.addEventListener('pointerdown', e => { x0 = e.clientX; });
+    let x0 = null, moved = false;   /* a drag turns the carousel; it never opens a video or picks the card under the pointer */
+    stage.addEventListener('pointerdown', e => { x0 = e.clientX; moved = false; });
+    stage.addEventListener('pointermove', e => { if (x0 !== null && e.pointerType === 'mouse' && Math.abs(e.clientX - x0) > 6) moved = true; });
+    stage.addEventListener('click', e => { if (moved && e.detail) { e.preventDefault(); e.stopPropagation(); } moved = false; }, true);
     stage.addEventListener('pointerup', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) go(e.clientX < x0 ? 1 : -1); x0 = null; });
     stage.addEventListener('pointercancel', () => { x0 = null; });
     place();
@@ -2651,7 +2653,6 @@ main .pd-bb .btn-arrow{--h:46px}
   .wd-sec{padding-block:72px}
 }
 @media (min-width:701px) and (max-width:900px){.wd .pd-tabs .x{display:none}}
-@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){.ab-h1{font-size:clamp(38px,5.3vw,54px)!important}}
 </style>
 <style>.pod-card[data-yt].on{cursor:pointer}.pod-card.soon .pod-play,.pod-card.soon .pod-yt{display:none}</style>
 <style id="yt-box">
@@ -2667,6 +2668,7 @@ dialog.ytb .x svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.2;fi
 dialog.ytb .x:hover{background:#ed1651;color:#fff}
 dialog.ytb .x:focus-visible{outline:3px solid #ed1651;outline-offset:3px}
 dialog.ytb[open]{animation:ytbIn .25s ease}
+html:has(#ytBox[open]){overflow:hidden}
 @keyframes ytbIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){dialog.ytb[open]{animation:none}}
 </style>
@@ -2682,4 +2684,5 @@ d.querySelector('.x').addEventListener('click',()=>d.close());
 d.addEventListener('click',e=>{if(e.target===d)d.close()});
 d.addEventListener('close',()=>{fr.replaceChildren();L()&&L().start()})})();
 </script>
+<style id="dd-dark">/* About menu: its entries stay readable when the header sits over a dark section */.hdr.solid.on-dark:not(.open) .main nav .nav-dd-m a:is([aria-current="page"],:hover,:focus-visible){color:#ED1651!important}</style>
 </body></html>

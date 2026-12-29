@@ -2829,7 +2829,12 @@ main .pd-bb .btn-arrow{--h:46px}
   .wd-sec{padding-block:72px}
 }
 @media (min-width:701px) and (max-width:900px){.wd .pd-tabs .x{display:none}}
-@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){.ab-h1{font-size:clamp(38px,5.3vw,54px)!important}}
+@media (min-width:701px) and (max-width:900px) and (orientation:portrait){.ab-h1{font-size:clamp(38px,5.3vw,54px)!important}}
+@media (min-width:901px) and (max-width:1100px) and (orientation:portrait){.ab-h1{font-size:4vw!important}}
+/* phones held sideways: small photos at the edges, clear of the words */
+@media (max-width:900px) and (max-height:500px) and (orientation:landscape){.ab-col .p1{left:4.5%;top:12%;width:15.5vw}.ab-col .p2{left:8%;top:70%;width:17vw}.ab-col .p4{left:76%;top:13%;width:17vw}.ab-col .p6{left:77%;top:67%;bottom:auto;width:14.5vw}}
+@media (min-width:701px) and (max-width:900px) and (max-height:500px) and (orientation:landscape){.ab-col .p3,.ab-col .p5{display:block}}
 </style>
 <style id="ab-un-small">/* lowercase and a little smaller, as on the homepage */.ab-un{width:.66em}.ab-un-t{font-size:.86em;font-weight:600;letter-spacing:-.01em;bottom:.74em}</style>
+<style id="dd-dark">/* About menu: its entries stay readable when the header sits over a dark section */.hdr.solid.on-dark:not(.open) .main nav .nav-dd-m a:is([aria-current="page"],:hover,:focus-visible){color:#ED1651!important}</style>
 </body></html>
