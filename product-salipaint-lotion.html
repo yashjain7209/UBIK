@@ -1994,7 +1994,7 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
   <div class="main"><div class="wrap">
     <a class="logo" href="index.html" aria-label="UBIK Solutions home"><img class="lt" src="assets/logo-white.svg" alt="UBIK Solutions"><img class="dk" src="assets/logo.svg" alt="UBIK Solutions"></a>
     <nav aria-label="Main">
-      <div class="nav-dd"><a href="about.html" aria-haspopup="true">About<svg class="dd-c" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a><div class="nav-dd-m" role="menu" aria-label="About"><a href="founder.html" role="menuitem">Founder</a></div></div><a href="what-we-do.html">What We Do</a><a href="index.html#science">Science</a><a href="index.html#brands">Our Brands</a><a href="products.html" aria-current="page">Products</a>
+      <div class="nav-dd"><a href="about.html" aria-haspopup="true">About<svg class="dd-c" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a><div class="nav-dd-m" role="menu" aria-label="About"><a href="about.html" role="menuitem">Company</a><a href="founder.html" role="menuitem">Founder</a></div></div><a href="what-we-do.html">What We Do</a><a href="index.html#science">Science</a><a href="index.html#brands">Our Brands</a><a href="products.html" aria-current="page">Products</a>
     </nav>
     <a class="glob-btn" href="global-presence.html">UBIK Global</a>
     <a class="btn-arrow portal" href="#footer"><span class="b">Doctor Portal</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
@@ -2017,7 +2017,7 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
         <h1 class="pd-h1" id="pdTitle"><em>Salipaint</em> Lotion</h1>
         <p class="pd-lead">Salipaint Lotion is a powerful topical formulation designed for the effective and painless removal of warts, corns, and similar skin lesions caused by viral infections.</p>
         <div class="pd-sizes"><span>Pack size</span><b>15 ml</b></div>
-        <h2 class="pd-k">Product highlights</h2><ul class="pd-hl"><li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Effective in treating warts and corns</span></li><li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Painless peeling without damaging healthy skin</span></li><li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Does not dry the skin</span></li></ul>
+        <h2 class="pd-k">Product highlights</h2><ul class="pd-hl"><li><i><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></i><span>Effective in treating warts and corns</span></li><li><i><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></i><span>Painless peeling without damaging healthy skin</span></li><li><i><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></i><span>Does not dry the skin</span></li></ul>
         <div class="pd-acts" id="pdActs"><a class="btn-arrow" href="https://mydermastore.in/products/details/salipaint-lotion-250" target="_blank" rel="noopener"><span class="b">Buy on My Derma Store</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a><a class="btn-brk" href="#how"><svg class="l" viewBox="94 612 53 78" aria-hidden="true"><use href="#ch-l"/></svg>How to use<svg class="r" viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a></div>
       </div>
     </div>
@@ -2315,4 +2315,19 @@ main .pd-bb .btn-arrow{--h:46px}
 @media (min-width:1101px){.pp-cta .acts{flex-wrap:nowrap}}
 @media (max-width:700px){.pp-cta .acts{width:100%}.pp-cta .acts :is(.btn-arrow,.btn-brk){width:100%}}
 </style>
+<style id="tablet">
+/* tablets, 701 to 1100 px: footer in one row, even space between sections */
+@media (min-width:701px) and (max-width:1100px){
+  #footer .cols{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  #footer .cols>*{min-width:0}
+  .pp-co-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  .pp-co-grid .pp-co{grid-column:span 2}.pp-co-grid .pp-co:nth-child(n+4){grid-column:span 3}
+  #abStage{padding-top:32px}
+  .fd-intro,.fd-pod,#ilesh,#bhavini,#utsav{padding-block:80px!important}
+  .wd-sec{padding-block:72px}
+}
+@media (min-width:701px) and (max-width:900px){.wd .pd-tabs .x{display:none}}
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){.ab-h1{font-size:clamp(38px,5.3vw,54px)!important}}
+</style>
+<style id="pd-arrow">/* highlights: the UBIK arrow as the pointer */.pd-hl i svg{width:auto;height:11px;fill:currentColor;margin-left:1px}@media (max-width:700px){.pd-hl i{width:22px;height:22px}.pd-hl i svg{width:auto;height:10px}}</style>
 </body></html>

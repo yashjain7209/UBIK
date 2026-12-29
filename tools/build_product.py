@@ -52,7 +52,8 @@ PRODS.sort(key=lambda p: p['n'].lower())
 BY_SITE = {p['site']: p for p in PRODS if p['site']}
 
 ARW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+TICK = '<svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg>'   # the UBIK arrow
+CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 DOTS = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.6" cy="6.4" r="1.1" fill="currentColor"/><circle cx="10.4" cy="7" r="1.1" fill="currentColor"/><circle cx="7.4" cy="10.6" r="1.1" fill="currentColor"/></svg>'
 LEAF = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 3c-6 0-9.5 3-9.5 7.5 0 1.2.3 2.1.8 2.8.7.5 1.6.7 2.7.7C11.5 14 13 9 13 3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 13.5L9.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'
 MARK = '<svg class="mk" viewBox="94.25 558.167 184.583 185.833" aria-hidden="true"><use href="#compass"/></svg>'
@@ -138,7 +139,7 @@ def build(slug, d):
                 + GO_R + '</a>' + ('<a class="btn-brk" href="#how">' + CH_L + 'How to use' + CH_R + '</a>' if has('how') else '') + '</div>')
     else:
         acts = ('<div class="pd-acts" id="pdActs"><a class="btn-brk" href="#how">' + CH_L + 'How to use' + CH_R + '</a></div>' if has('how') else '<span id="pdActs"></span>')
-    badge = '<figcaption class="pd-badge">' + TICK + esc(d['badge']) + '</figcaption>' if has('badge') else ''
+    badge = '<figcaption class="pd-badge">' + CHECK + esc(d['badge']) + '</figcaption>' if has('badge') else ''
 
     hero = f'''<section class="pd-hero" aria-labelledby="pdTitle">
   <div class="wrap">

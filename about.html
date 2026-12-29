@@ -1998,7 +1998,7 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
   <div class="main"><div class="wrap">
     <a class="logo" href="index.html" aria-label="UBIK Solutions home"><img class="lt" src="assets/logo-white.svg" alt="UBIK Solutions"><img class="dk" src="assets/logo.svg" alt="UBIK Solutions"></a>
     <nav aria-label="Main">
-      <div class="nav-dd"><a href="about.html" aria-current="page" aria-haspopup="true">About<svg class="dd-c" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a><div class="nav-dd-m" role="menu" aria-label="About"><a href="founder.html" role="menuitem">Founder</a></div></div><a href="what-we-do.html">What We Do</a><a href="index.html#science">Science</a><a href="index.html#brands">Our Brands</a><a href="products.html">Products</a>
+      <div class="nav-dd"><a href="about.html" aria-current="page" aria-haspopup="true">About<svg class="dd-c" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a><div class="nav-dd-m" role="menu" aria-label="About"><a href="about.html" role="menuitem" aria-current="page">Company</a><a href="founder.html" role="menuitem">Founder</a></div></div><a href="what-we-do.html">What We Do</a><a href="index.html#science">Science</a><a href="index.html#brands">Our Brands</a><a href="products.html">Products</a>
     </nav>
     <a class="glob-btn" href="global-presence.html">UBIK Global</a>
     <a class="btn-arrow portal" href="#footer"><span class="b">Doctor Portal</span><svg viewBox="226 612 53 78" aria-hidden="true"><use href="#ch-r"/></svg></a>
@@ -2259,12 +2259,12 @@ button.pd-video{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:l
     <figure class="ph p6" data-d=".7"><img src="assets/about/hd/c-group-sm.webp" data-full="assets/about/hd/c-group.webp" alt="" decoding="async"></figure>
   </div>
   <div class="wrap">
-    <h1 class="ab-h1" id="stTitle" data-split="rise" aria-label="We are an Unconventional pharmaceutical company advancing possibilities through innovation-led dermatology and cosmetology."><span aria-hidden="true">We are an <span class="ab-un" data-keep><span class="ab-un-t">Un</span><span class="ab-caret"><svg viewBox="226 612 53 78"><path d="M252.747 640.065L228.224 612.329L235.864 612.329C242.971 612.329 249.733 615.394 254.418 620.739L278.659 648.395L271.231 648.395C264.161 648.395 257.43 645.362 252.747 640.065Z"/><path d="M271.227 649.598L278.848 649.598L253.232 680.812C248.545 686.522 241.547 689.832 234.159 689.832L226.563 689.832L252.147 658.628C256.834 652.912 263.836 649.598 271.227 649.598Z"/></svg></span></span>conventional pharmaceutical company advancing possibilities through innovation-led dermatology and cosmetology.</span></h1>
+    <h1 class="ab-h1" id="stTitle" data-split="rise" aria-label="We are an unconventional pharmaceutical company advancing possibilities through innovation-led dermatology and cosmetology."><span aria-hidden="true">We are an <span class="ab-un" data-keep><span class="ab-un-t">un</span><span class="ab-caret"><svg viewBox="226 612 53 78"><path d="M252.747 640.065L228.224 612.329L235.864 612.329C242.971 612.329 249.733 615.394 254.418 620.739L278.659 648.395L271.231 648.395C264.161 648.395 257.43 645.362 252.747 640.065Z"/><path d="M271.227 649.598L278.848 649.598L253.232 680.812C248.545 686.522 241.547 689.832 234.159 689.832L226.563 689.832L252.147 658.628C256.834 652.912 263.836 649.598 271.227 649.598Z"/></svg></span></span>conventional pharmaceutical company advancing possibilities through innovation-led dermatology and cosmetology.</span></h1>
   </div>
 </section>
 
 <section class="ab-film" id="abFilm" aria-label="UBIK in numbers">
-  <div class="media"><picture><source media="(max-width:700px)" srcset="assets/about/team-drums-sm.webp"><img src="assets/about/team-stage.webp" alt="The UBIK team together at the UBIKON summit" loading="lazy" decoding="async"></picture><span class="shade"></span></div>
+  <div class="media"><picture><source media="(max-width:700px), (max-width:1100px) and (orientation:portrait)" srcset="assets/about/team-drums-sm.webp"><img src="assets/about/team-stage.webp" alt="The UBIK team together at the UBIKON summit" loading="lazy" decoding="async"></picture><span class="shade"></span></div>
   <div class="nums"><div><b>8,000<i>+</i></b><span>Dermatologists connected</span></div><div><b>400<i>+</i></b><span>Team members</span></div><div><b>20<i>+</i></b><span>Countries</span></div></div>
 </section>
 
@@ -2817,4 +2817,19 @@ main .pd-bb .btn-arrow{--h:46px}
 @media (min-width:1101px){.pp-cta .acts{flex-wrap:nowrap}}
 @media (max-width:700px){.pp-cta .acts{width:100%}.pp-cta .acts :is(.btn-arrow,.btn-brk){width:100%}}
 </style>
+<style id="tablet">
+/* tablets, 701 to 1100 px: footer in one row, even space between sections */
+@media (min-width:701px) and (max-width:1100px){
+  #footer .cols{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  #footer .cols>*{min-width:0}
+  .pp-co-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  .pp-co-grid .pp-co{grid-column:span 2}.pp-co-grid .pp-co:nth-child(n+4){grid-column:span 3}
+  #abStage{padding-top:32px}
+  .fd-intro,.fd-pod,#ilesh,#bhavini,#utsav{padding-block:80px!important}
+  .wd-sec{padding-block:72px}
+}
+@media (min-width:701px) and (max-width:900px){.wd .pd-tabs .x{display:none}}
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){.ab-h1{font-size:clamp(38px,5.3vw,54px)!important}}
+</style>
+<style id="ab-un-small">/* lowercase and a little smaller, as on the homepage */.ab-un{width:.66em}.ab-un-t{font-size:.86em;font-weight:600;letter-spacing:-.01em;bottom:.74em}</style>
 </body></html>
